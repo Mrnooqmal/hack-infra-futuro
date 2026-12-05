@@ -1,6 +1,6 @@
 # PLAN del producto (nombre por definir)
 
-El nombre se decide durante el proceso (ver V07 en docs/TASKS.md). Mientras tanto se usa "el producto" y el prefijo `hif` en código y recursos.
+El nombre se decide durante el proceso: ver [decisions/product-name-pending](../knowledge/decisions/product-name-pending.md).
 
 Track 01, Sociedad, Ciudades y Territorio (CChC). Hack Infra Futuro, 5 y 6 de diciembre de 2026.
 Entrega: domingo 6, 13:00. Evaluación: impacto 35%, creatividad 25%, funcionalidad 25%, complejidad técnica 15%.
@@ -11,28 +11,11 @@ El producto le dice al encargado de suelo del SERVIU o del municipio, campamento
 
 ## 2. El problema, validado con fuentes
 
-### 2.1 Chile cumplió su meta de vivienda, pero no con los campamentos
+- [problem/peh-progress-in-settlements](../knowledge/problem/peh-progress-in-settlements.md): Chile cumplió su meta de vivienda, pero no con los campamentos.
+- [problem/comptroller-land-criteria](../knowledge/problem/comptroller-land-criteria.md): el cuello de botella es el suelo, pero no por falta de terrenos. Hay suelo, pero no está donde está la necesidad, y no existen criterios explícitos para decidir qué terreno sirve para qué familias.
+- [problem/processing-delays](../knowledge/problem/processing-delays.md): y cuando se encuentra, tramitarlo toma años.
 
-- El Plan de Emergencia Habitacional cerró febrero de 2026 con 262.390 viviendas terminadas o entregadas, sobre una meta de 260.000 (MINVU, presentación final del PEH).
-- En campamentos el avance es otro: de una meta de 40.599 soluciones, solo 10.986 habían sido entregadas según TECHO-Chile (27%). Déficit Cero reporta un 24% de cumplimiento en la meta para familias en campamentos (10° reporte, mayo 2026).
-- En el 41,7% de los campamentos no se ha iniciado intervención del PEH (TECHO, tercer reporte, febrero 2026). Citar desde el PDF de TECHO, verificando la cifra en el documento, no desde la página de etiquetas de La Tercera.
-- El MINVU consolidó 1.432 campamentos con alrededor de 97 mil hogares (revista REDES N°6, MINVU).
-
-### 2.2 El cuello de botella es el suelo, pero no por falta de terrenos
-
-- El banco de suelo público llegó a 2.686 hectáreas al cierre de enero de 2026 (MINVU, presentación final del PEH).
-- Aun así, la Contraloría (Informe Final N° 421, abril 2026) detectó que no existía un reglamento con requisitos mínimos de localización ni rangos de precios para comprar terrenos. Se compraron 252 hectáreas en regiones donde el plan decía que no era necesario, mientras que en O'Higgins, Maule, Biobío y la Región Metropolitana no se alcanzó la superficie requerida.
-- En los campamentos, el problema reportado es la falta de terrenos disponibles y bien ubicados, lo que empuja a los comités hacia la periferia (Pauta, nudos críticos para salir de un campamento).
-
-Conclusión: hay suelo, pero no está donde está la necesidad, y no existen criterios explícitos para decidir qué terreno sirve para qué familias.
-
-### 2.3 Y cuando se encuentra, tramitarlo toma años
-
-- Una columna de opinión de 2023 en El Mostrador estima que un proyecto de vivienda social demora unos 4 años, con más de la mitad en trámites entre el SERVIU y las Direcciones de Obras. Es opinión, no dato oficial: usar solo como referencia y citarla como columna.
-- Bienes Nacionales mide el porcentaje de superficie fiscal asignada al SERVIU respecto de la solicitada, con metas de entre 22% y 48% anual (DIPRES, indicadores de desempeño).
-- El SERVIU de Antofagasta fija como desafío 2026-2027 desarrollar proyectos en terrenos ya transferidos y superar sus brechas administrativas (Cuenta Pública 2026).
-
-### 2.4 ¿Encontrar o tramitar? Respuesta
+### ¿Encontrar o tramitar? Respuesta
 
 Apertura del pitch: la Contraloría dijo que el Estado compraba suelo sin criterios mínimos de localización. El producto entrega esos criterios, explícitos y auditables.
 
@@ -42,47 +25,14 @@ Pendiente de validar en el evento: preguntar a mentores de la CChC y a quien con
 
 ## 3. Usuario
 
-- Principal: encargado de gestión de suelo del SERVIU regional o de la municipalidad. Decide qué terreno se usa y para qué demanda.
-- Secundario: dirigentes de comités de vivienda y de campamentos, que reciben información (también por voz) sobre su situación y opciones, sin promesas de asignación.
-- Interesado: constructoras socias de la CChC, que necesitan saber qué terrenos son viables antes de proponer proyectos.
+Ver [product/user](../knowledge/product/user.md). Principal: encargado de gestión de suelo del SERVIU regional o de la municipalidad.
 
 ## 4. Solución
 
-### 4.1 Flujo
-
-1. Seleccionar un campamento.
-2. ¿Puede quedarse? Evaluar el suelo del propio campamento: zona del plan regulador, riesgos, propiedad (fiscal, SERVIU, privada) y fallos de desalojo vigentes. Si puede, recomendar radicación. Esto calza con la política actual: en julio de 2026 el MINVU empezó a entregar títulos de dominio a familias de campamentos históricos de Viña del Mar.
-3. Si no puede quedarse, buscar terrenos fiscales cercanos, verificados uno a uno: eriazo según SII por rol, uso residencial permitido, fuera de zonas de riesgo, superficie suficiente para el número de hogares y servicios cercanos.
-4. Rankear los terrenos con criterios explícitos y ponderados, visibles para el usuario.
-5. Generar la ficha de decisión del terreno elegido, con capa legal y ruta de trámites.
-
-### 4.2 La ficha de decisión
-
-- Resumen: recomendación (radicar o trasladar), terreno sugerido y por qué.
-- Criterios: cada uno con su valor, peso y fuente.
-- Capa legal: dictámenes de Contraloría que afectan al terreno o a su zona, fallos relacionados (por ejemplo de desalojo) y normas de Ley Chile aplicables, con cita.
-- Ruta de trámites: plantilla fija por tipo de caso, no generada por la IA. Casos iniciales: fiscal con uso residencial permitido, fiscal sin uso residencial (requiere habilitación normativa), radicación en suelo fiscal, radicación en suelo de propiedad desconocida. Cada paso cita su artículo de la LGUC, la OGUC u otra ley, con el texto obtenido desde Ley Chile vía Croma.
-- Lo que no sabemos: datos faltantes declarados explícitamente.
-
-### 4.3 Principios
-
-- El sistema apoya una decisión que toma una persona responsable. No asigna terrenos ni promete nada a las familias.
-- Las cuentas (distancias, superficies, intersecciones, puntajes) las hace código determinista. La IA interpreta textos legales, redacta y cita, nunca inventa datos.
-- Todo dato mostrado tiene fuente y fecha de consulta.
-
-### 4.4 Módulo de ponderación y acta de decisión (bonus)
-
-Idea conversada con un mentor: que quien decide pueda ajustar la importancia de cada criterio según su realidad, sin perder trazabilidad.
-
-- Pesos ajustables: deslizadores para distancia, capacidad, riesgo, servicios y situación legal. El ranking se recalcula al instante en el navegador, con los puntajes normalizados que ya trae `evaluations.json`. No requiere backend.
-- Perfiles predefinidos: criterio base, SERVIU, municipio y comité, en `config/rules.json`. Sirven para mostrar que actores distintos pueden llegar a rankings distintos y discutirlo con datos.
-- Restricciones duras no ponderables: riesgo alto, uso no residencial y terreno no eriazo. Ningún peso las compensa.
-- Robustez: el navegador simula cientos de variaciones pequeñas de los pesos y muestra qué tan seguido el mejor candidato sigue primero ("estable en el 82% de los escenarios"). Si la recomendación cambia con cualquier ajuste menor, se advierte.
-- Acta de decisión: al elegir, se genera un registro con los pesos usados, si se apartan del criterio base, el ranking completo, la robustez, las fuentes, el rol de quien decide (sin nombre) y un hash del contenido. Se descarga como JSON o PDF.
-
-Por qué suma: responde directo al hallazgo de la Contraloría. No basta con tener criterios: hay que poder mostrar después con qué criterios y pesos se decidió. Además evita que los pesos se usen para justificar una decisión ya tomada, porque queda registrado cuándo se apartaron del criterio base y qué tan frágil era el resultado.
-
-Se implementa solo cuando la ficha funcione de punta a punta (hito 2).
+- [product/flow](../knowledge/product/flow.md): flujo de uso, que evalúa radicar antes de trasladar ([decisions/stay-before-relocate](../knowledge/decisions/stay-before-relocate.md)).
+- [product/decision-report](../knowledge/product/decision-report.md): contenido de la ficha de decisión.
+- [product/principles](../knowledge/product/principles.md): principios del producto.
+- [product/weighting-and-record](../knowledge/product/weighting-and-record.md): módulo de ponderación y acta de decisión (bonus). Se implementa solo cuando la ficha funcione de punta a punta (hito 2).
 
 ## 5. Por qué no es una copia
 
@@ -113,30 +63,32 @@ Frase de pitch: "TECHO sabe qué campamentos no pueden quedarse. Déficit Cero s
 
 ## 7. Datos (validados el 5 de diciembre)
 
+Cada fuente tiene su concepto con qué trae, sus límites y su estado:
+
+- Campamentos: [data/minvu-settlements-2022](../knowledge/data/minvu-settlements-2022.md).
+- Terrenos fiscales y superficie desde el polígono: [data/bienes-nacionales](../knowledge/data/bienes-nacionales.md).
+- Eriazo por rol: [data/sii-mapas](../knowledge/data/sii-mapas.md).
+- Usos del plan regulador: [data/prc-vina](../knowledge/data/prc-vina.md).
+- Riesgo tsunami: [data/senapred](../knowledge/data/senapred.md).
+- Dictámenes, fallos y normas: [data/croma](../knowledge/data/croma.md).
+
+Piezas sin concepto propio todavía:
+
 | Pieza | Fuente | Estado |
 |---|---|---|
-| Campamentos | MINVU, catastro 2022 (shapefile) | Descargado. 255 en la región de Valparaíso. El catastro 2026 está en un visor, por confirmar descarga |
-| Terrenos fiscales | Bienes Nacionales (WFS) | Descargado. 461 en la región, 377 urbanos, con rol y polígono. Hay filas duplicadas (el rol 3110-5 aparece tres veces): el pipeline deduplica por rol |
-| Eriazo por rol | Croma, SII Mapas | 76 de 96 inmuebles fiscales urbanos de Viña y Valparaíso consultados, todos encontrados en SII. 15 eriazos cerca de campamentos: 5 en Viña y 10 en Valparaíso. Los 20 restantes (los más lejanos de Valparaíso) se consultan el domingo. Resultados en `data/processed/terrenos_sii.json` y caché en `data/cache/` |
-| Usos del plan regulador | Viña del Mar (ArcGIS Hub) | Descargado. 2.531 zonas con usos permitidos y prohibidos, sin altura, densidad ni constructibilidad. La densidad de las 3 a 5 zonas donde caen los terrenos candidatos se extrae a mano o con Extract desde la ordenanza en PDF (persona 1) |
-| Riesgo tsunami | SENAPRED (ArcGIS) | Disponible |
 | Riesgo incendio y remoción | Por buscar | Si no aparece, se declara como dato faltante |
-| Dictámenes | Croma, Contraloría | Funciona, con filtro por fecha y texto completo |
-| Fallos | Croma, Corte Suprema y Apelaciones | Funciona. Hay fallos de desalojo en Viña y Marga Marga |
-| Normas | Croma, Ley Chile | Funciona (OGUC y artículos) |
 | Colegios y consultorios | MINEDUC y MINSAL datos abiertos | Por descargar |
-| Superficie del terreno | Calculada desde el polígono | SII trae 0 para fiscales |
 
 ## 8. Arquitectura
 
 ### 8.1 Objetivo y respaldo
 
-El objetivo es la arquitectura completa de esta sección. La versión mínima (8.8) queda solo como plan de respaldo si a la hora de corte algo crítico no funciona.
+El objetivo es la arquitectura completa de esta sección, con una versión mínima de respaldo: ver [decisions/full-architecture-with-fallback](../knowledge/decisions/full-architecture-with-fallback.md).
 
 Principios:
 - Lo geográfico se calcula offline, una vez, y se publica. La nube sirve, genera fichas y registra decisiones.
-- Un solo lenguaje: TypeScript en frontend, API, workers y pipeline. Los tipos se generan desde los JSON Schema de `docs/CONTRACTS/`.
-- Toda la infraestructura con Terraform, con ubicación de los archivos `.tf` definida por Benja. Nada creado a mano en la consola.
+- Un solo lenguaje, TypeScript, salvo la infraestructura: ver [decisions/typescript-everywhere](../knowledge/decisions/typescript-everywhere.md).
+- Toda la infraestructura con Terraform: ver [decisions/terraform](../knowledge/decisions/terraform.md).
 
 ### 8.2 Componentes en AWS
 
@@ -209,15 +161,11 @@ Los archivos de Terraform van donde los defina Benja.
 
 ### 8.7 Migración de los scripts de Python
 
-Los scripts de Alonso (`croma.py`, `sii_terrenos.py`) se portan a TypeScript. Se guardan en `legacy/python/` hasta que el port pase la prueba de aceptación: regenerar `terrenos_sii.json` con los mismos resultados y cero consultas nuevas a Croma.
-
-Detalle crítico: la caché usa como nombre de archivo un hash del cuerpo serializado al estilo de Python (`json.dumps(cuerpo, sort_keys=True)`: claves ordenadas, separadores `", "` y `": "`, y caracteres no ASCII escapados, por ejemplo `VIÑA` como `VI\u00d1A`). El cliente TypeScript debe reproducir exactamente esa serialización, o la caché no se reconoce y se gastan consultas de nuevo.
-
-Fórmula exacta: nombre de archivo = `ruta.strip('/').replace('/', '_') + '_' + sha256(ruta + '|' + cuerpo_serializado).hexdigest()[:16] + '.json'`. Prueba obligatoria: para tres consultas ya cacheadas, el cliente TypeScript debe calcular el mismo nombre de archivo.
+Ver [decisions/python-port](../knowledge/decisions/python-port.md), con la fórmula exacta de la caché de Croma y la prueba obligatoria.
 
 ### 8.8 Respaldo: versión mínima
 
-Si a la hora de corte la arquitectura completa no funciona de punta a punta: frontend y datos estáticos en S3 + CloudFront, una sola Lambda con Function URL detrás de CloudFront que genera la ficha de forma síncrona, fichas de la demo pre-generadas y acta solo descargable. Se decide a más tardar el domingo a las 08:00.
+Ver [decisions/full-architecture-with-fallback](../knowledge/decisions/full-architecture-with-fallback.md). Se decide a más tardar el domingo a las 08:00.
 
 ### 8.9 Costos y límites
 
