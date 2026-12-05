@@ -1,0 +1,186 @@
+data "aws_iam_policy_document" "lambda_assume_role" {
+  statement {
+    actions = ["sts:AssumeRole"]
+
+    principals {
+      type        = "Service"
+      identifiers = ["lambda.amazonaws.com"]
+    }
+  }
+}
+
+resource "aws_iam_role" "api" {
+  name               = local.api_function_name
+  assume_role_policy = data.aws_iam_policy_document.lambda_assume_role.json
+}
+
+resource "aws_iam_role" "worker" {
+  name               = local.worker_function_name
+  assume_role_policy = data.aws_iam_policy_document.lambda_assume_role.json
+}
+
+data "aws_iam_policy_document" "api" {
+  statement {
+    sid       = "WriteLogs"
+    actions   = ["logs:CreateLogStream", "logs:PutLogEvents"]
+    resources = ["${aws_cloudwatch_log_group.api.arn}:*"]
+  }
+
+  statement {
+    sid       = "ReadAndCreateReports"
+    actions   = ["dynamodb:GetItem", "dynamodb:PutItem"]
+    resources = [var.reports_table_arn]
+  }
+
+  statement {
+    sid       = "QueryReportsBySettlement"
+    actions   = ["dynamodb:Query"]
+    resources = [local.reports_index_arn]
+  }
+
+  statement {
+    sid       = "ReadAndCreateDecisions"
+    actions   = ["dynamodb:GetItem", "dynamodb:PutItem"]
+    resources = [var.decisions_table_arn]
+  }
+
+  statement {
+    sid       = "EnqueueReportJobs"
+    actions   = ["sqs:SendMessage"]
+    resources = [var.report_queue_arn]
+  }
+
+  statement {
+    sid       = "ReadArtifacts"
+    actions   = ["s3:GetObject"]
+    resources = [local.reports_objects_arn, local.decisions_objects_arn]
+  }
+
+  statement {
+    sid       = "ListArtifacts"
+    actions   = ["s3:ListBucket"]
+    resources = [var.artifacts_bucket_arn]
+  }
+
+  statement {
+    sid       = "WriteDecisionArtifacts"
+    actions   = ["s3:PutObject"]
+    resources = [local.decisions_objects_arn]
+  }
+
+  statement {
+    sid       = "UseDataKey"
+    actions   = ["kms:Decrypt", "kms:GenerateDataKey"]
+    resources = [var.kms_key_arn]
+
+    condition {
+      test     = "StringEquals"
+      variable = "kms:ViaService"
+      values   = [for service in local.api_kms_services : "${service}.${data.aws_region.current.region}.amazonaws.com"]
+    }
+  }
+
+  dynamic "statement" {
+    for_each = length(var.api_secret_keys) > 0 ? [1] : []
+
+    content {
+      sid       = "ReadApiSecrets"
+      actions   = ["ssm:GetParameter"]
+      resources = [for key in var.api_secret_keys : var.secret_parameter_arns[key]]
+    }
+  }
+
+  dynamic "statement" {
+    for_each = length(var.api_secret_keys) > 0 ? [1] : []
+
+    content {
+      sid       = "DecryptApiSecrets"
+      actions   = ["kms:Decrypt"]
+      resources = [var.kms_key_arn]
+
+      condition {
+        test     = "StringEquals"
+        variable = "kms:ViaService"
+        values   = ["ssm.${data.aws_region.current.region}.amazonaws.com"]
+      }
+    }
+  }
+}
+
+data "aws_iam_policy_document" "worker" {
+  statement {
+    sid       = "WriteLogs"
+    actions   = ["logs:CreateLogStream", "logs:PutLogEvents"]
+    resources = ["${aws_cloudwatch_log_group.worker.arn}:*"]
+  }
+
+  statement {
+    sid       = "ConsumeReportJobs"
+    actions   = ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes"]
+    resources = [var.report_queue_arn]
+  }
+
+  statement {
+    sid       = "ReadAndUpdateReports"
+    actions   = ["dynamodb:GetItem", "dynamodb:UpdateItem"]
+    resources = [var.reports_table_arn]
+  }
+
+  statement {
+    sid       = "ReadArtifacts"
+    actions   = ["s3:GetObject"]
+    resources = [local.evidence_objects_arn, local.reports_objects_arn]
+  }
+
+  statement {
+    sid       = "ListArtifacts"
+    actions   = ["s3:ListBucket"]
+    resources = [var.artifacts_bucket_arn]
+  }
+
+  statement {
+    sid       = "WriteReportArtifacts"
+    actions   = ["s3:PutObject"]
+    resources = [local.reports_objects_arn]
+  }
+
+  statement {
+    sid       = "ReadAnthropicSecret"
+    actions   = ["ssm:GetParameter"]
+    resources = [var.secret_parameter_arns[var.anthropic_secret_key]]
+  }
+
+  statement {
+    sid       = "UseDataKey"
+    actions   = ["kms:Decrypt", "kms:GenerateDataKey"]
+    resources = [var.kms_key_arn]
+
+    condition {
+      test     = "StringEquals"
+      variable = "kms:ViaService"
+      values   = [for service in local.worker_kms_services : "${service}.${data.aws_region.current.region}.amazonaws.com"]
+    }
+  }
+
+  dynamic "statement" {
+    for_each = var.enable_bedrock ? [1] : []
+
+    content {
+      sid       = "InvokeBedrockModels"
+      actions   = ["bedrock:InvokeModel"]
+      resources = var.bedrock_model_arns
+    }
+  }
+}
+
+resource "aws_iam_role_policy" "api" {
+  name   = local.api_function_name
+  role   = aws_iam_role.api.id
+  policy = data.aws_iam_policy_document.api.json
+}
+
+resource "aws_iam_role_policy" "worker" {
+  name   = local.worker_function_name
+  role   = aws_iam_role.worker.id
+  policy = data.aws_iam_policy_document.worker.json
+}

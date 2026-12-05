@@ -31,3 +31,8 @@ CLAUDE.local.md
 *.tfstate
 *.tfstate.*
 *.tfvars
+
+!*.tfvars.example
+backend.hcl
+*.tfplan
+infra/.build/
