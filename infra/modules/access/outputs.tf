@@ -1,0 +1,35 @@
+output "api_role_arn" {
+  value = aws_iam_role.api.arn
+
+  depends_on = [aws_iam_role_policy.api]
+}
+
+output "worker_role_arn" {
+  value = aws_iam_role.worker.arn
+
+  depends_on = [aws_iam_role_policy.worker]
+}
+
+output "api_function_name" {
+  value = local.api_function_name
+}
+
+output "worker_function_name" {
+  value = local.worker_function_name
+}
+
+output "reports_prefix" {
+  value = var.reports_prefix
+}
+
+output "decisions_prefix" {
+  value = var.decisions_prefix
+}
+
+output "evidence_prefix" {
+  value = var.evidence_prefix
+}
+
+output "anthropic_secret_key" {
+  value = var.anthropic_secret_key
+}

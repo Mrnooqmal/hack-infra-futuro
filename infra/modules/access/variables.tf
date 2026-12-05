@@ -1,0 +1,88 @@
+variable "name" {
+  type = string
+}
+
+variable "kms_key_arn" {
+  type = string
+}
+
+variable "artifacts_bucket_arn" {
+  type = string
+}
+
+variable "reports_table_arn" {
+  type = string
+}
+
+variable "reports_settlement_index" {
+  type = string
+}
+
+variable "decisions_table_arn" {
+  type = string
+}
+
+variable "report_queue_arn" {
+  type = string
+}
+
+variable "secret_parameter_arns" {
+  type = map(string)
+}
+
+variable "enable_bedrock" {
+  type = bool
+}
+
+variable "bedrock_model_arns" {
+  type = list(string)
+
+  validation {
+    condition     = !var.enable_bedrock || length(var.bedrock_model_arns) > 0
+    error_message = "bedrock_model_arns must not be empty when enable_bedrock is true."
+  }
+}
+
+variable "log_retention_days" {
+  type = number
+}
+
+variable "reports_prefix" {
+  type    = string
+  default = "reports/"
+
+  validation {
+    condition     = can(regex("^[^*?]+/$", var.reports_prefix))
+    error_message = "reports_prefix must end with a slash and contain no wildcards."
+  }
+}
+
+variable "decisions_prefix" {
+  type    = string
+  default = "decisions/"
+
+  validation {
+    condition     = can(regex("^[^*?]+/$", var.decisions_prefix))
+    error_message = "decisions_prefix must end with a slash and contain no wildcards."
+  }
+}
+
+variable "evidence_prefix" {
+  type    = string
+  default = "evidence/"
+
+  validation {
+    condition     = can(regex("^[^*?]+/$", var.evidence_prefix))
+    error_message = "evidence_prefix must end with a slash and contain no wildcards."
+  }
+}
+
+variable "anthropic_secret_key" {
+  type    = string
+  default = "anthropic"
+}
+
+variable "api_secret_keys" {
+  type    = set(string)
+  default = []
+}

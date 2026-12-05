@@ -34,4 +34,4 @@ legacy/python/         scripts originales, hasta validar el port
 docs/                  plan, contratos, tareas y traspasos
 ```
 
-La infraestructura es Terraform, con ubicación de los archivos `.tf` definida por Benja.
+La infraestructura es Terraform, en `infra/`. Las Lambdas y la API se despliegan desde `backend/` con Serverless Framework.

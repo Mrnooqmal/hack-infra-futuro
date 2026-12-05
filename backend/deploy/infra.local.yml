@@ -1,0 +1,18 @@
+apiRoleArn: arn:aws:iam::000000000000:role/local-api
+workerRoleArn: arn:aws:iam::000000000000:role/local-report-worker
+apiFunctionName: hif-local-api
+workerFunctionName: hif-local-report-worker
+allowedOrigins: ${env:ALLOWED_ORIGINS}
+reportsTableName: local-reports
+reportsSettlementIndex: settlement_id-index
+decisionsTableName: local-decisions
+artifactsBucketName: local-artifacts
+reportsPrefix: reports/
+decisionsPrefix: decisions/
+evidencePrefix: evidence/
+reportQueueUrl: http://localhost/local-report-jobs
+reportQueueArn: arn:aws:sqs:us-east-1:000000000000:local-report-jobs
+anthropicKeyParameterName: /hif-local/anthropic-api-key
+bedrockEnabled: 'false'
+anthropicModelReport: ${env:ANTHROPIC_MODEL_REPORT, 'local'}
+anthropicModelExtract: ${env:ANTHROPIC_MODEL_EXTRACT, 'local'}

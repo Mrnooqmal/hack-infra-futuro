@@ -1,0 +1,5 @@
+stage                   = "dev"
+alert_email             = "alerts@example.com"
+monthly_budget_usd      = 20
+extra_allowed_origins   = ["http://localhost:5173"]
+connect_backend         = false
