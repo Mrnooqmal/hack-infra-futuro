@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source.schema.json",
+  "title": "Source",
+  "type": "object",
+  "required": ["id", "type", "title", "retrieved_at"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string" },
+    "type": {
+      "type": "string",
+      "enum": ["minvu_catastro", "bienes_nacionales", "sii_mapas", "prc", "senapred", "contraloria_dictamen", "court_ruling", "ley_chile", "mineduc", "minsal", "web", "manual"]
+    },
+    "title": { "type": "string" },
+    "url": { "type": ["string", "null"] },
+    "reference": { "type": ["string", "null"], "description": "Número de dictamen, rol de causa, número de norma o artículo" },
+    "excerpt": { "type": ["string", "null"], "description": "Fragmento textual que respalda la afirmación" },
+    "data_date": { "type": ["string", "null"], "description": "Fecha a la que corresponde el dato, por ejemplo 2022 para el catastro" },
+    "retrieved_at": { "type": "string", "format": "date-time" }
+  }
+}

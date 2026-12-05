@@ -1,0 +1,80 @@
+# TASKS
+
+Estados: pendiente, en curso, en revisión, terminado, bloqueado.
+Cada tarea va en su propia rama `feat/<area>-<tarea>`. Al terminar, nota en `docs/HANDOFF/<persona>.md`.
+
+## Responsables
+
+| Rol | Persona |
+|---|---|
+| Orquestador | Adrean |
+| P1, datos | por asignar |
+| P2, capa legal y agente | por asignar |
+| P3, infraestructura, API y motor | por asignar |
+| P4, frontend y voz | por asignar |
+
+## Hito 1: base de punta a punta (meta: sábado 23:00)
+
+| ID | Tarea | Resp. | Estado | Terminado cuando |
+|---|---|---|---|---|
+| T01 | Cerrar contratos de `docs/CONTRACTS/` con todo el equipo | Orq. | pendiente | Los cuatro confirman que pueden producir o consumir su parte |
+| T00 | Monorepo con npm workspaces: `apps/web`, `apps/api`, `apps/report-worker`, `packages/contracts` (tipos generados), `packages/pipeline` e `infra` | P3 + P4 | pendiente | `npm run build` compila todo con los tipos compartidos |
+| T02 | Port a TypeScript de `croma.py` y `sii_terrenos.py` (originales en `legacy/python/`), con caché compatible | P1 | pendiente | Regenera `terrenos_sii.json` con los mismos resultados y cero consultas nuevas |
+| T03 | Pipeline: `settlements.geojson` de Viña y Valparaíso con hogares, área, propiedad fiscal por cruce de polígonos y riesgo tsunami | P1 | pendiente | Valida contra `settlement.schema.json` |
+| T04 | Pipeline: `lands.geojson` deduplicado por rol, con área desde polígono, resultado SII, zona PRC y riesgos | P1 | pendiente | Sin roles repetidos, valida contra `land.schema.json` |
+| T05 | Motor de reglas en `packages/pipeline`: evaluación de radicación y ranking según `config/rules.json`, con `normalized` por criterio | P3 | pendiente | `evaluations.json` valida y cada puntaje muestra su desglose |
+| T06 | Frontend: mapa con capas estáticas, selección de campamento y lista de candidatos | P4 | pendiente | Funciona en 360 px y 1280 px con datos reales |
+| T07 | Capa legal: consultas a Croma (dictámenes, fallos, Ley Chile) para los terrenos y campamentos de la demo, en caché | P2 | pendiente | `sources.json` con extractos y fechas |
+| T08 | Plantillas de ruta de trámites para los cuatro casos, con artículos desde Ley Chile | P2 | pendiente | Cada paso tiene `legal_basis_source_ids` |
+
+## Hito 2: ficha y demo (meta: domingo 08:00)
+
+| ID | Tarea | Resp. | Estado | Terminado cuando |
+|---|---|---|---|---|
+| T09 | API (`POST/GET /api/reports`) + SQS + `report-worker`: arma evidencias, llama al LLM, valida con Ajv y guarda en S3 y DynamoDB | P3 + P2 | pendiente | Una ficha en vivo en menos de 45 s, con estado consultable y sin afirmaciones sin fuente |
+| T10 | Vista de ficha en el frontend | P4 | pendiente | Muestra criterios, capa legal, ruta y datos faltantes con fuentes |
+| T11 | Fichas pre-generadas de los campamentos de la demo | P2 | pendiente | Guardadas en `data/processed/reports/` |
+| T12 | Densidad máxima de las zonas PRC donde caen los candidatos, desde la ordenanza en PDF | P1 | pendiente | `max_density_hab_ha` y `estimated_capacity_households` llenos para los candidatos |
+| T13 | Confirmar a mano los fallos de desalojo vinculados a campamentos de la demo | P2 | pendiente | `confirmed_by_human` en true solo con revisión |
+| T24 | Infraestructura base temprana: primer `cdk deploy` con bucket, CloudFront y una ruta de salud de la API | P3 | pendiente | URL pública respondiendo antes de las 23:00 del sábado |
+| T14 | Infraestructura con CDK: buckets, CloudFront con dos orígenes, API Gateway, Lambdas, SQS con DLQ, DynamoDB, parámetros, alarmas y presupuesto | P3 | pendiente | `npx cdk deploy` levanta todo y el jurado lo abre desde su teléfono |
+
+## Plan de respaldo
+
+Si el domingo a las 08:00 la arquitectura completa no funciona de punta a punta, se activa la versión mínima de `docs/PLAN.md` (8.8). La decisión la toma el orquestador.
+
+## Hito 3: pulido y pitch (meta: domingo 12:30)
+
+| ID | Tarea | Resp. | Estado | Terminado cuando |
+|---|---|---|---|---|
+| T15 | Canal de voz con ElevenLabs que consulta el endpoint (opcional) | P4 | pendiente | Un dirigente pregunta y recibe respuesta simple sin promesas |
+| T16 | Completar las 20 consultas SII pendientes de Valparaíso con el script en TypeScript (domingo temprano) | P1 | pendiente | `terrenos_sii.json` con 96 de 96 |
+| T17 | Video de respaldo de la demo | P4 | pendiente | Grabado antes de las 12:00 |
+| T18 | Publicación en redes (requisito de entrega) | Orq. | pendiente | Publicado antes de las 13:00 |
+| T19 | Pitch y respuestas a preguntas difíciles | Orq. | pendiente | Ensayado dos veces |
+
+## Ponderación y acta (después de la ficha en vivo)
+
+| ID | Tarea | Resp. | Estado | Terminado cuando |
+|---|---|---|---|---|
+| T20 | Motor: incluir `normalized` por criterio en `evaluations.json` y perfiles en `config/rules.json` | P3 | pendiente | El navegador puede recalcular el puntaje con cualquier peso |
+| T21 | Frontend: deslizadores, selector de perfil y ranking que se recalcula al instante, con restricciones duras fijas | P4 | pendiente | Cambiar un peso reordena la lista en menos de 100 ms |
+| T22 | Frontend: indicador de robustez con simulación de pesos perturbados | P4 | pendiente | Muestra el porcentaje de escenarios en que el primero se mantiene |
+| T23 | Acta de decisión: `POST/GET /api/decisions`, validación, hash en el servidor y registro en DynamoDB y S3 versionado; descarga en JSON o PDF | P3 + P4 | pendiente | El acta valida, se puede recuperar por id y su hash cambia si se altera |
+| T25 | Endpoint `POST /api/voice/query` para la herramienta de ElevenLabs | P3 | pendiente | Responde en menos de 3 s con texto simple y sin promesas |
+
+## Verificaciones pendientes (no son código)
+
+| ID | Qué | Resp. | Estado |
+|---|---|---|---|
+| V01 | Preguntar a mentores de la CChC: ¿el cuello es encontrar el suelo o tramitarlo? | Orq. | pendiente |
+| V02 | Confirmar si Manuel Bustos está en entrega de títulos de dominio (caso "radicar") | Orq. | pendiente |
+| V03 | Revisar en el PRC si el rol 2184-21 (dirección "EQUIP DEPORTIVO") permite vivienda | P1 | pendiente |
+| V04 | Verificar el 41,7% en el PDF de TECHO | Orq. | pendiente |
+| V05 | Buscar capas de riesgo de incendio y remoción en masa | P1 | pendiente |
+| V06 | Revisar el estado real de los campamentos elegidos para la demo | Orq. | pendiente |
+| V07 | Definir el nombre del producto (antes del video y la publicación en redes) | Todos | pendiente |
+
+## Hallazgos y errores fuera de alcance
+
+Anotar aquí lo que se encuentre y no corresponda a la tarea en curso.

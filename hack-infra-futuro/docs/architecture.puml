@@ -1,0 +1,122 @@
+@startuml hif-architecture
+!define AWSPuml https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/v18.0/dist
+!include AWSPuml/AWSCommon.puml
+!include AWSPuml/Groups/AWSCloud.puml
+!include AWSPuml/Groups/Region.puml
+!include AWSPuml/Groups/Generic.puml
+!include AWSPuml/Groups/GenericAlt.puml
+!include AWSPuml/General/Users.puml
+!include AWSPuml/General/Mobileclient.puml
+!include AWSPuml/General/Multimedia.puml
+!include AWSPuml/General/Globe.puml
+!include AWSPuml/General/Documents.puml
+!include AWSPuml/General/Toolkit.puml
+!include AWSPuml/NetworkingContentDelivery/CloudFront.puml
+!include AWSPuml/ApplicationIntegration/APIGateway.puml
+!include AWSPuml/ApplicationIntegration/SimpleQueueService.puml
+!include AWSPuml/Compute/Lambda.puml
+!include AWSPuml/Storage/SimpleStorageService.puml
+!include AWSPuml/Database/DynamoDB.puml
+!include AWSPuml/ManagementGovernance/SystemsManagerParameterStore.puml
+!include AWSPuml/ManagementGovernance/CloudWatch.puml
+!include AWSPuml/CloudFinancialManagement/Budgets.puml
+!include AWSPuml/MachineLearning/Bedrock.puml
+!include AWSPuml/DeveloperTools/CloudDevelopmentKit.puml
+
+title Arquitectura de despliegue
+
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam linetype ortho
+skinparam nodesep 45
+skinparam ranksep 60
+skinparam ArrowColor #2D3748
+skinparam ArrowFontSize 11
+skinparam ArrowFontStyle bold
+skinparam ArrowFontColor #C05621
+skinparam legendFontSize 10
+hide stereotype
+
+GenericAltGroup(g_clients, "Clientes") {
+  Users(encargado, "Encargado de suelo", "SERVIU / municipio", "Web, escritorio o celular")
+  Mobileclient(dirigente, "Dirigente", "Teléfono", "Consulta por voz")
+  Multimedia(eleven, "ElevenLabs Agent", "SaaS de voz", "Herramienta HTTP")
+}
+
+AWSCloudGroup(aws) {
+  RegionGroup(region, "us-east-1") {
+    GenericGroup(g_edge, "Borde") {
+      CloudFront(cdn, "CloudFront", "HTTPS, caché", "/ sitio y datos\n/api/* API")
+    }
+    GenericGroup(g_api, "API") {
+      APIGateway(apigw, "HTTP API", "Throttling, CORS", "reports, decisions,\nvoice")
+      Lambda(api_fn, "api", "Node.js 22 + TS", "Valida, encola,\nregistra actas")
+    }
+    GenericGroup(g_async, "Generación asíncrona") {
+      SimpleQueueService(sqs, "report-jobs", "SQS + DLQ", "Trabajos de ficha")
+      Lambda(worker, "report-worker", "Node.js 22 + TS", "Evidencias, LLM,\nAjv, citas")
+    }
+    GenericGroup(g_data, "Datos") {
+      SimpleStorageService(s3web, "S3 web", "Privado, OAC", "Frontend React\ny data/ publicada")
+      SimpleStorageService(s3art, "S3 artifacts", "Versionado", "Fichas, actas,\nevidencias")
+      DynamoDB(ddb, "DynamoDB", "On-demand", "reports, decisions")
+    }
+    GenericGroup(g_ops, "Seguridad y operación") {
+      SystemsManagerParameterStore(params, "Parameter Store", "SecureString", "Llaves de API")
+      CloudWatch(logs, "CloudWatch", "Logs y alarmas", "DLQ y errores")
+      Budgets(budget, "Budgets", "Alerta", "Tope de gasto")
+    }
+    Bedrock(bedrock, "Bedrock", "Alternativa", "Modelos Anthropic")
+  }
+}
+
+Globe(llm, "API de Claude", "HTTPS", "Redacción con citas")
+
+GenericAltGroup(g_team, "Equipo (offline)") {
+  Documents(open_data, "Datos abiertos", "SHP, WFS, ArcGIS", "MINVU, BBNN, PRC,\nSENAPRED, MINEDUC")
+  Toolkit(pipeline, "Pipeline + motor", "Node.js 22 + TS", "turf, proj4,\nranking, Ajv")
+  Globe(croma, "Croma API", "REST + caché", "SII, Contraloría,\nPJUD, Ley Chile")
+  Globe(firecrawl, "Firecrawl", "REST", "Ordenanza PRC")
+  CloudDevelopmentKit(cdk, "AWS CDK", "TypeScript", "Despliega toda\nla infraestructura")
+}
+
+encargado -right-> cdn : 1
+dirigente -down-> eleven : 1v
+eleven -right-> cdn : 2v
+cdn -down-> s3web : 2
+cdn -right-> apigw : 3
+apigw -right-> api_fn : 4
+api_fn -down-> ddb : 5
+api_fn -right-> sqs : 6
+sqs -right-> worker : 7
+worker -down-> s3art : 8
+worker -right-> llm : 9
+worker .right.> bedrock : 9b
+worker -down-> ddb : 10
+worker -up-> params
+worker -up-> logs
+
+open_data -right-> pipeline : A
+pipeline -right-> croma : B
+pipeline -right-> firecrawl : C
+pipeline -up-> s3web : D
+
+params -[hidden]right-> logs
+logs -[hidden]right-> budget
+s3web -[hidden]right-> s3art
+s3art -[hidden]right-> ddb
+encargado -[hidden]down-> dirigente
+firecrawl -[hidden]right-> cdk
+llm -[hidden]down-> bedrock
+
+legend bottom right
+  |= Paso |= Descripción |
+  | 1, 2 | Sitio, capas y fichas existentes servidos desde CloudFront |
+  | 1v, 2v | Voz: el agente consulta /api/voice/query |
+  | 3 a 6 | API valida; si la ficha no existe la encola y responde 202 |
+  | 7 a 10 | Worker redacta con el LLM, valida y guarda; el frontend consulta el estado |
+  | A a D | Offline: datos, Croma y ordenanza; publica data/ en S3 |
+  | ····> | Alternativa opcional |
+endlegend
+
+@enduml

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "report.schema.json",
+  "title": "Report",
+  "description": "Ficha de decisión. Toda afirmación lleva source_ids; sin fuente no se muestra",
+  "type": "object",
+  "required": ["id", "settlement_id", "recommendation", "summary", "criteria", "legal_layer", "procedure_route", "missing_data", "sources", "rules_version", "generated_at", "generated_by"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string" },
+    "settlement_id": { "type": "string" },
+    "land_id": { "type": ["string", "null"] },
+    "recommendation": { "type": "string", "enum": ["stay", "relocate", "insufficient_information"] },
+    "summary": {
+      "type": "object",
+      "required": ["text", "source_ids"],
+      "properties": {
+        "text": { "type": "string" },
+        "source_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "criteria": { "$ref": "evaluation.schema.json#/properties/criteria" },
+    "legal_layer": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "statement", "source_ids"],
+        "properties": {
+          "kind": { "type": "string", "enum": ["dictamen", "ruling", "norm"] },
+          "statement": { "type": "string" },
+          "source_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "procedure_route": {
+      "type": "object",
+      "required": ["template_id", "steps"],
+      "properties": {
+        "template_id": {
+          "type": "string",
+          "enum": ["fiscal_residential", "fiscal_non_residential", "stay_fiscal", "stay_unknown_ownership"]
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["order", "title", "responsible", "legal_basis_source_ids"],
+            "properties": {
+              "order": { "type": "integer" },
+              "title": { "type": "string" },
+              "responsible": { "type": "string" },
+              "legal_term_days": { "type": ["integer", "null"] },
+              "legal_basis_source_ids": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "missing_data": { "type": "array", "items": { "type": "string" } },
+    "sources": { "type": "array", "items": { "$ref": "source.schema.json" } },
+    "rules_version": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "generated_by": { "type": "string", "enum": ["pregenerated", "live"] }
+  }
+}

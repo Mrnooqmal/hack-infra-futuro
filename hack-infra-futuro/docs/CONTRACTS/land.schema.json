@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "land.schema.json",
+  "title": "Land",
+  "description": "Inmueble fiscal. Va en properties de lands.geojson. Único por rol",
+  "type": "object",
+  "required": ["id", "rol", "commune", "area_m2", "vacant", "risks", "services", "legal_evidence", "source_ids"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string" },
+    "rol": { "type": "string", "pattern": "^[0-9]+-[0-9]+$" },
+    "commune": { "type": "string" },
+    "address": { "type": ["string", "null"] },
+    "area_m2": { "type": "number", "description": "Calculada desde el polígono de Bienes Nacionales" },
+    "vacant": {
+      "type": "object",
+      "required": ["value", "source_id"],
+      "properties": {
+        "value": { "type": ["boolean", "null"] },
+        "sii_destination": { "type": ["string", "null"], "description": "Destino tal como lo entrega SII, por ejemplo SITIO ERIAZO" },
+        "notes": { "type": ["string", "null"], "description": "Advertencias, por ejemplo dirección EQUIP DEPORTIVO" },
+        "source_id": { "type": "string" }
+      }
+    },
+    "prc_zone": {
+      "type": ["object", "null"],
+      "required": ["code", "residential_allowed"],
+      "properties": {
+        "code": { "type": "string" },
+        "residential_allowed": { "type": ["boolean", "null"] },
+        "max_density_hab_ha": { "type": ["number", "null"] },
+        "source_id": { "type": "string" }
+      }
+    },
+    "estimated_capacity_households": { "type": ["integer", "null"], "description": "Solo si hay densidad máxima de la zona" },
+    "risks": { "$ref": "settlement.schema.json#/properties/risks" },
+    "services": {
+      "type": "object",
+      "properties": {
+        "school_m": { "type": ["number", "null"] },
+        "health_center_m": { "type": ["number", "null"] },
+        "transport_m": { "type": ["number", "null"] }
+      }
+    },
+    "legal_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "summary"],
+        "properties": {
+          "source_id": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "source_ids": { "type": "array", "items": { "type": "string" } }
+  }
+}

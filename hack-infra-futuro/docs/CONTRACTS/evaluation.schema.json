@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evaluation.schema.json",
+  "title": "Evaluation",
+  "description": "Resultado determinista del motor de reglas para un campamento",
+  "type": "object",
+  "required": [
+    "settlement_id",
+    "recommendation",
+    "criteria",
+    "candidates",
+    "rules_version",
+    "generated_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "settlement_id": {
+      "type": "string"
+    },
+    "recommendation": {
+      "type": "string",
+      "enum": [
+        "stay",
+        "relocate",
+        "insufficient_information"
+      ]
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "value",
+          "passes",
+          "source_ids"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "value": {},
+          "passes": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "land_id",
+          "score",
+          "distance_m",
+          "breakdown"
+        ],
+        "properties": {
+          "land_id": {
+            "type": "string"
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "distance_m": {
+            "type": "number"
+          },
+          "breakdown": {
+            "type": "array",
+            "description": "Un elemento por criterio ponderable. normalized permite recalcular el puntaje en el navegador con otros pesos",
+            "items": {
+              "type": "object",
+              "required": [
+                "key",
+                "raw_value",
+                "normalized",
+                "weight",
+                "points",
+                "source_ids"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "raw_value": {},
+                "normalized": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "weight": {
+                  "type": "number"
+                },
+                "points": {
+                  "type": "number"
+                },
+                "source_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "blocking_issues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Restricciones duras (riesgo alto, uso no residencial). No se compensan con pesos"
+          }
+        }
+      }
+    },
+    "rules_version": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

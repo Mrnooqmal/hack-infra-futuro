@@ -1,0 +1,37 @@
+# Hack Infra Futuro 2026 · The Code Cookers
+
+Nombre del producto: por definir durante el proceso.
+
+Apoyo a la decisión para el encargado de suelo del SERVIU o del municipio: para cada campamento, indica si las familias pueden quedarse donde están o qué terreno fiscal concreto puede recibirlas, con criterios explícitos, respaldo legal y la ruta de trámites pendiente.
+
+Proyecto de The Code Cookers para Hack Infra Futuro 2026, track 01, Sociedad, Ciudades y Territorio.
+
+## Documentación
+
+- `docs/PLAN.md`: problema, solución, arquitectura y alcance.
+- `docs/CONTRACTS/`: contratos de datos.
+- `docs/TASKS.md`: tareas y responsables.
+- `CLAUDE.md`: reglas de trabajo para personas y agentes.
+
+## Configuración local
+
+1. Copiar `.env.example` a `.env` y completar las llaves (se piden por interno, nunca por el repo).
+2. Datos crudos en `data/raw/`, fuera de git.
+3. La caché de Croma en `data/cache/` está versionada para no repetir consultas.
+
+## Estructura
+
+```
+apps/web/              React + Vite
+apps/api/              Lambda api
+apps/report-worker/    Lambda de generación de fichas
+packages/contracts/    tipos generados desde docs/CONTRACTS
+packages/pipeline/     pipeline offline y motor de reglas (TypeScript)
+infra/                 AWS CDK
+config/                reglas y pesos del motor
+data/raw/              datos descargados
+data/cache/            respuestas de Croma
+data/processed/        salidas del pipeline
+legacy/python/         scripts originales, hasta validar el port
+docs/                  plan, contratos, tareas y traspasos
+```

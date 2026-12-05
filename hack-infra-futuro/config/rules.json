@@ -1,0 +1,95 @@
+{
+  "version": "0.1.0",
+  "status": "propuesta inicial, a validar por el equipo",
+  "stay": {
+    "blocking": [
+      "risk_high",
+      "residential_not_allowed"
+    ],
+    "requires_known": [
+      "prc_zone"
+    ]
+  },
+  "candidate_filters": {
+    "max_distance_m": 1500,
+    "require_vacant": true,
+    "require_residential_allowed": true,
+    "exclude_risk_levels": [
+      "high"
+    ]
+  },
+  "weights": {
+    "distance": 0.3,
+    "capacity_fit": 0.25,
+    "risk": 0.2,
+    "services": 0.15,
+    "legal_clean": 0.1
+  },
+  "distance_scoring_m": {
+    "full_points_until": 300,
+    "zero_points_at": 1500
+  },
+  "services_scoring_m": {
+    "full_points_until": 500,
+    "zero_points_at": 2000
+  },
+  "weights_editable": [
+    "distance",
+    "capacity_fit",
+    "risk",
+    "services",
+    "legal_clean"
+  ],
+  "hard_constraints_not_weightable": [
+    "risk_high",
+    "residential_not_allowed",
+    "not_vacant"
+  ],
+  "profiles": {
+    "default": {
+      "label": "Criterio base",
+      "weights": {
+        "distance": 0.3,
+        "capacity_fit": 0.25,
+        "risk": 0.2,
+        "services": 0.15,
+        "legal_clean": 0.1
+      }
+    },
+    "serviu": {
+      "label": "SERVIU: seguridad y viabilidad",
+      "weights": {
+        "distance": 0.2,
+        "capacity_fit": 0.3,
+        "risk": 0.3,
+        "services": 0.1,
+        "legal_clean": 0.1
+      }
+    },
+    "municipio": {
+      "label": "Municipio: arraigo y servicios",
+      "weights": {
+        "distance": 0.35,
+        "capacity_fit": 0.15,
+        "risk": 0.2,
+        "services": 0.25,
+        "legal_clean": 0.05
+      }
+    },
+    "comite": {
+      "label": "Comité: cercanía y servicios",
+      "weights": {
+        "distance": 0.4,
+        "capacity_fit": 0.15,
+        "risk": 0.15,
+        "services": 0.25,
+        "legal_clean": 0.05
+      }
+    }
+  },
+  "robustness": {
+    "simulations": 500,
+    "weight_perturbation": 0.15,
+    "stable_threshold": 0.7
+  }
+}

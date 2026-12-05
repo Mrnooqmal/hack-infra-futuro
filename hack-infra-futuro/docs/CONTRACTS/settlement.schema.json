@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "settlement.schema.json",
+  "title": "Settlement",
+  "description": "Campamento. Va en properties de settlements.geojson",
+  "type": "object",
+  "required": ["id", "name", "commune", "households", "land_ownership", "risks", "eviction_rulings", "policy_status", "source_ids"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "commune": { "type": "string" },
+    "households": { "type": "integer", "minimum": 0 },
+    "area_m2": { "type": ["number", "null"] },
+    "land_ownership": {
+      "type": "string",
+      "enum": ["fiscal", "unknown"],
+      "description": "fiscal solo si el polígono cruza un inmueble de Bienes Nacionales. Nunca se infiere privado"
+    },
+    "fiscal_land_ids": { "type": "array", "items": { "type": "string" } },
+    "prc_zone": {
+      "type": ["object", "null"],
+      "required": ["code", "residential_allowed"],
+      "properties": {
+        "code": { "type": "string" },
+        "residential_allowed": { "type": ["boolean", "null"] },
+        "source_id": { "type": "string" }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "level", "source_id"],
+        "properties": {
+          "type": { "type": "string", "enum": ["tsunami", "flood", "landslide", "wildfire"] },
+          "level": { "type": "string", "enum": ["none", "low", "medium", "high", "unknown"] },
+          "source_id": { "type": "string" }
+        }
+      }
+    },
+    "eviction_rulings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "confirmed_by_human"],
+        "properties": {
+          "source_id": { "type": "string" },
+          "confirmed_by_human": { "type": "boolean" },
+          "confirmed_by": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "policy_status": {
+      "type": "string",
+      "enum": ["radicacion_in_progress", "titles_delivered", "no_intervention", "unknown"]
+    },
+    "source_ids": { "type": "array", "items": { "type": "string" } }
+  }
+}
