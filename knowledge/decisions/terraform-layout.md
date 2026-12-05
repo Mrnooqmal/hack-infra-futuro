@@ -11,11 +11,11 @@ generated:
 
 # Organización del Terraform en infra/
 
-- Ubicación: los archivos .tf viven en `infra/`, con los módulos `edge`, `data`, `compute` y `ops`. El estado remoto usa un bucket S3 que se crea desde `infra/bootstrap/`.
+- Ubicación: los archivos .tf viven en `infra/`, con los módulos `edge`, `data`, `access` y `ops`. El estado remoto usa un bucket S3 que se crea desde `infra/bootstrap/`.
 - Cifrado del bucket de artefactos: KMS con llave propia, por la sección 8 de CLAUDE.md. Difiere del SSE-S3 que indica `.claude/agents/infra.md`. El bucket web y el de estado usan SSE-S3.
 - Concurrencia del worker: sin reserva, porque la cuota Lambda de la cuenta es 10. El máximo de 5 lo fija la conexión con la cola.
 - CORS: la web llama a la API por el mismo dominio de CloudFront. Solo se habilitan los orígenes adicionales configurados.
-- Pendiente: reemplazar `backend/serverless.yml`.
+- Lambdas y API: ver [decisions/serverless-backend](serverless-backend.md).
 
 ## Relaciones
 

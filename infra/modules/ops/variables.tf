@@ -27,7 +27,8 @@ variable "worker_function_name" {
 }
 
 variable "api_id" {
-  type = string
+  type    = string
+  default = null
 }
 
 variable "dead_letter_alarm" {

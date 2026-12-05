@@ -88,7 +88,7 @@ El objetivo es la arquitectura completa de esta sección, con una versión míni
 Principios:
 - Lo geográfico se calcula offline, una vez, y se publica. La nube sirve, genera fichas y registra decisiones.
 - Un solo lenguaje, TypeScript, salvo la infraestructura: ver [decisions/typescript-everywhere](../knowledge/decisions/typescript-everywhere.md).
-- Toda la infraestructura con Terraform: ver [decisions/terraform](../knowledge/decisions/terraform.md).
+- Infraestructura con Terraform en `infra/` y backend con Serverless Framework: ver [decisions/serverless-backend](../knowledge/decisions/serverless-backend.md).
 
 ### 8.2 Componentes en AWS
 
@@ -141,8 +141,8 @@ Corre en los computadores del equipo con `npm run pipeline`:
 | API y workers | Node.js 22, TypeScript, AWS Lambda, API Gateway HTTP API, SQS, DynamoDB, SDK de Anthropic, Ajv |
 | Pipeline y motor de reglas | Node.js 22, TypeScript, `shapefile`, `proj4`, `@turf/turf`, Ajv |
 | Tipos compartidos | `shared/contracts/`, generados desde `docs/CONTRACTS/*.schema.json` |
-| Infraestructura | Terraform |
-| Despliegue | `terraform apply` desde un equipo con credenciales. GitHub Actions con OIDC solo si sobra tiempo |
+| Infraestructura | Terraform; Serverless Framework para las Lambdas y la API |
+| Despliegue | `terraform apply` en `infra/` y `npm run deploy` en `backend/` desde un equipo con credenciales. GitHub Actions con OIDC solo si sobra tiempo |
 
 Estructura del repo:
 
@@ -157,7 +157,7 @@ legacy/python/         scripts de Alonso, solo hasta validar el port a TypeScrip
 docs/
 ```
 
-Los archivos de Terraform van donde los defina Benja.
+Los archivos de Terraform están en `infra/`.
 
 ### 8.7 Migración de los scripts de Python
 

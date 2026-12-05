@@ -3,7 +3,8 @@ variable "name" {
 }
 
 variable "api_endpoint" {
-  type = string
+  type    = string
+  default = null
 }
 
 variable "price_class" {

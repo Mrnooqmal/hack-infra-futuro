@@ -10,8 +10,6 @@ provider:
   architecture: arm64
   region: ${env:AWS_REGION}
   stage: ${opt:stage, 'dev'}
-  memorySize: ${self:custom.lambda.memorySize}
-  timeout: ${self:custom.lambda.timeoutSeconds}
   logRetentionInDays: ${self:custom.lambda.logRetentionDays}
   versionFunctions: true
   stackTags: ${self:custom.tags}
@@ -19,17 +17,52 @@ provider:
   httpApi:
     cors:
       allowedOrigins: ${file(./deploy-settings.cjs):allowedOrigins}
+      allowedMethods:
+        - GET
+        - POST
+        - OPTIONS
+      allowedHeaders:
+        - content-type
+        - idempotency-key
+  logs:
+    httpApi:
+      format: '{"request_id":"$context.requestId","route_key":"$context.routeKey","status":"$context.status","response_latency":"$context.responseLatency","integration_error":"$context.integrationErrorMessage"}'
   environment:
     APP_STAGE: ${sls:stage}
-    ALLOWED_ORIGINS: ${env:ALLOWED_ORIGINS}
+    ALLOWED_ORIGINS: ${self:custom.infra.allowedOrigins}
+    REPORTS_TABLE_NAME: ${self:custom.infra.reportsTableName}
+    ARTIFACTS_BUCKET_NAME: ${self:custom.infra.artifactsBucketName}
+    REPORTS_PREFIX: ${self:custom.infra.reportsPrefix}
 
 custom:
+  infra: ${file(./deploy/infra.${param:infraSource, 'aws'}.yml)}
   tags:
     project: hif-2026
   lambda:
+    logRetentionDays: 14
+  api:
     memorySize: 512
     timeoutSeconds: 10
-    logRetentionDays: 14
+  worker:
+    memorySize: 1024
+    timeoutSeconds: 120
+    batchSize: 1
+    maximumConcurrency: 5
+    enabled: ${strToBool(${env:WORKER_ENABLED, 'false'})}
+  throttling:
+    default:
+      ThrottlingRateLimit: 20
+      ThrottlingBurstLimit: 40
+    routes:
+      'POST /api/reports':
+        ThrottlingRateLimit: 1
+        ThrottlingBurstLimit: 3
+      'POST /api/decisions':
+        ThrottlingRateLimit: 5
+        ThrottlingBurstLimit: 10
+      'POST /api/voice/query':
+        ThrottlingRateLimit: 5
+        ThrottlingBurstLimit: 10
   prune:
     automatic: true
     includeLayers: true
@@ -50,11 +83,55 @@ package:
 
 functions:
   api:
-    handler: src/handlers/health.handler
+    name: ${self:custom.infra.apiFunctionName}
+    handler: src/handlers/api.handler
+    role: ${self:custom.infra.apiRoleArn}
+    memorySize: ${self:custom.api.memorySize}
+    timeout: ${self:custom.api.timeoutSeconds}
+    disableLogs: true
+    environment:
+      REPORTS_SETTLEMENT_INDEX_NAME: ${self:custom.infra.reportsSettlementIndex}
+      DECISIONS_TABLE_NAME: ${self:custom.infra.decisionsTableName}
+      DECISIONS_PREFIX: ${self:custom.infra.decisionsPrefix}
+      REPORT_QUEUE_URL: ${self:custom.infra.reportQueueUrl}
     events:
-      - httpApi:
-          method: GET
-          path: /api/health
+      - httpApi: 'GET /api/health'
+      - httpApi: 'GET /api/reports/{settlementId}'
+      - httpApi: 'POST /api/reports'
+      - httpApi: 'POST /api/decisions'
+      - httpApi: 'GET /api/decisions/{id}'
+      - httpApi: 'POST /api/voice/query'
+  reportWorker:
+    name: ${self:custom.infra.workerFunctionName}
+    handler: src/handlers/reportWorker.handler
+    role: ${self:custom.infra.workerRoleArn}
+    memorySize: ${self:custom.worker.memorySize}
+    timeout: ${self:custom.worker.timeoutSeconds}
+    disableLogs: true
+    environment:
+      EVIDENCE_PREFIX: ${self:custom.infra.evidencePrefix}
+      ANTHROPIC_API_KEY_PARAMETER_NAME: ${self:custom.infra.anthropicKeyParameterName}
+      ANTHROPIC_MODEL_REPORT: ${self:custom.infra.anthropicModelReport}
+      ANTHROPIC_MODEL_EXTRACT: ${self:custom.infra.anthropicModelExtract}
+      BEDROCK_ENABLED: ${self:custom.infra.bedrockEnabled}
+    events:
+      - sqs:
+          arn: ${self:custom.infra.reportQueueArn}
+          batchSize: ${self:custom.worker.batchSize}
+          maximumConcurrency: ${self:custom.worker.maximumConcurrency}
+          functionResponseType: ReportBatchItemFailures
+          enabled: ${self:custom.worker.enabled}
+
+resources:
+  extensions:
+    HttpApiStage:
+      DependsOn:
+        - HttpApiRoutePostApiReports
+        - HttpApiRoutePostApiDecisions
+        - HttpApiRoutePostApiVoiceQuery
+      Properties:
+        DefaultRouteSettings: ${self:custom.throttling.default}
+        RouteSettings: ${self:custom.throttling.routes}
 
 plugins:
   - serverless-esbuild

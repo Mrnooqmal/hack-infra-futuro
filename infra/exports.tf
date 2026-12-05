@@ -1,0 +1,28 @@
+locals {
+  backend_settings = {
+    "api-role-arn"                 = module.access.api_role_arn
+    "worker-role-arn"              = module.access.worker_role_arn
+    "api-function-name"            = module.access.api_function_name
+    "worker-function-name"         = module.access.worker_function_name
+    "allowed-origins"              = join(",", concat([module.edge.site_url], var.extra_allowed_origins))
+    "reports-table-name"           = module.data.reports_table_name
+    "reports-settlement-index"     = module.data.reports_settlement_index
+    "decisions-table-name"         = module.data.decisions_table_name
+    "artifacts-bucket-name"        = module.data.artifacts_bucket_name
+    "reports-prefix"               = module.access.reports_prefix
+    "decisions-prefix"             = module.access.decisions_prefix
+    "evidence-prefix"              = module.access.evidence_prefix
+    "report-queue-url"             = module.data.report_queue_url
+    "report-queue-arn"             = module.data.report_queue_arn
+    "anthropic-key-parameter-name" = module.data.secret_parameter_names[module.access.anthropic_secret_key]
+    "bedrock-enabled"              = tostring(var.enable_bedrock)
+  }
+}
+
+resource "aws_ssm_parameter" "backend_setting" {
+  for_each = local.backend_settings
+
+  name  = "/${local.name}/config/${each.key}"
+  type  = "String"
+  value = each.value
+}

@@ -1,6 +1,5 @@
 stage                   = "dev"
 alert_email             = "alerts@example.com"
 monthly_budget_usd      = 20
-anthropic_model_report  = "replace-with-report-model-id"
-anthropic_model_extract = "replace-with-extract-model-id"
 extra_allowed_origins   = ["http://localhost:5173"]
+connect_backend         = false

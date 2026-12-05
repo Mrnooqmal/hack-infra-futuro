@@ -3,7 +3,7 @@ output "site_url" {
 }
 
 output "api_endpoint" {
-  value = module.compute.api_endpoint
+  value = local.api_endpoint
 }
 
 output "web_bucket_name" {

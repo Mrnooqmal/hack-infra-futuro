@@ -1,0 +1,18 @@
+apiRoleArn: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/api-role-arn}
+workerRoleArn: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/worker-role-arn}
+apiFunctionName: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/api-function-name}
+workerFunctionName: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/worker-function-name}
+allowedOrigins: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/allowed-origins}
+reportsTableName: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/reports-table-name}
+reportsSettlementIndex: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/reports-settlement-index}
+decisionsTableName: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/decisions-table-name}
+artifactsBucketName: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/artifacts-bucket-name}
+reportsPrefix: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/reports-prefix}
+decisionsPrefix: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/decisions-prefix}
+evidencePrefix: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/evidence-prefix}
+reportQueueUrl: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/report-queue-url}
+reportQueueArn: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/report-queue-arn}
+anthropicKeyParameterName: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/anthropic-key-parameter-name}
+bedrockEnabled: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/bedrock-enabled}
+anthropicModelReport: ${env:ANTHROPIC_MODEL_REPORT}
+anthropicModelExtract: ${env:ANTHROPIC_MODEL_EXTRACT}

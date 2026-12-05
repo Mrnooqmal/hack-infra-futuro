@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "serverless offline start",
+    "dev": "serverless offline start --param=infraSource=local",
+    "package:local": "serverless package --param=infraSource=local",
     "deploy": "serverless deploy",
     "prune": "serverless prune",
     "remove": "serverless remove",

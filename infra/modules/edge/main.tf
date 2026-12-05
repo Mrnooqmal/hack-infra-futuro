@@ -3,7 +3,7 @@ locals {
   api_origin_id     = "api"
   data_path_pattern = "data/*"
   api_path_pattern  = "/api/*"
-  api_domain_name   = trimsuffix(trimprefix(var.api_endpoint, "https://"), "/")
+  api_domain_names  = var.api_endpoint == null ? [] : [trimsuffix(trimprefix(var.api_endpoint, "https://"), "/")]
   read_methods      = ["GET", "HEAD", "OPTIONS"]
   cached_methods    = ["GET", "HEAD"]
   all_methods       = ["DELETE", "GET", "HEAD", "OPTIONS", "PATCH", "POST", "PUT"]
@@ -40,17 +40,21 @@ resource "aws_cloudfront_distribution" "site" {
     origin_access_control_id = aws_cloudfront_origin_access_control.web.id
   }
 
-  origin {
-    origin_id   = local.api_origin_id
-    domain_name = local.api_domain_name
+  dynamic "origin" {
+    for_each = local.api_domain_names
 
-    custom_origin_config {
-      http_port                = 80
-      https_port               = 443
-      origin_protocol_policy   = "https-only"
-      origin_ssl_protocols     = ["TLSv1.2"]
-      origin_read_timeout      = var.api_origin_read_timeout_seconds
-      origin_keepalive_timeout = var.api_origin_keepalive_timeout_seconds
+    content {
+      origin_id   = local.api_origin_id
+      domain_name = origin.value
+
+      custom_origin_config {
+        http_port                = 80
+        https_port               = 443
+        origin_protocol_policy   = "https-only"
+        origin_ssl_protocols     = ["TLSv1.2"]
+        origin_read_timeout      = var.api_origin_read_timeout_seconds
+        origin_keepalive_timeout = var.api_origin_keepalive_timeout_seconds
+      }
     }
   }
 
@@ -69,16 +73,20 @@ resource "aws_cloudfront_distribution" "site" {
     }
   }
 
-  ordered_cache_behavior {
-    path_pattern               = local.api_path_pattern
-    target_origin_id           = local.api_origin_id
-    viewer_protocol_policy     = "redirect-to-https"
-    allowed_methods            = local.all_methods
-    cached_methods             = local.cached_methods
-    compress                   = true
-    cache_policy_id            = data.aws_cloudfront_cache_policy.disabled.id
-    origin_request_policy_id   = data.aws_cloudfront_origin_request_policy.api.id
-    response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id
+  dynamic "ordered_cache_behavior" {
+    for_each = local.api_domain_names
+
+    content {
+      path_pattern               = local.api_path_pattern
+      target_origin_id           = local.api_origin_id
+      viewer_protocol_policy     = "redirect-to-https"
+      allowed_methods            = local.all_methods
+      cached_methods             = local.cached_methods
+      compress                   = true
+      cache_policy_id            = data.aws_cloudfront_cache_policy.disabled.id
+      origin_request_policy_id   = data.aws_cloudfront_origin_request_policy.api.id
+      response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id
+    }
   }
 
   ordered_cache_behavior {

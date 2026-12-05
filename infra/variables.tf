@@ -51,24 +51,6 @@ variable "monthly_budget_usd" {
   }
 }
 
-variable "api_package_path" {
-  type    = string
-  default = null
-}
-
-variable "worker_package_path" {
-  type    = string
-  default = null
-}
-
-variable "anthropic_model_report" {
-  type = string
-}
-
-variable "anthropic_model_extract" {
-  type = string
-}
-
 variable "enable_bedrock" {
   type    = bool
   default = false
@@ -79,17 +61,17 @@ variable "bedrock_model_arns" {
   default = []
 }
 
-variable "worker_reserved_concurrency" {
-  type    = number
-  default = -1
-}
-
-variable "worker_enabled" {
-  type    = bool
-  default = true
-}
-
 variable "log_retention_days" {
   type    = number
   default = 14
+}
+
+variable "connect_backend" {
+  type    = bool
+  default = false
+}
+
+variable "backend_service_name" {
+  type    = string
+  default = "hif-backend"
 }

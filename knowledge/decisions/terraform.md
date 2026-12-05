@@ -1,7 +1,7 @@
 ---
 type: decision
 title: "Infraestructura con Terraform"
-description: "Toda la infraestructura se crea con Terraform, en vez de AWS CDK."
+description: "La infraestructura se crea con Terraform, en vez de AWS CDK."
 tags: [infraestructura, terraform, aws]
 status: stable
 generated:
@@ -11,10 +11,10 @@ generated:
 
 # Infraestructura con Terraform
 
-- Decisión: toda la infraestructura se crea con Terraform. Nada se crea a mano en la consola. Todo recurso lleva la etiqueta `project=hif-2026`.
+- Decisión: la infraestructura se crea con Terraform, salvo lo que despliega el backend. Nada se crea a mano en la consola. Todo recurso lleva la etiqueta `project=hif-2026`.
 - Fecha: 2026-12-05, decisión del equipo.
 - Reemplaza a: AWS CDK en TypeScript, que era el plan original.
-- Ubicación de los archivos `.tf`: `infra/`, según [decisions/terraform-layout](terraform-layout.md). El `serverless.yml` de `backend/` lo reemplaza Benja.
+- Ubicación de los archivos `.tf`: `infra/`, según [decisions/terraform-layout](terraform-layout.md). Las Lambdas y la API quedan en Serverless, según [decisions/serverless-backend](serverless-backend.md).
 - Despliegue: `terraform apply` desde un equipo con credenciales. GitHub Actions con OIDC solo si sobra tiempo.
 
 ## Relaciones

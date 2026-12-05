@@ -50,6 +50,8 @@ resource "aws_cloudwatch_metric_alarm" "lambda_errors" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "api_server_errors" {
+  count = var.api_id == null ? 0 : 1
+
   alarm_name          = "${var.name}-api-5xx"
   alarm_description   = "The HTTP API is returning 5xx responses."
   namespace           = "AWS/ApiGateway"

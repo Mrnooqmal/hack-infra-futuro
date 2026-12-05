@@ -1,10 +1,7 @@
 import type { APIGatewayProxyResultV2 } from 'aws-lambda';
 import { config } from '../config';
+import { HTTP_STATUS } from '../constants/http';
+import { jsonResponse } from './responses';
 
-const HTTP_OK = 200;
-
-export const handler = async (): Promise<APIGatewayProxyResultV2> => ({
-  statusCode: HTTP_OK,
-  headers: { 'content-type': 'application/json' },
-  body: JSON.stringify({ status: 'ok', stage: config.stage }),
-});
+export const health = (): APIGatewayProxyResultV2 =>
+  jsonResponse(HTTP_STATUS.ok, { status: 'ok', stage: config.stage });
