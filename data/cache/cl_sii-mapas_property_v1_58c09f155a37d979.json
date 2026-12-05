@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5302-2184-21",
+   "checked_at": "2026-12-05T21:24:31.902Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5302-2184-21",
+    "comuna_code": "5302",
+    "comuna": "VIÑA DEL MAR",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 2184,
+    "lot": 21,
+    "address": "MULCHEN SN EQUIP DEPORTIVO VILLA INDEPENDEN",
+    "zone": "URBANA",
+    "land_use": "SITIO ERIAZO",
+    "appraisal_total": 28406255,
+    "appraisal_taxable": 28406255,
+    "appraisal_exempt": 0,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.019977,
+    "longitude": -71.493243,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HBB056",
+     "area_range": "300 - 510",
+     "unit_value": 25018,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:24:31.902Z"
+   }
+  }
+ },
+ "restantes": "19794",
+ "cache": "MISS"
+}

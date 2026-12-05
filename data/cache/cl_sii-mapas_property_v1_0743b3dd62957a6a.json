@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-3110-29",
+   "checked_at": "2026-12-05T21:25:47.240Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-3110-29",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 3110,
+    "lot": 29,
+    "address": "CORNELIO GUZMAN",
+    "zone": "URBANA",
+    "land_use": "SITIO ERIAZO",
+    "appraisal_total": 65433499,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 65433499,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.050319,
+    "longitude": -71.628656,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV SNE 2025",
+    "valuation_year": 2025,
+    "homogeneous_area": {
+     "code": "HBB046",
+     "area_range": "100 - 800",
+     "unit_value": 106119,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:47.240Z"
+   }
+  }
+ },
+ "restantes": "19184",
+ "cache": "MISS"
+}

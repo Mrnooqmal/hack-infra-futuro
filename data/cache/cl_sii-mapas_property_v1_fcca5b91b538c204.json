@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5101-1-1",
+   "checked_at": "2026-12-05T20:28:47.804Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5101-1-1",
+    "comuna_code": "5101",
+    "comuna": "ISLA DE PASCUA",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 1,
+    "lot": 1,
+    "address": "AEROPUERTO MATAVERI PL BN 625 - 639 - 605",
+    "zone": "URBANA",
+    "land_use": "ADM. PUBLICA Y DEFENSA",
+    "appraisal_total": 22468201660,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 22468201660,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": null,
+    "longitude": null,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "TMB820",
+     "area_range": "10.000 - 2.367.000",
+     "unit_value": 3036,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T20:28:47.804Z"
+   }
+  }
+ },
+ "restantes": "19903",
+ "cache": "MISS"
+}

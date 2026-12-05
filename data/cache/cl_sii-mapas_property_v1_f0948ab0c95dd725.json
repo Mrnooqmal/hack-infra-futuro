@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-1134-8",
+   "checked_at": "2026-12-05T21:25:49.669Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-1134-8",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 1134,
+    "lot": 8,
+    "address": "SANTA TERESA 315 PLAYA ANCHA",
+    "zone": "URBANA",
+    "land_use": "SITIO ERIAZO",
+    "appraisal_total": 11965458,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 11965458,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.029829,
+    "longitude": -71.643056,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HBB049",
+     "area_range": "50 - 600",
+     "unit_value": 30338,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:49.669Z"
+   }
+  }
+ },
+ "restantes": "19154",
+ "cache": "MISS"
+}

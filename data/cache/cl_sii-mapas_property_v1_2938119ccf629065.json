@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-177-3",
+   "checked_at": "2026-12-05T21:25:43.639Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-177-3",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 177,
+    "lot": 3,
+    "address": "EDWARDS 681 699",
+    "zone": "URBANA",
+    "land_use": "ADM. PUBLICA Y DEFENSA",
+    "appraisal_total": 2818270017,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 2818270017,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.047753,
+    "longitude": -71.619422,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "XMM011",
+     "area_range": "50 - 850",
+     "unit_value": 413096,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:43.639Z"
+   }
+  }
+ },
+ "restantes": "19224",
+ "cache": "MISS"
+}

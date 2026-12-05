@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-8404-51",
+   "checked_at": "2026-12-05T21:25:22.152Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-8404-51",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 8404,
+    "lot": 51,
+    "address": "I ROIZBLAT LOTE 1",
+    "zone": "URBANA",
+    "land_use": "EDUCACION Y CULTURA",
+    "appraisal_total": 308939348,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 308939348,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.057159,
+    "longitude": -71.560969,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HBM111",
+     "area_range": "50 - 5.000",
+     "unit_value": 89299,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:22.152Z"
+   }
+  }
+ },
+ "restantes": "19434",
+ "cache": "MISS"
+}

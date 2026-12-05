@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5302-2462-440",
+   "checked_at": "2026-12-05T21:24:50.273Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5302-2462-440",
+    "comuna_code": "5302",
+    "comuna": "VIÑA DEL MAR",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 2462,
+    "lot": 440,
+    "address": "PJ S/NOMBRE LT 203 GOMEZ CARENO",
+    "zone": "URBANA",
+    "land_use": "SITIO ERIAZO",
+    "appraisal_total": 320307524,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 320307524,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -32.997195,
+    "longitude": -71.514961,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV SNE 2025",
+    "valuation_year": 2025,
+    "homogeneous_area": {
+     "code": "HBM027",
+     "area_range": "70 - 130",
+     "unit_value": 245555,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:24:50.273Z"
+   }
+  }
+ },
+ "restantes": "19654",
+ "cache": "MISS"
+}

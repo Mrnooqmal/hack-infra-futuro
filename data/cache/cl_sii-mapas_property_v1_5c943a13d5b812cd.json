@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5302-2397-6",
+   "checked_at": "2026-12-05T21:24:38.964Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5302-2397-6",
+    "comuna_code": "5302",
+    "comuna": "VIÑA DEL MAR",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 2397,
+    "lot": 6,
+    "address": "POB FZAS ARMADMZ 15 ST 271 SEDAMAR",
+    "zone": "URBANA",
+    "land_use": "HABITACIONAL",
+    "appraisal_total": 23119980,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 23119980,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.004826,
+    "longitude": -71.5072,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HBB041",
+     "area_range": "260 - 590",
+     "unit_value": 36539,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:24:38.964Z"
+   }
+  }
+ },
+ "restantes": "19724",
+ "cache": "MISS"
+}

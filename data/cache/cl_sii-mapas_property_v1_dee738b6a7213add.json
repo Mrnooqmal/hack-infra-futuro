@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "13101-18-1",
+   "checked_at": "2026-12-05T04:53:14.221Z",
+   "served_from": "copy",
+   "property": {
+    "rol": "13101-18-1",
+    "comuna_code": "13101",
+    "comuna": "SANTIAGO",
+    "region": "REGIÓN METROPOLITANA DE SANTIAGO",
+    "block": 18,
+    "lot": 1,
+    "address": "ALAMEDA LIB. B. OHIGGINS 601",
+    "zone": "URBANA",
+    "land_use": "EDUCACION Y CULTURA",
+    "appraisal_total": 40966166848,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 40966166848,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.442166,
+    "longitude": -70.646152,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "CMA019",
+     "area_range": "290 - 1.970",
+     "unit_value": 4188473,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T04:53:14.221Z"
+   }
+  }
+ },
+ "restantes": "19923",
+ "cache": "MISS"
+}

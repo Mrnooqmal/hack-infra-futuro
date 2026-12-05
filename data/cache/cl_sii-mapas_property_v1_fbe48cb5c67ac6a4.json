@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5302-3705-2",
+   "checked_at": "2026-12-05T21:24:34.354Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5302-3705-2",
+    "comuna_code": "5302",
+    "comuna": "VIÑA DEL MAR",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 3705,
+    "lot": 2,
+    "address": "LAGO PUYEHUE 1125 STA JULIA",
+    "zone": "URBANA",
+    "land_use": "EDUCACION Y CULTURA",
+    "appraisal_total": 492559620,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 492559620,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.002117,
+    "longitude": -71.489893,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HBB165",
+     "area_range": "210 - 570",
+     "unit_value": 27817,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:24:34.354Z"
+   }
+  }
+ },
+ "restantes": "19774",
+ "cache": "MISS"
+}

@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5302-2440-90",
+   "checked_at": "2026-12-05T21:24:42.331Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5302-2440-90",
+    "comuna_code": "5302",
+    "comuna": "VIÑA DEL MAR",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 2440,
+    "lot": 90,
+    "address": "CALLE MAQUI 3185 MIRAFLORES ALTO",
+    "zone": "URBANA",
+    "land_use": "DEPORTE Y RECREACION",
+    "appraisal_total": 410776663,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 410776663,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.018515,
+    "longitude": -71.519763,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HBB054",
+     "area_range": "60 - 420",
+     "unit_value": 37857,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:24:42.331Z"
+   }
+  }
+ },
+ "restantes": "19714",
+ "cache": "MISS"
+}

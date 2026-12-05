@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-1506-1",
+   "checked_at": "2026-12-05T21:25:33.016Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-1506-1",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 1506,
+    "lot": 1,
+    "address": "EL CUZCO 442 PYA ANCHA",
+    "zone": "URBANA",
+    "land_use": "SALUD",
+    "appraisal_total": 3136387697,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 3136387697,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.039597,
+    "longitude": -71.654637,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HBB292",
+     "area_range": "50 - 640",
+     "unit_value": 61616,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:33.016Z"
+   }
+  }
+ },
+ "restantes": "19344",
+ "cache": "MISS"
+}

@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-48-4",
+   "checked_at": "2026-12-05T21:25:48.103Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-48-4",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 48,
+    "lot": 4,
+    "address": "FREIRE 102",
+    "zone": "URBANA",
+    "land_use": "ADM. PUBLICA Y DEFENSA",
+    "appraisal_total": 1677605010,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 1677605010,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.044403,
+    "longitude": -71.61482,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "EMM225",
+     "area_range": "110 - 3.200",
+     "unit_value": 729572,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:48.103Z"
+   }
+  }
+ },
+ "restantes": "19174",
+ "cache": "MISS"
+}

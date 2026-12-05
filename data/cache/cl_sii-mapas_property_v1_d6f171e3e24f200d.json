@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5302-708-1",
+   "checked_at": "2026-12-05T21:24:54.051Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5302-708-1",
+    "comuna_code": "5302",
+    "comuna": "VIÑA DEL MAR",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 708,
+    "lot": 1,
+    "address": "LIMACHE L 10",
+    "zone": "URBANA",
+    "land_use": "COMERCIO",
+    "appraisal_total": 988339269,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 988339269,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.053059,
+    "longitude": -71.499378,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "IMB113",
+     "area_range": "580 - 15.930",
+     "unit_value": 49339,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:24:54.051Z"
+   }
+  }
+ },
+ "restantes": "19624",
+ "cache": "MISS"
+}

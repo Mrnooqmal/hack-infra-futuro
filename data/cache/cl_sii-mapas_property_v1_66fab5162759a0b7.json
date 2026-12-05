@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5302-1217-51",
+   "checked_at": "2026-12-05T21:24:43.616Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5302-1217-51",
+    "comuna_code": "5302",
+    "comuna": "VIÑA DEL MAR",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 1217,
+    "lot": 51,
+    "address": "SUB MACKENA 960 MACKENNA",
+    "zone": "URBANA",
+    "land_use": "HABITACIONAL",
+    "appraisal_total": 61722846,
+    "appraisal_taxable": 11276,
+    "appraisal_exempt": 61711570,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.030703,
+    "longitude": -71.547995,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HMB134",
+     "area_range": "110 - 300",
+     "unit_value": 172877,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:24:43.616Z"
+   }
+  }
+ },
+ "restantes": "19704",
+ "cache": "MISS"
+}

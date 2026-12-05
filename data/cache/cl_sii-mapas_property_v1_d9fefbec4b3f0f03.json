@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5302-297-10",
+   "checked_at": "2026-12-05T21:25:13.627Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5302-297-10",
+    "comuna_code": "5302",
+    "comuna": "VIÑA DEL MAR",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 297,
+    "lot": 10,
+    "address": "CALLE 6 2290 A",
+    "zone": "URBANA",
+    "land_use": "HABITACIONAL",
+    "appraisal_total": 27291563,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 27291563,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.005093,
+    "longitude": -71.539717,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HBB037",
+     "area_range": "70 - 240",
+     "unit_value": 163274,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:13.627Z"
+   }
+  }
+ },
+ "restantes": "19494",
+ "cache": "MISS"
+}

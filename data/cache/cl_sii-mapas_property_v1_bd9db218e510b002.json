@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5302-80-73",
+   "checked_at": "2026-12-05T21:25:01.631Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5302-80-73",
+    "comuna_code": "5302",
+    "comuna": "VIÑA DEL MAR",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 80,
+    "lot": 73,
+    "address": "7 ORIENTE 384 VERGARA",
+    "zone": "URBANA",
+    "land_use": "EDUCACION Y CULTURA",
+    "appraisal_total": 312630255,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 312630255,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.018581,
+    "longitude": -71.541117,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HMB065",
+     "area_range": "80 - 320",
+     "unit_value": 381470,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:01.631Z"
+   }
+  }
+ },
+ "restantes": "19554",
+ "cache": "MISS"
+}

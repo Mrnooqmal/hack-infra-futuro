@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-3110-5",
+   "checked_at": "2026-12-05T21:25:41.836Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-3110-5",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 3110,
+    "lot": 5,
+    "address": "PJE.DIGHERO SIN NUMERO",
+    "zone": "URBANA",
+    "land_use": "HABITACIONAL",
+    "appraisal_total": 464185117,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 464185117,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.050566,
+    "longitude": -71.628179,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HBB046",
+     "area_range": "100 - 800",
+     "unit_value": 84120,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:41.836Z"
+   }
+  }
+ },
+ "restantes": "19244",
+ "cache": "MISS"
+}

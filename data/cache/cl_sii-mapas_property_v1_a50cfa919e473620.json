@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-123-111",
+   "checked_at": "2026-12-05T21:25:39.081Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-123-111",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 123,
+    "lot": 111,
+    "address": "CHACABUCO 1948 BX 4",
+    "zone": "URBANA",
+    "land_use": "ESTACIONAMIENTO",
+    "appraisal_total": 3294586,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 3294586,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.046472,
+    "longitude": -71.616601,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "CMM224",
+     "area_range": null,
+     "unit_value": null,
+     "median": null,
+     "samples": null,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:39.081Z"
+   }
+  }
+ },
+ "restantes": "19274",
+ "cache": "MISS"
+}

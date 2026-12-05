@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-6129-15",
+   "checked_at": "2026-12-05T21:25:40.922Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-6129-15",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 6129,
+    "lot": 15,
+    "address": "AVENIDA IBSEN S/N SAN ROQUE",
+    "zone": "URBANA",
+    "land_use": "SITIO ERIAZO",
+    "appraisal_total": 20404333,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 20404333,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.055255,
+    "longitude": -71.590712,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV SNE 2025",
+    "valuation_year": 2025,
+    "homogeneous_area": {
+     "code": "HBB058",
+     "area_range": "50 - 450",
+     "unit_value": 44859,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:40.922Z"
+   }
+  }
+ },
+ "restantes": "19254",
+ "cache": "MISS"
+}

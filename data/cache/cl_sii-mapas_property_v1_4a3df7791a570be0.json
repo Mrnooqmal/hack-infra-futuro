@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5302-35-21",
+   "checked_at": "2026-12-05T21:24:55.101Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5302-35-21",
+    "comuna_code": "5302",
+    "comuna": "VIÑA DEL MAR",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 35,
+    "lot": 21,
+    "address": "QUILLOTA 198",
+    "zone": "URBANA",
+    "land_use": "ADM. PUBLICA Y DEFENSA",
+    "appraisal_total": 541690351,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 541690351,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.021255,
+    "longitude": -71.546983,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "XMM060",
+     "area_range": "130 - 1.380",
+     "unit_value": 424902,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:24:55.101Z"
+   }
+  }
+ },
+ "restantes": "19614",
+ "cache": "MISS"
+}

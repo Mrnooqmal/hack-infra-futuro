@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-166-9",
+   "checked_at": "2026-12-05T21:25:37.409Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-166-9",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 166,
+    "lot": 9,
+    "address": "VICTORIA 2832 2846",
+    "zone": "URBANA",
+    "land_use": "OFICINA",
+    "appraisal_total": 3190140461,
+    "appraisal_taxable": 3190140461,
+    "appraisal_exempt": 0,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.049201,
+    "longitude": -71.606035,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "XMM011",
+     "area_range": "50 - 850",
+     "unit_value": 413096,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:37.409Z"
+   }
+  }
+ },
+ "restantes": "19294",
+ "cache": "MISS"
+}
