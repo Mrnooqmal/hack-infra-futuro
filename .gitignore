@@ -20,3 +20,6 @@ Thumbs.db
 .aws-sam/
 cdk.out/
 .sst/
+
+.esbuild/
+.serverless/

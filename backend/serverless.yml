@@ -1,0 +1,62 @@
+service: hif-backend
+
+frameworkVersion: '3'
+
+useDotenv: true
+
+provider:
+  name: aws
+  runtime: nodejs22.x
+  architecture: arm64
+  region: ${env:AWS_REGION}
+  stage: ${opt:stage, 'dev'}
+  memorySize: ${self:custom.lambda.memorySize}
+  timeout: ${self:custom.lambda.timeoutSeconds}
+  logRetentionInDays: ${self:custom.lambda.logRetentionDays}
+  versionFunctions: true
+  stackTags: ${self:custom.tags}
+  tags: ${self:custom.tags}
+  httpApi:
+    cors:
+      allowedOrigins: ${file(./deploy-settings.cjs):allowedOrigins}
+  environment:
+    APP_STAGE: ${sls:stage}
+    ALLOWED_ORIGINS: ${env:ALLOWED_ORIGINS}
+
+custom:
+  tags:
+    project: hif-2026
+  lambda:
+    memorySize: 512
+    timeoutSeconds: 10
+    logRetentionDays: 14
+  prune:
+    automatic: true
+    includeLayers: true
+    number: 3
+  esbuild:
+    bundle: true
+    minify: true
+    sourcemap: true
+    target: node22
+    platform: node
+    exclude:
+      - '@aws-sdk/*'
+  serverless-offline:
+    httpPort: 3000
+
+package:
+  individually: true
+
+functions:
+  api:
+    handler: src/handlers/health.handler
+    events:
+      - httpApi:
+          method: GET
+          path: /api/health
+
+plugins:
+  - serverless-esbuild
+  - serverless-offline
+  - serverless-prune-plugin
