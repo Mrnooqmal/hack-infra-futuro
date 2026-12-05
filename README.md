@@ -22,12 +22,10 @@ Proyecto de The Code Cookers para Hack Infra Futuro 2026, track 01, Sociedad, Ci
 ## Estructura
 
 ```
-apps/web/              React + Vite
-apps/api/              Lambda api
-apps/report-worker/    Lambda de generación de fichas
-packages/contracts/    tipos generados desde docs/CONTRACTS
-packages/pipeline/     pipeline offline y motor de reglas (TypeScript)
-infra/                 AWS CDK
+frontend/              React + Vite
+backend/               Lambdas api y report-worker
+backend/pipeline/      pipeline offline y motor de reglas (TypeScript)
+shared/contracts/      tipos generados desde docs/CONTRACTS, usados por frontend y backend
 config/                reglas y pesos del motor
 data/raw/              datos descargados
 data/cache/            respuestas de Croma
@@ -35,3 +33,5 @@ data/processed/        salidas del pipeline
 legacy/python/         scripts originales, hasta validar el port
 docs/                  plan, contratos, tareas y traspasos
 ```
+
+La infraestructura es Terraform, con ubicación de los archivos `.tf` definida por Benja.

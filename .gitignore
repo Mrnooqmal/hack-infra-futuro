@@ -23,3 +23,12 @@ cdk.out/
 
 .esbuild/
 .serverless/
+
+.claude/worktrees/
+.claude/settings.local.json
+CLAUDE.local.md
+
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars

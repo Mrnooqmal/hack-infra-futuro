@@ -18,11 +18,11 @@ Cada tarea va en su propia rama `feat/<area>-<tarea>`. Al terminar, nota en `doc
 | ID | Tarea | Resp. | Estado | Terminado cuando |
 |---|---|---|---|---|
 | T01 | Cerrar contratos de `docs/CONTRACTS/` con todo el equipo | Orq. | pendiente | Los cuatro confirman que pueden producir o consumir su parte |
-| T00 | Monorepo con npm workspaces: `apps/web`, `apps/api`, `apps/report-worker`, `packages/contracts` (tipos generados), `packages/pipeline` e `infra` | P3 + P4 | pendiente | `npm run build` compila todo con los tipos compartidos |
+| T00 | Monorepo con npm workspaces: `frontend`, `backend` (api y report-worker), `backend/pipeline` y `shared/contracts` (tipos generados) | P3 + P4 | pendiente | `npm run build` compila todo con los tipos compartidos |
 | T02 | Port a TypeScript de `croma.py` y `sii_terrenos.py` (originales en `legacy/python/`), con caché compatible | P1 | pendiente | Regenera `terrenos_sii.json` con los mismos resultados y cero consultas nuevas |
 | T03 | Pipeline: `settlements.geojson` de Viña y Valparaíso con hogares, área, propiedad fiscal por cruce de polígonos y riesgo tsunami | P1 | pendiente | Valida contra `settlement.schema.json` |
 | T04 | Pipeline: `lands.geojson` deduplicado por rol, con área desde polígono, resultado SII, zona PRC y riesgos | P1 | pendiente | Sin roles repetidos, valida contra `land.schema.json` |
-| T05 | Motor de reglas en `packages/pipeline`: evaluación de radicación y ranking según `config/rules.json`, con `normalized` por criterio | P3 | pendiente | `evaluations.json` valida y cada puntaje muestra su desglose |
+| T05 | Motor de reglas en `backend/pipeline`: evaluación de radicación y ranking según `config/rules.json`, con `normalized` por criterio | P3 | pendiente | `evaluations.json` valida y cada puntaje muestra su desglose |
 | T06 | Frontend: mapa con capas estáticas, selección de campamento y lista de candidatos | P4 | pendiente | Funciona en 360 px y 1280 px con datos reales |
 | T07 | Capa legal: consultas a Croma (dictámenes, fallos, Ley Chile) para los terrenos y campamentos de la demo, en caché | P2 | pendiente | `sources.json` con extractos y fechas |
 | T08 | Plantillas de ruta de trámites para los cuatro casos, con artículos desde Ley Chile | P2 | pendiente | Cada paso tiene `legal_basis_source_ids` |
@@ -36,8 +36,8 @@ Cada tarea va en su propia rama `feat/<area>-<tarea>`. Al terminar, nota en `doc
 | T11 | Fichas pre-generadas de los campamentos de la demo | P2 | pendiente | Guardadas en `data/processed/reports/` |
 | T12 | Densidad máxima de las zonas PRC donde caen los candidatos, desde la ordenanza en PDF | P1 | pendiente | `max_density_hab_ha` y `estimated_capacity_households` llenos para los candidatos |
 | T13 | Confirmar a mano los fallos de desalojo vinculados a campamentos de la demo | P2 | pendiente | `confirmed_by_human` en true solo con revisión |
-| T24 | Infraestructura base temprana: primer `cdk deploy` con bucket, CloudFront y una ruta de salud de la API | P3 | pendiente | URL pública respondiendo antes de las 23:00 del sábado |
-| T14 | Infraestructura con CDK: buckets, CloudFront con dos orígenes, API Gateway, Lambdas, SQS con DLQ, DynamoDB, parámetros, alarmas y presupuesto | P3 | pendiente | `npx cdk deploy` levanta todo y el jurado lo abre desde su teléfono |
+| T24 | Infraestructura base temprana: primer `terraform apply` con bucket, CloudFront y una ruta de salud de la API | P3 | pendiente | URL pública respondiendo antes de las 23:00 del sábado |
+| T14 | Infraestructura con Terraform (archivos `.tf` donde los defina Benja): buckets, CloudFront con dos orígenes, API Gateway, Lambdas, SQS con DLQ, DynamoDB, parámetros, alarmas y presupuesto | P3 | pendiente | `terraform apply` levanta todo y el jurado lo abre desde su teléfono |
 
 ## Plan de respaldo
 

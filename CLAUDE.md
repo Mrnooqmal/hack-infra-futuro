@@ -203,7 +203,7 @@ Cada campo del modelo de datos se marca en docs/CONTRACTS como:
 - Región us-east-1, salvo que docs/PLAN.md diga otra.
 - Alerta de presupuesto activa.
 - Prohibido crear NAT Gateway, RDS o instancias que queden encendidas sin uso. Si se necesita algo así, se pregunta primero.
-- Todo recurso lleva etiqueta `project=hif-2026` y se crea con AWS CDK en `infra/`. Nada se crea a mano en la consola.
+- Todo recurso lleva etiqueta `project=hif-2026` y se crea con Terraform (ubicación de los archivos `.tf` definida por Benja). Nada se crea a mano en la consola.
 
 ## 11. Definición de terminado
 

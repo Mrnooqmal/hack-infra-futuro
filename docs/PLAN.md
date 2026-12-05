@@ -135,8 +135,8 @@ El objetivo es la arquitectura completa de esta sección. La versión mínima (8
 
 Principios:
 - Lo geográfico se calcula offline, una vez, y se publica. La nube sirve, genera fichas y registra decisiones.
-- Un solo lenguaje: TypeScript en frontend, API, workers, pipeline e infraestructura. Los tipos se generan desde los JSON Schema de `docs/CONTRACTS/`.
-- Toda la infraestructura con AWS CDK en TypeScript, en `infra/`. Nada creado a mano en la consola.
+- Un solo lenguaje: TypeScript en frontend, API, workers y pipeline. Los tipos se generan desde los JSON Schema de `docs/CONTRACTS/`.
+- Toda la infraestructura con Terraform, con ubicación de los archivos `.tf` definida por Benja. Nada creado a mano en la consola.
 
 ### 8.2 Componentes en AWS
 
@@ -188,24 +188,24 @@ Corre en los computadores del equipo con `npm run pipeline`:
 | Frontend | React, TypeScript, Vite, MapLibre GL |
 | API y workers | Node.js 22, TypeScript, AWS Lambda, API Gateway HTTP API, SQS, DynamoDB, SDK de Anthropic, Ajv |
 | Pipeline y motor de reglas | Node.js 22, TypeScript, `shapefile`, `proj4`, `@turf/turf`, Ajv |
-| Tipos compartidos | `packages/contracts`, generados desde `docs/CONTRACTS/*.schema.json` |
-| Infraestructura | AWS CDK en TypeScript |
-| Despliegue | `npx cdk deploy` desde un equipo con credenciales. GitHub Actions con OIDC solo si sobra tiempo |
+| Tipos compartidos | `shared/contracts/`, generados desde `docs/CONTRACTS/*.schema.json` |
+| Infraestructura | Terraform |
+| Despliegue | `terraform apply` desde un equipo con credenciales. GitHub Actions con OIDC solo si sobra tiempo |
 
 Estructura del repo:
 
 ```
-apps/web/              React + Vite
-apps/api/              Lambda api
-apps/report-worker/    Lambda report-worker
-packages/contracts/    tipos generados desde docs/CONTRACTS
-packages/pipeline/     pipeline offline y motor de reglas
-infra/                 AWS CDK
+frontend/              React + Vite
+backend/               Lambdas api y report-worker
+backend/pipeline/      pipeline offline y motor de reglas
+shared/contracts/      tipos generados desde docs/CONTRACTS, usados por frontend y backend
 config/                rules.json
 data/                  raw, cache y processed
 legacy/python/         scripts de Alonso, solo hasta validar el port a TypeScript
 docs/
 ```
+
+Los archivos de Terraform van donde los defina Benja.
 
 ### 8.7 Migración de los scripts de Python
 
@@ -263,7 +263,7 @@ Pesos y umbrales del motor en `config/rules.json` (propuesta inicial a validar p
 |---|---|
 | 1 | Pipeline en TypeScript: port de los scripts de Alonso, capas, geometría, superficies, distancias, riesgos y densidad de las zonas candidatas |
 | 2 | Capa legal: Croma (dictámenes, fallos, normas), caché, confirmación manual de fallos, plantillas de ruta de trámites y agente de ficha con citas |
-| 3 | Infraestructura con CDK, API, cola y worker de ficha, motor de reglas |
+| 3 | Infraestructura con Terraform, API, cola y worker de ficha, motor de reglas |
 | 4 | Frontend: mapa, panel, ranking, ficha y voz si hay tiempo |
 | Orquestador | Contratos, integración, merges, pitch y validación con mentores |
 
