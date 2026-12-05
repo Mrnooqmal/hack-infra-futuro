@@ -2,6 +2,7 @@
 
 ## 2026-12-05
 
+- El orquestador confirma la decisión [decisions/serverless-backend](decisions/serverless-backend.md), que pasa a `stable`.
 - Se registra la decisión [decisions/serverless-backend](decisions/serverless-backend.md): Serverless despliega el backend y Terraform el resto.
 - Se registra la decisión [decisions/terraform-layout](decisions/terraform-layout.md): los archivos .tf quedan en `infra/`.
 - Se crea la base de conocimiento en formato OKF v0.2 con las carpetas problem, product, data, decisions y glossary. El contenido se extrae de docs/PLAN.md, que ahora enlaza a estos conceptos.
