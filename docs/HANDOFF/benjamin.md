@@ -12,8 +12,8 @@ Claude Code, perfil AWS local `hif`
 
 ## Qué falta
 - Visto bueno para aplicar.
-- Anotar `infra/` como ubicación de los `.tf` en `CLAUDE.md`, `docs/PLAN.md`, `docs/TASKS.md` y `README.md`.
-- Definir si `backend/serverless.yml` queda solo para desarrollo local.
+- Anotar `infra/` como ubicación de los `.tf` en `CLAUDE.md`, `docs/PLAN.md`, `docs/TASKS.md` y `README.md`. Ya está en `knowledge/decisions/`.
+- Reemplazar `backend/serverless.yml`, según `knowledge/decisions/terraform.md`.
 - Generar los paquetes de `api` y `report-worker` y pasarlos en `api_package_path` y `worker_package_path`.
 - Proteger `POST /api/reports` y `POST /api/voice/query` y fijar un tope de gasto en la consola de Anthropic.
 
