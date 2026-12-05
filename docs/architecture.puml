@@ -21,7 +21,6 @@
 !include AWSPuml/ManagementGovernance/CloudWatch.puml
 !include AWSPuml/CloudFinancialManagement/Budgets.puml
 !include AWSPuml/MachineLearning/Bedrock.puml
-!include AWSPuml/DeveloperTools/CloudDevelopmentKit.puml
 
 title Arquitectura de despliegue
 
@@ -77,7 +76,7 @@ GenericAltGroup(g_team, "Equipo (offline)") {
   Toolkit(pipeline, "Pipeline + motor", "Node.js 22 + TS", "turf, proj4,\nranking, Ajv")
   Globe(croma, "Croma API", "REST + caché", "SII, Contraloría,\nPJUD, Ley Chile")
   Globe(firecrawl, "Firecrawl", "REST", "Ordenanza PRC")
-  CloudDevelopmentKit(cdk, "AWS CDK", "TypeScript", "Despliega toda\nla infraestructura")
+  Toolkit(terraform, "Terraform", "HCL", "Despliega toda\nla infraestructura")
 }
 
 encargado -right-> cdn : 1
@@ -106,7 +105,7 @@ logs -[hidden]right-> budget
 s3web -[hidden]right-> s3art
 s3art -[hidden]right-> ddb
 encargado -[hidden]down-> dirigente
-firecrawl -[hidden]right-> cdk
+firecrawl -[hidden]right-> terraform
 llm -[hidden]down-> bedrock
 
 legend bottom right
