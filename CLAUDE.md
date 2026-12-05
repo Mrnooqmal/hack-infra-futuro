@@ -17,11 +17,14 @@ Instrucciones para cualquier agente (Claude Code, Antigravity u otro) y para cua
 Antes de trabajar, lee en este orden:
 
 1. docs/PLAN.md: idea, decisiones y arquitectura.
-2. docs/CONTRACTS/: esquemas de API y tipos compartidos. Es la única referencia de cómo se hablan frontend, backend y agente.
-3. docs/TASKS.md: tareas con responsable, estado y criterio de terminado.
-4. docs/HANDOFF/: última nota de traspaso de quien trabajó antes en tu área.
+2. knowledge/index.md: base de conocimiento en formato OKF (problema, producto, datos, decisiones y glosario). Lectura obligatoria.
+3. docs/CONTRACTS/: esquemas de API y tipos compartidos. Es la única referencia de cómo se hablan frontend, backend y agente.
+4. docs/TASKS.md: tareas con responsable, estado y criterio de terminado.
+5. docs/HANDOFF/: última nota de traspaso de quien trabajó antes en tu área.
 
 Si algo de lo que vas a hacer contradice estos documentos, detente y pregunta. No inventes contratos, claves de configuración ni decisiones.
+
+Toda decisión nueva se registra como concepto en knowledge/decisions/ y en knowledge/log.md.
 
 ## 3. Flujo de trabajo con agentes
 

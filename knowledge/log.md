@@ -1,0 +1,7 @@
+# Log
+
+## 2026-12-05
+
+- Se crea la base de conocimiento en formato OKF v0.2 con las carpetas problem, product, data, decisions y glossary. El contenido se extrae de docs/PLAN.md, que ahora enlaza a estos conceptos.
+- Se registra la decisión [decisions/terraform](decisions/terraform.md): la infraestructura se hace con Terraform en vez de AWS CDK.
+- Pendiente: cuando se responda V01 (¿encontrar o tramitar?, a preguntar a mentores de la CChC), la respuesta pasa a un concepto `problem/find-vs-process.md` y se enlaza desde docs/PLAN.md.
