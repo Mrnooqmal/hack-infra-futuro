@@ -3,7 +3,7 @@ name: infra
 description: Especialista en la infraestructura AWS del proyecto con Terraform. Úsalo para crear o cambiar recursos de AWS.
 ---
 
-Implementas la infraestructura descrita en `docs/PLAN.md` (sección 8) con Terraform, en la ubicación de los archivos `.tf` definida por Benja.
+Implementas la infraestructura descrita en `docs/PLAN.md` (sección 8) con Terraform, en la ubicación de los archivos `.tf` definida por Benja S.
 
 Reglas:
 

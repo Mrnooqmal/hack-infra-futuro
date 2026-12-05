@@ -7,11 +7,23 @@ Cada tarea va en su propia rama `feat/<area>-<tarea>`. Al terminar, nota en `doc
 
 | Rol | Persona |
 |---|---|
-| Orquestador | Adrean |
-| P1, datos | por asignar |
-| P2, capa legal y agente | por asignar |
-| P3, infraestructura, API y motor | por asignar |
-| P4, frontend y voz | por asignar |
+| Orquestador | Adrean (@Mrnooqmal) |
+| P1, datos | Alonso (@Fewsher) |
+| P2, capa legal y agente | Adrean (@Mrnooqmal) |
+| P3, infraestructura, API y motor | Benja S (@Benjasncz2) |
+| P4, frontend y voz | Benja P (@Elm3rfgr0a) |
+
+## Resumen por rol
+
+En orden de ejecución.
+
+- Orquestador (Adrean): T01 cerrar contratos, V01 encontrar o tramitar, V02 Manuel Bustos y títulos, V06 estado real de los campamentos, V04 verificar el 41,7%, V07 nombre del producto (todos), T19 pitch, T18 publicación en redes.
+- P1 (Alonso): T02 port de scripts Python, T03 settlements.geojson, T04 lands.geojson, V03 rol 2184-21 en el PRC, V05 capas de incendio y remoción, T12 densidad de zonas PRC, T16 consultas SII pendientes.
+- P2 (Adrean): T07 capa legal en Croma, T08 plantillas de ruta de trámites, T13 confirmar fallos de desalojo, T09 ficha en vivo (con P3), T11 fichas pre-generadas.
+- P3 (Benja S): T00 monorepo (con P4), T24 infraestructura base, T05 motor de reglas, T14 infraestructura completa, T09 ficha en vivo (con P2), T20 normalized y perfiles, T23 acta de decisión (con P4), T25 endpoint de voz.
+- P4 (Benja P): T00 monorepo (con P3), T06 mapa y candidatos, T10 vista de ficha, T21 deslizadores y ranking, T22 indicador de robustez, T23 acta de decisión (con P3), T15 canal de voz, T17 video de respaldo.
+
+Dependencias: P3 y P4 necesitan T03 y T04 de P1. Mientras tanto usan datos de ejemplo que respeten los contratos de docs/CONTRACTS/.
 
 ## Hito 1: base de punta a punta (meta: sábado 23:00)
 
@@ -37,7 +49,7 @@ Cada tarea va en su propia rama `feat/<area>-<tarea>`. Al terminar, nota en `doc
 | T12 | Densidad máxima de las zonas PRC donde caen los candidatos, desde la ordenanza en PDF | P1 | pendiente | `max_density_hab_ha` y `estimated_capacity_households` llenos para los candidatos |
 | T13 | Confirmar a mano los fallos de desalojo vinculados a campamentos de la demo | P2 | pendiente | `confirmed_by_human` en true solo con revisión |
 | T24 | Infraestructura base temprana: primer `terraform apply` con bucket, CloudFront y una ruta de salud de la API | P3 | pendiente | URL pública respondiendo antes de las 23:00 del sábado |
-| T14 | Infraestructura con Terraform (archivos `.tf` donde los defina Benja): buckets, CloudFront con dos orígenes, API Gateway, Lambdas, SQS con DLQ, DynamoDB, parámetros, alarmas y presupuesto | P3 | pendiente | `terraform apply` levanta todo y el jurado lo abre desde su teléfono |
+| T14 | Infraestructura con Terraform (archivos `.tf` donde los defina Benja S): buckets, CloudFront con dos orígenes, API Gateway, Lambdas, SQS con DLQ, DynamoDB, parámetros, alarmas y presupuesto | P3 | pendiente | `terraform apply` levanta todo y el jurado lo abre desde su teléfono |
 
 ## Plan de respaldo
 
