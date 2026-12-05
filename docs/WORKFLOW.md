@@ -54,5 +54,5 @@
 - Una tarea, una rama, un worktree. Nunca dos sesiones en los mismos archivos.
 - Si cambias un contrato de `docs/CONTRACTS/`, primero se acuerda con el orquestador.
 - Los agentes no leen el `.env` (está bloqueado en `.claude/settings.json`). Los scripts lo leen solos.
-- `terraform apply`, `terraform destroy`, `terraform state`, `s3 sync`, `gh pr merge`, `rebase` y `reset` siempre piden confirmación. Force push está prohibido.
+- `terraform apply`, `terraform destroy`, `terraform state`, `npm run deploy`, `npm run remove`, `s3 sync`, `gh pr merge`, `rebase` y `reset` siempre piden confirmación. Force push está prohibido.
 - Subagentes disponibles: `reviewer`, `contract-guardian` e `infra`.

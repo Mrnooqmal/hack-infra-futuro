@@ -48,8 +48,8 @@ Dependencias: P3 y P4 necesitan T03 y T04 de P1. Mientras tanto usan datos de ej
 | T11 | Fichas pre-generadas de los campamentos de la demo | P2 | pendiente | Guardadas en `data/processed/reports/` |
 | T12 | Densidad máxima de las zonas PRC donde caen los candidatos, desde la ordenanza en PDF | P1 | pendiente | `max_density_hab_ha` y `estimated_capacity_households` llenos para los candidatos |
 | T13 | Confirmar a mano los fallos de desalojo vinculados a campamentos de la demo | P2 | pendiente | `confirmed_by_human` en true solo con revisión |
-| T24 | Infraestructura base temprana: primer `terraform apply` con bucket, CloudFront y una ruta de salud de la API | P3 | pendiente | URL pública respondiendo antes de las 23:00 del sábado |
-| T14 | Infraestructura con Terraform (archivos `.tf` donde los defina Benja S): buckets, CloudFront con dos orígenes, API Gateway, Lambdas, SQS con DLQ, DynamoDB, parámetros, alarmas y presupuesto | P3 | pendiente | `terraform apply` levanta todo y el jurado lo abre desde su teléfono |
+| T24 | Infraestructura base temprana: primer `terraform apply` en `infra/` y `npm run deploy` en `backend/`, con bucket, CloudFront y una ruta de salud de la API | P3 | pendiente | URL pública respondiendo antes de las 23:00 del sábado |
+| T14 | Infraestructura con Terraform en `infra/` y backend con Serverless en `backend/`: buckets, CloudFront con dos orígenes, API Gateway, Lambdas, SQS con DLQ, DynamoDB, parámetros, alarmas y presupuesto | P3 | pendiente | `terraform apply` y `npm run deploy` levantan todo y el jurado lo abre desde su teléfono |
 
 ## Plan de respaldo
 

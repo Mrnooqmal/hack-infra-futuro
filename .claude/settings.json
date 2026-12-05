@@ -42,6 +42,8 @@
       "Bash(terraform apply*)",
       "Bash(terraform destroy*)",
       "Bash(terraform state*)",
+      "Bash(npm run deploy*)",
+      "Bash(npm run remove*)",
       "Bash(aws s3 sync*)",
       "Bash(aws s3 rm*)",
       "Bash(gh pr merge*)",
