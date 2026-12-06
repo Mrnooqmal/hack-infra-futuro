@@ -19,8 +19,18 @@ Claude Code, perfil AWS local `hif`
 - Decisión registrada en `knowledge/decisions/frontend-foundation.md` (en `draft`).
 - Probar: en `frontend/`, crear `.env` desde `.env.example` (`VITE_DATA_BASE_URL=/data`, `VITE_MAP_STYLE_URL`) y ejecutar `npm run dev`.
 - Pasan typecheck, lint, prettier y build. Layout revisado en 1280 y 360 px, y el mapa revisado en navegador real: se ven los campamentos y los terrenos. Mergeado a `main` en el PR #48.
-- Falta: candidatos y cobertura por campamento (depende de T05), botón "Abrir evaluación" (la vista de evaluación aún no existe; `MapView` lo muestra solo si recibe `onOpen`), router para los demás módulos (hoy aparecen como "Disponible pronto"), capa de inundación por tsunami (no hay geometría publicada en `data/processed/`).
+- Falta: candidatos y cobertura por campamento (depende de T05), router para los demás módulos (hoy aparecen como "Disponible pronto"), capa de inundación por tsunami (no hay geometría publicada en `data/processed/`).
 - El bundle pesa unos 1,3 MB por MapLibre; se puede separar con import dinámico si hace falta.
+
+## Rediseño del mapa y panel del agente (PR #57, en main)
+- Escritorio: la lista de campamentos es la columna principal y el mapa un panel lateral de 400 px (`--size-map-panel`). En celular y tablet siguen las pestañas Mapa y Lista.
+- Detalle del campamento en `SettlementDetail.tsx`: dos columnas simples (suelo y normativa, riesgos naturales), cobertura cercana y botón "Abrir expediente". Muestra los cuatro riesgos del contrato (tsunami, inundación, remoción en masa, incendio); `settlementModel.ts` expone `landChecks` y `riskChecks`.
+- Botón "Abrir expediente" en el detalle y en la hoja de selección del mapa. Abre `AgentPanel.tsx` en la columna derecha: el mapa sale hacia la derecha, el panel entra por la derecha y la columna crece a 720 px (`--size-agent-panel`, duración y curva en `--duration-slide` y `--ease-slide`). Elegir otro campamento cierra el expediente y vuelve al mapa centrado en el nuevo.
+- Terrenos elegibles en verde y descartados en rojo (`--color-land-eligible`, `--color-land-discarded`), con relleno de opacidad 0,4. La lista se desplaza hasta el campamento elegido en el mapa.
+- Probar: `npm run dev` en `frontend/`; abrir un campamento y pulsar "Abrir expediente". Pasan typecheck, lint y prettier. No se revisó en navegador real ni en 360, 768 y 1280 px.
+- Falta: el contenido del panel del agente. Hoy muestra un aviso de que no está conectado; el contenido real depende de T09 (API y `agent-run`) y T10 (vista de ficha). No se inventó ningún endpoint.
+- Falta: mapa base con color. Hoy es el estilo `positron` (grises) de OpenFreeMap; para tener áreas verdes y agua hay que cambiar `VITE_MAP_STYLE_URL` (por ejemplo al estilo `bright`) y actualizar `knowledge/decisions/frontend-foundation.md`.
+- Falta: el ancho del panel lateral no se guarda al recargar; se probó un tirador para ajustarlo y se descartó.
 
 ## T00, monorepo (rama chore/monorepo-workspaces)
 - npm workspaces con un solo lockfile en la raíz; `packages/pipeline/` se movió a `backend/pipeline/`.
