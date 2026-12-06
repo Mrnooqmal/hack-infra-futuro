@@ -52,7 +52,7 @@ describe('document verdict at the end of the extraction', () => {
     expect(review).toMatchObject({
       checklist_id: 'cip',
       verdict: 'meets',
-      step_ids: [],
+      step_ids: ['confirm_residential_use', 'confirm_current_land_use'],
       reviewed_at: NOW.toISOString(),
     });
     expect(review?.items.map((item) => item.result)).toEqual(['ok', 'ok', 'ok']);

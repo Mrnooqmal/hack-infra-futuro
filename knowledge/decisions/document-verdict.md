@@ -1,12 +1,12 @@
 ---
 type: decision
-title: "Veredicto del documento al terminar la extracción"
-description: "El código calcula el veredicto de cada documento del caso al dejarlo ready y lo guarda como review, sin llamar al modelo."
+title: 'Veredicto del documento al terminar la extracción'
+description: 'El código calcula el veredicto de cada documento del caso al dejarlo ready y lo guarda como review, sin llamar al modelo.'
 tags: [documentos, veredicto, lambda, checklist]
 status: draft
 generated:
-  by: "claude-code"
-  at: "2026-12-06T09:00:00-03:00"
+  by: 'claude-code'
+  at: '2026-12-06T09:00:00-03:00'
 ---
 
 # Veredicto del documento al terminar la extracción
@@ -39,3 +39,10 @@ generated:
 ## Relaciones
 
 - Extiende [decisions/case-document-extractor](case-document-extractor.md) y [decisions/case-documents-api](case-documents-api.md).
+
+## Pasos que respalda cada documento
+
+- Cada checklist de `config/document-checklists.json` declara `step_ids`, los pasos de la ruta que respalda el tipo de documento. El veredicto los copia a `review.step_ids`; si el documento no se identifica, queda vacío.
+- CIP: `confirm_residential_use` y `confirm_current_land_use`. Dominio vigente: `confirm_fiscal_ownership`. Bienes Nacionales: `request_serviu_transfer`. Factibilidad sanitaria: `sanitary_feasibility`. Permiso de edificación: `building_permit` y `stay_building_permit`.
+- Una plantilla de la ruta contiene solo uno de los pasos de una checklist (por ejemplo, el CIP respalda `confirm_residential_use` en la ruta de radicación y `confirm_current_land_use` en la de uso no residencial), así que quien consume el veredicto debe cruzar `step_ids` con los pasos de la ruta del caso.
+- Una prueba exige que cada id exista en el catálogo de `config/procedure-templates.json`.

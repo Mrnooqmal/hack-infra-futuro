@@ -29,6 +29,7 @@ const checklistSchema = z.object({
   title: z.string().min(1),
   issuer: z.string().min(1),
   identify_by: z.array(z.string().min(1)).min(1),
+  step_ids: z.array(z.string().min(1)).min(1),
   validity: validitySchema,
   items: z.array(checklistItemSchema).min(1),
 });
