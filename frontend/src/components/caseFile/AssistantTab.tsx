@@ -8,6 +8,7 @@ import { fillTemplate } from '../map/format';
 import { FileUpload } from '../ui';
 import { AgentTab, RunView } from './AgentTab';
 import { AssistantSummary } from './AssistantSummary';
+import { AssistantSuggestions } from './AssistantSuggestions';
 import { AssistantSummaryBar } from './AssistantSummaryBar';
 import { AssistantThread } from './AssistantThread';
 import type { DocumentEntry } from './documentModel';
@@ -27,6 +28,7 @@ type AssistantTabProps = {
   onGenerate: () => void;
   onRetry: () => void;
   onFiles: (files: FileList) => void;
+  onAsk?: (question: string) => void;
 };
 
 export const AssistantTab = ({
@@ -35,6 +37,7 @@ export const AssistantTab = ({
   documents,
   messages,
   onFiles,
+  onAsk,
   ...agentProps
 }: AssistantTabProps) => {
   if (state.status !== 'job' || !report) {
@@ -45,6 +48,9 @@ export const AssistantTab = ({
       <div className={[styles.tab, styles.focusTab].join(' ')}>
         <AssistantSummaryBar report={report} />
         <AssistantThread report={report} messages={messages} documents={documents} />
+        {messages.length === 0 && (
+          <AssistantSuggestions report={report} onAsk={onAsk} onFiles={onFiles} />
+        )}
         <details className={styles.details}>
           <summary className={styles.summary}>{T.howItWorked}</summary>
           <RunView state={state} />

@@ -308,6 +308,7 @@ export const TEXTS = {
       back: 'Volver al mapa',
       stripLabel: 'Campamento del expediente',
       households: '{n} hogares',
+      checkChip: '{label}: {value}',
       soilTitle: 'Suelo',
       risksTitle: 'Riesgos',
       more: 'Más acciones',
@@ -316,6 +317,12 @@ export const TEXTS = {
       showMissing: 'Ver qué falta ({n})',
       hideMissing: 'Ocultar qué falta',
       dropOverlay: 'Suelta los documentos: el asistente los ordena y revisa',
+      suggestionsLabel: 'Preguntas sugeridas',
+      askMissing: '¿Qué me falta?',
+      askRisk: '¿Por qué el paso {order} está en riesgo?',
+      askDocument: '¿Qué documento subo para el paso {order}?',
+      askHouseholds: '¿Cuántos hogares quedan sin solución?',
+      uploadDocuments: 'Subir documentos',
       uploadFromAssistant:
         'Para subir documentos usa el clip del asistente o arrástralos sobre el chat. Aquí queda el repositorio con su veredicto.',
     },
@@ -533,6 +540,17 @@ export const TEXTS = {
       zone: 'Zona del plan regulador',
       ownership: 'Propiedad',
       evictions: 'Fallos de desalojo',
+    },
+    checksShort: {
+      zone: 'Zona',
+      ownership: 'Propiedad',
+      evictions: 'Desalojos',
+    },
+    riskShort: {
+      tsunami: 'Tsunami',
+      flood: 'Inundación',
+      landslide: 'Remoción',
+      wildfire: 'Incendio',
     },
     riskLabels: {
       tsunami: 'Riesgo de tsunami',

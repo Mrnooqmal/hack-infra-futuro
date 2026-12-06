@@ -17,24 +17,30 @@ const Checks = ({ title, checks }: { title: string; checks: SettlementCheck[] })
   checks.length > 0 ? (
     <section className={styles.group}>
       <h3 className={styles.groupTitle}>{title}</h3>
-      <dl className={styles.checks}>
+      <ul className={styles.chips}>
         {checks.map((check) => (
-          <div key={check.label} className={styles.check}>
-            <dt>{check.label}</dt>
-            <dd>
-              <StatusPill tone={CHECK_TONES[check.kind]} label={check.value} />
-            </dd>
-          </div>
+          <li key={check.label} title={`${check.label}: ${check.value}`}>
+            <StatusPill
+              tone={CHECK_TONES[check.kind]}
+              label={fillTemplate(T.checkChip, { label: check.short, value: check.value })}
+            />
+          </li>
         ))}
-      </dl>
+      </ul>
     </section>
   ) : null;
 
 export const CaseStrip = ({ view, onBack }: { view: SettlementView; onBack: () => void }) => (
   <aside className={styles.strip} aria-label={T.stripLabel}>
     <div className={styles.top}>
-      <Button size="sm" variant="ghost" icon={<ArrowLeft aria-hidden />} onClick={onBack}>
-        {T.back}
+      <Button
+        size="sm"
+        variant="ghost"
+        icon={<ArrowLeft aria-hidden />}
+        aria-label={T.back}
+        onClick={onBack}
+      >
+        <span className={styles.backLabel}>{T.back}</span>
       </Button>
     </div>
     <div className={styles.identity}>

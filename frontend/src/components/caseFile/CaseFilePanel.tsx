@@ -126,6 +126,7 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
     [view.id, revision, followUpdates],
   );
   const confirmEnabled = CASE_FILE_FEATURES.stepConfirmation || isMockApi;
+  const chatEnabled = CASE_FILE_FEATURES.agentChat || isMockApi;
 
   const generate = () => caseFile.generate(report?.land_id ?? null);
   const unread = countUnread(docs.documents, report?.updated_at ?? report?.generated_at ?? null);
@@ -226,7 +227,7 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
           <div className={styles.titles}>
             <h2 className={styles.title}>{TEXTS.caseFile.title}</h2>
             <span className={styles.meta}>
-              {view.name}
+              {!isFocusLayout && view.name}
               {jobStatus && (
                 <StatusPill
                   tone={JOB_TONES[jobStatus]}
@@ -236,7 +237,9 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
             </span>
           </div>
           {regenerateAction}
-          <IconButton label={TEXTS.caseFile.close} icon={<X aria-hidden />} onClick={onClose} />
+          {!isFocusLayout && (
+            <IconButton label={TEXTS.caseFile.close} icon={<X aria-hidden />} onClick={onClose} />
+          )}
         </header>
         {isMockApi && report?.generated_by !== 'pregenerated' && (
           <p className={styles.notice}>{TEXTS.caseFile.mockNotice}</p>
@@ -269,6 +272,7 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
               onGenerate={generate}
               onRetry={caseFile.reload}
               onFiles={(files) => docs.upload(files)}
+              onAsk={chatEnabled ? send : undefined}
             />
           )}
           {tab === 'report' &&
@@ -301,9 +305,7 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
             />
           )}
         </div>
-        {(CASE_FILE_FEATURES.agentChat || isMockApi) && (
-          <Composer sending={chat.sending} onSend={send} onFiles={addFiles} />
-        )}
+        {chatEnabled && <Composer sending={chat.sending} onSend={send} onFiles={addFiles} />}
       </Card>
     </SourceContext.Provider>
   );
