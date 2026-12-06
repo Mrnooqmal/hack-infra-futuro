@@ -10,7 +10,6 @@ import {
   TSUNAMI_SOURCE_ID,
 } from '../constants/sources.ts';
 import { assertContract } from '../schemas/contracts.ts';
-import { personsPerHousehold } from '../services/capacity.ts';
 import {
   buildLand,
   groupByLandId,
@@ -20,7 +19,7 @@ import {
 import { rawSourceRecord, upsertSources } from '../services/source-registry.ts';
 import { FISCAL_LANDS_SOURCE, loadFiscalLandFeatures } from '../sources/fiscal-lands.ts';
 import { loadPrcZones, PRC_VINA_SOURCE } from '../sources/prc.ts';
-import { loadZoneDensities } from '../sources/prc-density.ts';
+import { loadDensityConfig } from '../sources/prc-density.ts';
 import { loadSiiResults } from '../sources/sii-results.ts';
 import { loadTsunamiAreas, TSUNAMI_SOURCE } from '../sources/tsunami.ts';
 import type { LandProperties, SourceRecord } from '../types/settlement.ts';
@@ -29,8 +28,7 @@ const layers: LandLayers = {
   prcZones: loadPrcZones(),
   tsunamiAreas: loadTsunamiAreas(),
   siiResults: loadSiiResults(),
-  personsPerHousehold: personsPerHousehold(),
-  zoneDensities: loadZoneDensities(),
+  densities: loadDensityConfig(),
 };
 
 const built = groupByLandId(loadFiscalLandFeatures()).map((group) => buildLand(group, layers));
@@ -74,6 +72,7 @@ const prcSource = (b: BuiltLand): SourceRecord[] =>
     : [];
 
 const sources: SourceRecord[] = [
+  ...layers.densities.sources,
   ...built.flatMap((b) => [fiscalSource(b.properties), ...siiSource(b), ...prcSource(b)]),
   rawSourceRecord(TSUNAMI_SOURCE, { id: TSUNAMI_SOURCE_ID, type: 'senapred' }),
   {

@@ -5,14 +5,34 @@ import { dataPath } from '../src/constants/paths.ts';
 import { LANDS_OUTPUT } from '../src/constants/sources.ts';
 import { contractErrors } from '../src/schemas/contracts.ts';
 import { estimatedCapacityHouseholds } from '../src/services/capacity.ts';
+import { densityFor, loadDensityConfig } from '../src/sources/prc-density.ts';
 
 describe('estimatedCapacityHouseholds', () => {
   it('returns null without a maximum density', () => {
-    expect(estimatedCapacityHouseholds(null, 10_000, 2.8)).toBeNull();
+    expect(estimatedCapacityHouseholds(null, 10_000)).toBeNull();
   });
 
-  it('converts density, area and persons per household into households', () => {
-    expect(estimatedCapacityHouseholds(280, 10_000, 2.8)).toBe(100);
+  it('multiplies dwellings per hectare by the area in hectares', () => {
+    expect(estimatedCapacityHouseholds(434, 8_485)).toBe(368);
+  });
+});
+
+describe('densityFor', () => {
+  const config = loadDensityConfig();
+
+  it('uses the last row of table 2 for V7 lots over 1,000 m2', () => {
+    expect(densityFor(config, '05109', 'V7', 8_485)).toMatchObject({
+      maxDensityHabHa: 1734,
+      maxDensityVivHa: 434,
+    });
+  });
+
+  it('uses the first row for small V7 lots', () => {
+    expect(densityFor(config, '05109', 'V7', 450)?.maxDensityVivHa).toBe(239);
+  });
+
+  it('returns null for zones without a configured table', () => {
+    expect(densityFor(config, '05109', 'REP-2', 2_513)).toBeNull();
   });
 });
 

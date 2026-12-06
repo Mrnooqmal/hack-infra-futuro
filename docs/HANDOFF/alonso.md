@@ -1,7 +1,7 @@
 # Handoff: alonso
 
 ## Última actualización
-2026-12-06 00:15
+2026-12-06 00:30
 
 ## Herramienta y cuenta en uso
 Claude Code, cuenta de Alonso
@@ -19,7 +19,7 @@ Claude Code, cuenta de Alonso
 - Personas por hogar (2,8) en `config/rules.json` con su fuente. Densidad por zona en `config/prc-density.json`, vacía hasta T12.
 
 ## Qué falta
-- T12: completar `config/prc-density.json` con la densidad máxima de las zonas donde caen los candidatos (V7, REP-2 y otras). Con eso `estimated_capacity_households` deja de ser `null`.
+- T12: V7 lista en `config/prc-density.json` (Tabla 2 del D.A. 10.949/2002, según superficie del predio). Capacidad de los 4 eriazos V7 de Viña: 368, 69, 68 y 68 hogares (573 en total). Falta REP-2 (plan seccional, rol 05109-1050-122) y la revisión del agente de Adrean.
 - V05: capas de incendio y remoción.
 - `policy_status` va en `unknown` y `eviction_rulings` vacío: dependen de V02, V06 y T13.
 - Borrar `legacy/python/` cuando se mergeen este PR y el #35.
@@ -49,3 +49,4 @@ feat/data-port-scripts / ver git log
 - Ningún campamento de Viña cruza un inmueble de Bienes Nacionales: casi todos quedan con `land_ownership: unknown`. En Valparaíso, 3 son fiscales.
 - Viña: 70 campamentos en zona que permite vivienda, 25 en zona que no, 2 sin zona. Es una lectura del texto de usos de la capa del PRC, no de la ordenanza.
 - Terrenos: 15 eriazos (3,7 ha), 79 con otro destino. El 05101-206-42 (Av. Francia, Valparaíso) está en zona de tsunami. El 05109-2184-21 tiene nota por la dirección "EQUIP DEPORTIVO", aunque su zona (V7) permite vivienda.
+- La capacidad usa viviendas por hectárea de la ordenanza, no 2,8 personas por hogar: la ordenanza equivale 1.734 hab/há a 434 viv/há. Hay que alinearlo con el README de contratos (Adrean).
