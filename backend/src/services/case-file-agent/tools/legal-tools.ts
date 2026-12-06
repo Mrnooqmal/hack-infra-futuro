@@ -1,11 +1,6 @@
 import { z } from 'zod/v4';
 import toolPrompts from '../../../../prompts/case-file-agent/tools.json' with { type: 'json' };
-import {
-  CASE_FILE_TOOL_NAMES,
-  EXCERPT_SEPARATOR,
-  MAX_EXCERPT_CHARS,
-  MAX_RESULTS_PER_SEARCH,
-} from '../../../constants/case-file-agent';
+import { CASE_FILE_TOOL_NAMES, MAX_RESULTS_PER_SEARCH } from '../../../constants/case-file-agent';
 import { SOURCE_TITLES, TOOL_STEP_MESSAGES } from '../../../constants/case-file-agent-messages';
 import {
   ArticleUnavailableError,
@@ -14,7 +9,7 @@ import {
   type DocumentPassage,
   type RulingHit,
 } from '../legal-research-port';
-import { clipExcerpt, sourceIdFor, type CapturedSource } from '../source-registry';
+import { clipExcerpt, sharedExcerpt, sourceIdFor, type CapturedSource } from '../source-registry';
 import { researchTool, type ToolContext } from './research-tool';
 
 const PROMPTS = {
@@ -81,29 +76,6 @@ const articleSource = (article: ArticleText, retrievedAt: string): CapturedSourc
 const passageText = (passage: DocumentPassage): string =>
   passage.location ? `[${passage.location}] ${passage.text}` : passage.text;
 
-const fairShares = (lengths: number[], budget: number): number[] => {
-  const shares = lengths.map(() => 0);
-  let remaining = budget;
-  const pending = lengths.map((length, index) => ({ length, index }));
-  pending.sort((a, b) => a.length - b.length);
-  pending.forEach(({ length, index }, position) => {
-    const share = Math.min(length, Math.floor(remaining / (pending.length - position)));
-    shares[index] = share;
-    remaining -= share;
-  });
-  return shares;
-};
-
-const sharedExcerpt = (passages: DocumentPassage[]): string => {
-  const texts = passages.map(passageText);
-  const budget = MAX_EXCERPT_CHARS - EXCERPT_SEPARATOR.length * (texts.length - 1);
-  const shares = fairShares(
-    texts.map((text) => text.length),
-    budget,
-  );
-  return texts.map((text, index) => text.slice(0, shares[index])).join(EXCERPT_SEPARATOR);
-};
-
 const documentSource = (
   documentSlug: string,
   passages: DocumentPassage[],
@@ -124,7 +96,7 @@ const documentSource = (
           .map((passage) => passage.location)
           .filter(Boolean)
           .join(', ') || null,
-      excerpt: sharedExcerpt(passages),
+      excerpt: sharedExcerpt(passages.map(passageText)),
       data_date: null,
       retrieved_at: retrievedAt,
     },

@@ -115,4 +115,36 @@ describe('leer_documento with the real ordinance', () => {
       expect(JSON.stringify(model.requests[1]?.messages)).toContain('1.734 434');
     },
   );
+
+  it('answers a second read of the same document with its own passages', async () => {
+    const riskRead: ScriptedTurn = {
+      content: [
+        toolUse('t0', 'leer_documento', {
+          slug: 'ordenanza-prc-vina',
+          consulta: 'áreas de riesgo remoción en masa incendio quebradas',
+        }),
+      ],
+      stop_reason: 'tool_use',
+    };
+    const model = scriptedModel([riskRead, ...turns('densidad zona V7')]);
+    const { sources } = await runCaseFileAgent(INPUT, {
+      client: model.client,
+      config: CONFIG,
+      systemPrompt: SYSTEM_PROMPT,
+      port: {
+        ...fakeLegalResearch(),
+        readDocument: createDocumentReader({
+          documentsDir: resolve(REPO, 'data/documents'),
+          sources: SOURCES,
+        }),
+      },
+      now: () => new Date('2026-12-05T22:00:00-03:00'),
+    });
+    const secondResult = JSON.stringify(model.requests[2]?.messages.at(-1));
+    expect(secondResult).toContain('1.734 434');
+    const excerpt =
+      sources.find((source) => source.id === 'uploaded_document:ordenanza-prc-vina')?.excerpt ?? '';
+    expect(excerpt).toContain('1.734 434');
+    expect(excerpt).toContain('[Artículo 13] 13.2. Quebradas');
+  });
 });
