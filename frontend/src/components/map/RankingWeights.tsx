@@ -1,9 +1,11 @@
 import { TEXTS } from '../../constants/texts';
 import { WEIGHT_SLIDER } from '../../constants/map';
 import { Select, Slider } from '../ui';
-import { fillTemplate } from './format';
+import { fillTemplate, formatList } from './format';
 import {
   CUSTOM_PROFILE,
+  criteriaWithoutData,
+  maxReachableScore,
   PROFILES,
   WEIGHT_KEYS,
   weightShare,
@@ -23,6 +25,8 @@ const profileOptions = (custom: boolean) => [
 export const RankingWeights = () => {
   const ranking = useRanking();
   const allZero = weightTotal(ranking.weights) === 0;
+  const missing = criteriaWithoutData(ranking.weights, ranking.criteriaWithData);
+  const labels = TEXTS.map.weights.labels;
   return (
     <div className={styles.panel}>
       <Select
@@ -40,9 +44,12 @@ export const RankingWeights = () => {
             label={TEXTS.map.weights.labels[key]}
             value={ranking.weights[key]}
             {...WEIGHT_SLIDER}
-            valueText={fillTemplate(TEXTS.map.weights.share, {
-              n: Math.round(weightShare(ranking.weights, key) * PERCENT),
-            })}
+            valueText={fillTemplate(
+              ranking.criteriaWithData.has(key)
+                ? TEXTS.map.weights.share
+                : TEXTS.map.weights.shareNoData,
+              { n: Math.round(weightShare(ranking.weights, key) * PERCENT) },
+            )}
             hint={ranking.criteriaWithData.has(key) ? undefined : TEXTS.map.weights.noData}
             onChange={(value) => ranking.setWeight(key, value)}
           />
@@ -51,6 +58,14 @@ export const RankingWeights = () => {
       {allZero && (
         <p className={styles.alert} role="status">
           {TEXTS.map.weights.allZero}
+        </p>
+      )}
+      {!allZero && missing.length > 0 && (
+        <p className={styles.alert} role="status">
+          {fillTemplate(TEXTS.map.weights.maxReachable, {
+            n: maxReachableScore(ranking.weights, ranking.criteriaWithData),
+            criteria: formatList(missing.map((key) => labels[key])),
+          })}
         </p>
       )}
       <p className={styles.note}>

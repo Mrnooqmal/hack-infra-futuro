@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { PROFILES, rankCandidates, scoreFor, weightShare, type Weights } from './ranking';
+import {
+  criteriaWithoutData,
+  maxReachableScore,
+  PROFILES,
+  rankCandidates,
+  scoreFor,
+  weightShare,
+  type WeightKey,
+  type Weights,
+} from './ranking';
 
 const ZERO: Weights = { distance: 0, capacity_fit: 0, risk: 0, services: 0, legal_clean: 0 };
 
@@ -55,5 +64,26 @@ describe('rankCandidates', () => {
 describe('weightShare', () => {
   it('returns each weight as a share of the total', () => {
     expect(weightShare({ ...ZERO, distance: 1, risk: 3 }, 'risk')).toBe(0.75);
+  });
+});
+
+describe('criteria without data', () => {
+  const withData = new Set<WeightKey>(['distance', 'capacity_fit', 'risk']);
+  const weights: Weights = {
+    distance: 0.3,
+    capacity_fit: 0.25,
+    risk: 0.2,
+    services: 0.15,
+    legal_clean: 0.1,
+  };
+
+  it('lists weighted criteria that have no data', () => {
+    expect(criteriaWithoutData(weights, withData)).toEqual(['services', 'legal_clean']);
+    expect(criteriaWithoutData({ ...weights, services: 0 }, withData)).toEqual(['legal_clean']);
+  });
+
+  it('caps the reachable score to the share of criteria with data', () => {
+    expect(maxReachableScore(weights, withData)).toBe(75);
+    expect(maxReachableScore({ ...weights, services: 0, legal_clean: 0 }, withData)).toBe(100);
   });
 });

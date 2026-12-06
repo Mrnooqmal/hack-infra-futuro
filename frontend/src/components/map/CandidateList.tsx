@@ -3,8 +3,8 @@ import { useMemo, useState } from 'react';
 import { VISIBLE_CANDIDATES } from '../../constants/map';
 import { TEXTS } from '../../constants/texts';
 import { Button, StatusPill } from '../ui';
-import { fillTemplate } from './format';
-import { rankCandidates } from './ranking';
+import { fillTemplate, formatList } from './format';
+import { criteriaWithoutData, maxReachableScore, rankCandidates } from './ranking';
 import { useRanking } from './rankingContext';
 import { RobustnessNote } from './RobustnessNote';
 import type { CandidateView } from './settlementModel';
@@ -42,7 +42,8 @@ type CandidateListProps = {
 
 export const CandidateList = ({ candidates, onTuneWeights }: CandidateListProps) => {
   const [expanded, setExpanded] = useState(false);
-  const { weights } = useRanking();
+  const { weights, criteriaWithData } = useRanking();
+  const missing = criteriaWithoutData(weights, criteriaWithData);
   const ranked = useMemo(() => rankCandidates(candidates, weights), [candidates, weights]);
   const hidden = ranked.length - VISIBLE_CANDIDATES;
   const visible = expanded ? ranked : ranked.slice(0, VISIBLE_CANDIDATES);
@@ -56,6 +57,14 @@ export const CandidateList = ({ candidates, onTuneWeights }: CandidateListProps)
         </Button>
       )}
       {canRank && <RobustnessNote candidates={candidates} weights={weights} />}
+      {canRank && missing.length > 0 && (
+        <p className={styles.dataNote}>
+          {fillTemplate(TEXTS.map.candidatesNoData, {
+            criteria: formatList(missing.map((key) => TEXTS.map.weights.labels[key])),
+            n: maxReachableScore(weights, criteriaWithData),
+          })}
+        </p>
+      )}
       <ol aria-label={TEXTS.map.candidatesLabel} className={styles.list}>
         {visible.map((candidate) => (
           <CandidateItem key={candidate.landId} candidate={candidate} />
