@@ -21,7 +21,6 @@ Claude Code, cuenta de Alonso
 ## Qué falta
 - T12: V7 lista en `config/prc-density.json` (Tabla 2 del D.A. 10.949/2002, según superficie del predio). Capacidad de los 4 eriazos V7 de Viña: 368, 69, 68 y 68 hogares (573 en total). Falta REP-2 (plan seccional, rol 05109-1050-122) y la revisión del agente de Adrean.
 - `policy_status` va en `unknown` y `eviction_rulings` vacío: dependen de V02, V06 y T13.
-- Borrar `legacy/python/` cuando se mergeen este PR y el #35.
 
 ## Qué está roto o a medias
 - Nada conocido.
