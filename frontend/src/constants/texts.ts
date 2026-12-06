@@ -318,6 +318,8 @@ export const TEXTS = {
       hideMissing: 'Ocultar qué falta',
       dropOverlay: 'Suelta los documentos: el asistente los ordena y revisa',
       suggestionsLabel: 'Preguntas sugeridas',
+      suggestionsShow: 'Sugerencias',
+      suggestionsHide: 'Ocultar sugerencias',
       askMissing: '¿Qué me falta?',
       askRisk: '¿Por qué el paso {order} está en riesgo?',
       askDocument: '¿Qué documento subo para el paso {order}?',
