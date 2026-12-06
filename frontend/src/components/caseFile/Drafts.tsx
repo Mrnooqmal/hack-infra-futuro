@@ -3,6 +3,7 @@ import { Check, Copy } from 'lucide-react';
 import { useState } from 'react';
 import { TEXTS } from '../../constants/texts';
 import { Button, StatusPill } from '../ui';
+import { draftPlainText, draftSegments } from './draftBody';
 import { SourceRefs } from './SourceRefs';
 import section from './section.module.css';
 import styles from './Drafts.module.css';
@@ -12,7 +13,7 @@ type Draft = Report['drafts'][number];
 const DraftItem = ({ draft }: { draft: Draft }) => {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
-    await navigator.clipboard.writeText(draft.body);
+    await navigator.clipboard.writeText(draftPlainText(draft.body));
     setCopied(true);
   };
   return (
@@ -21,7 +22,19 @@ const DraftItem = ({ draft }: { draft: Draft }) => {
         <h4 className={section.itemTitle}>{draft.title}</h4>
         <StatusPill tone="neutral" label={TEXTS.caseFile.draftStatus} />
       </div>
-      <p className={styles.body}>{draft.body}</p>
+      <p className={styles.body}>
+        {draftSegments(draft.body).map((segment, index) => (
+          <span key={index}>
+            {segment.text}
+            {segment.sourceIds.length > 0 && (
+              <>
+                {' '}
+                <SourceRefs ids={segment.sourceIds} />
+              </>
+            )}
+          </span>
+        ))}
+      </p>
       <div className={styles.actions}>
         <span className={section.meta}>
           {TEXTS.caseFile.sourcesTitle} <SourceRefs ids={draft.source_ids} />
