@@ -6,6 +6,29 @@
 ## Herramienta y cuenta en uso
 Claude Code, cuenta de Adrean
 
+## T26: borradores del agente
+
+### Qué hice
+- Plantillas versionadas en `backend/config/draft-templates.json`. Según la plantilla de ruta: traslado (`fiscal_*`) prepara la solicitud de transferencia del terreno fiscal al SERVIU (`bbnn_destination_request`, Ley 21.450 art. 14 y art. cuarto); radicar (`stay_*`) prepara la solicitud de certificado de informaciones previas a la DOM (`dom_inquiry`, OGUC 1.4.4).
+- `services/case-file-agent/draft-facts.ts`: el código arma los datos del caso con la fuente que los respalda (rol desde SII, inmueble fiscal desde Bienes Nacionales, zona desde el PRC, hogares y comuna desde el catastro MINVU). Sin dirección ni datos personales.
+- `services/case-file-agent/drafts.ts`: rellena la plantilla. Cada línea con un dato o con la base legal termina en `[Fuentes: ...]`; si falta un dato, la línea queda como `[Completar: ...]` en vez de afirmarlo. Destinatario, predio a completar y firma quedan como marcadores para quien firma.
+- `entregar_ficha` recibe `draft_grounds` (hasta 4 fundamentos, cada uno con fuentes). Se validan igual que la capa legal y pasan por la redacción de honoríficos y RUT. Queda un paso `draft` en el `agent-run`.
+- Arreglo del lector de documentos: reconoce el código de zona de la consulta y pone primero esa sección. Antes "zona V7" dejaba la sección "Zona V 7" tercera y "Zona V 7" no la encontraba.
+- Corridas con el modelo real (tope USD 0,3 cada una, aprobado por el usuario): Manuel Bustos USD 0,283, 6 llamadas, 15 pasos; Miraflores USD 0,202, 7 llamadas, 15 pasos. Ambas `completed`, cada una con un borrador de 4 fundamentos. Manuel Bustos ahora cita la zona V7 desde la ordenanza.
+
+### Qué falta
+- Revisar los borradores en la vista de T10 de punta a punta.
+- Manuel Bustos sigue sin la Tabla 2 de densidad (el agente no la buscó); queda en `missing_data`.
+
+### Cómo probarlo
+```
+cd backend && npm test -- drafts deliver-report case-input document-reader
+npm run reports -w backend/pipeline && npm test -w backend/pipeline
+```
+
+### Rama
+feat/agent-drafts
+
 ## T11: fichas pre-generadas
 
 ### Qué hice
@@ -29,7 +52,6 @@ Claude Code, cuenta de Adrean
 
 ### Qué falta
 - Revisar las fichas en la vista de T10 de punta a punta en el entorno de desarrollo.
-- Ninguna ficha trae borradores (`drafts: []`). Los borradores a Bienes Nacionales son T26.
 
 ### Qué está roto o a medias
 - El mismo id `uploaded_document:ordenanza-prc-vina` tiene distinto extracto y metadatos en `sources.json` y en cada entrega, porque el extracto depende de la consulta. La ficha lo resuelve como se explica arriba, pero la regla del README de un id estable con un solo contenido no se cumple para los documentos. Es decisión del orquestador.

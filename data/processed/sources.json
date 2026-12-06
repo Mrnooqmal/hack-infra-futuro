@@ -990,6 +990,16 @@
     "retrieved_at": "2026-12-06T04:18:28.570Z"
   },
   {
+    "id": "contraloria_dictamen:011899N17",
+    "type": "contraloria_dictamen",
+    "title": "Dictamen 11899/2017 de la Contraloría",
+    "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/011899N17/html",
+    "reference": "11899/2017",
+    "excerpt": "Autorización de transferencia gratuita efectuada por el Ministerio de Bienes Nacionales, se ajustó a derecho.",
+    "data_date": "2017-04-07",
+    "retrieved_at": "2026-12-06T07:19:54.357Z"
+  },
+  {
     "id": "contraloria_dictamen:020085N17",
     "type": "contraloria_dictamen",
     "title": "Dictamen 20085/2017 de la Contraloría",
@@ -1008,6 +1018,26 @@
     "excerpt": "Sobre enajenación de parte de inmueble traspasado por el Ministerio de Educación; legalidad de acuerdo del concejo municipal adoptado en una sesión extraordinaria y licitación pública que indica.",
     "data_date": "2013-04-16",
     "retrieved_at": "2026-12-06T06:31:26.018Z"
+  },
+  {
+    "id": "contraloria_dictamen:025534N17",
+    "type": "contraloria_dictamen",
+    "title": "Dictamen 25534/2017 de la Contraloría",
+    "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/025534N17/html",
+    "reference": "25534/2017",
+    "excerpt": "Atiende presentación sobre posibilidad de recuperar terrenos de propiedad fiscal para dar solución al déficit habitacional en la Comuna de Alto Hospicio.",
+    "data_date": "2017-07-12",
+    "retrieved_at": "2026-12-06T07:19:54.357Z"
+  },
+  {
+    "id": "contraloria_dictamen:025940N10",
+    "type": "contraloria_dictamen",
+    "title": "Dictamen 25940/2010 de la Contraloría",
+    "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/025940N10/html",
+    "reference": "25940/2010",
+    "excerpt": "Sobre aplicación del DL 1939/77, relacionado con el convenio marco de cooperación conjunta suscrito entre Ministerios de Bienes Nacionales y de Vivienda y Urbanismo.",
+    "data_date": "2010-05-14",
+    "retrieved_at": "2026-12-06T07:19:54.357Z"
   },
   {
     "id": "contraloria_dictamen:031416N09",
