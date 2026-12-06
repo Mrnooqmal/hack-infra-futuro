@@ -30,7 +30,9 @@ const INPUT = {
   route: FICTIONAL_ROUTE,
   known_sources: FICTIONAL_ROUTE_SOURCES,
   available_norms: [],
-  available_documents: [{ slug: 'ordenanza-prc-vina', title: 'Ordenanza del Plan Regulador Comunal de Viña del Mar' }],
+  available_documents: [
+    { slug: 'ordenanza-prc-vina', title: 'Ordenanza del Plan Regulador Comunal de Viña del Mar' },
+  ],
 };
 
 const CONFIG = {
@@ -59,7 +61,8 @@ const turns: ScriptedTurn[] = [
         legal_layer: [
           {
             kind: 'norm',
-            statement: 'Para el paso 1, la densidad neta máxima de la zona V7 sale de la Tabla 2 del Artículo 6 de la ordenanza.',
+            statement:
+              'Para el paso 1, la densidad neta máxima de la zona V7 sale de la Tabla 2 del Artículo 6 de la ordenanza.',
             source_ids: ['uploaded_document:ordenanza-prc-vina'],
           },
         ],
@@ -67,7 +70,9 @@ const turns: ScriptedTurn[] = [
           { order: 1, status: 'met', evidence_source_ids: [ROUTE_BASIS_ID] },
           { order: 2, status: 'unknown', evidence_source_ids: [] },
         ],
-        missing_data: ['Certificado de informaciones previas de la DOM de Viña del Mar, para el paso 3.'],
+        missing_data: [
+          'Certificado de informaciones previas de la DOM de Viña del Mar, para el paso 3.',
+        ],
       }),
     ],
     stop_reason: 'tool_use',
@@ -96,7 +101,8 @@ describe('leer_documento with the real ordinance', () => {
     expect(checkContract('agent-run', run)).toEqual({ valid: true, errors: [] });
     expect(sources.map((source) => source.id)).toContain('uploaded_document:ordenanza-prc-vina');
     expect(delivery?.summary.source_ids).toContain('uploaded_document:ordenanza-prc-vina');
-    const excerpt = sources.find((source) => source.id === 'uploaded_document:ordenanza-prc-vina')?.excerpt ?? '';
+    const excerpt =
+      sources.find((source) => source.id === 'uploaded_document:ordenanza-prc-vina')?.excerpt ?? '';
     expect(excerpt).toContain('TABLA 2');
     expect(excerpt).toContain('Tabla 2');
     expect(excerpt).toContain('V 7');

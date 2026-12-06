@@ -39,10 +39,13 @@ const fold = (value: string): string =>
 const normalized = (value: string): string => fold(value).replace(/[^a-z0-9]+/g, '');
 
 const queryTerms = (query: string): string[] =>
-  [...new Set(fold(query).split(/[^a-z0-9]+/).filter((term) => term.length >= 2))].slice(
-    0,
-    MAX_QUERY_TERMS,
-  );
+  [
+    ...new Set(
+      fold(query)
+        .split(/[^a-z0-9]+/)
+        .filter((term) => term.length >= 2),
+    ),
+  ].slice(0, MAX_QUERY_TERMS);
 
 const sectionLocation = (article: string | null, zone: string | null): string =>
   [article ? `Artículo ${article}` : null, zone ? `Zona ${zone}` : null]
