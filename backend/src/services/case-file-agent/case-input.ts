@@ -1,4 +1,5 @@
 import type { Land, Settlement, Source } from '@hif/contracts';
+import { buildDraftFacts } from './draft-facts';
 import type { AvailableDocument, AvailableNorm, CaseFileInput } from './run-agent';
 import type { ProcedureRoute } from './tools/deliver-report';
 
@@ -74,5 +75,6 @@ export const buildCaseInput = (selection: CaseSelection): CaseFileInput => {
       ...selection.routeSources,
       ...selection.knownSources.filter((source) => referenced.has(source.id)),
     ],
+    draft_facts: buildDraftFacts(selection.settlement, selection.land),
   };
 };
