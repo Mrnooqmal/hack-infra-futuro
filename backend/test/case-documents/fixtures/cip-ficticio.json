@@ -10,6 +10,7 @@
     {
       "heading": null,
       "lines": [
+        "FORMULARIO 5.2 (C.I.P.-1.4.4.)",
         "Ilustre Municipalidad de Viña del Mar",
         "Dirección de Obras Municipales",
         "Fecha de emisión: 6 de diciembre de 2026",
@@ -19,33 +20,41 @@
     {
       "heading": "Identificación del predio",
       "lines": [
+        "Solicitante: Servicio de Vivienda y Urbanización, Región de Valparaíso.",
         "Rol de avalúo: 2223-21.",
         "Comuna: Viña del Mar.",
+        "Dirección: Los Ranúnculos s/n, Lomas Latorre.",
         "Superficie del predio según polígono catastral: 1.567 m2.",
-        "Número municipal: sin número asignado.",
-        "Zona o subzona del Plan Regulador Comunal: Zona V 7."
+        "Zona o subzona del Plan Regulador Comunal: Zona V 7.",
+        "Se adjunta croquis de ubicación del predio y de las calles circundantes."
       ]
     },
     {
-      "heading": "1. Línea oficial, línea de edificación y vialidad",
+      "heading": "1. Número municipal",
+      "lines": [
+        "Número municipal asignado al predio: sin número asignado."
+      ]
+    },
+    {
+      "heading": "2. Línea oficial, línea de edificación y vialidad",
       "lines": [
         "Línea oficial, línea de edificación y anchos de vías que limitan el predio: no informados en este documento ficticio."
       ]
     },
     {
-      "heading": "2. Declaración de utilidad pública",
+      "heading": "3. Declaración de utilidad pública",
       "lines": [
         "Declaratoria de utilidad pública derivada del Instrumento de Planificación Territorial: no informada en este documento ficticio."
       ]
     },
     {
-      "heading": "3. Requisitos de urbanización",
+      "heading": "4. Requisitos de urbanización",
       "lines": [
         "Se aplican los requisitos de urbanización del artículo 65 de la Ley General de Urbanismo y Construcciones."
       ]
     },
     {
-      "heading": "4. Normas urbanísticas aplicables al predio (Zona V 7)",
+      "heading": "5. Normas urbanísticas aplicables al predio (Zona V 7)",
       "lines": [
         "a) Usos de suelo permitidos: Residencial (vivienda; hoteles, hospederías, residenciales y hosterías); Equipamiento de comercio, culto, cultura, deporte, educación, esparcimiento, salud, seguridad, servicios y social; Actividades productivas inofensivas (talleres y establecimientos de impacto similar al industrial); Infraestructura (edificio de estacionamientos); Espacio público y área verde. Usos prohibidos: todos los no consignados.",
         "b) Sistema de agrupamiento para vivienda: aislado y pareado; escalonado para todos los usos.",
@@ -59,11 +68,19 @@
         "j) Estacionamientos: según el Capítulo V y la Tabla de Dotaciones Mínimas de Estacionamiento Vehicular de la Ordenanza Local.",
         "k) Áreas de riesgo o de protección del Instrumento de Planificación Territorial que afectan al predio: no informadas en este documento ficticio.",
         "l) Zonas o inmuebles de conservación histórica, zonas típicas o monumentos nacionales: no informados en este documento ficticio.",
-        "n) Límite urbano: el predio está dentro del límite urbano del Plan Regulador Comunal."
+        "m) Exigencias de plantaciones y obras de ornato en las áreas afectas a utilidad pública: no informadas en este documento ficticio.",
+        "n) Límite urbano: el predio está dentro del límite urbano del Plan Regulador Comunal.",
+        "o) Incentivos en normas urbanísticas del Plan Regulador Comunal (artículo 184 de la Ley General de Urbanismo y Construcciones): no informados en este documento ficticio."
       ]
     },
     {
-      "heading": "5. Otras condiciones que afectan al predio",
+      "heading": "6. Informe de Mitigación de Impacto Vial",
+      "lines": [
+        "Resolución aprobatoria del Informe de Mitigación de Impacto Vial del loteo que dio origen al lote: no informada en este documento ficticio."
+      ]
+    },
+    {
+      "heading": "7. Otras condiciones que afectan al predio",
       "lines": [
         "Declaratoria de postergación de permisos y condiciones del Plan Regulador Intercomunal: no informadas en este documento ficticio."
       ]
@@ -76,7 +93,10 @@
     },
     {
       "heading": null,
-      "lines": ["[Director de Obras Municipales]", "Dirección de Obras Municipales de Viña del Mar"]
+      "lines": [
+        "[Director de Obras Municipales]",
+        "Dirección de Obras Municipales de Viña del Mar"
+      ]
     }
   ]
 }
