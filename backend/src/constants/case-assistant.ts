@@ -15,3 +15,11 @@ export const CASE_ASSISTANT_TEXTS = {
   unsupported:
     'No encontré una fuente en la ficha que respalde una respuesta. Revisa el detalle de los trámites o reformula la pregunta.',
 } as const;
+
+export const CASE_ASSISTANT_SECTION_ALIASES = [
+  { kind: 'next_action', aliases: ['next_action', 'next', 'siguiente', 'ahora'] },
+  { kind: 'pending', aliases: ['pending', 'pendiente', 'falta', 'missing'] },
+  { kind: 'observation', aliases: ['observation', 'observacion', 'riesgo', 'risk'] },
+  { kind: 'ready', aliases: ['ready', 'cumplido', 'listo'] },
+  { kind: 'coverage', aliases: ['coverage', 'cobertura', 'gap', 'hogares'] },
+] as const;
