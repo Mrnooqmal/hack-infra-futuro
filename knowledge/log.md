@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- `config/document-checklists.json`: checklist del CIP (OGUC art. 1.4.4) para que el agente revise los documentos subidos. 10 elementos, 5 con cruce contra campos del terreno (rol, zona, uso residencial, densidad y riesgos). Una prueba exige que cada `source_id` exista en sources.json y cada cruce sea un campo del contrato de terrenos.
 - CIP ficticio de Miraflores (rol 2223-21) ajustado a la OGUC art. 1.4.4: encabezado "FORMULARIO 5.2 (C.I.P.-1.4.4.)", solicitante, dirección, croquis, numeración 1 a 7 como la OGUC, y los ítems 5 m), 5 o) y 6 que faltaban. PDF, DOCX y PDF escaneado regenerados con `backend/scripts/generate-case-document-fixtures.mts` (en Docker con LibreOffice, poppler e ImageMagick; la política de ImageMagick de Debian bloquea PDF y hay que habilitarla). Las salidas en `data/demo/cip-after/` son de la versión anterior.
 - Se registra [decisions/route-risk-rule](decisions/route-risk-rule.md) (PR #101): el paso de riesgo lo fija el código; el lector de documentos sigue las referencias de la zona a otros artículos (Tabla 2 de densidad).
 - Se registra la decisión [decisions/case-document-extractor](decisions/case-document-extractor.md) (T29): Lambda de extracción disparada por S3 y SQS, con cola de errores y transiciones a `ready` o `failed`. Queda en `draft`.

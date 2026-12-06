@@ -64,3 +64,4 @@ feat/data-port-scripts / ver git log
 - Pendiente: `title_study` (sin hipótesis de norma) y los plazos (`legal_term_days`): la LGUC 118 fija 25 días hábiles, pero el campo no distingue hábiles de corridos.
 - Catastro MINVU 2026: `fetch-raw` lo baja (sin el campo PROPIETARI). `settlements` cruza por folio: propiedad fiscal y `policy_status` `radicacion_in_progress` según las reglas del README. Fuente `minvu_catastro:cnc2026-<folio>`; si no aparece en 2026, el extracto del catastro 2022 lo dice.
 - Ids de zona PRC con sector para los cinco códigos repetidos con usos distintos (AV, RE, V2, VE, ZR). El PRC de Viña ya no se aplica a sitios de Valparaíso.
+- Checklist del CIP en `config/document-checklists.json` (formato acordado con P2). Falta que una sesión del agente la conecte. Ojo: `land.risks` viene de SENAPRED, SERVIU y SERNAGEOMIN, no de las áreas de riesgo del PRC que pide el CIP (5 k); el cruce debe tratarlas como referencia, no como igualdad.

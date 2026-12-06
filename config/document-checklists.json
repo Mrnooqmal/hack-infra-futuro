@@ -1,0 +1,76 @@
+{
+  "source": "OGUC art. 1.4.4 y normas citadas",
+  "retrieved_at": "2026-12-06",
+  "checklists": {
+    "cip": {
+      "title": "Certificado de informaciones previas",
+      "issuer": "Dirección de Obras Municipales (o SEREMI de Vivienda y Urbanismo si la municipalidad no tiene DOM)",
+      "identify_by": [
+        "certificado de informaciones previas",
+        "C.I.P.",
+        "formulario 5.2"
+      ],
+      "validity": {
+        "rule": "Mantiene su validez mientras no entren en vigencia modificaciones al instrumento de planificación territorial o a las disposiciones legales o reglamentarias que afecten las normas urbanísticas aplicables al predio.",
+        "source_id": "uploaded_document:oguc-art1.4.4"
+      },
+      "items": [
+        {
+          "id": "emisor_fecha_numero",
+          "requirement": "Emitido por la DOM, fechado y numerado correlativamente",
+          "source_id": "uploaded_document:oguc-art1.4.4"
+        },
+        {
+          "id": "rol",
+          "requirement": "Número de rol de avalúo que identifica la propiedad",
+          "cross_check": "land.rol",
+          "source_id": "uploaded_document:oguc-art1.4.4"
+        },
+        {
+          "id": "zona_prc",
+          "requirement": "Zona o subzona del Plan Regulador Comunal en que se emplaza el predio",
+          "cross_check": "land.prc_zone.code",
+          "source_id": "uploaded_document:oguc-art1.4.4"
+        },
+        {
+          "id": "usos_de_suelo",
+          "requirement": "Usos de suelo permitidos en la zona, incluido el uso residencial",
+          "cross_check": "land.prc_zone.residential_allowed",
+          "source_id": "uploaded_document:oguc-art1.4.4"
+        },
+        {
+          "id": "densidad",
+          "requirement": "Densidad máxima de la zona",
+          "cross_check": "land.prc_zone.max_density_hab_ha",
+          "source_id": "uploaded_document:oguc-art1.4.4"
+        },
+        {
+          "id": "subdivision_minima",
+          "requirement": "Superficie de subdivisión predial mínima",
+          "source_id": "uploaded_document:oguc-art1.4.4"
+        },
+        {
+          "id": "riesgo",
+          "requirement": "Áreas de riesgo o de protección del instrumento de planificación territorial que afectan al predio, con sus condiciones",
+          "cross_check": "land.risks",
+          "source_id": "uploaded_document:oguc-art1.4.4"
+        },
+        {
+          "id": "utilidad_publica",
+          "requirement": "Declaración de utilidad pública que afecta al predio, si existe",
+          "source_id": "uploaded_document:oguc-art1.4.4"
+        },
+        {
+          "id": "urbanizacion",
+          "requirement": "Requisitos de urbanización para efectos del artículo 65 de la LGUC",
+          "source_id": "uploaded_document:lguc-art65"
+        },
+        {
+          "id": "limite_urbano",
+          "requirement": "Límite urbano o de extensión urbana",
+          "source_id": "uploaded_document:oguc-art1.4.4"
+        }
+      ]
+    }
+  }
+}
