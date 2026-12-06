@@ -210,7 +210,7 @@
     "Antecedente sobre la tenencia del terreno donde está hoy el campamento (zona EE-2, que prohíbe vivienda): figura como desconocida."
   ],
   "rules_version": "0.2.0",
-  "generated_at": "2026-12-06T06:38:24.917Z",
+  "generated_at": "2026-12-06T07:01:06.589Z",
   "generated_by": "pregenerated",
   "coverage": {
     "households": 88,
@@ -278,7 +278,7 @@
       "reference": null,
       "excerpt": "No hay una capa pública disponible para este dato en la comuna; el valor queda como desconocido.",
       "data_date": null,
-      "retrieved_at": "2026-12-06T00:49:03.128Z",
+      "retrieved_at": "2026-12-06T00:49:04.498Z",
       "id": "manual:dato-faltante",
       "type": "manual"
     },
@@ -286,7 +286,7 @@
       "title": "Plan Regulador Comunal de Viña del Mar, zonificación",
       "url": "https://hub.arcgis.com/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0",
       "reference": "EE-2",
-      "excerpt": "Zona EE-2 del Plan Regulador Comunal. Usos permitidos: Residencial (Hotel). Equipamiento de: comercio, cultura, deporte, esparcimiento, social. Áreas verdes, construcciones complementarias permitidas (caballerizas y cocheras). Más detalle revisar Ordenanza. Usos prohibidos: Todos los no mencionados como permitidos y en especial vivienda, Apart hotel, servicios artesanales y profesionales.",
+      "excerpt": "Zona EE-2 del Plan Regulador Comunal, sector Viña del Mar. Usos permitidos: Residencial (Hotel). Equipamiento de: comercio, cultura, deporte, esparcimiento, social. Áreas verdes, construcciones complementarias permitidas (caballerizas y cocheras). Más detalle revisar Ordenanza. Usos prohibidos: Todos los no mencionados como permitidos y en especial vivienda, Apart hotel, servicios artesanales y profesionales.",
       "data_date": null,
       "retrieved_at": "2026-12-06T00:49:07.321Z",
       "id": "prc:05109:EE-2",

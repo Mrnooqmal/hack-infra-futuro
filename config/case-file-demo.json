@@ -1,11 +1,11 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "decided_by": "usuario, 2026-12-06",
   "cases": [
     {
       "settlement_id": "cnc2022-510930",
       "land_id": null,
-      "template_id": "stay_unknown_ownership"
+      "template_id": "stay_fiscal"
     },
     {
       "settlement_id": "cnc2022-510994",
