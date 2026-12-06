@@ -88,13 +88,10 @@ const statusFor = (step: Step, verdict: Verdict): Step['status'] => {
   if (isLockedByRiskRule(step)) {
     return 'at_risk';
   }
-  if (verdict === 'meets') {
+  if (verdict === 'meets' || step.status === 'met') {
     return 'met';
   }
-  if (verdict === 'meets_with_observations') {
-    return 'at_risk';
-  }
-  return step.status === 'met' ? 'met' : 'missing';
+  return verdict === 'meets_with_observations' ? 'at_risk' : 'missing';
 };
 
 const noteText = (step: Step, document: ReviewedDocument, status: Step['status']): string => {
@@ -102,7 +99,7 @@ const noteText = (step: Step, document: ReviewedDocument, status: Step['status']
   if (isLockedByRiskRule(step)) {
     return STEP_NOTE_TEXTS.keptByRiskRule(STEP_NOTE_TEXTS.riskRule, base);
   }
-  return document.review.verdict === 'does_not_meet' && status === 'met'
+  return document.review.verdict !== 'meets' && status === 'met'
     ? STEP_NOTE_TEXTS.keptMet(base)
     : base;
 };
