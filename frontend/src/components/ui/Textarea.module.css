@@ -1,0 +1,41 @@
+.field {
+  display: flex;
+  min-width: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.field:hover {
+  border-color: var(--color-text-muted);
+}
+
+.field:focus-within {
+  border-color: var(--color-focus-on-light);
+  outline: 1px solid var(--color-focus-on-light);
+}
+
+.textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--size-touch);
+  max-height: var(--size-composer-max);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-base);
+  resize: none;
+  field-sizing: content;
+}
+
+.textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+.textarea:disabled {
+  opacity: var(--opacity-disabled);
+}

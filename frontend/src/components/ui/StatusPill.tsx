@@ -1,6 +1,6 @@
 import styles from './StatusPill.module.css';
 
-export type StatusTone = 'info' | 'warning' | 'neutral';
+export type StatusTone = 'info' | 'warning' | 'neutral' | 'success' | 'danger';
 
 type StatusPillProps = {
   tone: StatusTone;

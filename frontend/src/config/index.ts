@@ -16,7 +16,11 @@ const readEnv = (): Record<RequiredKey, string> => {
 
 const env = readEnv();
 
+const readOptional = (key: string) =>
+  ((import.meta.env as Record<string, string | undefined>)[key] ?? '').replace(/\/$/, '');
+
 export const config = {
   dataBaseUrl: env.VITE_DATA_BASE_URL.replace(/\/$/, ''),
   mapStyleUrl: env.VITE_MAP_STYLE_URL,
+  apiBaseUrl: readOptional('VITE_API_BASE_URL'),
 } as const;

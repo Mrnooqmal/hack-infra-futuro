@@ -1,0 +1,160 @@
+import { RotateCw, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { TEXTS } from '../../constants/texts';
+import { useAgentChat } from '../../hooks/useAgentChat';
+import { useCaseDocuments } from '../../hooks/useCaseDocuments';
+import { useCaseFile, type CaseFileState } from '../../hooks/useCaseFile';
+import { isMockApi } from '../../services/api/caseFile';
+import type { SettlementView } from '../map/settlementModel';
+import { Button, Card, IconButton, StatusPill, Tabs, type StatusTone } from '../ui';
+import { AgentTab } from './AgentTab';
+import { Composer } from './Composer';
+import { DocumentsPane } from './DocumentsPane';
+import { ProcedureRoute } from './ProcedureRoute';
+import { ReportSummary } from './ReportSummary';
+import { SourceContext, buildSourceIndex, sourceAnchorId, type SourceLookup } from './sources';
+import section from './section.module.css';
+import styles from './CaseFilePanel.module.css';
+
+type CaseTab = 'agent' | 'report' | 'route' | 'documents';
+
+type JobStatus = 'pending' | 'running' | 'done' | 'failed';
+
+const JOB_TONES: Record<JobStatus, StatusTone> = {
+  pending: 'neutral',
+  running: 'info',
+  done: 'success',
+  failed: 'danger',
+};
+
+type CaseFilePanelProps = {
+  view: SettlementView;
+  onClose: () => void;
+};
+
+const reportOf = (state: CaseFileState) =>
+  state.status === 'job' ? (state.job.report ?? null) : null;
+
+const jobStatusOf = (state: CaseFileState): JobStatus | null =>
+  state.status === 'job' ? state.job.status : null;
+
+export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
+  const [tab, setTab] = useState<CaseTab>('agent');
+  const focusSourceRef = useRef<string | null>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const caseFile = useCaseFile(view.id);
+  const chat = useAgentChat(view.id);
+  const docs = useCaseDocuments(view.id);
+  const report = reportOf(caseFile.state);
+  const jobStatus = jobStatusOf(caseFile.state);
+  const busy = jobStatus === 'pending' || jobStatus === 'running';
+
+  const sources = useMemo<SourceLookup>(() => {
+    const index = buildSourceIndex(report?.sources ?? []);
+    return {
+      get: (id) => index.get(id),
+      show: (id) => {
+        focusSourceRef.current = id;
+        setTab('report');
+      },
+    };
+  }, [report]);
+
+  useEffect(() => {
+    const id = focusSourceRef.current;
+    if (!id || tab !== 'report') return;
+    const target = document.getElementById(sourceAnchorId(id));
+    target?.scrollIntoView({ block: 'center' });
+    target?.focus({ preventScroll: true });
+    focusSourceRef.current = null;
+  });
+
+  const generate = () => caseFile.generate(report?.land_id ?? null);
+  const send = (text: string) => {
+    setTab('agent');
+    chat.send(text);
+    requestAnimationFrame(() => bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight }));
+  };
+  const addFiles = (files: FileList) => {
+    docs.upload(files);
+    setTab('documents');
+  };
+
+  return (
+    <SourceContext.Provider value={sources}>
+      <Card aria-label={TEXTS.caseFile.title} className={styles.card}>
+        <header className={styles.head}>
+          <div className={styles.titles}>
+            <h2 className={styles.title}>{TEXTS.caseFile.title}</h2>
+            <span className={styles.meta}>
+              {view.name}
+              {jobStatus && (
+                <StatusPill
+                  tone={JOB_TONES[jobStatus]}
+                  label={TEXTS.caseFile.jobStatus[jobStatus]}
+                />
+              )}
+            </span>
+          </div>
+          {caseFile.state.status === 'job' && (
+            <Button
+              size="sm"
+              icon={<RotateCw aria-hidden />}
+              loading={caseFile.starting}
+              disabled={busy}
+              aria-label={TEXTS.caseFile.regenerate}
+              onClick={generate}
+            >
+              <span className={styles.regenerateLabel}>{TEXTS.caseFile.regenerate}</span>
+            </Button>
+          )}
+          <IconButton label={TEXTS.caseFile.close} icon={<X aria-hidden />} onClick={onClose} />
+        </header>
+        {isMockApi && <p className={styles.notice}>{TEXTS.caseFile.mockNotice}</p>}
+        <Tabs
+          label={TEXTS.caseFile.tabsLabel}
+          className={styles.tabs}
+          value={tab}
+          onChange={setTab}
+          options={[
+            { id: 'agent', label: TEXTS.caseFile.tabs.agent },
+            { id: 'report', label: TEXTS.caseFile.tabs.report },
+            { id: 'route', label: TEXTS.caseFile.tabs.route },
+            {
+              id: 'documents',
+              label: TEXTS.caseFile.tabs.documents,
+              count: docs.documents.length || undefined,
+            },
+          ]}
+        />
+        <div ref={bodyRef} className={styles.body} role="tabpanel">
+          {tab === 'agent' && (
+            <AgentTab
+              state={caseFile.state}
+              messages={chat.messages}
+              starting={caseFile.starting}
+              onGenerate={generate}
+              onRetry={caseFile.reload}
+            />
+          )}
+          {tab === 'report' &&
+            (report ? (
+              <ReportSummary report={report} />
+            ) : (
+              <p className={section.hint}>{TEXTS.caseFile.reportPending}</p>
+            ))}
+          {tab === 'route' &&
+            (report ? (
+              <ProcedureRoute report={report} />
+            ) : (
+              <p className={section.hint}>{TEXTS.caseFile.reportPending}</p>
+            ))}
+          {tab === 'documents' && (
+            <DocumentsPane documents={docs.documents} onFiles={addFiles} onRemove={docs.remove} />
+          )}
+        </div>
+        <Composer sending={chat.sending} onSend={send} onFiles={addFiles} />
+      </Card>
+    </SourceContext.Provider>
+  );
+};

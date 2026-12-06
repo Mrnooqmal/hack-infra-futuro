@@ -1,0 +1,38 @@
+.refs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  vertical-align: middle;
+}
+
+.ref {
+  position: relative;
+  min-width: var(--size-badge);
+  height: var(--size-badge);
+  padding: 0 var(--space-1);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-link);
+  font: inherit;
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ref::after {
+  content: '';
+  position: absolute;
+  inset: calc((var(--size-touch) - var(--size-badge)) / -2) calc(var(--space-1) / -2);
+}
+
+.ref:hover {
+  border-color: var(--color-link);
+  background: var(--color-selected-bg);
+}
+
+.ref:focus-visible {
+  outline: 2px solid var(--color-focus-on-light);
+  outline-offset: 1px;
+}
