@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- El extracto del catastro incluye la superficie geodésica del campamento. `SUP_M2` del MINVU no se usa: está en Web Mercator y sobrestima cerca de un 42 % (ver [data/minvu-settlements-2022](data/minvu-settlements-2022.md)). Se registra la propuesta [decisions/title-study-basis](decisions/title-study-basis.md), sin validar.
 - T27: LGUC, OGUC y D.L. 1.939 publicadas limpias en `data/documents/` desde la vista de impresión de Ley Chile; 7 de los 8 pasos pendientes de T08 citan artículos como `uploaded_document:<slug>-art<n>`. `title_study` sigue pendiente. Ver [decisions/legal-base-documents](decisions/legal-base-documents.md).
 - T28: todas las fuentes del pipeline llevan `excerpt` (catastro, Bienes Nacionales, SII, PRC, SENAPRED, SERVIU, SERNAGEOMIN y dato faltante). Los textos salen de plantillas en `backend/pipeline/src/constants/excerpts.ts` y, para las capas, de `config/data-sources.json`. Los terrenos en zona V7 citan `uploaded_document:ordenanza-prc-vina`, y los `source_ids` de campamentos y terrenos incluyen las fuentes de cada riesgo.
 - T12: el agente lee documentos cargados de `data/documents/` y verifica la densidad de la zona contra la ordenanza, con cita. El lector y las reglas del prompt quedan en `backend/src/integrations/documents/document-reader.ts` y `backend/prompts/case-file-agent/system.md` (PR #61).

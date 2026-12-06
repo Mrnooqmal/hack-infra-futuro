@@ -12,8 +12,16 @@ export const catastroExcerpt = (
   name: string,
   commune: string,
   households: number,
+  areaM2: number | null,
   entry: string | null,
-): string => fill(EXCERPT_TEMPLATES.catastro, { name, commune, households, entry });
+): string =>
+  fill(EXCERPT_TEMPLATES.catastro, {
+    name,
+    commune,
+    households,
+    area: areaM2 === null ? null : Math.round(areaM2).toLocaleString('es-CL'),
+    entry,
+  });
 
 export const fiscalLandExcerpt = (
   rol: string,
