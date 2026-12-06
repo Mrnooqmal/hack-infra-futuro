@@ -2,6 +2,7 @@ import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { S3Client } from '@aws-sdk/client-s3';
 import { SQSClient } from '@aws-sdk/client-sqs';
 import { DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
+import { loadAllowedSettlementIds } from '../config/demo-cases';
 import { loadReportsApiConfig } from '../config/reports-api';
 import { LOG_COMPONENTS } from '../constants/logging';
 import { createReportQueue } from '../integrations/queue/report-queue';
@@ -39,6 +40,7 @@ export const handler = createApiHandler(
         agentRunsPrefix: settings.agentRunsPrefix,
       }),
       queue: createReportQueue({ client: new SQSClient({}), queueUrl: settings.reportQueueUrl }),
+      allowedSettlementIds: loadAllowedSettlementIds(),
       now: () => new Date(),
       pendingRequeueSeconds: settings.pendingRequeueSeconds,
       runStaleSeconds: settings.runStaleSeconds,
