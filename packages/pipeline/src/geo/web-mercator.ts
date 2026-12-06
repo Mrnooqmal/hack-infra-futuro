@@ -34,5 +34,17 @@ export const bboxCenter = (geometry: Geometry): MercatorPoint | null => {
   return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
 };
 
+const mapPositions = (coordinates: unknown): unknown =>
+  Array.isArray(coordinates) && typeof coordinates[0] === 'number'
+    ? mercatorToLonLat(coordinates as MercatorPoint)
+    : (coordinates as unknown[]).map(mapPositions);
+
+export const mercatorGeometryToLonLat = (geometry: Geometry): Geometry => {
+  if (!('coordinates' in geometry)) {
+    throw new Error(`Unsupported geometry type: ${geometry.type}`);
+  }
+  return { ...geometry, coordinates: mapPositions(geometry.coordinates) } as Geometry;
+};
+
 export const metersBetween = (a: MercatorPoint, b: MercatorPoint): number =>
   distance(point(mercatorToLonLat(a)), point(mercatorToLonLat(b)), { units: 'meters' });

@@ -1,14 +1,30 @@
 {
   "settlements_shapefile_zip": {
     "url": "https://www.minvu.gob.cl/wp-content/uploads/2022/11/SHP-CNC2022.zip",
-    "file": "campamentos_cnc2022_shp.zip"
+    "file": "campamentos_cnc2022_shp.zip",
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "page_url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "data_date": "2022"
   },
   "fiscal_lands_valparaiso": {
     "url": "https://geoportal.cl/geoserver/Propiedad_Fiscal_Adm_octubre_2026/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=Propiedad_Fiscal_Adm_octubre_2026:propiedad_fiscal_adm_octubre_2026&outputFormat=application/json&CQL_FILTER=region%20LIKE%20%2705%25%27",
-    "file": "fiscal_valparaiso.geojson"
+    "file": "fiscal_valparaiso.geojson",
+    "title": "Propiedad Fiscal Administrada, Ministerio de Bienes Nacionales",
+    "page_url": "https://geoportal.cl/geoportal/catalog/42752/propiedad-fiscal-administrada",
+    "data_date": "2026-10"
   },
   "prc_vina_del_mar": {
     "url": "https://hub.arcgis.com/api/v3/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0/downloads/data?format=geojson&spatialRefId=4326&where=1%3D1",
-    "file": "prc_vina.geojson"
+    "file": "prc_vina.geojson",
+    "title": "Plan Regulador Comunal de Viña del Mar, zonificación",
+    "page_url": "https://hub.arcgis.com/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0",
+    "data_date": null
+  },
+  "senapred_tsunami_valparaiso": {
+    "url": "https://services5.arcgis.com/i7S5PSnIJAUcWvSE/ArcGIS/rest/services/Amenaza_por_Tsunami_2024/FeatureServer/3/query?where=region%3D%27Valpara%C3%ADso%27&outFields=*&outSR=4326&f=geojson",
+    "file": "senapred_tsunami_valparaiso.geojson",
+    "title": "Amenaza por Tsunami, área a evacuar, SENAPRED",
+    "page_url": "https://geoportal.cl/geoportal/catalog/35413/amenaza-por-tsunami",
+    "data_date": "2024-05-01"
   }
 }

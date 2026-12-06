@@ -1,20 +1,11 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { configPath, dataPath, RAW_DIR } from '../constants/paths.ts';
+import { dataPath, RAW_DIR } from '../constants/paths.ts';
 import { DOWNLOAD_TIMEOUT_MS } from '../constants/http.ts';
-
-interface DataSource {
-  url: string;
-  file: string;
-}
+import { dataSources, type DataSource } from '../sources/raw-files.ts';
 
 const { values } = parseArgs({ options: { force: { type: 'boolean', default: false } } });
-
-const sources = JSON.parse(readFileSync(configPath('data-sources.json'), 'utf-8')) as Record<
-  string,
-  DataSource
->;
 
 const download = async (name: string, source: DataSource): Promise<void> => {
   const target = resolve(dataPath(...RAW_DIR), source.file);
@@ -31,6 +22,6 @@ const download = async (name: string, source: DataSource): Promise<void> => {
 };
 
 mkdirSync(dataPath(...RAW_DIR), { recursive: true });
-for (const [name, source] of Object.entries(sources)) {
+for (const [name, source] of Object.entries(dataSources())) {
   await download(name, source);
 }
