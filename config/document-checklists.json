@@ -77,7 +77,7 @@
         "ficha catastral",
         "calificación del inmueble fiscal"
       ],
-      "step_ids": ["request_serviu_transfer"],
+      "step_ids": ["confirm_fiscal_ownership"],
       "validity": {
         "rule": "La ley no fija plazo de vigencia para la calificación. Habilita al MINVU para solicitar la transferencia del terreno mientras siga siendo fiscal, lo que se confirma con el certificado de dominio vigente.",
         "source_id": "ley_chile:1176603:art14"
@@ -127,7 +127,7 @@
       "title": "Certificado de dominio vigente",
       "issuer": "Conservador de Bienes Raíces de la comuna",
       "identify_by": ["certificado de dominio vigente", "dominio vigente"],
-      "step_ids": ["confirm_fiscal_ownership"],
+      "step_ids": ["confirm_fiscal_ownership", "title_study"],
       "validity": {
         "rule": "Ninguna norma cargada fija su vigencia. Certifica el dominio a la fecha de emisión; cada trámite que lo pide fija la antigüedad máxima que acepta.",
         "note": "Sin norma cargada: el Reglamento del Registro Conservatorio de Bienes Raíces no está en data/documents. Punto de práctica registral, sin fuente citada."
