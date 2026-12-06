@@ -1,0 +1,14 @@
+{
+  "settlements_shapefile_zip": {
+    "url": "https://www.minvu.gob.cl/wp-content/uploads/2022/11/SHP-CNC2022.zip",
+    "file": "campamentos_cnc2022_shp.zip"
+  },
+  "fiscal_lands_valparaiso": {
+    "url": "https://geoportal.cl/geoserver/Propiedad_Fiscal_Adm_octubre_2026/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=Propiedad_Fiscal_Adm_octubre_2026:propiedad_fiscal_adm_octubre_2026&outputFormat=application/json&CQL_FILTER=region%20LIKE%20%2705%25%27",
+    "file": "fiscal_valparaiso.geojson"
+  },
+  "prc_vina_del_mar": {
+    "url": "https://hub.arcgis.com/api/v3/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0/downloads/data?format=geojson&spatialRefId=4326&where=1%3D1",
+    "file": "prc_vina.geojson"
+  }
+}

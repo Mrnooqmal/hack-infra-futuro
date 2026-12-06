@@ -1,0 +1,32 @@
+{
+  "name": "@hif/pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch-raw": "tsx src/commands/fetch-raw.ts",
+    "sii-lands": "tsx src/commands/sii-lands.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@turf/turf": "7.5.1",
+    "fflate": "0.8.3",
+    "shapefile": "0.6.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@types/geojson": "7946.0.16",
+    "@types/node": "22.20.7",
+    "@types/shapefile": "0.6.4",
+    "eslint": "9.39.5",
+    "prettier": "3.10.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}
