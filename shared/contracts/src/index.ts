@@ -1,0 +1,305 @@
+export type Source = {
+  id: string;
+  type:
+    | 'minvu_catastro'
+    | 'bienes_nacionales'
+    | 'sii_mapas'
+    | 'prc'
+    | 'senapred'
+    | 'contraloria_dictamen'
+    | 'court_ruling'
+    | 'ley_chile'
+    | 'mineduc'
+    | 'minsal'
+    | 'web'
+    | 'manual'
+    | 'uploaded_document';
+  title: string;
+  url?: string | null;
+  reference?: string | null;
+  excerpt?: string | null;
+  data_date?: string | null;
+  retrieved_at: string;
+};
+
+export interface AgentRun {
+  id: string;
+  report_id: string;
+  settlement_id: string;
+  land_id: string | null;
+  model: string;
+  status: 'running' | 'completed' | 'stopped_by_limit' | 'failed';
+  limits: {
+    max_tool_calls: number;
+    max_cost_usd: number;
+  };
+  usage: {
+    tool_calls: number;
+    input_tokens: number;
+    output_tokens: number;
+    cost_usd: number;
+  };
+  steps: {
+    order: number;
+    at: string;
+    kind: 'plan' | 'tool_call' | 'read_document' | 'check_requirement' | 'draft' | 'validation';
+    summary: string;
+    tool: string | null;
+    input?: {} | null;
+    source_ids: string[];
+    result: 'ok' | 'rejected' | 'error';
+  }[];
+  started_at: string;
+  finished_at: string | null;
+}
+export interface ApiError {
+  code: string;
+  message: string;
+  trace_id: string;
+}
+export interface ReportRequest {
+  settlement_id: string;
+  land_id?: string | null;
+}
+export interface ReportJob {
+  report_id: string;
+  settlement_id: string;
+  land_id?: string | null;
+  status: 'pending' | 'running' | 'done' | 'failed';
+  report?: Report;
+  error?: ApiError;
+  created_at: string;
+  updated_at: string;
+  agent_run_id?: string | null;
+}
+export interface Report {
+  id: string;
+  settlement_id: string;
+  land_id?: string | null;
+  recommendation: 'stay' | 'relocate' | 'insufficient_information';
+  summary: {
+    text: string;
+    source_ids: string[];
+  };
+  criteria: {
+    key: string;
+    label: string;
+    value: unknown;
+    passes: boolean | null;
+    source_ids: string[];
+  }[];
+  legal_layer: {
+    kind: 'dictamen' | 'ruling' | 'norm';
+    statement: string;
+    source_ids: string[];
+  }[];
+  procedure_route: {
+    template_id:
+      'fiscal_residential' | 'fiscal_non_residential' | 'stay_fiscal' | 'stay_unknown_ownership';
+    steps: {
+      order: number;
+      title: string;
+      responsible: string;
+      legal_term_days?: number | null;
+      legal_basis_source_ids: string[];
+      status: 'met' | 'missing' | 'at_risk' | 'unknown';
+      evidence_source_ids: string[];
+    }[];
+  } | null;
+  missing_data: string[];
+  sources: Source[];
+  rules_version: string;
+  generated_at: string;
+  generated_by: 'pregenerated' | 'live';
+  coverage: {
+    households: number;
+    covered_households: number;
+    gap_households: number;
+    candidates_without_capacity: number;
+    status: 'covered' | 'partial' | 'none' | 'unknown';
+  } | null;
+  drafts: {
+    id: string;
+    kind: 'bbnn_destination_request' | 'dom_inquiry';
+    title: string;
+    body: string;
+    source_ids: string[];
+    status: 'draft';
+  }[];
+  agent_run_id: string | null;
+}
+export interface DecisionCreated {
+  id: string;
+  content_hash: string;
+}
+export interface VoiceQueryRequest {
+  settlement_id: string;
+  question: string;
+}
+export interface VoiceQueryResponse {
+  answer: string;
+  source_ids: string[];
+}
+export interface CommuneSummary {
+  commune: string;
+  commune_code: string;
+  settlements: number;
+  households: number;
+  eligible_lands: number;
+  capacity_households: number;
+  lands_without_capacity: number;
+  gap_households: number;
+  source_ids: string[];
+  rules_version: string;
+  generated_at: string;
+}
+export interface DecisionRequest {
+  settlement_id: string;
+  decision: {
+    type: 'stay' | 'relocate' | 'defer';
+    land_id?: string | null;
+    justification?: string | null;
+  };
+  profile: 'default' | 'serviu' | 'municipio' | 'comite' | 'custom';
+  weights: {
+    [k: string]: number;
+  };
+  weights_deviate_from_default?: boolean;
+  ranking_snapshot: {
+    land_id: string;
+    score: number;
+    rank: number;
+  }[];
+  robustness: {
+    top_candidate_share: number;
+    simulations: number;
+  };
+  source_ids?: string[];
+  rules_version: string;
+  decided_by_role: string;
+  decided_at: string;
+}
+export interface DecisionRecord {
+  settlement_id: string;
+  decision: {
+    type: 'stay' | 'relocate' | 'defer';
+    land_id?: string | null;
+    justification?: string | null;
+  };
+  profile: 'default' | 'serviu' | 'municipio' | 'comite' | 'custom';
+  weights: {
+    [k: string]: number;
+  };
+  weights_deviate_from_default?: boolean;
+  ranking_snapshot: {
+    land_id: string;
+    score: number;
+    rank: number;
+  }[];
+  robustness: {
+    top_candidate_share: number;
+    simulations: number;
+  };
+  source_ids?: string[];
+  rules_version: string;
+  decided_by_role: string;
+  decided_at: string;
+  id: string;
+  content_hash: string;
+}
+export interface Evaluation {
+  settlement_id: string;
+  recommendation: 'stay' | 'relocate' | 'insufficient_information';
+  criteria: {
+    key: string;
+    label: string;
+    value: unknown;
+    passes: boolean | null;
+    source_ids: string[];
+  }[];
+  candidates: {
+    land_id: string;
+    score: number;
+    distance_m: number;
+    breakdown: {
+      key: 'distance' | 'capacity_fit' | 'risk' | 'services' | 'legal_clean';
+      raw_value: unknown;
+      normalized: number;
+      weight: number;
+      points: number;
+      source_ids: string[];
+    }[];
+    blocking_issues?: ('risk_high' | 'residential_not_allowed' | 'not_vacant')[];
+  }[];
+  rules_version: string;
+  generated_at: string;
+  coverage: {
+    households: number;
+    covered_households: number;
+    gap_households: number;
+    candidates_without_capacity: number;
+    status: 'covered' | 'partial' | 'none' | 'unknown';
+  } | null;
+}
+export interface Land {
+  id: string;
+  rol: string;
+  commune: string;
+  address?: string | null;
+  area_m2: number;
+  vacant: {
+    value: boolean | null;
+    sii_destination?: string | null;
+    notes?: string | null;
+    source_id: string;
+  };
+  prc_zone?: {
+    code: string;
+    residential_allowed: boolean | null;
+    max_density_hab_ha?: number | null;
+    source_id?: string;
+  } | null;
+  estimated_capacity_households?: number | null;
+  risks: {
+    type: 'tsunami' | 'flood' | 'landslide' | 'wildfire';
+    level: 'none' | 'low' | 'medium' | 'high' | 'unknown';
+    source_id: string;
+  }[];
+  services: {
+    school_m?: number | null;
+    health_center_m?: number | null;
+    transport_m?: number | null;
+    source_ids?: string[];
+  };
+  legal_evidence: {
+    source_id: string;
+    summary: string;
+  }[];
+  source_ids: string[];
+}
+export interface Settlement {
+  id: string;
+  name: string;
+  commune: string;
+  households: number;
+  area_m2?: number | null;
+  land_ownership: 'fiscal' | 'unknown';
+  fiscal_land_ids?: string[];
+  prc_zone?: {
+    code: string;
+    residential_allowed: boolean | null;
+    source_id?: string;
+  } | null;
+  risks: {
+    type: 'tsunami' | 'flood' | 'landslide' | 'wildfire';
+    level: 'none' | 'low' | 'medium' | 'high' | 'unknown';
+    source_id: string;
+  }[];
+  eviction_rulings: {
+    source_id: string;
+    confirmed_by_human: boolean;
+    confirmed_by?: string | null;
+  }[];
+  policy_status: 'radicacion_in_progress' | 'titles_delivered' | 'no_intervention' | 'unknown';
+  source_ids: string[];
+}

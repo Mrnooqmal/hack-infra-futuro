@@ -19,6 +19,10 @@ Proyecto de The Code Cookers para Hack Infra Futuro 2026, track 01, Sociedad, Ci
 2. Datos crudos en `data/raw/`, fuera de git.
 3. La caché de Croma en `data/cache/` está versionada para no repetir consultas.
 
+## Dependencias
+
+Se instalan una sola vez desde la raíz con `npm install`. `npm run build`, `npm run typecheck`, `npm run lint` y `npm test` recorren todos los paquetes.
+
 ## Estructura
 
 ```
