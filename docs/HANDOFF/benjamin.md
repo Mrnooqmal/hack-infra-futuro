@@ -2,7 +2,7 @@
 
 ## Última actualización
 
-2026-12-06 (T23, acta de decisión: frontend y backend)
+2026-12-06 (T23, acta de decisión: frontend y backend; subida de documentos del caso en el frontend)
 
 ## Herramienta y cuenta en uso
 
@@ -23,6 +23,27 @@ Claude Code, perfil AWS local `hif`
 ### Cómo probarlo
 
 - `POST <sitio>/api/decisions` con el ejemplo de `docs/CONTRACTS/examples/decision-request.example.json` y una `Idempotency-Key`: 201 con `id` y `content_hash`. `GET <sitio>/api/decisions/<id>` devuelve el acta. Repetir la llave con otro cuerpo da 409.
+
+## Subida de documentos del caso en el frontend (rama feat/frontend-document-upload)
+
+### Qué hice
+- Sigue el contrato del PR #89. `uploadDocument` con FormData se reemplazó por tres llamadas en `services/api/caseFile.ts`: `registerDocument` (`POST .../documents` con `file_name`, `content_type`, `size_bytes`), `putDocument` (PUT directo a `upload_url` con `upload_headers`) y `listDocuments` (`GET .../documents`).
+- `useCaseDocuments` carga la lista al abrir el expediente y consulta cada `DOCUMENT_UPLOAD.pollIntervalMs` mientras haya documentos subiendo o procesándose, con un tope de `maxPollAttempts`.
+- Formatos: PDF, .docx, .txt y .md. El tipo sale de la extensión, porque el navegador no siempre informa el de .md. Se validan formato y tamaño antes de llamar a la API.
+- Un `pending_upload` que no se subió en esta sesión se muestra como subida incompleta. Solo se pueden quitar de la lista los documentos con problema, porque el contrato no tiene DELETE.
+- Con documentos `ready` más nuevos que la ficha, la pestaña Documentos ofrece "Volver a ejecutar".
+- Modo simulado: parte de `docs/CONTRACTS/examples/api-case-document-list.example.json` y `api-document-upload-ticket.example.json`, y pasa de procesando a listo en `MOCK_AGENT.documentProcessingMs`.
+- `file_name` solo se muestra en la pestaña Documentos y se envía en el POST que exige el contrato. No aparece en logs ni en errores.
+
+### Cómo probarlo
+```
+cd frontend && npx vitest run && npm run build
+VITE_CASE_FILE_MODE=mock npm run dev
+```
+
+### Qué falta
+- Probarlo contra la API real. Para el PUT, el bucket debe tener CORS que acepte el origen del frontend.
+- No se revisó en navegador en 360, 768 y 1280 px.
 
 ## Activación de T09 en dev (rama feat/infra-enable-worker, PR abierto)
 

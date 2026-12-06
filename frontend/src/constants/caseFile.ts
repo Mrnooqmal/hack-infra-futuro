@@ -1,8 +1,20 @@
+import type { DocumentUploadRequest } from '@hif/contracts';
+
 export const REPORT_POLL_INTERVAL_MS = 2000;
 
+export const DOCUMENT_CONTENT_TYPES: Record<string, DocumentUploadRequest['content_type']> = {
+  '.pdf': 'application/pdf',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  '.txt': 'text/plain',
+  '.md': 'text/markdown',
+};
+
 export const DOCUMENT_UPLOAD = {
-  accept: '.pdf,.doc,.docx,.md,.txt,.png,.jpg,.jpeg',
+  accept: Object.keys(DOCUMENT_CONTENT_TYPES).join(','),
   maxSizeBytes: 20 * 1024 * 1024,
+  putTimeoutMs: 120000,
+  pollIntervalMs: 2000,
+  maxPollAttempts: 90,
 } as const;
 
 export const SPEECH_LANG = 'es-CL';
@@ -11,6 +23,8 @@ export const MOCK_AGENT = {
   stepIntervalMs: 1200,
   answerDelayMs: 900,
   uploadDelayMs: 800,
+  documentProcessingMs: 3000,
+  uploadTicketTtlMs: 15 * 60 * 1000,
 } as const;
 
 export const API_PATHS = {
