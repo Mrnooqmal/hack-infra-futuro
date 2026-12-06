@@ -57,6 +57,23 @@ describe('document reader', () => {
     );
   });
 
+  it.each(['zona V7', 'Zona V 7', 'zona v-7', 'usos de suelo V7'])(
+    'puts the "Zona V 7" section first for the query "%s"',
+    async (query) => {
+      const passages = await reader('ordenanza-prc-vina', query);
+      expect(passages[0]?.location).toBe('Artículo 17, Zona V 7');
+      expect(passages[0]?.text).toContain('Usos del suelo');
+    },
+  );
+
+  it('does not confuse zone V7 with other V zones', async () => {
+    const passages = await reader('ordenanza-prc-vina', 'zona V7');
+    const zoneLocations = passages
+      .map((passage) => passage.location ?? '')
+      .filter((location) => location.includes('Zona'));
+    expect(zoneLocations).toEqual(['Artículo 17, Zona V 7']);
+  });
+
   it('returns no passages for a query with no terms', async () => {
     await expect(reader('ordenanza-prc-vina', '!!!')).resolves.toEqual([]);
   });

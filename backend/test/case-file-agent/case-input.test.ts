@@ -90,4 +90,18 @@ describe('case input', () => {
     expect(ids).toContain('web:riesgo-ficticio');
     expect(ids).not.toContain('sii_mapas:otro-terreno');
   });
+
+  it('builds draft facts with the source that backs each one and no address', () => {
+    const facts = input().draft_facts ?? {};
+    expect(facts).toMatchObject({
+      settlement_households: { value: '1647', source_id: 'minvu_catastro:cnc2022-510930' },
+      settlement_zone: { value: 'V7', source_id: 'prc:05109:V7' },
+      land_rol: { value: '2184-21', source_id: 'sii_mapas:05109-2184-21' },
+      land_fiscal: { source_id: 'bienes_nacionales:05109-2184-21' },
+    });
+    expect(facts.land_zone).toBeUndefined();
+    expect(JSON.stringify(facts)).not.toContain('DIRECCION FICTICIA');
+    const known = new Set(input().known_sources.map((item) => item.id));
+    expect(Object.values(facts).every((fact) => known.has(fact.source_id))).toBe(true);
+  });
 });

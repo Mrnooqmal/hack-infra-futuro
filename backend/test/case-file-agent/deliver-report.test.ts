@@ -149,6 +149,54 @@ describe('entregar_ficha', () => {
     expect(agentRun.status).toBe('completed');
   });
 
+  it('prepares the transfer draft with sourced grounds and records a draft step', async () => {
+    const grounds = [
+      { statement: 'La norma habilita la solicitud.', source_ids: [ROUTE_BASIS_ID] },
+    ];
+    const { model, result } = run([
+      search,
+      deliver('d1', delivery({ draft_grounds: grounds })),
+      done,
+    ]);
+    const { run: agentRun, delivery: delivered, sources } = await result;
+
+    expect(JSON.stringify(model.requests[0]?.messages)).toContain('draft_grounds');
+    expect(delivered?.drafts).toHaveLength(1);
+    const draft = delivered?.drafts[0];
+    expect(draft).toMatchObject({
+      id: `${INPUT.report_id}:bbnn_destination_request`,
+      kind: 'bbnn_destination_request',
+      status: 'draft',
+    });
+    expect(draft?.body).toContain(`La norma habilita la solicitud. [Fuentes: ${ROUTE_BASIS_ID}]`);
+    expect(draft?.source_ids).toContain(ROUTE_BASIS_ID);
+    expect(sources.map((source) => source.id)).toContain(ROUTE_BASIS_ID);
+
+    const draftStep = agentRun.steps.find((step) => step.kind === 'draft');
+    expect(draftStep).toMatchObject({ result: 'ok', tool: 'entregar_ficha' });
+    expect(checkContract('agent-run', agentRun).valid).toBe(true);
+    expect(checkContract('report', { ...REPORT_EXAMPLE, drafts: delivered?.drafts })).toEqual({
+      valid: true,
+      errors: [],
+    });
+  });
+
+  it('rejects a draft ground that cites an invented source', async () => {
+    const invented = delivery({
+      draft_grounds: [{ statement: 'Afirmación inventada.', source_ids: ['web:inventada'] }],
+    });
+    const { model, result } = run([
+      search,
+      deliver('d1', invented),
+      deliver('d2', delivery()),
+      done,
+    ]);
+    const { delivery: delivered } = await result;
+
+    expect(JSON.stringify(lastToolResult(model.requests[2])?.content)).toContain('web:inventada');
+    expect(delivered?.drafts[0]?.body).toContain('Sin fundamentos adicionales del agente.');
+  });
+
   it('rejects a review that skips a route step or marks met without evidence', async () => {
     const incomplete = delivery({
       route_review: [{ order: 1, status: 'met', evidence_source_ids: [] }],

@@ -74,6 +74,18 @@ export const SOURCE_TITLES = {
   rulingCitedNorms: (norms: string[]): string => `Normas citadas: ${norms.join('; ')}.`,
 } as const;
 
+export const DRAFT_FACT_VALUES = {
+  landFiscal: 'sí, en el registro de inmuebles fiscales del Ministerio de Bienes Nacionales',
+} as const;
+
+export const DRAFT_MESSAGES = {
+  notice: (title: string): string =>
+    `Con tu entrega el sistema prepara el borrador "${title}". Los datos del caso los pone el sistema; tú entregas en draft_grounds los fundamentos que lo respaldan, cada uno con sus fuentes.`,
+  noDraft: 'Este caso no tiene borrador: deja draft_grounds vacío.',
+  prepared: (title: string, grounds: number): string =>
+    `Preparó el borrador "${title}" con ${grounds} ${grounds === 1 ? 'fundamento' : 'fundamentos'} del agente, todos con fuentes. Queda como borrador hasta que una persona lo revise y firme.`,
+} as const;
+
 const STATUS_LABELS: Record<string, string> = {
   met: 'cumplido',
   missing: 'falta',

@@ -25,6 +25,12 @@ export const EXTERNAL_CONTENT_TAG = 'contenido_externo';
 
 export const STATUSES_REQUIRING_EVIDENCE: readonly string[] = ['met', 'at_risk'];
 
+export const CATASTRO_SOURCE_PREFIX = 'minvu_catastro:';
+
+export const BIENES_NACIONALES_SOURCE_PREFIX = 'bienes_nacionales:';
+
+export const MAX_DRAFT_GROUNDS = 4;
+
 export const CASE_FILE_TOOL_NAMES = {
   searchDictamenes: 'buscar_dictamenes',
   searchRulings: 'buscar_fallos',
