@@ -14,6 +14,7 @@ El producto le dice al encargado de suelo del SERVIU o del municipio, campamento
 - [problem/peh-progress-in-settlements](../knowledge/problem/peh-progress-in-settlements.md): Chile cumplió su meta de vivienda, pero no con los campamentos.
 - [problem/comptroller-land-criteria](../knowledge/problem/comptroller-land-criteria.md): el cuello de botella es el suelo, pero no por falta de terrenos. Hay suelo, pero no está donde está la necesidad, y no existen criterios explícitos para decidir qué terreno sirve para qué familias.
 - [problem/processing-delays](../knowledge/problem/processing-delays.md): y cuando se encuentra, tramitarlo toma años.
+- [problem/find-vs-process](../knowledge/problem/find-vs-process.md): son las dos cosas, y el cuello más medible está después de tener el terreno: en la región de Valparaíso, solo el 8 % de los terrenos que compró el SERVIU en 2022 y 2023 tenía obra iniciada en 2024.
 
 ### ¿Encontrar o tramitar? Respuesta
 

@@ -59,7 +59,8 @@ Si el domingo a las 08:00 la arquitectura completa no funciona de punta a punta,
 
 | ID | Tarea | Resp. | Estado | Terminado cuando |
 |---|---|---|---|---|
-| T27 | Base legal de los 8 pasos pendientes de T08: extraer la LGUC, la OGUC y el DL 1.939 con el extractor de Croma, subirlos limpios a `data/documents/` como `uploaded_document` y citarlos por artículo | P2 | pendiente | Los 12 pasos de las plantillas tienen `legal_basis_source_ids` con extracto |
+| T27 | Base legal de los 8 pasos pendientes de T08: extraer la LGUC, la OGUC y el DL 1.939 con el extractor de Croma, subirlos limpios a `data/documents/` como `uploaded_document` y citarlos por artículo | P1 | pendiente | Los 12 pasos de las plantillas tienen `legal_basis_source_ids` con extracto |
+| T28 | Extractos en las fuentes del pipeline que hoy no tienen texto citable: Bienes Nacionales, SII (destino y dirección), PRC, catastro MINVU y capas de riesgo (SERVIU incendio, SERNAGEOMIN remoción, SENAPRED tsunami). Agregar `uploaded_document:ordenanza-prc-vina` a los `source_ids` de los terrenos en zona V7 | P1 | pendiente | Cada fuente de un terreno o campamento de la demo tiene `excerpt` con el dato que respalda, y el agente puede citarla |
 | T26 | Agente: borrador de solicitud de destinación a Bienes Nacionales para el terreno elegido (opcional) | P2 | pendiente | El borrador aparece en la ficha con `status: draft` y cada afirmación con fuente |
 | T15 | Canal de voz con ElevenLabs que consulta el endpoint (opcional) | P4 | pendiente | Un dirigente pregunta y recibe respuesta simple sin promesas |
 | T16 | Completar las 20 consultas SII pendientes de Valparaíso con el script en TypeScript (domingo temprano) | P1 | terminado | `terrenos_sii.json` con 96 de 96 |
@@ -81,7 +82,7 @@ Si el domingo a las 08:00 la arquitectura completa no funciona de punta a punta,
 
 | ID | Qué | Resp. | Estado |
 |---|---|---|---|
-| V01 | Preguntar a mentores de la CChC: ¿el cuello es encontrar el suelo o tramitarlo? | Orq. | pendiente |
+| V01 | Preguntar a mentores de la CChC: ¿el cuello es encontrar el suelo o tramitarlo? | Orq. | resuelta con datos públicos (knowledge/problem/find-vs-process.md); falta confirmar con mentores |
 | V02 | Confirmar si Manuel Bustos está en entrega de títulos de dominio (caso "radicar") | Orq. | pendiente |
 | V03 | Revisar en el PRC si el rol 2184-21 (dirección "EQUIP DEPORTIVO") permite vivienda | P1 | terminado: según la capa del PRC, el rol 2184-21 cae en zona V7, que permite vivienda. Falta confirmarlo en la ordenanza |
 | V04 | Verificar el 41,7% en el PDF de TECHO | Orq. | pendiente |
