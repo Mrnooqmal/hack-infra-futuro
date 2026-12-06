@@ -4,7 +4,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const DATA_ROUTE = '/data/';
-const DATA_DIR = resolve(import.meta.dirname, '../data');
+const DATA_DIR = resolve(import.meta.dirname, '../data/processed');
 
 const serveRepoData = (): Plugin => ({
   name: 'serve-repo-data',
