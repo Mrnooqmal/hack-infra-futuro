@@ -84,6 +84,13 @@ Las pruebas están en `backend/test/reports/` (69): idempotencia, transiciones, 
 - Falta: mapa base con color. Hoy es el estilo `positron` (grises) de OpenFreeMap; para tener áreas verdes y agua hay que cambiar `VITE_MAP_STYLE_URL` (por ejemplo al estilo `bright`) y actualizar `knowledge/decisions/frontend-foundation.md`.
 - Falta: el ancho del panel lateral no se guarda al recargar; se probó un tirador para ajustarlo y se descartó.
 
+## T22, robustez del primer lugar (rama feat/frontend-t22-robustness)
+- `robustness.ts`: `simulateRobustness(candidates, weights)` devuelve `topLandId`, `topCandidateShare`, `simulations`, `stable` y el terreno alternativo más frecuente. Usa `config/rules.json` (`robustness`) y una semilla fija (`ROBUSTNESS_SEED` en `constants/map.ts`), así que el resultado es reproducible.
+- `RobustnessNote.tsx` se muestra sobre la lista de candidatos cuando hay dos o más elegibles, y se recalcula al mover los pesos (unos 1,5 ms por campamento).
+- Para T23: `topCandidateShare` y `simulations` calzan con `robustness` de `decision-request.schema.json`.
+- Demo: Nueva Constitución con perfil base da 80 % (estable, alternativa rol 2223-21); al subir un paso la cercanía pasa a frágil, 63 %.
+- Probar: `npm test` en `frontend/` (11 pruebas).
+
 ## T21, pesos editables y ranking (rama feat/frontend-t21-weights)
 - `ranking.ts`: `scoreFor` (100 por la suma de peso por `normalized`, dividida por la suma de pesos) y `rankCandidates` (elegibles por puntaje, distancia e id; descartados al final con 0). Con el perfil base da el mismo puntaje y orden que el motor en todas las evaluaciones.
 - Estado en `hooks/useRankingWeights.ts` y `RankingContext` (en `MapView`): perfil de `config/rules.json` o "Personalizado" al mover un deslizador. Los pesos valen para todos los campamentos.
