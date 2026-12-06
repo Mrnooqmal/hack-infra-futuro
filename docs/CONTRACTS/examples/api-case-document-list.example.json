@@ -12,7 +12,51 @@
       "pages": 2,
       "source_id": "uploaded_document:cnc2022-5109001-cip-ejemplo-01",
       "created_at": "2026-12-06T09:00:00-03:00",
-      "updated_at": "2026-12-06T09:00:20-03:00"
+      "updated_at": "2026-12-06T09:00:20-03:00",
+      "review": {
+        "checklist_id": "cip",
+        "title": "Certificado de informaciones previas",
+        "step_ids": [
+          "confirm_residential_use",
+          "confirm_current_land_use"
+        ],
+        "verdict": "meets_with_observations",
+        "items": [
+          {
+            "id": "rol",
+            "requirement": "Número de rol de avalúo que identifica la propiedad",
+            "expected": "9999-1",
+            "found": "9999-1",
+            "result": "ok",
+            "source_id": "uploaded_document:oguc-art1.4.4"
+          },
+          {
+            "id": "zona_prc",
+            "requirement": "Zona o subzona del Plan Regulador Comunal en que se emplaza el predio",
+            "expected": "V7",
+            "found": "V 7",
+            "result": "ok",
+            "source_id": "uploaded_document:oguc-art1.4.4"
+          },
+          {
+            "id": "densidad",
+            "requirement": "Densidad máxima de la zona",
+            "expected": 1734,
+            "found": 1734,
+            "result": "ok",
+            "source_id": "uploaded_document:oguc-art1.4.4"
+          },
+          {
+            "id": "riesgo",
+            "requirement": "Áreas de riesgo o de protección del instrumento de planificación territorial que afectan al predio",
+            "expected": null,
+            "found": null,
+            "result": "missing",
+            "source_id": "uploaded_document:oguc-art1.4.4"
+          }
+        ],
+        "reviewed_at": "2026-12-06T09:00:25-03:00"
+      }
     }
   ]
 }

@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- Etapa "del documento al trámite cumplido" (orquestador: Alonso). O1: `case_document.review` agrega el veredicto del documento (`checklist_id`, `step_ids`, `verdict`, `items`); lo calcula el código al terminar la extracción (B1) y el agente lo usa para fijar el paso (G2). Ver la sección "Veredicto del documento" del README de contratos.
 - Rutas de datos del frontend sin `processed/`: el sitio en dev pedía `/data/processed/*` y `publish-data.sh` publica el contenido de `data/processed/` directo en `/data/`, así que el mapa no cargaba. En desarrollo, Vite sirve `data/processed/` en `/data/`; ver [decisions/frontend-foundation](decisions/frontend-foundation.md).
 - T13 cerrada: búsqueda manual sin causas de desalojo vinculadas a los dos casos de la demo; `eviction_rulings` queda vacío. T31 cerrada: extractor y regla de riesgo desplegados en dev.
 - `config/document-checklists.json`: checklist del CIP (OGUC art. 1.4.4) para que el agente revise los documentos subidos. 10 elementos, 5 con cruce contra campos del terreno (rol, zona, uso residencial, densidad y riesgos). Una prueba exige que cada `source_id` exista en sources.json y cada cruce sea un campo del contrato de terrenos.
