@@ -11,6 +11,11 @@
       "settlement_id": "cnc2022-510994",
       "land_id": "05109-2223-21",
       "template_id": "fiscal_residential"
+    },
+    {
+      "settlement_id": "cnc2022-5109117",
+      "land_id": "05109-2184-21",
+      "template_id": "fiscal_residential"
     }
   ]
 }
