@@ -104,9 +104,6 @@ export const Header = ({
       <div className={styles.bar}>
         <a href="#map" className={styles.barButton} aria-label={TEXTS.product.homeLabel}>
           <span className={styles.mark}>{TEXTS.product.short}</span>
-          <span className={[styles.productName, styles.hideBelowMd].join(' ')}>
-            {TEXTS.product.name}
-          </span>
         </a>
         {showModulesMenu && (
           <div className={styles.hideBelowSm}>
