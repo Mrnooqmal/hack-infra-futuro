@@ -292,7 +292,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 21,
       "covered_households": 0,
@@ -939,7 +939,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 29,
       "covered_households": 0,
@@ -1529,7 +1529,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 32,
       "covered_households": 0,
@@ -1889,7 +1889,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 56,
       "covered_households": 0,
@@ -2249,7 +2249,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 65,
       "covered_households": 0,
@@ -2488,13 +2488,12 @@
           }
         ],
         "blocking_issues": [
-          "residential_not_allowed",
           "not_vacant"
         ]
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 33,
       "covered_households": 0,
@@ -2966,7 +2965,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 17,
       "covered_households": 0,
@@ -3330,7 +3329,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 24,
       "covered_households": 0,
@@ -3455,7 +3454,6 @@
           }
         ],
         "blocking_issues": [
-          "residential_not_allowed",
           "not_vacant"
         ]
       },
@@ -3577,7 +3575,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 11,
       "covered_households": 0,
@@ -3648,7 +3646,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 250,
       "covered_households": 0,
@@ -4008,7 +4006,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 9,
       "covered_households": 0,
@@ -4426,7 +4424,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 23,
       "covered_households": 0,
@@ -4786,7 +4784,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 9,
       "covered_households": 0,
@@ -4857,7 +4855,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 38,
       "covered_households": 0,
@@ -5099,7 +5097,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 9,
       "covered_households": 0,
@@ -5229,7 +5227,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 21,
       "covered_households": 0,
@@ -5703,7 +5701,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 69,
       "covered_households": 0,
@@ -5774,7 +5772,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 18,
       "covered_households": 0,
@@ -6362,7 +6360,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 29,
       "covered_households": 0,
@@ -6780,7 +6778,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 48,
       "covered_households": 0,
@@ -7254,7 +7252,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 22,
       "covered_households": 0,
@@ -7728,7 +7726,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 123,
       "covered_households": 0,
@@ -7858,7 +7856,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 47,
       "covered_households": 0,
@@ -8218,7 +8216,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 17,
       "covered_households": 0,
@@ -8522,7 +8520,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 128,
       "covered_households": 0,
@@ -8593,7 +8591,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 195,
       "covered_households": 0,
@@ -9011,7 +9009,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 22,
       "covered_households": 0,
@@ -9082,7 +9080,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 12,
       "covered_households": 0,
@@ -9153,7 +9151,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 35,
       "covered_households": 0,
@@ -9451,7 +9449,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 32,
       "covered_households": 0,
@@ -9923,7 +9921,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 8,
       "covered_households": 0,
@@ -10395,7 +10393,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 35,
       "covered_households": 0,
@@ -10520,7 +10518,6 @@
           }
         ],
         "blocking_issues": [
-          "residential_not_allowed",
           "not_vacant"
         ]
       },
@@ -10642,7 +10639,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 26,
       "covered_households": 0,
@@ -10653,25 +10650,21 @@
   },
   {
     "settlement_id": "cnc2022-510130",
-    "recommendation": "relocate",
+    "recommendation": "insufficient_information",
     "criteria": [
       {
         "key": "prc_zone_known",
         "label": "Zona del plan regulador conocida",
-        "value": "RE",
-        "passes": true,
-        "source_ids": [
-          "prc:05101:RE"
-        ]
+        "value": null,
+        "passes": null,
+        "source_ids": []
       },
       {
         "key": "residential_allowed",
         "label": "Uso residencial permitido en la zona",
-        "value": false,
-        "passes": false,
-        "source_ids": [
-          "prc:05101:RE"
-        ]
+        "value": null,
+        "passes": null,
+        "source_ids": []
       },
       {
         "key": "risk_tsunami",
@@ -10771,7 +10764,6 @@
           }
         ],
         "blocking_issues": [
-          "residential_not_allowed",
           "not_vacant"
         ]
       },
@@ -10893,7 +10885,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 17,
       "covered_households": 0,
@@ -11311,7 +11303,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 39,
       "covered_households": 0,
@@ -11322,25 +11314,21 @@
   },
   {
     "settlement_id": "cnc2022-510132",
-    "recommendation": "relocate",
+    "recommendation": "insufficient_information",
     "criteria": [
       {
         "key": "prc_zone_known",
         "label": "Zona del plan regulador conocida",
-        "value": "RE",
-        "passes": true,
-        "source_ids": [
-          "prc:05101:RE"
-        ]
+        "value": null,
+        "passes": null,
+        "source_ids": []
       },
       {
         "key": "residential_allowed",
         "label": "Uso residencial permitido en la zona",
-        "value": false,
-        "passes": false,
-        "source_ids": [
-          "prc:05101:RE"
-        ]
+        "value": null,
+        "passes": null,
+        "source_ids": []
       },
       {
         "key": "risk_tsunami",
@@ -11440,7 +11428,6 @@
           }
         ],
         "blocking_issues": [
-          "residential_not_allowed",
           "not_vacant"
         ]
       },
@@ -11504,7 +11491,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 26,
       "covered_households": 0,
@@ -11866,7 +11853,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 52,
       "covered_households": 0,
@@ -12284,7 +12271,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 31,
       "covered_households": 0,
@@ -13048,7 +13035,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 30,
       "covered_households": 0,
@@ -13754,7 +13741,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 98,
       "covered_households": 0,
@@ -15045,7 +15032,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 12,
       "covered_households": 0,
@@ -15819,7 +15806,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 18,
       "covered_households": 0,
@@ -16243,7 +16230,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 17,
       "covered_households": 0,
@@ -16608,7 +16595,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 25,
       "covered_households": 0,
@@ -16736,7 +16723,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 16,
       "covered_households": 0,
@@ -16807,7 +16794,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 42,
       "covered_households": 0,
@@ -16878,7 +16865,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 116,
       "covered_households": 0,
@@ -18062,7 +18049,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 11,
       "covered_households": 0,
@@ -18710,7 +18697,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 34,
       "covered_households": 0,
@@ -19184,7 +19171,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 27,
       "covered_households": 0,
@@ -19195,25 +19182,21 @@
   },
   {
     "settlement_id": "cnc2022-510147",
-    "recommendation": "stay",
+    "recommendation": "insufficient_information",
     "criteria": [
       {
         "key": "prc_zone_known",
         "label": "Zona del plan regulador conocida",
-        "value": "V7",
-        "passes": true,
-        "source_ids": [
-          "prc:05101:V7"
-        ]
+        "value": null,
+        "passes": null,
+        "source_ids": []
       },
       {
         "key": "residential_allowed",
         "label": "Uso residencial permitido en la zona",
-        "value": true,
-        "passes": true,
-        "source_ids": [
-          "prc:05101:V7"
-        ]
+        "value": null,
+        "passes": null,
+        "source_ids": []
       },
       {
         "key": "risk_tsunami",
@@ -19257,10 +19240,133 @@
         "source_ids": []
       }
     ],
-    "candidates": [],
+    "candidates": [
+      {
+        "land_id": "05101-9332-131",
+        "score": 0,
+        "distance_m": 1229.5,
+        "breakdown": [
+          {
+            "key": "distance",
+            "raw_value": 1229.5,
+            "normalized": 0,
+            "weight": 0.3,
+            "points": 0,
+            "source_ids": []
+          },
+          {
+            "key": "capacity_fit",
+            "raw_value": null,
+            "normalized": 0,
+            "weight": 0.25,
+            "points": 0,
+            "source_ids": []
+          },
+          {
+            "key": "risk",
+            "raw_value": {
+              "tsunami": "none",
+              "landslide": "unknown",
+              "wildfire": "medium"
+            },
+            "normalized": 0,
+            "weight": 0.2,
+            "points": 0,
+            "source_ids": [
+              "senapred:tsunami",
+              "web:serviu-riesgo-incendios-amv",
+              "manual:dato-faltante"
+            ]
+          },
+          {
+            "key": "services",
+            "raw_value": null,
+            "normalized": 0,
+            "weight": 0.15,
+            "points": 0,
+            "source_ids": []
+          },
+          {
+            "key": "legal_clean",
+            "raw_value": null,
+            "normalized": 0,
+            "weight": 0.1,
+            "points": 0,
+            "source_ids": []
+          }
+        ],
+        "blocking_issues": [
+          "not_vacant"
+        ]
+      },
+      {
+        "land_id": "05101-8404-51",
+        "score": 0,
+        "distance_m": 1278.2,
+        "breakdown": [
+          {
+            "key": "distance",
+            "raw_value": 1278.2,
+            "normalized": 0,
+            "weight": 0.3,
+            "points": 0,
+            "source_ids": []
+          },
+          {
+            "key": "capacity_fit",
+            "raw_value": null,
+            "normalized": 0,
+            "weight": 0.25,
+            "points": 0,
+            "source_ids": []
+          },
+          {
+            "key": "risk",
+            "raw_value": {
+              "tsunami": "none",
+              "landslide": "unknown",
+              "wildfire": "medium"
+            },
+            "normalized": 0,
+            "weight": 0.2,
+            "points": 0,
+            "source_ids": [
+              "senapred:tsunami",
+              "web:serviu-riesgo-incendios-amv",
+              "manual:dato-faltante"
+            ]
+          },
+          {
+            "key": "services",
+            "raw_value": null,
+            "normalized": 0,
+            "weight": 0.15,
+            "points": 0,
+            "source_ids": []
+          },
+          {
+            "key": "legal_clean",
+            "raw_value": null,
+            "normalized": 0,
+            "weight": 0.1,
+            "points": 0,
+            "source_ids": []
+          }
+        ],
+        "blocking_issues": [
+          "not_vacant"
+        ]
+      }
+    ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
-    "coverage": null
+    "generated_at": "2026-12-06T06:51:36.148Z",
+    "coverage": {
+      "households": 33,
+      "covered_households": 0,
+      "gap_households": 33,
+      "candidates_without_capacity": 0,
+      "status": "none"
+    }
   },
   {
     "settlement_id": "cnc2022-510148",
@@ -19436,7 +19542,6 @@
           }
         ],
         "blocking_issues": [
-          "residential_not_allowed",
           "not_vacant"
         ]
       },
@@ -19500,7 +19605,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 19,
       "covered_households": 0,
@@ -19511,25 +19616,21 @@
   },
   {
     "settlement_id": "cnc2022-510149",
-    "recommendation": "stay",
+    "recommendation": "insufficient_information",
     "criteria": [
       {
         "key": "prc_zone_known",
         "label": "Zona del plan regulador conocida",
-        "value": "V7",
-        "passes": true,
-        "source_ids": [
-          "prc:05101:V7"
-        ]
+        "value": null,
+        "passes": null,
+        "source_ids": []
       },
       {
         "key": "residential_allowed",
         "label": "Uso residencial permitido en la zona",
-        "value": true,
-        "passes": true,
-        "source_ids": [
-          "prc:05101:V7"
-        ]
+        "value": null,
+        "passes": null,
+        "source_ids": []
       },
       {
         "key": "risk_tsunami",
@@ -19573,10 +19674,133 @@
         "source_ids": []
       }
     ],
-    "candidates": [],
+    "candidates": [
+      {
+        "land_id": "05101-8404-51",
+        "score": 0,
+        "distance_m": 774.2,
+        "breakdown": [
+          {
+            "key": "distance",
+            "raw_value": 774.2,
+            "normalized": 0,
+            "weight": 0.3,
+            "points": 0,
+            "source_ids": []
+          },
+          {
+            "key": "capacity_fit",
+            "raw_value": null,
+            "normalized": 0,
+            "weight": 0.25,
+            "points": 0,
+            "source_ids": []
+          },
+          {
+            "key": "risk",
+            "raw_value": {
+              "tsunami": "none",
+              "landslide": "unknown",
+              "wildfire": "medium"
+            },
+            "normalized": 0,
+            "weight": 0.2,
+            "points": 0,
+            "source_ids": [
+              "senapred:tsunami",
+              "web:serviu-riesgo-incendios-amv",
+              "manual:dato-faltante"
+            ]
+          },
+          {
+            "key": "services",
+            "raw_value": null,
+            "normalized": 0,
+            "weight": 0.15,
+            "points": 0,
+            "source_ids": []
+          },
+          {
+            "key": "legal_clean",
+            "raw_value": null,
+            "normalized": 0,
+            "weight": 0.1,
+            "points": 0,
+            "source_ids": []
+          }
+        ],
+        "blocking_issues": [
+          "not_vacant"
+        ]
+      },
+      {
+        "land_id": "05101-9332-131",
+        "score": 0,
+        "distance_m": 1292.7,
+        "breakdown": [
+          {
+            "key": "distance",
+            "raw_value": 1292.7,
+            "normalized": 0,
+            "weight": 0.3,
+            "points": 0,
+            "source_ids": []
+          },
+          {
+            "key": "capacity_fit",
+            "raw_value": null,
+            "normalized": 0,
+            "weight": 0.25,
+            "points": 0,
+            "source_ids": []
+          },
+          {
+            "key": "risk",
+            "raw_value": {
+              "tsunami": "none",
+              "landslide": "unknown",
+              "wildfire": "medium"
+            },
+            "normalized": 0,
+            "weight": 0.2,
+            "points": 0,
+            "source_ids": [
+              "senapred:tsunami",
+              "web:serviu-riesgo-incendios-amv",
+              "manual:dato-faltante"
+            ]
+          },
+          {
+            "key": "services",
+            "raw_value": null,
+            "normalized": 0,
+            "weight": 0.15,
+            "points": 0,
+            "source_ids": []
+          },
+          {
+            "key": "legal_clean",
+            "raw_value": null,
+            "normalized": 0,
+            "weight": 0.1,
+            "points": 0,
+            "source_ids": []
+          }
+        ],
+        "blocking_issues": [
+          "not_vacant"
+        ]
+      }
+    ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
-    "coverage": null
+    "generated_at": "2026-12-06T06:51:36.148Z",
+    "coverage": {
+      "households": 44,
+      "covered_households": 0,
+      "gap_households": 44,
+      "candidates_without_capacity": 0,
+      "status": "none"
+    }
   },
   {
     "settlement_id": "cnc2022-510150",
@@ -19815,7 +20039,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 29,
       "covered_households": 0,
@@ -20405,7 +20629,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 29,
       "covered_households": 0,
@@ -20763,7 +20987,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 30,
       "covered_households": 0,
@@ -21121,7 +21345,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 27,
       "covered_households": 0,
@@ -21770,7 +21994,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 19,
       "covered_households": 0,
@@ -21841,7 +22065,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 29,
       "covered_households": 0,
@@ -22082,13 +22306,12 @@
           }
         ],
         "blocking_issues": [
-          "residential_not_allowed",
           "not_vacant"
         ]
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 18,
       "covered_households": 0,
@@ -22213,7 +22436,6 @@
           }
         ],
         "blocking_issues": [
-          "residential_not_allowed",
           "not_vacant"
         ]
       },
@@ -22335,7 +22557,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 11,
       "covered_households": 0,
@@ -22817,7 +23039,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 13,
       "covered_households": 0,
@@ -23117,7 +23339,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 20,
       "covered_households": 0,
@@ -23358,13 +23580,12 @@
           }
         ],
         "blocking_issues": [
-          "residential_not_allowed",
           "not_vacant"
         ]
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 22,
       "covered_households": 0,
@@ -23666,7 +23887,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 128,
       "covered_households": 0,
@@ -24026,7 +24247,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 61,
       "covered_households": 0,
@@ -24097,7 +24318,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 14,
       "covered_households": 0,
@@ -24227,7 +24448,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 53,
       "covered_households": 0,
@@ -24644,7 +24865,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 23,
       "covered_households": 0,
@@ -24885,13 +25106,12 @@
           }
         ],
         "blocking_issues": [
-          "residential_not_allowed",
           "not_vacant"
         ]
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 30,
       "covered_households": 0,
@@ -25251,7 +25471,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 12,
       "covered_households": 0,
@@ -25669,7 +25889,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 25,
       "covered_households": 0,
@@ -25740,7 +25960,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 88,
       "covered_households": 0,
@@ -25811,7 +26031,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 23,
       "covered_households": 0,
@@ -25886,7 +26106,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -25955,7 +26175,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -26024,7 +26244,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -26093,7 +26313,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -26162,7 +26382,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -26231,7 +26451,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -26477,7 +26697,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 22,
       "covered_households": 22,
@@ -26552,7 +26772,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -26621,7 +26841,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -26690,7 +26910,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -26759,7 +26979,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -26828,7 +27048,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -26897,7 +27117,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -26910,7 +27130,7 @@
         "value": "RE",
         "passes": true,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -26919,7 +27139,7 @@
         "value": false,
         "passes": false,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -27087,7 +27307,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 54,
       "covered_households": 0,
@@ -27106,7 +27326,7 @@
         "value": "RE",
         "passes": true,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -27115,7 +27335,7 @@
         "value": false,
         "passes": false,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -27519,7 +27739,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 66,
       "covered_households": 66,
@@ -27594,7 +27814,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -27842,7 +28062,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 21,
       "covered_households": 21,
@@ -27917,7 +28137,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -27986,7 +28206,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -28055,7 +28275,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -28124,7 +28344,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -28137,7 +28357,7 @@
         "value": "RE",
         "passes": true,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -28146,7 +28366,7 @@
         "value": false,
         "passes": false,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -28314,7 +28534,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 45,
       "covered_households": 0,
@@ -28389,7 +28609,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -28402,7 +28622,7 @@
         "value": "RE",
         "passes": true,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -28411,7 +28631,7 @@
         "value": false,
         "passes": false,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -28815,7 +29035,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 27,
       "covered_households": 27,
@@ -28890,7 +29110,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -28903,7 +29123,7 @@
         "value": "RE",
         "passes": true,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -28912,7 +29132,7 @@
         "value": false,
         "passes": false,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -29376,7 +29596,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 110,
       "covered_households": 110,
@@ -29395,7 +29615,7 @@
         "value": "RE",
         "passes": true,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -29404,7 +29624,7 @@
         "value": false,
         "passes": false,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -29572,7 +29792,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 17,
       "covered_households": 0,
@@ -29591,7 +29811,7 @@
         "value": "RE",
         "passes": true,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -29600,7 +29820,7 @@
         "value": false,
         "passes": false,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -30004,7 +30224,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 63,
       "covered_households": 63,
@@ -30079,7 +30299,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -30148,7 +30368,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -30161,7 +30381,7 @@
         "value": "RE",
         "passes": true,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -30170,7 +30390,7 @@
         "value": false,
         "passes": false,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -30634,7 +30854,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 26,
       "covered_households": 26,
@@ -30709,7 +30929,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -30778,7 +30998,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -30964,7 +31184,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 35,
       "covered_households": 0,
@@ -31039,7 +31259,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -31108,7 +31328,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -31177,7 +31397,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -31426,7 +31646,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 47,
       "covered_households": 0,
@@ -31501,7 +31721,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -31570,7 +31790,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -31639,7 +31859,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -31708,7 +31928,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -31777,7 +31997,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -31846,7 +32066,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -31915,7 +32135,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -31984,7 +32204,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -32053,7 +32273,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -32122,7 +32342,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -32191,7 +32411,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -32260,7 +32480,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -32626,7 +32846,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 18,
       "covered_households": 18,
@@ -32701,7 +32921,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -32770,7 +32990,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -32839,7 +33059,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -32908,7 +33128,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -32977,7 +33197,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -33046,7 +33266,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -33115,7 +33335,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -33184,7 +33404,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -33253,7 +33473,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -33322,7 +33542,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -33391,7 +33611,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -33699,7 +33919,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 72,
       "covered_households": 68,
@@ -34013,7 +34233,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 44,
       "covered_households": 44,
@@ -34385,7 +34605,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 85,
       "covered_households": 68,
@@ -34460,7 +34680,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -34529,7 +34749,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -34598,7 +34818,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -34667,7 +34887,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -34856,7 +35076,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 126,
       "covered_households": 0,
@@ -34931,7 +35151,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -35000,7 +35220,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -35248,7 +35468,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 29,
       "covered_households": 29,
@@ -35500,7 +35720,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 22,
       "covered_households": 22,
@@ -35575,7 +35795,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -35761,7 +35981,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 31,
       "covered_households": 0,
@@ -35897,7 +36117,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 36,
       "covered_households": 0,
@@ -35972,7 +36192,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -36280,7 +36500,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 15,
       "covered_households": 0,
@@ -36355,7 +36575,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -36424,7 +36644,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -36493,7 +36713,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -36562,7 +36782,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -36631,7 +36851,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -36700,7 +36920,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -36769,7 +36989,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -36838,7 +37058,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -36851,7 +37071,7 @@
         "value": "ZR",
         "passes": true,
         "source_ids": [
-          "prc:05109:ZR"
+          "prc:05109:ZR.jardin-del-mar"
         ]
       },
       {
@@ -36860,7 +37080,7 @@
         "value": false,
         "passes": false,
         "source_ids": [
-          "prc:05109:ZR"
+          "prc:05109:ZR.jardin-del-mar"
         ]
       },
       {
@@ -36968,7 +37188,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 9,
       "covered_households": 0,
@@ -37043,7 +37263,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -37289,7 +37509,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 73,
       "covered_households": 69,
@@ -37364,7 +37584,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -37433,7 +37653,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -37741,7 +37961,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 88,
       "covered_households": 68,
@@ -37816,7 +38036,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   },
   {
@@ -37829,7 +38049,7 @@
         "value": "RE",
         "passes": true,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -37838,7 +38058,7 @@
         "value": false,
         "passes": false,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -38242,7 +38462,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 36,
       "covered_households": 36,
@@ -38261,7 +38481,7 @@
         "value": "RE",
         "passes": true,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -38270,7 +38490,7 @@
         "value": false,
         "passes": false,
         "source_ids": [
-          "prc:05109:RE"
+          "prc:05109:RE.vina-del-mar"
         ]
       },
       {
@@ -38674,7 +38894,7 @@
       }
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": {
       "households": 63,
       "covered_households": 63,
@@ -38749,7 +38969,7 @@
     ],
     "candidates": [],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:20:59.216Z",
+    "generated_at": "2026-12-06T06:51:36.148Z",
     "coverage": null
   }
 ]

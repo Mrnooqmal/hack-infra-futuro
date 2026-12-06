@@ -47,10 +47,10 @@ En `examples/` hay un ejemplo ficticio y válido por esquema. P3 y P4 los usan c
 
 | Tipo | Formato | Ejemplo |
 |---|---|---|
-| `minvu_catastro` | `minvu_catastro:cnc2022-<folio>` | `minvu_catastro:cnc2022-5109001` |
+| `minvu_catastro` | `minvu_catastro:cnc<año>-<folio>` | `minvu_catastro:cnc2022-5109001`, `minvu_catastro:cnc2026-<folio>` |
 | `bienes_nacionales` | `bienes_nacionales:<código comuna>-<rol>` | `bienes_nacionales:05109-1502-593` |
 | `sii_mapas` | `sii_mapas:<código comuna>-<rol>` | `sii_mapas:05109-1502-593` |
-| `prc` | `prc:<código comuna>:<código de zona>` | `prc:05109:<zona>` |
+| `prc` | `prc:<código comuna>:<código de zona>`; si el código se repite en sectores con usos distintos, `prc:<código comuna>:<código de zona>.<sector>` | `prc:05109:V7`, `prc:05109:RE.vistas-de-agua-santa` |
 | `senapred` | `senapred:<capa>` | `senapred:tsunami` |
 | `contraloria_dictamen` | `contraloria_dictamen:<número>` | `contraloria_dictamen:<número>` |
 | `court_ruling` | `court_ruling:<tribunal>:<rol>` | `court_ruling:<tribunal>:1234-2024` |
@@ -65,6 +65,7 @@ El rol de una causa se repite entre tribunales; por eso el tribunal va en el id.
 
 - Campamento: `id` = `cnc2022-<folio>`, con el folio del catastro MINVU 2022. Ejemplo: `cnc2022-5109001`.
 - Terreno: `id` = `<código comuna>-<rol>`, con el código de comuna de 5 dígitos. Ejemplo: `05109-1502-593` (Viña del Mar). El rol solo se repite entre comunas (en la región, el 163-25 existe en Los Andes y en Petorca), por eso la comuna va en el id. El campo `rol` guarda solo el rol (`1502-593`).
+- El id del campamento sigue siendo el del catastro 2022. El catastro 2026 se cruza con ese id y aporta, con fuente `minvu_catastro:cnc2026-<folio>`: `land_ownership` `fiscal` cuando lo registra como fiscal (cualquier otro valor deja `unknown`) y `policy_status` `radicacion_in_progress` cuando su estrategia es de radicación. Un campamento que no aparece en 2026 conserva sus datos de 2022 y lo dice en una nota.
 - Los inmuebles con rol "NO REGISTRADO" quedan fuera de `lands.geojson`. Los duplicados de Bienes Nacionales se unen en un solo terreno por id.
 
 ## Motor de reglas

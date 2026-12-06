@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { dataPath } from '../src/constants/paths.ts';
 import { SETTLEMENTS_OUTPUT } from '../src/constants/sources.ts';
 import { contractErrors } from '../src/schemas/contracts.ts';
-import { residentialAllowed } from '../src/sources/prc.ts';
+import { ambiguousCodes, residentialAllowed, sectorSlug } from '../src/sources/prc.ts';
 
 describe('residentialAllowed', () => {
   it('accepts zones that permit residential use', () => {
@@ -43,5 +43,22 @@ describe.runIf(existsSync(output))('settlements.geojson', () => {
   it('has unique ids', () => {
     const ids = collection.features.map((f) => f.properties?.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe('PRC zone source keys', () => {
+  it('slugs sector names without accents', () => {
+    expect(sectorSlug('Vistas de Agua Santa')).toBe('vistas-de-agua-santa');
+    expect(sectorSlug('Jardín del Mar')).toBe('jardin-del-mar');
+  });
+
+  it('flags codes reused with different uses as ambiguous', () => {
+    const zones = [
+      { ZONA: 'RE', SECTOR: 'A', Uso_Permit: 'Vivienda.', Uso_Prohib: 'Industria.' },
+      { ZONA: 'RE', SECTOR: 'B', Uso_Permit: 'Áreas verdes.', Uso_Prohib: 'Vivienda.' },
+      { ZONA: 'EE-2', SECTOR: 'A', Uso_Permit: 'Equipamiento.', Uso_Prohib: 'Vivienda.' },
+      { ZONA: 'EE-2', SECTOR: 'B', Uso_Permit: 'Equipamiento.', Uso_Prohib: 'Vivienda.' },
+    ];
+    expect([...ambiguousCodes(zones)]).toEqual(['RE']);
   });
 });

@@ -16,3 +16,12 @@ anthropicKeyParameterName: /hif-local/anthropic-api-key
 bedrockEnabled: 'false'
 anthropicModelReport: ${env:ANTHROPIC_MODEL_REPORT, 'local'}
 anthropicModelExtract: ${env:ANTHROPIC_MODEL_EXTRACT, 'local'}
+publishedDataBucketName: local-published
+publishedDataPrefix: data/
+cromaKeyParameterName: /hif-local/croma-api-key
+anthropicBaseUrl: ${env:ANTHROPIC_BASE_URL, 'http://localhost/anthropic'}
+cromaBaseUrl: ${env:CROMA_BASE_URL, 'http://localhost/croma'}
+agentEffort: ${env:AGENT_EFFORT, 'medium'}
+agentMaxToolCalls: ${env:AGENT_MAX_TOOL_CALLS, '8'}
+agentMaxCostUsd: ${env:AGENT_MAX_COST_USD, '1.5'}
+agentMaxTokens: ${env:AGENT_MAX_TOKENS, '16000'}

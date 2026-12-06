@@ -1,0 +1,9 @@
+export const CROMA_REQUEST_TIMEOUT_MS = 30_000;
+
+export const CROMA_MAX_RETRIES = 2;
+
+export const CROMA_RETRY_BASE_DELAY_MS = 500;
+
+export const CROMA_RETRYABLE_STATUS = 429;
+
+export const CROMA_SERVER_ERROR_FLOOR = 500;
