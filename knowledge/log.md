@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- T12: el agente lee documentos cargados de `data/documents/` y verifica la densidad de la zona contra la ordenanza, con cita. El lector y las reglas del prompt quedan en `backend/src/integrations/documents/document-reader.ts` y `backend/prompts/case-file-agent/system.md` (PR #61).
 - Resuelto el pendiente de V01: [problem/find-vs-process](problem/find-vs-process.md), con datos públicos y en `draft` hasta confirmarlo con los mentores de la CChC. Enlazado desde docs/PLAN.md.
 - T27 pasa a P1 y se crea T28 (extractos de las fuentes del pipeline), también de P1.
 - Se registra la decisión [decisions/engine-rules](decisions/engine-rules.md) de T05 y T20: reglas del motor, tabla de riesgo y perfiles. Redefine `risk_high` (solo tsunami y remoción altos) y quita `weights` y `hard_constraints_not_weightable` de `config/rules.json`.
