@@ -59,7 +59,7 @@ En `examples/` hay un ejemplo ficticio y válido por esquema. P3 y P4 los usan c
 | `web` | `web:<organismo>-<conjunto>`, en minúsculas y con guiones | `web:serviu-riesgo-incendios-amv` |
 | `manual` | `manual:<slug>` | `manual:dato-faltante` |
 
-El rol de una causa se repite entre tribunales; por eso el tribunal va en el id. Las normas se citan por artículo, no por ley completa. En fuentes de tipo `contraloria_dictamen`, `court_ruling`, `ley_chile` y `uploaded_document`, `excerpt` es obligatorio: toda afirmación legal de la ficha queda respaldada por un texto citable.
+El rol de una causa se repite entre tribunales; por eso el tribunal va en el id. Las normas se citan por artículo, no por ley completa. Si Ley Chile nombra el artículo con palabras (artículos transitorios o de leyes misceláneas), `<n>` es ese nombre en minúsculas: `ley_chile:1176603:artcuarto`. En fuentes de tipo `contraloria_dictamen`, `court_ruling`, `ley_chile` y `uploaded_document`, `excerpt` es obligatorio: toda afirmación legal de la ficha queda respaldada por un texto citable.
 
 ## Identificadores de campamentos y terrenos
 

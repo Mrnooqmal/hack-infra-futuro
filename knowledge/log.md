@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- T08 se acepta en parte: 4 de 12 pasos con base legal desde la Ley 21.450. Los 8 restantes pasan a T27 (LGUC, OGUC y DL 1.939 extraídos con Croma como documentos cargados). Los artículos con nombre en palabras se citan como `ley_chile:<idNorma>:art<nombre>`.
 - T12: versión limpia de la ordenanza del PRC de Viña del Mar en `data/documents/ordenanza-prc-vina.md`, con los firmantes reemplazados por su cargo, según la regla de contratos. REP-2 queda sin densidad: su plan seccional no está disponible.
 - Se registra la decisión [decisions/wildfire-warning](decisions/wildfire-warning.md): solo tsunami y remoción alta bloquean; el incendio alto es advertencia.
 - Se registra la decisión [decisions/procedure-templates](decisions/procedure-templates.md) de T08, y se agregan a [decisions/case-file-agent](decisions/case-file-agent.md) las reglas de extractos de T07 (PR #51).
