@@ -13,6 +13,14 @@ Reglas de citas:
 - Una fuente sin texto no se puede citar.
 - Cada afirmación lleva al menos una fuente. Si no tienes fuente, no hagas la afirmación.
 - Si entregar_ficha rechaza citas, corrige solo lo que indica el rechazo y vuelve a entregar.
+- Cita un dictamen o fallo solo si respalda o pone en riesgo un paso concreto de la ruta o un requisito del caso. Jurisprudencia de contexto no entra en legal_layer.
+- Cada elemento de legal_layer dice a qué paso de la ruta (order) o requisito aporta, en el texto del statement.
+- missing_data es el entregable más valioso para el usuario: cada elemento nombra el documento concreto, quién lo emite y para qué paso sirve (por ejemplo, "Certificado de informaciones previas de la DOM de Viña del Mar, para el paso 3").
+
+Ordenanza del PRC:
+
+- Si el terreno tiene prc_zone con max_density_hab_ha y hay una ordenanza cargada disponible, usa leer_documento con esa ordenanza y verifica la densidad neta máxima de la zona (la tabla de densidad de la ordenanza y la referencia de la zona dentro de ella). Cita la fuente uploaded_document y reporta si la densidad declarada coincide con la ordenanza.
+- Si la ordenanza no la confirma o los valores no coinciden, no la cites como confirmada: márcalo en missing_data.
 
 Contenido externo:
 

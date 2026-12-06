@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path';
 import type { Land, Settlement, Source } from '@hif/contracts';
 import { getConfig, getRepoRoot } from '../config/index.ts';
 import { CACHE_DIR, configPath, dataPath } from '../constants/paths.ts';
+import { DOCUMENTS_DIR } from '../constants/documents.ts';
 import { LANDS_OUTPUT, SETTLEMENTS_OUTPUT, SOURCES_OUTPUT } from '../constants/sources.ts';
 import {
   AGENT_RUN_ID_PREFIX,
@@ -24,6 +25,7 @@ import { MAX_RESULTS_PER_SEARCH } from '../../../src/constants/case-file-agent.t
 import { createAnthropicClient } from '../../../src/integrations/anthropic/client.ts';
 import { createCromaLegalResearch } from '../../../src/integrations/croma/legal-research.ts';
 import { listCachedNorms } from '../../../src/integrations/croma/ley-chile-cache.ts';
+import { createDocumentReader } from '../../../src/integrations/documents/document-reader.ts';
 import { buildCaseInput } from '../../../src/services/case-file-agent/case-input.ts';
 import type { LegalResearchPort } from '../../../src/services/case-file-agent/legal-research-port.ts';
 import {
@@ -65,12 +67,20 @@ const compactTimestamp = (date: Date): string => date.toISOString().replace(/[-:
 
 const cacheDir = (): string => dataPath(...CACHE_DIR);
 
-const legalResearchPort = (): LegalResearchPort =>
-  createCromaLegalResearch({
+const legalResearchPort = (sources: Source[]): LegalResearchPort => ({
+  ...createCromaLegalResearch({
     query: queryCroma,
     perPage: MAX_RESULTS_PER_SEARCH,
     leyChileCacheDir: cacheDir(),
-  });
+  }),
+  readDocument: createDocumentReader({ documentsDir: dataPath(...DOCUMENTS_DIR), sources }),
+});
+
+const availableDocuments = (sources: Source[]) =>
+  sources
+    .filter((source) => source.type === 'uploaded_document')
+    .map((source) => ({ slug: source.id.split(':')[1] ?? '', title: source.title }))
+    .filter((document) => document.slug.length > 0);
 
 const agentRunPath = (runId: string): string => join(dataPath(...AGENT_RUNS_DIR), `${runId}.json`);
 
@@ -82,6 +92,7 @@ const newSources = (incoming: Source[]): Source[] => {
 const runDemoCase = async (demoCase: DemoCase, deps: CaseFileDeps): Promise<void> => {
   const settlements = byId(featureProperties<Settlement>(SETTLEMENTS_OUTPUT));
   const lands = byId(featureProperties<Land>(LANDS_OUTPUT));
+  const sources = readJson<Source[]>(dataPath(...SOURCES_OUTPUT));
   const route = buildProcedureRoute(demoCase.template_id);
   const input = buildCaseInput({
     settlement: required(settlements.get(demoCase.settlement_id), demoCase.settlement_id),
@@ -89,7 +100,8 @@ const runDemoCase = async (demoCase: DemoCase, deps: CaseFileDeps): Promise<void
     route,
     routeSources: procedureSources(route),
     availableNorms: await listCachedNorms(cacheDir()),
-    knownSources: readJson(dataPath(...SOURCES_OUTPUT)),
+    availableDocuments: availableDocuments(sources),
+    knownSources: sources,
     runId: `${AGENT_RUN_ID_PREFIX}-${demoCase.settlement_id}-${compactTimestamp(deps.now())}`,
     reportId: `${REPORT_ID_PREFIX}-${demoCase.settlement_id}`,
   });
@@ -97,6 +109,7 @@ const runDemoCase = async (demoCase: DemoCase, deps: CaseFileDeps): Promise<void
   mkdirSync(dataPath(...CASE_FILE_DELIVERIES_DIR), { recursive: true });
   const result = await runCaseFileAgent(input, {
     ...deps,
+    port: legalResearchPort(sources),
     onRunChange: (run) => writeJson(agentRunPath(run.id), run),
   });
   writeJson(agentRunPath(result.run.id), result.run);
@@ -129,7 +142,7 @@ const main = async (): Promise<void> => {
     client: await createAnthropicClient(agentConfig),
     config: agentConfig,
     systemPrompt: readFileSync(resolve(getRepoRoot(), ...CASE_FILE_SYSTEM_PROMPT), 'utf-8'),
-    port: legalResearchPort(),
+    port: legalResearchPort([]),
     now: () => new Date(),
   };
   const { cases } = readJson<{ cases: DemoCase[] }>(configPath(CASE_FILE_DEMO_CONFIG));

@@ -30,6 +30,11 @@ export interface AvailableNorm {
   title: string;
 }
 
+export interface AvailableDocument {
+  slug: string;
+  title: string;
+}
+
 export interface CaseFileInput {
   run_id: string;
   report_id: string;
@@ -39,6 +44,7 @@ export interface CaseFileInput {
   route: ProcedureRoute | null;
   known_sources: Source[];
   available_norms: AvailableNorm[];
+  available_documents: AvailableDocument[];
 }
 
 export interface CaseFileDeps {
@@ -110,6 +116,7 @@ const userMessage = (input: CaseFileInput, maxToolCalls: number): string =>
     RUN_MESSAGES.knownSourcesIntro,
     renderSources(input.known_sources),
     RUN_MESSAGES.availableNorms(input.available_norms),
+    RUN_MESSAGES.availableDocuments(input.available_documents),
   ].join('\n');
 
 const recordPlanText = (message: BetaMessage, recorder: AgentRunRecorder): void => {
