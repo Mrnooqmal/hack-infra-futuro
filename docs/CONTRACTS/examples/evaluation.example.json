@@ -1,5 +1,5 @@
 {
-  "settlement_id": "ejemplo-001",
+  "settlement_id": "cnc2022-0000001",
   "recommendation": "relocate",
   "criteria": [
     {
@@ -8,13 +8,13 @@
       "value": null,
       "passes": null,
       "source_ids": [
-        "prc:vina-del-mar:ZONA-EJEMPLO"
+        "prc:05109:ZONA-EJEMPLO"
       ]
     }
   ],
   "candidates": [
     {
-      "land_id": "9999-1",
+      "land_id": "05109-9999-1",
       "score": 75.5,
       "distance_m": 520.0,
       "breakdown": [
@@ -62,7 +62,7 @@
       "blocking_issues": []
     },
     {
-      "land_id": "9999-2",
+      "land_id": "05109-9999-2",
       "score": 0,
       "distance_m": 300.0,
       "breakdown": [

@@ -1,5 +1,5 @@
 {
-  "id": "ejemplo-001",
+  "id": "cnc2022-0000001",
   "name": "Campamento de ejemplo",
   "commune": "Viña del Mar",
   "households": 120,
@@ -9,7 +9,7 @@
   "prc_zone": {
     "code": "ZONA-EJEMPLO",
     "residential_allowed": null,
-    "source_id": "prc:vina-del-mar:ZONA-EJEMPLO"
+    "source_id": "prc:05109:ZONA-EJEMPLO"
   },
   "risks": [
     {
@@ -26,6 +26,6 @@
   "eviction_rulings": [],
   "policy_status": "unknown",
   "source_ids": [
-    "minvu_catastro:ejemplo-001"
+    "minvu_catastro:cnc2022-0000001"
   ]
 }

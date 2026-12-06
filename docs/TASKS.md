@@ -29,7 +29,7 @@ Dependencias: P3 y P4 necesitan T03 y T04 de P1. Mientras tanto usan datos de ej
 
 | ID | Tarea | Resp. | Estado | Terminado cuando |
 |---|---|---|---|---|
-| T01 | Cerrar contratos de `docs/CONTRACTS/` con todo el equipo | Orq. | pendiente | Los cuatro confirman que pueden producir o consumir su parte |
+| T01 | Cerrar contratos de `docs/CONTRACTS/` con todo el equipo | Orq. | terminado | Los cuatro confirman que pueden producir o consumir su parte |
 | T00 | Monorepo con npm workspaces: `frontend`, `backend` (api y report-worker), `backend/pipeline` y `shared/contracts` (tipos generados) | P3 + P4 | pendiente | `npm run build` compila todo con los tipos compartidos |
 | T02 | Port a TypeScript de `croma.py` y `sii_terrenos.py` (originales en `legacy/python/`), con caché compatible | P1 | pendiente | Regenera `terrenos_sii.json` con los mismos resultados y cero consultas nuevas |
 | T03 | Pipeline: `settlements.geojson` de Viña y Valparaíso con hogares, área, propiedad fiscal por cruce de polígonos y riesgo tsunami | P1 | pendiente | Valida contra `settlement.schema.json` |
@@ -90,3 +90,5 @@ Si el domingo a las 08:00 la arquitectura completa no funciona de punta a punta,
 ## Hallazgos y errores fuera de alcance
 
 Anotar aquí lo que se encuentre y no corresponda a la tarea en curso.
+
+- 2026-12-05, P1: los 15 terrenos eriazos cercanos a campamentos son chicos. El mayor de Viña mide 0,85 ha (unas 85 viviendas) y entre todos caben unas 370, frente a 8.070 hogares en campamentos de Viña. Hay que ajustar el mensaje del producto a "si hay suelo y cuánto falta". Lo decide el orquestador.

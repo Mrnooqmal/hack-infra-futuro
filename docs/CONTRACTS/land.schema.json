@@ -18,7 +18,9 @@
   "additionalProperties": false,
   "properties": {
     "id": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^[0-9]{5}-[0-9]+-[0-9]+$",
+      "description": "<código comuna>-<rol>, ej. 05109-1502-593"
     },
     "rol": {
       "type": "string",

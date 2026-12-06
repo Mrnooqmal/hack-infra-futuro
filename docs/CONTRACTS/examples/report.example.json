@@ -1,12 +1,12 @@
 {
-  "id": "report-ejemplo-001",
-  "settlement_id": "ejemplo-001",
-  "land_id": "9999-1",
+  "id": "report-cnc2022-0000001",
+  "settlement_id": "cnc2022-0000001",
+  "land_id": "05109-9999-1",
   "recommendation": "relocate",
   "summary": {
-    "text": "Texto de ejemplo: el terreno 9999-1 es eriazo y está a 520 m.",
+    "text": "Texto de ejemplo: el terreno 05109-9999-1 es eriazo y está a 520 m.",
     "source_ids": [
-      "sii_mapas:9999-1"
+      "sii_mapas:05109-9999-1"
     ]
   },
   "criteria": [
@@ -16,7 +16,7 @@
       "value": null,
       "passes": null,
       "source_ids": [
-        "prc:vina-del-mar:ZONA-EJEMPLO"
+        "prc:05109:ZONA-EJEMPLO"
       ]
     }
   ],
@@ -48,17 +48,17 @@
   ],
   "sources": [
     {
-      "id": "minvu_catastro:ejemplo-001",
+      "id": "minvu_catastro:cnc2022-0000001",
       "type": "minvu_catastro",
       "title": "Catastro de campamentos 2022 (ejemplo ficticio)",
       "url": null,
-      "reference": "ejemplo-001",
+      "reference": "cnc2022-0000001",
       "excerpt": null,
       "data_date": "2022",
       "retrieved_at": "2026-12-05T21:00:00-03:00"
     },
     {
-      "id": "sii_mapas:9999-1",
+      "id": "sii_mapas:05109-9999-1",
       "type": "sii_mapas",
       "title": "SII Mapas, rol 9999-1 (ejemplo ficticio)",
       "url": null,
@@ -68,7 +68,7 @@
       "retrieved_at": "2026-12-05T21:00:00-03:00"
     },
     {
-      "id": "prc:vina-del-mar:ZONA-EJEMPLO",
+      "id": "prc:05109:ZONA-EJEMPLO",
       "type": "prc",
       "title": "Plan regulador de Viña del Mar, zona de ejemplo (ficticia)",
       "url": null,
