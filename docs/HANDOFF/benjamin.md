@@ -180,6 +180,13 @@ Las pruebas están en `backend/test/reports/` (69): idempotencia, transiciones, 
 - El worker importa `buildProcedureRoute` y `procedureSources` desde `backend/pipeline/src/sources/procedure-templates.ts`; por eso `backend/tsconfig.json` activa `allowImportingTsExtensions`.
 - Formateé con prettier tres archivos de T12 que ya fallaban `format:check` en main (`document-reader.ts` y dos pruebas), sin cambios de lógica.
 
+## Chat de voz oculto en el expediente (rama feat/frontend-hide-voice-chat)
+
+- Revisado en `main`: la subida en dos pasos (`POST` con `document_upload_request`, luego `PUT` a la URL firmada con `upload_headers`), los formatos PDF, DOCX, TXT y MD, y "Volver a ejecutar" (en el encabezado y como aviso en Documentos cuando hay documentos listos sin leer) ya estaban.
+- Faltaba ocultar el chat de voz: la barra inferior del expediente (texto, micrófono y adjuntar) llamaba a `POST /api/voice/query`, que responde 503 mientras T25 esté pendiente. Queda oculta con `CASE_FILE_FEATURES.agentChat` en `constants/caseFile.ts`. Los documentos se suben desde la pestaña Documentos.
+- Para volver a mostrarla, cuando T25 esté desplegado: `agentChat: true`.
+- Probar: `npm run dev` en `frontend/`, abrir un expediente y confirmar que no aparece la barra inferior y que la pestaña Documentos sube archivos. Pasan typecheck, lint y pruebas. No se revisó en navegador real.
+
 ## T05 y T20, motor de reglas (rama feat/engine-rules, en revisión)
 
 - `npm run evaluate` en `backend/pipeline` genera `data/processed/evaluations.json` (uno por campamento) y `commune_summary.json` (uno por comuna). Valida con Ajv y revisa que cada `source_id` exista en `sources.json`.
