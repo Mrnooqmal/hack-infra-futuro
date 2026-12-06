@@ -1,22 +1,27 @@
 {
-  "version": "0.1.0",
-  "status": "propuesta inicial, a validar por el equipo",
+  "version": "0.2.0",
+  "status": "propuesta a validar por el equipo; reglas del motor en knowledge/decisions/engine-rules.md",
   "stay": {
-    "blocking": [
-      "risk_high",
-      "residential_not_allowed"
-    ],
-    "requires_known": [
-      "prc_zone"
-    ]
+    "blocking": ["risk_high", "residential_not_allowed"],
+    "requires_known": ["prc_zone"]
+  },
+  "risk_rules": {
+    "blocking_types": ["tsunami", "landslide"],
+    "warning_types": ["wildfire"],
+    "notes": "Solo un riesgo alto de un tipo en blocking_types genera risk_high, bloquea la radicación y descarta candidatos. Un riesgo alto de warning_types es mitigable: no bloquea, se muestra como advertencia y descuenta en el criterio risk. Ver knowledge/decisions/wildfire-warning.md."
   },
   "candidate_filters": {
     "max_distance_m": 1500,
     "require_vacant": true,
     "require_residential_allowed": true,
-    "exclude_risk_levels": [
-      "high"
-    ]
+    "exclude_risk_levels": ["high"]
+  },
+  "risk_scores": {
+    "none": 1.0,
+    "low": 0.67,
+    "medium": 0.33,
+    "high": 0.0,
+    "unknown": 0.5
   },
   "capacity": {
     "persons_per_household": 2.8,
@@ -29,13 +34,6 @@
     },
     "notes_capacity": "La capacidad de un terreno se calcula con las viviendas por hectárea de la tabla de densidad de la ordenanza (config/prc-density.json), no con este valor. La ordenanza de Viña del Mar equivale 1.734 hab/há a 434 viv/há, o sea 4 personas por vivienda. 2,8 queda como dato demográfico."
   },
-  "weights": {
-    "distance": 0.3,
-    "capacity_fit": 0.25,
-    "risk": 0.2,
-    "services": 0.15,
-    "legal_clean": 0.1
-  },
   "distance_scoring_m": {
     "full_points_until": 300,
     "zero_points_at": 1500
@@ -44,18 +42,7 @@
     "full_points_until": 500,
     "zero_points_at": 2000
   },
-  "weights_editable": [
-    "distance",
-    "capacity_fit",
-    "risk",
-    "services",
-    "legal_clean"
-  ],
-  "hard_constraints_not_weightable": [
-    "risk_high",
-    "residential_not_allowed",
-    "not_vacant"
-  ],
+  "weights_editable": ["distance", "capacity_fit", "risk", "services", "legal_clean"],
   "profiles": {
     "default": {
       "label": "Criterio base",
@@ -97,6 +84,15 @@
         "legal_clean": 0.05
       }
     }
+  },
+  "criteria_labels": {
+    "prc_zone_known": "Zona del plan regulador conocida",
+    "residential_allowed": "Uso residencial permitido en la zona",
+    "risk_tsunami": "Riesgo de tsunami",
+    "risk_landslide": "Riesgo de remoción en masa",
+    "risk_wildfire": "Riesgo de incendio (advertencia, no bloquea)",
+    "services": "Distancia a servicios",
+    "legal_clean": "Situación legal del terreno"
   },
   "robustness": {
     "simulations": 500,

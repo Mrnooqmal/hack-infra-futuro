@@ -13,7 +13,7 @@ generated:
 
 - Qué trae: zonas de riesgo de tsunami, por ArcGIS (GeoJSON).
 - Estado: disponible.
-- Límites conocidos: cubre solo tsunami. Las capas de riesgo de incendio y remoción en masa están por buscar (V05); si no aparecen, se declaran como dato faltante.
+- Límites conocidos: cubre solo tsunami (área a evacuar). Incendio y remoción vienen de [data/serviu-wildfire](serviu-wildfire.md) y [data/sernageomin-landslide](sernageomin-landslide.md). Inundación no tiene capa y se declara como dato faltante.
 
 ## Relaciones
 

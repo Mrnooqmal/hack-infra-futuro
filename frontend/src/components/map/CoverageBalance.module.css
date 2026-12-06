@@ -1,0 +1,145 @@
+.card {
+  flex: none;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+.label {
+  display: none;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-muted);
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-5);
+}
+
+.figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--font-size-md);
+}
+
+.display {
+  font-size: var(--font-size-display-sm);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--line-height-tight);
+}
+
+.coveredValue {
+  color: var(--color-covered);
+}
+
+.gapLead {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gap);
+}
+
+.gapValue {
+  color: var(--color-gap);
+}
+
+.ruler {
+  position: relative;
+  height: var(--size-ruler);
+  border: 1px solid var(--color-covered);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--color-gap-bg) 0 var(--space-1),
+    var(--color-surface) var(--space-1) var(--space-2)
+  );
+}
+
+.covered {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--color-covered);
+}
+
+.ticks {
+  position: relative;
+  height: var(--space-5);
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+.first {
+  align-items: flex-start;
+  transform: none;
+}
+
+.last {
+  align-items: flex-end;
+  transform: translateX(-100%);
+}
+
+.tickLine {
+  width: 1px;
+  height: var(--size-tick);
+  background: var(--color-covered);
+}
+
+.tickLabel {
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.minor,
+.hideBelowSm {
+  display: none;
+}
+
+.missing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  font-size: var(--font-size-md);
+  color: var(--color-text-muted);
+}
+
+.missingTitle {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.source {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 640px) {
+  .label,
+  .hideBelowSm {
+    display: inline;
+  }
+
+  .minor {
+    display: flex;
+  }
+
+  .hideFromSm {
+    display: none;
+  }
+
+  .display {
+    font-size: var(--font-size-display);
+  }
+}

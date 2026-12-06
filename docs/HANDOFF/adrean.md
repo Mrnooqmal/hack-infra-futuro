@@ -1,7 +1,7 @@
 # Handoff: adrean
 
 ## Última actualización
-2026-12-06 01:25
+2026-12-06 01:45
 
 ## Herramienta y cuenta en uso
 Claude Code, cuenta de Adrean
@@ -65,3 +65,77 @@ feat/agent-procedure-templates (en origin, sin PR) / ver git log
 - Las plantillas de radicación usan `stay_building_permit` (art. 20) en vez de `building_permit`.
 - Acuerdo con T07: el agente usa `buildProcedureRoute` y `procedureSources`; el modelo solo entrega `status` y `evidence_source_ids` por `order` y el resto lo copia el código. Un paso `pending` no tiene base legal confirmada: el agente no debe inventarla.
 - Pendiente de registrar en knowledge/ por el orquestador al mergear: decisión "plantillas de ruta de trámites" con lo anterior, y el hallazgo de que Croma no indexa la LGUC, la OGUC ni el DL 1.939.
+
+## T07: agente de expediente
+
+### Qué hice
+- Agente en `backend/src/services/case-file-agent/`:
+  - `run-agent.ts`: `runCaseFileAgent(input, deps)` corre el tool runner del SDK de Anthropic y devuelve el `agent-run`, la entrega (`delivery`) y las fuentes.
+  - `case-input.ts`: arma la entrada desde el campamento, el terreno, la ruta de T08 (`buildProcedureRoute` y `procedureSources`) y las fuentes que el caso ya cita. Solo pasan los fallos con `confirmed_by_human`, sin decir quién los confirmó, y no pasa la dirección del terreno.
+  - Herramientas en `tools/`: `buscar_dictamenes`, `buscar_fallos`, `leer_articulo` y `leer_documento`, más `entregar_ficha`.
+  - `entregar_ficha`: el modelo pone el resumen, la capa legal, el estado y la evidencia de cada paso por `order`, y los datos faltantes. El código copia de la plantilla el título, el requisito, el responsable y la base legal, así que el modelo no puede inventar base legal. La entrega se rechaza si cita una fuente no capturada o sin extracto, si se salta o repite un paso, o si marca `met` o `at_risk` sin evidencia.
+  - Al modelo le llegan las fuentes que el caso ya cita, con su extracto, dentro de `contenido_externo`, y el número de búsquedas que tiene.
+  - `name-redaction.ts`: reemplaza nombres por su rol.
+- Croma en `backend/src/integrations/croma/`: dictámenes, fallos de la Corte Suprema y de las Cortes de Apelaciones, y lectura de Ley Chile solo desde la caché.
+- Cliente de Anthropic en `backend/src/integrations/anthropic/client.ts`: lee la llave del parámetro `ANTHROPIC_API_KEY_PARAMETER_NAME` en Parameter Store y usa `ANTHROPIC_BASE_URL`.
+- Comando `npm run case-files -w backend/pipeline [settlement_id]` en `backend/pipeline/src/commands/case-files.ts`. Corre los casos de `config/case-file-demo.json` y escribe:
+  - `data/processed/agent-runs/<id>.json`;
+  - `data/processed/case-file-deliveries/<settlement_id>.json`;
+  - las fuentes nuevas en `data/processed/sources.json`, con `upsertSources` del pipeline.
+- Corridas reales del 2026-12-06:
+  - Manuel Bustos (`cnc2022-510930`, terreno `05109-2184-21`, `fiscal_residential`): `completed`, plan, 7 búsquedas, 5 pasos revisados y validación.
+  - Simpson (`cnc2022-510181`, terreno `05101-7278-2`, `stay_fiscal`): `completed`, plan, 6 búsquedas, 6 pasos revisados y validación.
+  - Todos los pasos quedan en `unknown`, porque las fuentes de Bienes Nacionales y de riesgos no traen texto. Las fichas dicen qué falta, incluida la nota de equipamiento del rol 2184-21 y el riesgo de incendio.
+  - Gasto real según el proxy: USD 0,78 en total. Incluye una corrida cortada por un error del límite y dos corridas completas sin paso de plan; las tres se descartaron después de corregir. El aprobado era USD 3. Las dos corridas que quedaron costaron USD 0,32 según el código.
+- 43 pruebas con el modelo simulado y respuestas ficticias con la forma de Croma.
+
+### Qué falta
+- PR #51 ya está mergeado en `main` (cierra #9) e incluye la rama `feat/agent-procedure-templates` de T08. Lo que sigue son pendientes de otras tareas o de configuración.
+- Fichas completas en `data/processed/reports/` (T11): esperan a T05, porque `recommendation`, `criteria`, `coverage` y `rules_version` salen de la evaluación. La entrega del agente ya está en `data/processed/case-file-deliveries/`. T11 solo tiene que unirla con la evaluación, sin volver a correr el agente.
+- `.env.example` (raíz y `backend/`): está bloqueado para las sesiones de agente; hay que agregar a mano:
+  ```
+  ANTHROPIC_BASE_URL=https://api.anthropic.com
+  AGENT_EFFORT=medium
+  AGENT_MAX_TOOL_CALLS=8
+  AGENT_MAX_COST_USD=1.5
+  AGENT_MAX_TOKENS=16000
+  ```
+  En las corridas se usó `ANTHROPIC_BASE_URL` = la URL del proxy de créditos del equipo, `ANTHROPIC_MODEL_REPORT=claude-opus-5-5` y `ANTHROPIC_MODEL_EXTRACT=claude-haiku-4-5` (el proxy no tiene `claude-haiku-5-5`). Las claves se pasaron por el entorno del comando y no quedaron en ningún archivo.
+- `serverless.yml` (T09): agregar `ANTHROPIC_BASE_URL` y las `AGENT_*` al entorno de la Lambda del worker.
+- `leer_documento` no tiene implementación real: el almacén de documentos cargados es de T12 y T09. Mientras el port no tenga `readDocument`, la herramienta no se le ofrece al modelo.
+- Las capas de riesgo (`senapred`, `web:serviu-riesgo-incendios-amv`, `web:sernageomin-remociones-2005`) y `bienes_nacionales:*` no tienen `excerpt` en `sources.json`, así que el agente no las puede citar y lo deja en `missing_data`. Le toca al pipeline (Alonso).
+- Confirmar el precio de lectura de caché en `backend/config/model-pricing.json`: el costo que calcula el código fue algo mayor que lo que cobró el proxy, así que el tope queda del lado seguro.
+- Rotar después de la hackathon las credenciales de AWS del perfil local `hif` y la llave del proxy en `/hif-dev/anthropic-api-key` (cuenta 692580092934): se compartieron por chat.
+- Sugerencias del revisor que no apliqué: usar la fecha del archivo de caché como `retrieved_at` de Ley Chile (hoy es la hora de la lectura), y unificar `LEY_CHILE_ARTICLE_KIND` y `CROMA_HTTP_OK`, que están en `backend/src/constants/croma-legal.ts` y en `backend/pipeline/src/constants/croma.ts`.
+
+### Qué está roto o a medias
+- Croma en Lambda: `queryCroma` lee y escribe `data/cache/` en disco. Cambio mínimo propuesto para Alonso: que `cache.ts` reciba un almacén con `has`, `read` y `write` (disco por defecto, S3 en Lambda bajo el prefijo de evidencias), con la misma llave `cacheFileName`.
+- Riesgo abierto: el `input` de cada paso guarda la `consulta` que escribe el modelo. El prompt le prohíbe datos de personas y el nombre del campamento, y en las corridas finales solo llevó temas, comunas y normas, pero el código no la filtra.
+
+### Cómo probarlo
+```
+npm ci
+cd backend && npm test && npm run typecheck && npm run lint
+cd pipeline && npm run typecheck && npm run lint
+```
+Corrida real (gasta saldo; con perfil de AWS de la cuenta del proyecto):
+```
+AWS_PROFILE=<perfil> ANTHROPIC_BASE_URL=... ANTHROPIC_MODEL_REPORT=claude-opus-5-5 ANTHROPIC_MODEL_EXTRACT=claude-haiku-4-5 ANTHROPIC_API_KEY_PARAMETER_NAME=/hif-dev/anthropic-api-key AGENT_EFFORT=medium AGENT_MAX_TOOL_CALLS=8 AGENT_MAX_COST_USD=1.5 AGENT_MAX_TOKENS=16000 npm run case-files -w backend/pipeline cnc2022-510930
+```
+
+### Rama y último commit
+feat/agent-case-file / ver git log
+
+### Decisiones que tomé y que otros deben saber
+- Extracto de un fallo: solo campos estructurados de Croma (tipo de recurso, materias, descriptores, normas citadas y resultado), nunca el texto libre. Con datos reales, el texto libre nombra a ocupantes, abogados y representantes que no aparecen en ningún campo, además de domicilios y cédulas, y ningún reemplazo por patrones lo garantiza. Las Cortes de Apelaciones casi no traen descriptores, así que sus fallos aportan poco.
+- Extracto de un dictamen: la materia que redacta la Contraloría, con reemplazo de nombres por palabra. Si una palabra de un nombre conocido (destinatarios, abogados) aparece en una secuencia con mayúscula, se reemplaza la secuencia completa por el rol. También se reemplazan los RUT y los nombres después de "don", "doña", "señor" o "señora". En las corridas no quedó ningún nombre.
+- Títulos de fallos con tribunal y rol, nunca con la carátula.
+- Llave de Anthropic en Parameter Store (`/hif-dev/anthropic-api-key`, cargada el 2026-12-06 con la llave del proxy del equipo), leída con `@aws-sdk/client-ssm` 3.1185.0. `ANTHROPIC_BASE_URL` es una clave nueva y necesaria para usar el proxy.
+- El comando vive en `backend/pipeline` porque el pipeline es ESM, ya tiene `queryCroma`, las plantillas y `upsertSources`, y es dueño de `data/processed`.
+- El comando guarda en `sources.json` todas las fuentes que capturó el agente y que no existían, para que cada id de un `agent-run` se pueda resolver. Nunca reemplaza una fuente que ya existe, incluidas las de T08.
+- Al modelo le llega la lista de normas que hay en la caché de Ley Chile, y no recibe el nombre del campamento: trabaja con su id y la comuna.
+- Apenas se acepta `entregar_ficha`, la ejecución termina sin pedir otra respuesta al modelo.
+- Límites: `entregar_ficha` no cuenta contra `max_tool_calls`. Pasado el máximo, cada búsqueda devuelve `is_error` y pide entregar con lo que hay. La ejecución termina en `stopped_by_limit` solo si se rechazó una búsqueda y no hubo entrega, o si se llega al tope de gasto, que corta siempre.
+- Tool runner con `thread: false` y sin respaldo automático de modelo.
+- Una fuente se puede citar solo si fue capturada, tiene extracto y cumple `source.schema.json`.
+- Ante cualquier error, el agent-run se cierra en `failed` antes de relanzar el error. El agent-run final se valida contra el contrato.

@@ -1,10 +1,36 @@
 # Handoff: benjamin
 
 ## Última actualización
-2026-12-05
+2026-12-06
 
 ## Herramienta y cuenta en uso
 Claude Code, perfil AWS local `hif`
+
+## T05 y T20, motor de reglas (rama feat/engine-rules, en revisión)
+- `npm run evaluate` en `backend/pipeline` genera `data/processed/evaluations.json` (uno por campamento) y `commune_summary.json` (uno por comuna). Valida con Ajv y revisa que cada `source_id` exista en `sources.json`.
+- Reglas, fórmulas y tabla de riesgo en `knowledge/decisions/engine-rules.md`. Todo sale de `config/rules.json` (versión 0.2.0): se quitaron `weights` de nivel superior y `hard_constraints_not_weightable`; los perfiles suman 1,0 y hay prueba.
+- Probar: `npm run evaluate` y `npm test` en `backend/pipeline` (pruebas en `test/engine.test.ts`).
+- Falta: `services` y `legal_clean` quedan en 0 sin dato hasta que haya capa de servicios y regla legal; robustez (T22) en el navegador; el frontend (`landModel.ts`) usa `candidate_filters` y excluye cualquier riesgo alto y uso residencial no confirmado, distinto del motor; `docs/CONTRACTS/README.md` aún describe `weights_editable` como fuente de las claves de pesos, que se mantiene.
+
+## T06, shell y mapa (PR #48, en main)
+- Se llevaron al código los componentes del boceto de diseño: `Header` y `Sidebar` (expandido, íconos y panel en celular) en `frontend/src/components/shell/`, `AppLayout` en `layouts/` y la vista de mapa en `components/map/` (barra de cobertura, mapa con capas y leyenda, lista con búsqueda y filtro, detalle del campamento y hoja de selección en celular).
+- Componentes base nuevos en `components/ui/`: Button, IconButton, Card, Tabs, Select, Input, Checkbox, StatusPill, Breadcrumbs, Drawer, Popover con MenuItem, EmptyState, ErrorState y Spinner.
+- Datos reales: campamentos y terrenos desde `data/processed/`. `evaluations.json` y `commune_summary.json` son opcionales: mientras T05 no los publique, los campamentos salen "Sin evaluación" y la barra de cobertura muestra que el resumen aún no está disponible.
+- Decisión registrada en `knowledge/decisions/frontend-foundation.md` (en `draft`).
+- Probar: en `frontend/`, crear `.env` desde `.env.example` (`VITE_DATA_BASE_URL=/data`, `VITE_MAP_STYLE_URL`) y ejecutar `npm run dev`.
+- Pasan typecheck, lint, prettier y build. Layout revisado en 1280 y 360 px, y el mapa revisado en navegador real: se ven los campamentos y los terrenos. Mergeado a `main` en el PR #48.
+- Falta: candidatos y cobertura por campamento (depende de T05), router para los demás módulos (hoy aparecen como "Disponible pronto"), capa de inundación por tsunami (no hay geometría publicada en `data/processed/`).
+- El bundle pesa unos 1,3 MB por MapLibre; se puede separar con import dinámico si hace falta.
+
+## Rediseño del mapa y panel del agente (PR #57, en main)
+- Escritorio: la lista de campamentos es la columna principal y el mapa un panel lateral de 400 px (`--size-map-panel`). En celular y tablet siguen las pestañas Mapa y Lista.
+- Detalle del campamento en `SettlementDetail.tsx`: dos columnas simples (suelo y normativa, riesgos naturales), cobertura cercana y botón "Abrir expediente". Muestra los cuatro riesgos del contrato (tsunami, inundación, remoción en masa, incendio); `settlementModel.ts` expone `landChecks` y `riskChecks`.
+- Botón "Abrir expediente" en el detalle y en la hoja de selección del mapa. Abre `AgentPanel.tsx` en la columna derecha: el mapa sale hacia la derecha, el panel entra por la derecha y la columna crece a 720 px (`--size-agent-panel`, duración y curva en `--duration-slide` y `--ease-slide`). Elegir otro campamento cierra el expediente y vuelve al mapa centrado en el nuevo.
+- Terrenos elegibles en verde y descartados en rojo (`--color-land-eligible`, `--color-land-discarded`), con relleno de opacidad 0,4. La lista se desplaza hasta el campamento elegido en el mapa.
+- Probar: `npm run dev` en `frontend/`; abrir un campamento y pulsar "Abrir expediente". Pasan typecheck, lint y prettier. No se revisó en navegador real ni en 360, 768 y 1280 px.
+- Falta: el contenido del panel del agente. Hoy muestra un aviso de que no está conectado; el contenido real depende de T09 (API y `agent-run`) y T10 (vista de ficha). No se inventó ningún endpoint.
+- Falta: mapa base con color. Hoy es el estilo `positron` (grises) de OpenFreeMap; para tener áreas verdes y agua hay que cambiar `VITE_MAP_STYLE_URL` (por ejemplo al estilo `bright`) y actualizar `knowledge/decisions/frontend-foundation.md`.
+- Falta: el ancho del panel lateral no se guarda al recargar; se probó un tirador para ajustarlo y se descartó.
 
 ## T00, monorepo (rama chore/monorepo-workspaces)
 - npm workspaces con un solo lockfile en la raíz; `packages/pipeline/` se movió a `backend/pipeline/`.

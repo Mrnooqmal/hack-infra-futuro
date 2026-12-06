@@ -1,0 +1,231 @@
+{
+  "settlement_id": "cnc2022-510181",
+  "land_id": "05101-7278-2",
+  "agent_run_id": "agent-run-cnc2022-510181-20261206T041858525Z",
+  "delivery": {
+    "summary": {
+      "text": "Por ahora no hay pasos acreditados en la ruta de permanencia en terreno fiscal para el rol 7278-2 de Valparaíso. El SII lo registra como sitio eriazo. La ficha de Bienes Nacionales, las capas de riesgo de incendio y tsunami y el catastro de campamentos venían sin texto, así que no sirven como prueba. El terreno no tiene zona del plan regulador asignada. La transferencia al SERVIU cabe según el artículo 14 de la Ley 21.450, pero exige que Bienes Nacionales califique antes el terreno como apto para vivienda social, y no hay evidencia de esa calificación.",
+      "source_ids": [
+        "sii_mapas:05101-7278-2",
+        "ley_chile:1176603:art14",
+        "ley_chile:1176603:artcuarto"
+      ]
+    },
+    "legal_layer": [
+      {
+        "kind": "norm",
+        "statement": "El Ministerio de Vivienda y Urbanismo puede pedir la transferencia de terrenos fiscales que Bienes Nacionales haya calificado como aptos para vivienda social, para proyectos del Plan de Emergencia Habitacional. También puede pedir que se declare la prescindencia de otros terrenos públicos o fiscales para traspasarlos al SERVIU.",
+        "source_ids": [
+          "ley_chile:1176603:art14"
+        ]
+      },
+      {
+        "kind": "norm",
+        "statement": "La Ley sobre Gestión de Suelo y Plan de Emergencia Habitacional rige hasta el 31 de diciembre de 2029. Las solicitudes basadas en ella deben tramitarse dentro de ese plazo.",
+        "source_ids": [
+          "ley_chile:1176603:artcuarto"
+        ]
+      },
+      {
+        "kind": "norm",
+        "statement": "En campamentos en proceso de saneamiento por la Ley 20.234 se pueden otorgar, de forma excepcional, permisos de construcción en paralelo con las obras de urbanización. Las viviendas no pueden habitarse hasta que esas obras tengan recepción definitiva, salvo que se acrediten soluciones alternativas transitorias aprobadas.",
+        "source_ids": [
+          "ley_chile:1176603:art20"
+        ]
+      },
+      {
+        "kind": "norm",
+        "statement": "El Ministerio de Vivienda y Urbanismo puede crear un sistema especial para proyectos de vivienda social de gran escala, financiados como proyecto y no solo con subsidios individuales.",
+        "source_ids": [
+          "ley_chile:1176603:art15"
+        ]
+      },
+      {
+        "kind": "dictamen",
+        "statement": "Según la Contraloría, las modificaciones de la Ley 21.477 al procedimiento de saneamiento y regularización de loteos (Ley 20.234) se aplican según su artículo primero transitorio a las solicitudes de asentamientos irregulares en trámite. Esto importa si se quiere usar el artículo 20 de la Ley 21.450.",
+        "source_ids": [
+          "contraloria_dictamen:0E6848N25"
+        ]
+      },
+      {
+        "kind": "ruling",
+        "statement": "El caso no registra fallos de desalojo para este campamento. Como referencia general, la Corte Suprema ha revocado sentencias de protección sobre ocupación irregular de terrenos y campamentos. En esos fallos aparecen como descriptores el alojamiento alternativo, la coordinación de los órganos de la administración y el uso proporcional de la fuerza pública. Esos fallos no se pudieron vincular con este terreno.",
+        "source_ids": [
+          "court_ruling:corte-suprema:28274-2024",
+          "court_ruling:corte-suprema:34814-2025"
+        ]
+      }
+    ],
+    "procedure_route": {
+      "template_id": "stay_fiscal",
+      "steps": [
+        {
+          "order": 1,
+          "title": "Confirmar el dominio fiscal del terreno",
+          "requirement": "El terreno figura como inmueble fiscal en el catastro de Bienes Nacionales y tiene rol vigente en el SII.",
+          "responsible": "Bienes Nacionales",
+          "legal_term_days": null,
+          "legal_basis_source_ids": [],
+          "status": "unknown",
+          "evidence_source_ids": [
+            "sii_mapas:05101-7278-2"
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Obtener el certificado de informaciones previas con uso residencial",
+          "requirement": "La DOM emitió un certificado de informaciones previas que indica uso residencial permitido en la zona del terreno.",
+          "responsible": "Dirección de Obras Municipales",
+          "legal_term_days": null,
+          "legal_basis_source_ids": [],
+          "status": "unknown",
+          "evidence_source_ids": []
+        },
+        {
+          "order": 3,
+          "title": "Verificar que el terreno no esté en un área de riesgo que impida habitarlo",
+          "requirement": "El plan regulador y los estudios de riesgo vigentes no declaran el terreno como área de riesgo que impida el uso habitacional.",
+          "responsible": "Dirección de Obras Municipales",
+          "legal_term_days": null,
+          "legal_basis_source_ids": [],
+          "status": "unknown",
+          "evidence_source_ids": []
+        },
+        {
+          "order": 4,
+          "title": "Solicitar la transferencia del terreno fiscal al SERVIU",
+          "requirement": "Bienes Nacionales calificó el terreno como apto para vivienda social y el Ministerio de Vivienda y Urbanismo solicitó su transferencia para un proyecto del Plan de Emergencia Habitacional.",
+          "responsible": "Ministerio de Vivienda y Urbanismo",
+          "legal_term_days": null,
+          "legal_basis_source_ids": [
+            "ley_chile:1176603:artcuarto",
+            "ley_chile:1176603:art14"
+          ],
+          "status": "unknown",
+          "evidence_source_ids": [
+            "ley_chile:1176603:art14"
+          ]
+        },
+        {
+          "order": 5,
+          "title": "Aprobar el loteo con urbanización",
+          "requirement": "La DOM aprobó el proyecto de loteo con urbanización del terreno.",
+          "responsible": "Dirección de Obras Municipales",
+          "legal_term_days": null,
+          "legal_basis_source_ids": [],
+          "status": "unknown",
+          "evidence_source_ids": []
+        },
+        {
+          "order": 6,
+          "title": "Obtener el permiso de edificación en el campamento",
+          "requirement": "La DOM otorgó el permiso de edificación de las viviendas; si el campamento está en saneamiento por la Ley 20.234, el permiso es compatible con las obras de urbanización.",
+          "responsible": "Dirección de Obras Municipales",
+          "legal_term_days": null,
+          "legal_basis_source_ids": [
+            "ley_chile:1176603:artcuarto",
+            "ley_chile:1176603:art20"
+          ],
+          "status": "unknown",
+          "evidence_source_ids": [
+            "ley_chile:1176603:art20"
+          ]
+        }
+      ]
+    },
+    "missing_data": [
+      "Certificado o ficha de Bienes Nacionales con texto que acredite el dominio fiscal del rol 7278-2. La fuente disponible viene sin texto.",
+      "Zona del plan regulador comunal de Valparaíso que aplica al terreno y certificado de informaciones previas de la DOM que diga si se permite el uso residencial.",
+      "Capa de riesgo de incendio con texto citable. El caso indica nivel medio para el terreno y alto para el campamento, pero la fuente viene sin texto.",
+      "Estudios de riesgo de remoción en masa y de inundación. No hay capa disponible.",
+      "Si existen áreas de riesgo declaradas en el plan regulador que afecten el terreno.",
+      "Calificación de Bienes Nacionales del terreno como apto para vivienda social y solicitud de transferencia del Ministerio de Vivienda y Urbanismo.",
+      "Si el campamento está en proceso de saneamiento por la Ley 20.234, condición necesaria para aplicar el artículo 20 de la Ley 21.450.",
+      "Proyecto de loteo con urbanización y estado de su aprobación ante la DOM.",
+      "Confirmar en el Poder Judicial que no hay causas de desalojo o de protección que afecten el terreno. Las búsquedas generales no dieron causas vinculadas a este terreno."
+    ],
+    "drafts": [],
+    "sources": [
+      {
+        "id": "sii_mapas:05101-7278-2",
+        "type": "sii_mapas",
+        "title": "SII Mapas (vía Croma), rol 7278-2",
+        "url": null,
+        "reference": "7278-2",
+        "excerpt": "SITIO ERIAZO",
+        "data_date": null,
+        "retrieved_at": "2026-12-05T21:25:16.813Z"
+      },
+      {
+        "id": "ley_chile:1176603:art14",
+        "type": "ley_chile",
+        "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 14: transferencia de terrenos fiscales",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+        "reference": "Ley 21.450, art. cuarto, art. 14",
+        "excerpt": "Artículo 14.- El Ministerio de Vivienda y Urbanismo podrá solicitar la transferencia de terrenos fiscales que hubieren sido calificados por el Ministerio de Bienes Nacionales como aptos para la construcción de viviendas sociales. Con el mismo objeto, el Ministerio de Vivienda y Urbanismo podrá solicitar la transferencia de bienes raíces que sean parte del Patrimonio de Afectación Fiscal de las Fuerzas Armadas. Todo lo anterior, con el objeto de destinar tales inmuebles a la ejecución de proyectos habitacionales o urbanos que formen parte del Plan de Emergencia Habitacional. Sin perjuicio de lo señalado en el inciso precedente, el Ministerio de Vivienda y Urbanismo también podrá solicitar la declaración de prescindencia de otros terrenos públicos o fiscales. Una vez declarada la prescindencia de un terreno, éste podrá ser transferido al correspondiente Servicio Regional de Vivienda y Urbanización para la ejecución de un proyecto habitacional o urbano que forme parte del Plan de Emergencia Habitacional. El Ministerio de Vivienda y Urbanismo mediante resolución propondrá un mecanismo para que las referidas declaraciones de prescindencia y transferencias de los terrenos se efectúen de manera expedita, tomando en consideración el tipo de terreno y el órgano que lo transfiere.",
+        "data_date": "2022-05-27",
+        "retrieved_at": "2026-12-06T00:40:00-03:00"
+      },
+      {
+        "id": "ley_chile:1176603:artcuarto",
+        "type": "ley_chile",
+        "title": "Ley 21.450, artículo cuarto: aprueba la Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional y fija su vigencia",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+        "reference": "Ley 21.450, art. cuarto",
+        "excerpt": "Artículo cuarto.- Apruébase, hasta el 31 de diciembre de 2029, la siguiente Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional:",
+        "data_date": "2025-12-31",
+        "retrieved_at": "2026-12-06T00:40:00-03:00"
+      },
+      {
+        "id": "ley_chile:1176603:art20",
+        "type": "ley_chile",
+        "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 20: permisos en campamentos en saneamiento",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+        "reference": "Ley 21.450, art. cuarto, art. 20",
+        "excerpt": "Artículo 20.- En aquellos campamentos o asentamientos irregulares urbanos que se encuentren en proceso de saneamiento conforme a las disposiciones de la ley N° 20.234, excepcionalmente podrán otorgarse permisos para la construcción, regularización y/o ampliación de viviendas, de manera simultánea y compatible con las obras de urbanización que se indiquen en el certificado de recepción provisoria a que se refiere el artículo 4 de la mencionada ley. Las nuevas viviendas que se construyan conforme a lo dispuesto en este artículo no podrán habitarse mientras no se reciban, de manera definitiva, las correspondientes obras de urbanización, salvo que se acredite que tales viviendas contarían con acceso peatonal, alumbrado público, agua potable, tratamiento de aguas servidas y energía eléctrica mediante mecanismos o soluciones alternativas, aprobadas por las autoridades competentes. En tal caso, dichos mecanismos o soluciones alternativas tendrán carácter transitorio y excepcional, por lo que, una vez recibidas las obras de urbanización del campamento o asentamiento irregular, las referidas viviendas deberán conectarse a las nuevas redes de servicios básicos y proceder al cierre, inhabilitación o desinstalación de aquellos mecanismos o soluciones que fueren incompatibles con las referidas redes.",
+        "data_date": "2022-05-27",
+        "retrieved_at": "2026-12-06T00:40:00-03:00"
+      },
+      {
+        "id": "ley_chile:1176603:art15",
+        "type": "ley_chile",
+        "title": "Ley 21450, artículo 15",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+        "reference": "art. 15",
+        "excerpt": "     Artículo 15.- El Ministerio de Vivienda y Urbanismo,\nen cumplimiento de sus funciones y como complemento de los\nprogramas que promueven la postulación individual o\ncolectiva a soluciones habitacionales, podrá establecer un\nsistema especial que permita la construcción de proyectos\nde viviendas sociales de gran escala y la ejecución de las\nobras de equipamiento necesarias para la integración urbana\nde dichos proyectos.\n     La coordinación general de estos proyectos de gran\nescala corresponderá al Ministerio de Vivienda y Urbanismo,\na través de las Secretarías Regionales Ministeriales y los\nServicios Regionales de Vivienda y Urbanización, sin\nperjuicio de la participación de otras instituciones o\nactores en la presentación y ejecución de los proyectos,\ntales como municipios, gobiernos regionales, cooperativas de\nvivienda, entidades patrocinantes, empresas u otras personas\njurídicas de derecho público o privado.\n     El establecimiento de un sistema especial para la\nconstrucción de proyectos de viviendas sociales de gran\nescala tiene por objeto que dichas viviendas y el\nequipamiento necesario no dependan exclusivamente de la\nasignación de subsidios habitacionales a un número\ndeterminado de familias, sino que puedan ser financiados\ncomo proyecto y ejecutados de manera global o mediante otras\nmodalidades mixtas de gestión y/o financiamiento, que\ncontemplen aportes de fuentes diversas, tales como las\nprovenientes de otros órganos públicos, gobiernos\nregionales, municipios, empresas u otras personas jurídicas\nde derecho público o privado.",
+        "data_date": null,
+        "retrieved_at": "2026-12-06T04:19:10.905Z"
+      },
+      {
+        "id": "contraloria_dictamen:0E6848N25",
+        "type": "contraloria_dictamen",
+        "title": "Dictamen E6848/2025 de la Contraloría",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/0E6848N25/html",
+        "reference": "E6848/2025",
+        "excerpt": "Modificaciones incorporadas por la ley N° 21.477 al procedimiento de saneamiento y regularización de loteos, sólo serían aplicables a las solicitudes relativas a asentamientos irregulares en trámite a su publicación, según su artículo primero transitorio, en los términos que se señalan.",
+        "data_date": "2025-01-15",
+        "retrieved_at": "2026-12-06T04:19:11.433Z"
+      },
+      {
+        "id": "court_ruling:corte-suprema:28274-2024",
+        "type": "court_ruling",
+        "title": "Fallo de Corte Suprema, rol 28274-2024",
+        "url": null,
+        "reference": "Corte Suprema rol 28274-2024",
+        "excerpt": "Recurso: (CIVIL) APELACIÓN PROTECCIÓN. Descriptores: Carabineros de Chile; Derecho de propiedad; Recurso de protección; Derecho a la igualdad ante la ley; Ministerio del Interior y Seguridad Pública; Protecciones en contra de particulares; Desalojo; Plazo de seis meses; Auxilio de la fuerza pública; Notificación por cédula; Ocupación irregular de terrenos; Principio de coordinación de los órganos administrativos; Destrucción de propiedad; Principios de derecho internacional; Campamento; Ocupación de bien inmueble; Demora excesiva en la tramitación; Toma o asentamiento irregular; Alojamiento alternativo; Remite antecedentes al ministerio público; Problema social; Uso racional y proporcional de la fuerza; Comité habitacional; Dignidad de la persona. Normas citadas: CONSTITUCION POLITICA DE LA REPUBLICA DE CHILE ART. 19. Resultado: REVOCADA SENTENCIA APELADA.",
+        "data_date": "2025-08-18",
+        "retrieved_at": "2026-12-06T04:19:06.978Z"
+      },
+      {
+        "id": "court_ruling:corte-suprema:34814-2025",
+        "type": "court_ruling",
+        "title": "Fallo de Corte Suprema, rol 34814-2025",
+        "url": null,
+        "reference": "Corte Suprema rol 34814-2025",
+        "excerpt": "Recurso: (CIVIL) APELACIÓN PROTECCIÓN. Descriptores: Acto ilegal; Derecho de propiedad; Principio de proporcionalidad; Principio de razonabilidad; Recurso de protección; Derecho a la igualdad ante la ley; Plazo del recurso de protección; Protecciones en contra de particulares; Dignidad de las personas; Plazo razonable; Ocupación irregular de terrenos; Persona adulto mayor; Principio de coordinación de los órganos administrativos; Ocupación de bien inmueble; Migrante, obligación de protección; Alta vulnerabilidad social; Toma o asentamiento irregular; Conservación de los bienes; Alojamiento alternativo; Persona con discapacidad; Delito de usurpación; Protección de niños, niñas y adolescentes; Investigación penal pendiente; Falta de celeridad en tramitación de acciones legales; Uso razonal y proporcional de la fuerza pública; Mujeres jefas de hogar. Normas citadas: CONSTITUCION POLITICA DE LA REPUBLICA DE CHILE ART. 20; AUTO ACORDADO S/N ART. S/N. Resultado: REVOCADA SENTENCIA APELADA.",
+        "data_date": "2025-11-19",
+        "retrieved_at": "2026-12-06T04:19:06.978Z"
+      }
+    ]
+  }
+}

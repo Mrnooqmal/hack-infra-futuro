@@ -2,6 +2,14 @@
 
 ## 2026-12-06
 
+- Se registra la decisión [decisions/engine-rules](decisions/engine-rules.md) de T05 y T20: reglas del motor, tabla de riesgo y perfiles. Redefine `risk_high` (solo tsunami y remoción altos) y quita `weights` y `hard_constraints_not_weightable` de `config/rules.json`.
+- T08 se acepta en parte: 4 de 12 pasos con base legal desde la Ley 21.450. Los 8 restantes pasan a T27 (LGUC, OGUC y DL 1.939 extraídos con Croma como documentos cargados). Los artículos con nombre en palabras se citan como `ley_chile:<idNorma>:art<nombre>`.
+- T12: versión limpia de la ordenanza del PRC de Viña del Mar en `data/documents/ordenanza-prc-vina.md`, con los firmantes reemplazados por su cargo, según la regla de contratos. REP-2 queda sin densidad: su plan seccional no está disponible.
+- Se registra la decisión [decisions/wildfire-warning](decisions/wildfire-warning.md): solo tsunami y remoción alta bloquean; el incendio alto es advertencia.
+- Se registra la decisión [decisions/procedure-templates](decisions/procedure-templates.md) de T08, y se agregan a [decisions/case-file-agent](decisions/case-file-agent.md) las reglas de extractos de T07 (PR #51).
+- [decisions/contract-conventions](decisions/contract-conventions.md): formato de fuentes `web` y regla para textos oficiales completos con nombres de firmantes (consultas de P1 tras V05 y T12).
+- Se registra la decisión [decisions/frontend-foundation](decisions/frontend-foundation.md) en T06: el frontend toma los tokens y componentes del boceto de diseño, usa lucide-react, Source Sans 3 empaquetada y MapLibre con teselas de OpenFreeMap. En `draft` hasta el visto bueno del orquestador.
+- Se agregan los conceptos [data/serviu-wildfire](data/serviu-wildfire.md) y [data/sernageomin-landslide](data/sernageomin-landslide.md), se actualizan [data/prc-vina](data/prc-vina.md) (densidad desde la ordenanza) y [data/senapred](data/senapred.md). Se borra `legacy/python/`: el port de T02 pasó su prueba.
 - [decisions/contract-conventions](decisions/contract-conventions.md): los pasos de la ruta llevan `requirement`; los registros del agente de las fichas pre-generadas van en `data/processed/agent-runs/<id>.json`; la caché de Croma de Contraloría y del Poder Judicial queda fuera del repo y solo se guardan extractos sin nombres.
 - El orquestador confirma la fórmula de capacidad de T12 (viviendas por hectárea de la ordenanza). Queda alineada en el README de contratos y en [decisions/contract-conventions](decisions/contract-conventions.md).
 - V05: capas de incendio (SERVIU Valparaíso) y remoción en masa (SERNAGEOMIN 2005) integradas al pipeline; reglas en [decisions/settlement-layer-rules](decisions/settlement-layer-rules.md). Queda abierta la decisión de si el incendio alto bloquea la radicación.

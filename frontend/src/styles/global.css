@@ -4,26 +4,38 @@
   box-sizing: border-box;
 }
 
+html,
+body,
+#root {
+  height: 100%;
+}
+
 body {
   margin: 0;
-  font-family: var(--font-family-base);
+  font-family: var(--font-sans);
   font-size: var(--font-size-md);
   line-height: var(--line-height-base);
   color: var(--color-text);
-  background: var(--color-bg);
+  background: var(--color-canvas);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-focus);
+  outline: 2px solid var(--color-focus-on-light);
   outline-offset: 2px;
 }
 
-.page {
-  padding: var(--space-4);
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-@media (min-width: 768px) {
-  .page {
-    padding: var(--space-8);
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
   }
 }

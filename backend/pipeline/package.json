@@ -10,6 +10,9 @@
     "procedure-sources": "tsx src/commands/procedure-sources.ts",
     "settlements": "tsx src/commands/settlements.ts",
     "lands": "tsx src/commands/lands.ts",
+    "ordinance-document": "tsx src/commands/ordinance-document.ts",
+    "case-files": "tsx src/commands/case-files.ts",
+    "evaluate": "tsx src/commands/evaluate.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -17,6 +20,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@aws-sdk/client-ssm": "3.1185.0",
     "@turf/turf": "7.5.1",
     "fflate": "0.8.3",
     "shapefile": "0.6.6"

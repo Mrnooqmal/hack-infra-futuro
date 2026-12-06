@@ -39,3 +39,4 @@ infra/.build/
 
 data/cache/cl_contraloria-cl_*
 data/cache/cl_pjud_*
+data/cache/global_extract_*

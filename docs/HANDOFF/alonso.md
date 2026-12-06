@@ -1,7 +1,7 @@
 # Handoff: alonso
 
 ## Última actualización
-2026-12-06 01:20
+2026-12-06 01:55
 
 ## Herramienta y cuenta en uso
 Claude Code, cuenta de Alonso
@@ -21,7 +21,6 @@ Claude Code, cuenta de Alonso
 ## Qué falta
 - T12: V7 lista en `config/prc-density.json` (Tabla 2 del D.A. 10.949/2002, según superficie del predio). Capacidad de los 4 eriazos V7 de Viña: 368, 69, 68 y 68 hogares (573 en total). Falta REP-2 (plan seccional, rol 05109-1050-122) y la revisión del agente de Adrean.
 - `policy_status` va en `unknown` y `eviction_rulings` vacío: dependen de V02, V06 y T13.
-- Borrar `legacy/python/` cuando se mergeen este PR y el #35.
 
 ## Qué está roto o a medias
 - Nada conocido.
@@ -51,3 +50,5 @@ feat/data-port-scripts / ver git log
 - La capacidad usa viviendas por hectárea de la ordenanza, no 2,8 personas por hogar: la ordenanza equivale 1.734 hab/há a 434 viv/há. Hay que alinearlo con el README de contratos (Adrean).
 - V05: incendio desde SERVIU Valparaíso (cubre Viña y Valparaíso) y remoción desde SERNAGEOMIN 2005 (cubre Viña, no la ciudad de Valparaíso: ahí queda `unknown`). `npm run fetch-raw` las baja; la de remoción viene en páginas de 2.000. `settlements` tarda unos 4,5 min y `lands` unos 2,5 min por el cruce con 60.000 polígonos de remoción.
 - 28 campamentos de Viña con incendio alto, incluidos los tres más grandes. Con las reglas actuales eso bloquea la radicación: decisión pendiente de P3 y del orquestador.
+- T12: `npm run ordinance-document` genera `data/documents/ordenanza-prc-vina.md` desde la caché de Croma (sin consultas nuevas). Reemplaza nombres de firmantes por su cargo con un patrón, sin guardar los nombres en ninguna parte. La respuesta original de Croma (`data/cache/global_extract_*`) queda fuera del repo por `.gitignore`.
+- La herramienta `readDocument` del agente todavía no tiene implementación que lea `data/documents/` (es opcional en `legal-research-port.ts`): la debe conectar P2 o P3.

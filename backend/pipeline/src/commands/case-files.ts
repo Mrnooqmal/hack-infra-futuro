@@ -1,0 +1,154 @@
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import type { Land, Settlement, Source } from '@hif/contracts';
+import { getConfig, getRepoRoot } from '../config/index.ts';
+import { CACHE_DIR, configPath, dataPath } from '../constants/paths.ts';
+import { LANDS_OUTPUT, SETTLEMENTS_OUTPUT, SOURCES_OUTPUT } from '../constants/sources.ts';
+import {
+  AGENT_RUN_ID_PREFIX,
+  AGENT_RUNS_DIR,
+  CASE_FILE_DELIVERIES_DIR,
+  CASE_FILE_DEMO_CONFIG,
+  CASE_FILE_SYSTEM_PROMPT,
+  REPORT_ID_PREFIX,
+} from '../constants/case-files.ts';
+import { queryCroma } from '../integrations/croma/client.ts';
+import { upsertSources } from '../services/source-registry.ts';
+import {
+  buildProcedureRoute,
+  procedureSources,
+  type TemplateId,
+} from '../sources/procedure-templates.ts';
+import { loadAgentConfig } from '../../../src/config/agent.ts';
+import { MAX_RESULTS_PER_SEARCH } from '../../../src/constants/case-file-agent.ts';
+import { createAnthropicClient } from '../../../src/integrations/anthropic/client.ts';
+import { createCromaLegalResearch } from '../../../src/integrations/croma/legal-research.ts';
+import { listCachedNorms } from '../../../src/integrations/croma/ley-chile-cache.ts';
+import { buildCaseInput } from '../../../src/services/case-file-agent/case-input.ts';
+import type { LegalResearchPort } from '../../../src/services/case-file-agent/legal-research-port.ts';
+import {
+  runCaseFileAgent,
+  type CaseFileDeps,
+} from '../../../src/services/case-file-agent/run-agent.ts';
+
+interface DemoCase {
+  settlement_id: string;
+  land_id: string | null;
+  template_id: TemplateId;
+}
+
+interface FeatureFile<Properties> {
+  features: Array<{ properties: Properties }>;
+}
+
+const readJson = <Value>(path: string): Value => JSON.parse(readFileSync(path, 'utf-8')) as Value;
+
+const writeJson = (path: string, value: unknown): void =>
+  writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
+
+const byId = <Item extends { id: string }>(items: Item[]): Map<string, Item> =>
+  new Map(items.map((item) => [item.id, item]));
+
+const featureProperties = <Properties>(output: readonly string[]): Properties[] =>
+  readJson<FeatureFile<Properties>>(dataPath(...output)).features.map(
+    (feature) => feature.properties,
+  );
+
+const required = <Item>(item: Item | undefined, label: string): Item => {
+  if (!item) {
+    throw new Error(`Missing ${label}`);
+  }
+  return item;
+};
+
+const compactTimestamp = (date: Date): string => date.toISOString().replace(/[-:.]/g, '');
+
+const cacheDir = (): string => dataPath(...CACHE_DIR);
+
+const legalResearchPort = (): LegalResearchPort =>
+  createCromaLegalResearch({
+    query: queryCroma,
+    perPage: MAX_RESULTS_PER_SEARCH,
+    leyChileCacheDir: cacheDir(),
+  });
+
+const agentRunPath = (runId: string): string => join(dataPath(...AGENT_RUNS_DIR), `${runId}.json`);
+
+const newSources = (incoming: Source[]): Source[] => {
+  const existing = new Set(readJson<Source[]>(dataPath(...SOURCES_OUTPUT)).map((s) => s.id));
+  return incoming.filter((source) => !existing.has(source.id));
+};
+
+const runDemoCase = async (demoCase: DemoCase, deps: CaseFileDeps): Promise<void> => {
+  const settlements = byId(featureProperties<Settlement>(SETTLEMENTS_OUTPUT));
+  const lands = byId(featureProperties<Land>(LANDS_OUTPUT));
+  const route = buildProcedureRoute(demoCase.template_id);
+  const input = buildCaseInput({
+    settlement: required(settlements.get(demoCase.settlement_id), demoCase.settlement_id),
+    land: demoCase.land_id ? required(lands.get(demoCase.land_id), demoCase.land_id) : null,
+    route,
+    routeSources: procedureSources(route),
+    availableNorms: await listCachedNorms(cacheDir()),
+    knownSources: readJson(dataPath(...SOURCES_OUTPUT)),
+    runId: `${AGENT_RUN_ID_PREFIX}-${demoCase.settlement_id}-${compactTimestamp(deps.now())}`,
+    reportId: `${REPORT_ID_PREFIX}-${demoCase.settlement_id}`,
+  });
+  mkdirSync(dataPath(...AGENT_RUNS_DIR), { recursive: true });
+  mkdirSync(dataPath(...CASE_FILE_DELIVERIES_DIR), { recursive: true });
+  const result = await runCaseFileAgent(input, {
+    ...deps,
+    onRunChange: (run) => writeJson(agentRunPath(run.id), run),
+  });
+  writeJson(agentRunPath(result.run.id), result.run);
+  writeJson(join(dataPath(...CASE_FILE_DELIVERIES_DIR), `${demoCase.settlement_id}.json`), {
+    settlement_id: demoCase.settlement_id,
+    land_id: demoCase.land_id,
+    agent_run_id: result.run.id,
+    delivery: result.delivery,
+  });
+  const added = newSources(result.sources);
+  const totalSources = upsertSources(added);
+  console.log(
+    JSON.stringify({
+      settlement_id: demoCase.settlement_id,
+      agent_run_id: result.run.id,
+      status: result.run.status,
+      steps: result.run.steps.length,
+      usage: result.run.usage,
+      sources: result.sources.length,
+      added_sources: added.length,
+      total_sources: totalSources,
+    }),
+  );
+};
+
+const main = async (): Promise<void> => {
+  getConfig();
+  const agentConfig = loadAgentConfig();
+  const deps: CaseFileDeps = {
+    client: await createAnthropicClient(agentConfig),
+    config: agentConfig,
+    systemPrompt: readFileSync(resolve(getRepoRoot(), ...CASE_FILE_SYSTEM_PROMPT), 'utf-8'),
+    port: legalResearchPort(),
+    now: () => new Date(),
+  };
+  const { cases } = readJson<{ cases: DemoCase[] }>(configPath(CASE_FILE_DEMO_CONFIG));
+  const onlySettlement = process.argv[2];
+  const selected = cases.filter(
+    (demoCase) => !onlySettlement || demoCase.settlement_id === onlySettlement,
+  );
+  for (const demoCase of selected) {
+    await runDemoCase(demoCase, deps).catch((error: unknown) => {
+      process.exitCode = 1;
+      console.error(
+        JSON.stringify({
+          event: 'case_file_failed',
+          settlement_id: demoCase.settlement_id,
+          error: error instanceof Error ? error.message : String(error),
+        }),
+      );
+    });
+  }
+};
+
+await main();
