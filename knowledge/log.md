@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- Se registra [decisions/route-risk-rule](decisions/route-risk-rule.md) (PR #101): el paso de riesgo lo fija el código; el lector de documentos sigue las referencias de la zona a otros artículos (Tabla 2 de densidad).
 - Se registra la decisión [decisions/case-document-extractor](decisions/case-document-extractor.md) (T29): Lambda de extracción disparada por S3 y SQS, con cola de errores y transiciones a `ready` o `failed`. Queda en `draft`.
 - Se registra la decisión [decisions/case-documents-api](decisions/case-documents-api.md) (T29): API de subida de documentos del caso con URL firmada, tabla `case-documents`, CORS del bucket de artefactos y lectura del worker. Queda en `draft` y falta la Lambda de extracción.
 
