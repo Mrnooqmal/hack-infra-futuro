@@ -4,6 +4,10 @@ export const RUN_MESSAGES = {
   unexpectedFailure: 'La ejecución del agente falló por un error interno.',
   researchBudget: (maxToolCalls: number): string =>
     `Tienes ${maxToolCalls} búsquedas o lecturas en total para este caso; entregar_ficha no cuenta. Elige las que más aporten y entrega la ficha antes de agotarlas.`,
+  availableNorms: (norms: ReadonlyArray<{ norm_id: string; title: string }>): string =>
+    norms.length > 0
+      ? `leer_articulo solo tiene estas normas (id_norma: nombre): ${norms.map((norm) => `${norm.norm_id}: ${norm.title}`).join('; ')}. Otras normas no están disponibles; no las pidas.`
+      : 'leer_articulo no tiene normas disponibles para este caso; no lo uses.',
   caseIntro: 'Caso a revisar, solo con identificadores internos y datos públicos:',
   knownSourcesIntro:
     'Fuentes que el caso ya cita, con su extracto. Puedes citarlas por su source_id sin volver a buscarlas:',
@@ -39,7 +43,7 @@ export const TOOL_STEP_MESSAGES = {
     done: (normId: string, article: string): string =>
       `Leyó el artículo ${article} de la norma ${normId}.`,
     failed: (normId: string, article: string): string =>
-      `No se pudo leer el artículo ${article} de la norma ${normId}.`,
+      `El artículo ${article} de la norma ${normId} no está disponible. Usa solo las normas de la lista y no repitas esta lectura.`,
   },
   readDocument: {
     done: (slug: string, query: string, found: number): string =>

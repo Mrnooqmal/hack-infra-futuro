@@ -25,6 +25,7 @@ const INPUT = {
   case_context: { commune_code: '05109' },
   route: FICTIONAL_ROUTE,
   known_sources: FICTIONAL_ROUTE_SOURCES,
+  available_norms: [{ norm_id: '9999999', title: 'Norma ficticia' }],
 };
 
 const CONFIG = {
@@ -253,6 +254,31 @@ describe('case file agent runner', () => {
     const { run: agentRun } = await result;
     expect(agentRun.status).not.toBe('stopped_by_limit');
     expect(agentRun.steps.at(-1)?.summary).toBe('El agente terminó sin entregar la ficha.');
+  });
+
+  it('offers leer_documento only when the port can read documents', async () => {
+    const withoutDocuments = { ...fakeLegalResearch(), readDocument: undefined };
+    const { model, result } = run(
+      [{ content: [{ type: 'text', text: 'Listo.' }], stop_reason: 'end_turn' }],
+      {
+        port: withoutDocuments,
+      },
+    );
+    await result;
+    const names = (model.requests[0] as unknown as { tools: Array<{ name: string }> }).tools.map(
+      (tool) => tool.name,
+    );
+    expect(names).not.toContain('leer_documento');
+    expect(names).toContain('entregar_ficha');
+  });
+
+  it('returns a source for every id the steps reference', async () => {
+    const { result } = run(researchTurns);
+    const { run: agentRun, sources } = await result;
+    const stored = new Set(sources.map((source) => source.id));
+    const referenced = agentRun.steps.flatMap((step) => step.source_ids);
+    expect(referenced.length).toBeGreaterThan(0);
+    expect(referenced.filter((id) => !stored.has(id))).toEqual([]);
   });
 
   it('marks the run failed when the model API cannot be reached', async () => {

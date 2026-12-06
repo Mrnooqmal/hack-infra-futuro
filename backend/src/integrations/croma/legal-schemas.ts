@@ -41,6 +41,7 @@ export const leyChileArticleSchema = z.object({
   kind: nullableText,
   name: nullableText,
   text: nullableText,
+  transitory: z.boolean().nullish(),
 });
 
 export const leyChileNormBodySchema = z.object({

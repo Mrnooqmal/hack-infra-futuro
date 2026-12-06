@@ -38,5 +38,5 @@ export interface LegalResearchPort {
   searchDictamenes: (query: string) => Promise<DictamenHit[]>;
   searchRulings: (query: string) => Promise<RulingHit[]>;
   readArticle: (normId: string, article: string) => Promise<ArticleText>;
-  readDocument: (slug: string, query: string) => Promise<DocumentPassage[]>;
+  readDocument?: (slug: string, query: string) => Promise<DocumentPassage[]>;
 }

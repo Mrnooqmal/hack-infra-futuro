@@ -67,6 +67,7 @@ const input = () =>
     land: LAND,
     route: FICTIONAL_ROUTE,
     routeSources: FICTIONAL_ROUTE_SOURCES,
+    availableNorms: [],
     knownSources: KNOWN,
     runId: 'run-ficticio',
     reportId: 'cnc2022-510930',

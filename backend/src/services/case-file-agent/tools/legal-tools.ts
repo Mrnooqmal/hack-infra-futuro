@@ -103,8 +103,34 @@ const documentSource = (
 
 const firstResults = <T>(items: T[]): T[] => items.slice(0, MAX_RESULTS_PER_SEARCH);
 
+const documentTool = (
+  context: ToolContext,
+  readDocument: NonNullable<ToolContext['port']['readDocument']>,
+  retrievedAt: () => string,
+) =>
+  researchTool(
+    {
+      name: CASE_FILE_TOOL_NAMES.readDocument,
+      description: PROMPTS.readDocument.description,
+      inputSchema: DOCUMENT_SCHEMA,
+      kind: 'read_document',
+      fetchSources: async ({ slug: documentSlug, consulta }) =>
+        documentSource(
+          documentSlug,
+          firstResults(await readDocument(documentSlug, consulta)),
+          retrievedAt(),
+        ),
+      describe: ({ slug: documentSlug, consulta }, found) =>
+        TOOL_STEP_MESSAGES.readDocument.done(documentSlug, consulta, found),
+      describeFailure: ({ slug: documentSlug }) =>
+        TOOL_STEP_MESSAGES.readDocument.failed(documentSlug),
+    },
+    context,
+  );
+
 export const buildLegalTools = (context: ToolContext) => {
   const retrievedAt = (): string => context.now().toISOString();
+  const { readDocument } = context.port;
   return [
     researchTool(
       {
@@ -153,24 +179,6 @@ export const buildLegalTools = (context: ToolContext) => {
       },
       context,
     ),
-    researchTool(
-      {
-        name: CASE_FILE_TOOL_NAMES.readDocument,
-        description: PROMPTS.readDocument.description,
-        inputSchema: DOCUMENT_SCHEMA,
-        kind: 'read_document',
-        fetchSources: async ({ slug: documentSlug, consulta }) =>
-          documentSource(
-            documentSlug,
-            firstResults(await context.port.readDocument(documentSlug, consulta)),
-            retrievedAt(),
-          ),
-        describe: ({ slug: documentSlug, consulta }, found) =>
-          TOOL_STEP_MESSAGES.readDocument.done(documentSlug, consulta, found),
-        describeFailure: ({ slug: documentSlug }) =>
-          TOOL_STEP_MESSAGES.readDocument.failed(documentSlug),
-      },
-      context,
-    ),
+    ...(readDocument ? [documentTool(context, readDocument, retrievedAt)] : []),
   ];
 };

@@ -2,7 +2,11 @@ import Anthropic from '@anthropic-ai/sdk';
 import type { BetaMessage } from '@anthropic-ai/sdk/resources/beta/messages/messages';
 import type { AgentRun, Source } from '@hif/contracts';
 import type { AgentConfig } from '../../config/agent';
-import { MAX_DELIVERY_ATTEMPTS, MAX_STEP_SUMMARY_CHARS } from '../../constants/case-file-agent';
+import {
+  CASE_FILE_TOOL_NAMES,
+  MAX_DELIVERY_ATTEMPTS,
+  MAX_STEP_SUMMARY_CHARS,
+} from '../../constants/case-file-agent';
 import { RUN_MESSAGES } from '../../constants/case-file-agent-messages';
 import { checkContract } from '../../schemas/contracts';
 import { createAgentRunRecorder, type AgentRunRecorder } from './agent-run-recorder';
@@ -21,6 +25,11 @@ import { priceFor, usageDelta, type ModelPrice } from './usage-cost';
 
 export type CaseContext = Record<string, unknown>;
 
+export interface AvailableNorm {
+  norm_id: string;
+  title: string;
+}
+
 export interface CaseFileInput {
   run_id: string;
   report_id: string;
@@ -29,6 +38,7 @@ export interface CaseFileInput {
   case_context: CaseContext;
   route: ProcedureRoute | null;
   known_sources: Source[];
+  available_norms: AvailableNorm[];
 }
 
 export interface CaseFileDeps {
@@ -99,6 +109,7 @@ const userMessage = (input: CaseFileInput, maxToolCalls: number): string =>
     ),
     RUN_MESSAGES.knownSourcesIntro,
     renderSources(input.known_sources),
+    RUN_MESSAGES.availableNorms(input.available_norms),
   ].join('\n');
 
 const recordPlanText = (message: BetaMessage, recorder: AgentRunRecorder): void => {
@@ -174,8 +185,10 @@ const toolRunnerParams = (session: Session) => ({
   ],
 });
 
-const refusedByLimit = (recorder: Session['recorder']): boolean =>
-  recorder.snapshot().steps.some((step) => step.summary === RUN_MESSAGES.toolLimitReached);
+const requestsDelivery = (message: BetaMessage): boolean =>
+  message.content.some(
+    (block) => block.type === 'tool_use' && block.name === CASE_FILE_TOOL_NAMES.deliverReport,
+  );
 
 const drive = async (session: Session): Promise<AgentRun> => {
   const runner = session.deps.client.beta.messages.toolRunner(toolRunnerParams(session));
@@ -189,13 +202,19 @@ const drive = async (session: Session): Promise<AgentRun> => {
     if (outcome) {
       return recordOutcome(session.recorder, outcome);
     }
+    if (requestsDelivery(message)) {
+      await runner.generateToolResponse();
+    }
+    if (session.delivery) {
+      return session.recorder.finish('completed');
+    }
   }
   if (session.delivery) {
     return session.recorder.finish('completed');
   }
   return recordOutcome(
     session.recorder,
-    refusedByLimit(session.recorder) ? LIMIT_WITHOUT_DELIVERY : NO_DELIVERY,
+    session.recorder.limitRefused() ? LIMIT_WITHOUT_DELIVERY : NO_DELIVERY,
   );
 };
 
@@ -239,6 +258,6 @@ export const runCaseFileAgent = async (
   return {
     run: assertValidRun(run),
     delivery: delivered,
-    sources: delivered?.sources ?? citableSources(session.registry),
+    sources: citableSources(session.registry),
   };
 };

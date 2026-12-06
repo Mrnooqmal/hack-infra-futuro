@@ -7,6 +7,15 @@ import { renderSources } from '../external-content';
 import type { LegalResearchPort } from '../legal-research-port';
 import type { CapturedSource, SourceRegistry } from '../source-registry';
 
+const logToolFailure = (tool: string, error: unknown): void =>
+  console.error(
+    JSON.stringify({
+      event: 'case_file_tool_failed',
+      tool,
+      error: error instanceof Error ? error.name : typeof error,
+    }),
+  );
+
 export interface ToolContext {
   port: LegalResearchPort;
   registry: SourceRegistry;
@@ -46,6 +55,7 @@ export const researchTool = <Schema extends z.ZodObject>(
       if (context.recorder.limitReached()) {
         const summary = RUN_MESSAGES.toolLimitReached;
         recordStep(context, spec, fields, { summary, source_ids: [], result: 'error' });
+        context.recorder.markLimitRefusal();
         throw new ToolError(RUN_MESSAGES.toolLimitForModel);
       }
       context.recorder.countToolCall();
@@ -57,7 +67,8 @@ export const researchTool = <Schema extends z.ZodObject>(
           result: 'ok',
         });
         return renderSources(sources);
-      } catch {
+      } catch (error) {
+        logToolFailure(spec.name, error);
         const summary = spec.describeFailure(input);
         recordStep(context, spec, fields, { summary, source_ids: [], result: 'error' });
         throw new ToolError(summary);

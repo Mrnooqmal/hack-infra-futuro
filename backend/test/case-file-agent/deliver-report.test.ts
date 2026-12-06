@@ -28,6 +28,7 @@ const INPUT = {
   case_context: { commune_code: '05109' },
   route: FICTIONAL_ROUTE,
   known_sources: FICTIONAL_ROUTE_SOURCES,
+  available_norms: [{ norm_id: '9999999', title: 'Norma ficticia' }],
 };
 
 const delivery = (overrides: Record<string, unknown> = {}) => ({
@@ -106,6 +107,13 @@ describe('entregar_ficha', () => {
     };
     expect(checkContract('report', report)).toEqual({ valid: true, errors: [] });
     expect(agentRun.steps.filter((step) => step.kind === 'check_requirement')).toHaveLength(2);
+  });
+
+  it('ends the run as soon as the delivery is accepted, without another model call', async () => {
+    const { model, result } = run([search, deliver('d1', delivery()), done]);
+    const { run: agentRun } = await result;
+    expect(agentRun.status).toBe('completed');
+    expect(model.requests).toHaveLength(2);
   });
 
   it('does not count the delivery against the research tool limit', async () => {

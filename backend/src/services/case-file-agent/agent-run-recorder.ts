@@ -24,6 +24,8 @@ export interface AgentRunRecorder {
   countToolCall: () => void;
   addUsage: (delta: UsageDelta) => void;
   limitReached: () => boolean;
+  markLimitRefusal: () => void;
+  limitRefused: () => boolean;
   finish: (status: Exclude<AgentRunStatus, 'running'>) => AgentRun;
   snapshot: () => AgentRun;
 }
@@ -58,6 +60,7 @@ export const createAgentRunRecorder = (
     finished_at: null,
   };
   const notify = (): void => onChange?.(copyOf(run));
+  let refusedByLimit = false;
 
   return {
     addStep: (step) => {
@@ -75,6 +78,10 @@ export const createAgentRunRecorder = (
       run.usage.cost_usd += delta.cost_usd;
     },
     limitReached: () => overLimit(run),
+    markLimitRefusal: () => {
+      refusedByLimit = true;
+    },
+    limitRefused: () => refusedByLimit,
     finish: (status) => {
       run.status = status;
       run.finished_at = now().toISOString();

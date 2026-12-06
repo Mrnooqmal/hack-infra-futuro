@@ -7,7 +7,8 @@ import {
   createCromaLegalResearch,
   type CromaQuery,
 } from '../../src/integrations/croma/legal-research';
-import { redactNames, caseTitleParties } from '../../src/services/case-file-agent/name-redaction';
+import { listCachedNorms } from '../../src/integrations/croma/ley-chile-cache';
+import { redactNames, caseTitleParties } from '../../src/integrations/croma/name-redaction';
 
 const FICTIONAL_RULING = {
   id: '1000001',
@@ -157,6 +158,38 @@ describe('Croma legal research', () => {
       expect(serialized).not.toContain(name),
     );
     expect(hits[0]?.title).toBe('Fallo de C.A. de Valparaíso, rol 1234-2025');
+  });
+
+  it('alternates supreme and appeals court rulings', async () => {
+    const supremeRuling = {
+      ...FICTIONAL_RULING,
+      id: '9',
+      court: 'Corte Suprema',
+      case_number: '9-2025',
+    };
+    const alternating = createCromaLegalResearch({
+      query: async (route) => ({
+        status: 200,
+        cuerpo: {
+          data: {
+            results:
+              route === CROMA_LEGAL_ROUTES.supremeCourtSearch
+                ? [supremeRuling, { ...supremeRuling, case_number: '10-2025' }]
+                : [FICTIONAL_RULING],
+          },
+        },
+      }),
+      perPage: 5,
+      leyChileCacheDir: leyChileCacheDir(),
+    });
+    const hits = await alternating.searchRulings('desalojo');
+    expect(hits.map((hit) => hit.rol)).toEqual(['9-2025', '1234-2025', '10-2025']);
+  });
+
+  it('lists the norms available in the Ley Chile cache', async () => {
+    expect(await listCachedNorms(leyChileCacheDir())).toEqual([
+      { norm_id: '9999999', title: 'Norma ficticia' },
+    ]);
   });
 
   it('reads articles only from the Ley Chile cache', async () => {

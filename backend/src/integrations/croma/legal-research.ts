@@ -6,12 +6,7 @@ import type {
   DictamenHit,
   RulingHit,
 } from '../../services/case-file-agent/legal-research-port';
-import {
-  caseTitleParties,
-  namesWithRole,
-  redactNames,
-  type KnownName,
-} from '../../services/case-file-agent/name-redaction';
+import { caseTitleParties, namesWithRole, redactNames, type KnownName } from './name-redaction';
 import { createLeyChileCacheReader } from './ley-chile-cache';
 import {
   dictamenResultSchema,
@@ -113,6 +108,14 @@ const parseRulings = (cuerpo: unknown): RulingHit[] =>
     .data.results.map(toRulingHit)
     .filter((hit): hit is RulingHit => hit !== null);
 
+const interleave = <Item>(first: Item[], second: Item[]): Item[] =>
+  Array.from({ length: Math.max(first.length, second.length) }, (_, index) => [
+    first[index],
+    second[index],
+  ])
+    .flat()
+    .filter((item): item is Item => item !== undefined);
+
 export const createCromaLegalResearch = (
   options: CromaLegalResearchOptions,
 ): CromaLegalResearch => ({
@@ -123,7 +126,7 @@ export const createCromaLegalResearch = (
       searchResults(options, CROMA_LEGAL_ROUTES.supremeCourtSearch, query, parseRulings),
       searchResults(options, CROMA_LEGAL_ROUTES.appealsCourtSearch, query, parseRulings),
     ]);
-    return [...supreme, ...appeals];
+    return interleave(supreme, appeals);
   },
   readArticle: createLeyChileCacheReader(options.leyChileCacheDir),
 });

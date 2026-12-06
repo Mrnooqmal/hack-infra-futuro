@@ -45,9 +45,8 @@ const readCachedArticles = async (file: string): Promise<CachedArticle[]> => {
 
 const matches = (article: CachedArticle, normId: string, number: string): boolean =>
   article.norm_id === normId &&
-  article.kind === LEY_CHILE_ARTICLE_KIND &&
-  articleNumber(article.name ?? '') === articleNumber(number) &&
-  Boolean(article.text?.trim());
+  isReadable(article) &&
+  articleNumber(article.name ?? '') === articleNumber(number);
 
 const toArticleText = (article: CachedArticle, number: string): ArticleText => ({
   norm_id: article.norm_id,
@@ -57,14 +56,31 @@ const toArticleText = (article: CachedArticle, number: string): ArticleText => (
   text: article.text ?? '',
 });
 
+const leyChileFiles = async (cacheDir: string): Promise<string[]> =>
+  (await readdir(cacheDir))
+    .filter((file) => file.startsWith(LEY_CHILE_CACHE_PREFIX))
+    .map((file) => join(cacheDir, file));
+
+const isReadable = (article: CachedArticle): boolean =>
+  article.kind === LEY_CHILE_ARTICLE_KIND && !article.transitory && Boolean(article.text?.trim());
+
+export const listCachedNorms = async (
+  cacheDir: string,
+): Promise<Array<{ norm_id: string; title: string }>> => {
+  const articles = (await Promise.all((await leyChileFiles(cacheDir)).map(readCachedArticles)))
+    .flat()
+    .filter(isReadable);
+  const titles = new Map(
+    articles.map((article) => [article.norm_id, article.norm_title ?? article.norm_id]),
+  );
+  return [...titles].map(([normId, title]) => ({ norm_id: normId, title }));
+};
+
 export const createLeyChileCacheReader =
   (cacheDir: string) =>
   async (normId: string, number: string): Promise<ArticleText> => {
-    const files = (await readdir(cacheDir)).filter((file) =>
-      file.startsWith(LEY_CHILE_CACHE_PREFIX),
-    );
-    for (const file of files) {
-      const found = (await readCachedArticles(join(cacheDir, file))).find((article) =>
+    for (const file of await leyChileFiles(cacheDir)) {
+      const found = (await readCachedArticles(file)).find((article) =>
         matches(article, normId, number),
       );
       if (found) {

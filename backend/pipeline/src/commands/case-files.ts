@@ -1,8 +1,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import type { Land, Settlement } from '@hif/contracts';
+import type { Land, Settlement, Source } from '@hif/contracts';
 import { getConfig, getRepoRoot } from '../config/index.ts';
-import { configPath, dataPath } from '../constants/paths.ts';
+import { CACHE_DIR, configPath, dataPath } from '../constants/paths.ts';
 import { LANDS_OUTPUT, SETTLEMENTS_OUTPUT, SOURCES_OUTPUT } from '../constants/sources.ts';
 import {
   AGENT_RUN_ID_PREFIX,
@@ -10,7 +10,6 @@ import {
   CASE_FILE_DELIVERIES_DIR,
   CASE_FILE_DEMO_CONFIG,
   CASE_FILE_SYSTEM_PROMPT,
-  NO_UPLOADED_DOCUMENTS,
   REPORT_ID_PREFIX,
 } from '../constants/case-files.ts';
 import { queryCroma } from '../integrations/croma/client.ts';
@@ -20,11 +19,11 @@ import {
   procedureSources,
   type TemplateId,
 } from '../sources/procedure-templates.ts';
-import type { SourceRecord } from '../types/settlement.ts';
 import { loadAgentConfig } from '../../../src/config/agent.ts';
 import { MAX_RESULTS_PER_SEARCH } from '../../../src/constants/case-file-agent.ts';
 import { createAnthropicClient } from '../../../src/integrations/anthropic/client.ts';
 import { createCromaLegalResearch } from '../../../src/integrations/croma/legal-research.ts';
+import { listCachedNorms } from '../../../src/integrations/croma/ley-chile-cache.ts';
 import { buildCaseInput } from '../../../src/services/case-file-agent/case-input.ts';
 import type { LegalResearchPort } from '../../../src/services/case-file-agent/legal-research-port.ts';
 import {
@@ -64,16 +63,21 @@ const required = <Item>(item: Item | undefined, label: string): Item => {
 
 const compactTimestamp = (date: Date): string => date.toISOString().replace(/[-:.]/g, '');
 
-const legalResearchPort = (): LegalResearchPort => ({
-  ...createCromaLegalResearch({
+const cacheDir = (): string => dataPath(...CACHE_DIR);
+
+const legalResearchPort = (): LegalResearchPort =>
+  createCromaLegalResearch({
     query: queryCroma,
     perPage: MAX_RESULTS_PER_SEARCH,
-    leyChileCacheDir: dataPath('cache'),
-  }),
-  readDocument: async () => {
-    throw new Error(NO_UPLOADED_DOCUMENTS);
-  },
-});
+    leyChileCacheDir: cacheDir(),
+  });
+
+const agentRunPath = (runId: string): string => join(dataPath(...AGENT_RUNS_DIR), `${runId}.json`);
+
+const newSources = (incoming: Source[]): Source[] => {
+  const existing = new Set(readJson<Source[]>(dataPath(...SOURCES_OUTPUT)).map((s) => s.id));
+  return incoming.filter((source) => !existing.has(source.id));
+};
 
 const runDemoCase = async (demoCase: DemoCase, deps: CaseFileDeps): Promise<void> => {
   const settlements = byId(featureProperties<Settlement>(SETTLEMENTS_OUTPUT));
@@ -84,22 +88,26 @@ const runDemoCase = async (demoCase: DemoCase, deps: CaseFileDeps): Promise<void
     land: demoCase.land_id ? required(lands.get(demoCase.land_id), demoCase.land_id) : null,
     route,
     routeSources: procedureSources(route),
+    availableNorms: await listCachedNorms(cacheDir()),
     knownSources: readJson(dataPath(...SOURCES_OUTPUT)),
     runId: `${AGENT_RUN_ID_PREFIX}-${demoCase.settlement_id}-${compactTimestamp(deps.now())}`,
     reportId: `${REPORT_ID_PREFIX}-${demoCase.settlement_id}`,
   });
-  const result = await runCaseFileAgent(input, deps);
-
   mkdirSync(dataPath(...AGENT_RUNS_DIR), { recursive: true });
   mkdirSync(dataPath(...CASE_FILE_DELIVERIES_DIR), { recursive: true });
-  writeJson(join(dataPath(...AGENT_RUNS_DIR), `${result.run.id}.json`), result.run);
+  const result = await runCaseFileAgent(input, {
+    ...deps,
+    onRunChange: (run) => writeJson(agentRunPath(run.id), run),
+  });
+  writeJson(agentRunPath(result.run.id), result.run);
   writeJson(join(dataPath(...CASE_FILE_DELIVERIES_DIR), `${demoCase.settlement_id}.json`), {
     settlement_id: demoCase.settlement_id,
     land_id: demoCase.land_id,
     agent_run_id: result.run.id,
     delivery: result.delivery,
   });
-  const totalSources = upsertSources(result.sources as SourceRecord[]);
+  const added = newSources(result.sources);
+  const totalSources = upsertSources(added);
   console.log(
     JSON.stringify({
       settlement_id: demoCase.settlement_id,
@@ -108,6 +116,7 @@ const runDemoCase = async (demoCase: DemoCase, deps: CaseFileDeps): Promise<void
       steps: result.run.steps.length,
       usage: result.run.usage,
       sources: result.sources.length,
+      added_sources: added.length,
       total_sources: totalSources,
     }),
   );
@@ -129,7 +138,16 @@ const main = async (): Promise<void> => {
     (demoCase) => !onlySettlement || demoCase.settlement_id === onlySettlement,
   );
   for (const demoCase of selected) {
-    await runDemoCase(demoCase, deps);
+    await runDemoCase(demoCase, deps).catch((error: unknown) => {
+      process.exitCode = 1;
+      console.error(
+        JSON.stringify({
+          event: 'case_file_failed',
+          settlement_id: demoCase.settlement_id,
+          error: error instanceof Error ? error.message : String(error),
+        }),
+      );
+    });
   }
 };
 
