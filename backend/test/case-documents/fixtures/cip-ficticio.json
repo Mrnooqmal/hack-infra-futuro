@@ -31,9 +31,7 @@
     },
     {
       "heading": "1. Número municipal",
-      "lines": [
-        "Número municipal asignado al predio: sin número asignado."
-      ]
+      "lines": ["Número municipal asignado al predio: sin número asignado."]
     },
     {
       "heading": "2. Línea oficial, línea de edificación y vialidad",
@@ -93,10 +91,7 @@
     },
     {
       "heading": null,
-      "lines": [
-        "[Director de Obras Municipales]",
-        "Dirección de Obras Municipales de Viña del Mar"
-      ]
+      "lines": ["[Director de Obras Municipales]", "Dirección de Obras Municipales de Viña del Mar"]
     }
   ]
 }
