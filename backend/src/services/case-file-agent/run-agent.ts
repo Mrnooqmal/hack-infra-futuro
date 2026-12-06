@@ -7,6 +7,7 @@ import { RUN_MESSAGES } from '../../constants/case-file-agent-messages';
 import { checkContract } from '../../schemas/contracts';
 import { createAgentRunRecorder, type AgentRunRecorder } from './agent-run-recorder';
 import { checkCitations } from './citation-validator';
+import { renderSources } from './external-content';
 import type { LegalResearchPort } from './legal-research-port';
 import { createSourceRegistry, type SourceRegistry } from './source-registry';
 import { stopOutcome, type StopOutcome } from './stop-handling';
@@ -82,8 +83,9 @@ const routeForModel = (route: ProcedureRoute | null) =>
     ),
   };
 
-const userMessage = (input: CaseFileInput): string =>
+const userMessage = (input: CaseFileInput, maxToolCalls: number): string =>
   [
+    RUN_MESSAGES.researchBudget(maxToolCalls),
     RUN_MESSAGES.caseIntro,
     JSON.stringify(
       {
@@ -95,6 +97,8 @@ const userMessage = (input: CaseFileInput): string =>
       null,
       2,
     ),
+    RUN_MESSAGES.knownSourcesIntro,
+    renderSources(input.known_sources),
   ].join('\n');
 
 const recordPlanText = (message: BetaMessage, recorder: AgentRunRecorder): void => {
@@ -162,7 +166,12 @@ const toolRunnerParams = (session: Session) => ({
   cache_control: { type: 'ephemeral' as const },
   system: session.deps.systemPrompt,
   tools: tools(session),
-  messages: [{ role: 'user' as const, content: userMessage(session.input) }],
+  messages: [
+    {
+      role: 'user' as const,
+      content: userMessage(session.input, session.deps.config.maxToolCalls),
+    },
+  ],
 });
 
 const refusedByLimit = (recorder: Session['recorder']): boolean =>

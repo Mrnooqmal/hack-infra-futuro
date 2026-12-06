@@ -2,7 +2,11 @@ export const RUN_MESSAGES = {
   noDelivery: 'El agente terminó sin entregar la ficha.',
   apiFailure: 'No se pudo completar la consulta al modelo de lenguaje.',
   unexpectedFailure: 'La ejecución del agente falló por un error interno.',
+  researchBudget: (maxToolCalls: number): string =>
+    `Tienes ${maxToolCalls} búsquedas o lecturas en total para este caso; entregar_ficha no cuenta. Elige las que más aporten y entrega la ficha antes de agotarlas.`,
   caseIntro: 'Caso a revisar, solo con identificadores internos y datos públicos:',
+  knownSourcesIntro:
+    'Fuentes que el caso ya cita, con su extracto. Puedes citarlas por su source_id sin volver a buscarlas:',
   maxTokens:
     'La respuesta del modelo se cortó por llegar al máximo de tokens. No se ejecutaron sus herramientas.',
   limitReached:
