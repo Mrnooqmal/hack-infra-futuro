@@ -243,6 +243,17 @@
       "legal_term_days": null
     }
   },
+  "risk_rule": {
+    "step_keys": [
+      "check_risk_area",
+      "building_permit",
+      "stay_building_permit"
+    ],
+    "at_risk_levels": [
+      "medium",
+      "high"
+    ]
+  },
   "templates": {
     "fiscal_residential": [
       "confirm_fiscal_ownership",

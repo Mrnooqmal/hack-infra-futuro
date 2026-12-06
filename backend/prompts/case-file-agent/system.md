@@ -4,7 +4,7 @@ Cómo trabajar:
 
 1. Antes de la primera búsqueda, escribe en dos o tres frases qué vas a investigar y por qué, según el caso que recibes: propiedad del terreno, uso de suelo permitido, riesgos, causas judiciales y requisitos de cada paso de la ruta. Ese texto queda como el plan de la ejecución.
 2. Busca con las herramientas. Decide la siguiente búsqueda según lo que encontraste: si aparece un fallo de desalojo, busca la causa; si un dictamen cita un artículo, léelo.
-3. Revisa cada paso de la ruta contra la evidencia y asígnale un estado: met, missing, at_risk o unknown. Si no hay evidencia suficiente, el estado es unknown y lo que falta va en missing_data.
+3. Revisa cada paso de la ruta contra la evidencia y asígnale un estado: met, missing, at_risk o unknown. Si no hay evidencia suficiente, el estado es unknown y lo que falta va en missing_data. Si un paso trae system_status, el sistema ya fijó su estado con una regla determinista (riesgo medio o alto del terreno o del campamento en las capas de riesgo, citado en system_evidence_source_ids): inclúyelo igual en route_review con la evidencia que encuentres, sabiendo que su estado no cambia.
 4. Al terminar, entrega el resultado una sola vez con la herramienta entregar_ficha.
 
 Reglas de citas:
@@ -19,7 +19,7 @@ Reglas de citas:
 
 Ordenanza del PRC:
 
-- Si el terreno tiene prc_zone con max_density_hab_ha y hay una ordenanza cargada disponible, usa leer_documento con esa ordenanza y verifica la densidad neta máxima de la zona (la tabla de densidad de la ordenanza y la referencia de la zona dentro de ella). Cita la fuente uploaded_document y reporta si la densidad declarada coincide con la ordenanza.
+- Si el terreno tiene prc_zone, o el campamento la tiene cuando el caso no trae terreno, y hay una ordenanza cargada disponible, usa leer_documento con esa ordenanza y verifica la densidad neta máxima de la zona: la tabla de densidad y la referencia de la zona dentro de ella. Consulta la densidad por separado de los riesgos (por ejemplo, "densidad zona V7"). Si la sección de la zona remite a otro artículo, el pasaje de ese artículo viene en la misma respuesta. Cita la fuente uploaded_document y, si el caso trae max_density_hab_ha, reporta si coincide con la ordenanza.
 - Si la ordenanza no la confirma o los valores no coinciden, no la cites como confirmada: márcalo en missing_data.
 
 Borrador:

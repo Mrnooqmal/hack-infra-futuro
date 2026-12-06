@@ -1,4 +1,5 @@
-import type { Report, Source } from '@hif/contracts';
+import type { Report, Settlement, Source } from '@hif/contracts';
+import rulesConfig from '../../../../config/rules.json' with { type: 'json' };
 import templatesConfig from '../../../../config/procedure-templates.json' with { type: 'json' };
 import type { DocumentArticleRef } from '../services/document-articles.ts';
 import type { LegalArticleRef } from '../services/ley-chile-articles.ts';
@@ -19,6 +20,11 @@ export interface StepDefinition {
   legal_term_days: number | null;
 }
 
+export interface RiskRule {
+  step_keys: string[];
+  at_risk_levels: string[];
+}
+
 export interface ProcedureTemplatesConfig {
   version: string;
   norm_searches: Record<string, string>;
@@ -26,6 +32,7 @@ export interface ProcedureTemplatesConfig {
   legal_articles: Record<string, LegalArticleRef>;
   document_articles: Record<string, DocumentArticleRef>;
   steps: Record<string, StepDefinition>;
+  risk_rule: RiskRule;
   templates: Record<TemplateId, string[]>;
   sources: Source[];
 }
@@ -58,6 +65,55 @@ export const buildProcedureRoute = (templateId: TemplateId): ProcedureRoute => (
   template_id: templateId,
   steps: procedureTemplates.templates[templateId].map(toRouteStep),
 });
+
+type Risk = Settlement['risks'][number];
+
+export interface RiskReviewedRoute {
+  route: ProcedureRoute;
+  lockedStepOrders: number[];
+}
+
+const RULED_RISK_TYPES: string[] = [
+  ...rulesConfig.risk_rules.blocking_types,
+  ...rulesConfig.risk_rules.warning_types,
+];
+
+const riskStepOrder = (templateId: TemplateId): number | null => {
+  const keys = procedureTemplates.templates[templateId];
+  const key = procedureTemplates.risk_rule.step_keys.find((candidate) => keys.includes(candidate));
+  return key ? keys.indexOf(key) + 1 : null;
+};
+
+const riskEvidence = (risks: Risk[]): string[] => [
+  ...new Set(
+    risks
+      .filter(
+        (risk) =>
+          RULED_RISK_TYPES.includes(risk.type) &&
+          procedureTemplates.risk_rule.at_risk_levels.includes(risk.level),
+      )
+      .map((risk) => risk.source_id),
+  ),
+];
+
+export const applyRiskRule = (route: ProcedureRoute, risks: Risk[]): RiskReviewedRoute => {
+  const order = riskStepOrder(route.template_id);
+  const evidence = riskEvidence(risks);
+  if (order === null || evidence.length === 0) {
+    return { route, lockedStepOrders: [] };
+  }
+  return {
+    route: {
+      ...route,
+      steps: route.steps.map((step) =>
+        step.order === order
+          ? { ...step, status: 'at_risk' as const, evidence_source_ids: evidence }
+          : step,
+      ),
+    },
+    lockedStepOrders: [order],
+  };
+};
 
 export const procedureSources = (route: ProcedureRoute): Source[] => {
   const ids = new Set(route.steps.flatMap((step) => step.legal_basis_source_ids));

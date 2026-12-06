@@ -6,6 +6,8 @@ import {
   MAX_PASSAGE_CHARS,
   MAX_PASSAGES,
   MAX_QUERY_TERMS,
+  QUERY_STOPWORDS,
+  ARTICLE_REFERENCE_PATTERN,
   ZONE_CODE_PATTERN,
 } from '../../constants/documents';
 import { redactDocumentText } from './document-redaction';
@@ -31,6 +33,7 @@ export type DocumentReader = (slug: string, query: string) => Promise<DocumentPa
 
 interface Section {
   location: string;
+  article: string | null;
   zoneCode: string | null;
   text: string;
 }
@@ -48,7 +51,7 @@ const queryTerms = (query: string): string[] =>
     ...new Set(
       fold(query)
         .split(/[^a-z0-9]+/)
-        .filter((term) => term.length >= 2),
+        .filter((term) => term.length >= 2 && !QUERY_STOPWORDS.has(term)),
     ),
   ].slice(0, MAX_QUERY_TERMS);
 
@@ -64,15 +67,17 @@ const parseSections = (text: string): Section[] => {
   const sections: Section[] = [];
   let article: string | null = null;
   let zone: string | null = null;
-  let current: { location: string; zoneCode: string | null; lines: string[] } | null = {
+  let current: Omit<Section, 'text'> & { lines: string[] } = {
     location: '',
+    article: null,
     zoneCode: null,
     lines: [],
   };
   const flush = () => {
-    if (current && current.lines.join(' ').trim()) {
+    if (current.lines.join(' ').trim()) {
       sections.push({
         location: current.location,
+        article: current.article,
         zoneCode: current.zoneCode,
         text: current.lines.join('\n').trim(),
       });
@@ -86,7 +91,12 @@ const parseSections = (text: string): Section[] => {
       article = articleMatch[1];
       zone = null;
       flush();
-      current = { location: sectionLocation(article, zone), zoneCode: null, lines: [line] };
+      current = {
+        location: sectionLocation(article, zone),
+        article,
+        zoneCode: null,
+        lines: [line],
+      };
       continue;
     }
     if (zoneMatch?.[1]) {
@@ -94,14 +104,13 @@ const parseSections = (text: string): Section[] => {
       flush();
       current = {
         location: sectionLocation(article, zone),
+        article,
         zoneCode: zoneCodes(zone)[0] ?? null,
         lines: [line],
       };
       continue;
     }
-    if (current) {
-      current.lines.push(rawLine);
-    }
+    current.lines.push(rawLine);
   }
   flush();
   return sections;
@@ -142,16 +151,36 @@ const termHits = (section: Section, terms: string[]): number => {
   return terms.reduce((total, term) => total + (text.includes(term) ? 1 : 0), 0);
 };
 
-const rankSection = (section: Section, terms: string[], zones: string[]) => ({
+const isZoneSection = (section: Section, zones: string[]): boolean =>
+  section.zoneCode !== null && zones.includes(section.zoneCode);
+
+const referencedArticles = (sections: Section[], zones: string[]): Set<string> =>
+  new Set(
+    sections
+      .filter((section) => isZoneSection(section, zones))
+      .flatMap((section) => [...section.text.matchAll(ARTICLE_REFERENCE_PATTERN)])
+      .map(([, article]) => article ?? ''),
+  );
+
+const rankSection = (
+  section: Section,
+  terms: string[],
+  zones: string[],
+  references: Set<string>,
+) => ({
   section,
-  zoneMatch: section.zoneCode !== null && zones.includes(section.zoneCode),
+  zoneMatch: isZoneSection(section, zones),
+  referenced:
+    section.zoneCode === null && section.article !== null && references.has(section.article),
   hits: termHits(section, terms),
 });
 
 type RankedSection = ReturnType<typeof rankSection>;
 
 const byRelevance = (a: RankedSection, b: RankedSection): number =>
-  Number(b.zoneMatch) - Number(a.zoneMatch) || b.hits - a.hits;
+  Number(b.zoneMatch) - Number(a.zoneMatch) ||
+  Number(b.referenced) - Number(a.referenced) ||
+  b.hits - a.hits;
 
 const findSource = (sources: Source[], slug: string): Source | undefined =>
   sources.find(
@@ -179,10 +208,13 @@ export const createDocumentReaderWith = (options: DocumentSourceReaderOptions): 
     if (terms.length === 0 && zones.length === 0) {
       return [];
     }
-    const sections = parseSections(text);
-    return (includeUnlabeledSections ? sections : searchableSections(sections))
-      .map((section) => rankSection(section, terms, zones))
-      .filter(({ hits, zoneMatch }) => hits > 0 || zoneMatch)
+    const sections = includeUnlabeledSections
+      ? parseSections(text)
+      : searchableSections(parseSections(text));
+    const references = referencedArticles(sections, zones);
+    return sections
+      .map((section) => rankSection(section, terms, zones, references))
+      .filter(({ hits, zoneMatch, referenced }) => hits > 0 || zoneMatch || referenced)
       .sort(byRelevance)
       .slice(0, MAX_PASSAGES)
       .map(({ section }) => ({

@@ -43,11 +43,13 @@ const CONFIG = {
   maxTokens: 16_000,
 };
 
-const turns: ScriptedTurn[] = [
+const MIXED_QUERY = 'zona V7 usos de suelo densidad y áreas de riesgo remoción en masa';
+
+const turns = (consulta: string): ScriptedTurn[] => [
   {
     content: [
       { type: 'text', text: 'Reviso la densidad de la zona V7 contra la ordenanza cargada.' },
-      toolUse('t1', 'leer_documento', { slug: 'ordenanza-prc-vina', consulta: 'densidad zona V7' }),
+      toolUse('t1', 'leer_documento', { slug: 'ordenanza-prc-vina', consulta }),
     ],
     stop_reason: 'tool_use',
   },
@@ -81,30 +83,36 @@ const turns: ScriptedTurn[] = [
 ];
 
 describe('leer_documento with the real ordinance', () => {
-  it('reads the ordinance and cites the uploaded_document source in the delivery', async () => {
-    const model = scriptedModel(turns);
-    const deps: CaseFileDeps = {
-      client: model.client,
-      config: CONFIG,
-      systemPrompt: SYSTEM_PROMPT,
-      port: {
-        ...fakeLegalResearch(),
-        readDocument: createDocumentReader({
-          documentsDir: resolve(REPO, 'data/documents'),
-          sources: SOURCES,
-        }),
-      },
-      now: () => new Date('2026-12-05T22:00:00-03:00'),
-    };
-    const { run, delivery, sources } = await runCaseFileAgent(INPUT, deps);
-    expect(run.status).toBe('completed');
-    expect(checkContract('agent-run', run)).toEqual({ valid: true, errors: [] });
-    expect(sources.map((source) => source.id)).toContain('uploaded_document:ordenanza-prc-vina');
-    expect(delivery?.summary.source_ids).toContain('uploaded_document:ordenanza-prc-vina');
-    const excerpt =
-      sources.find((source) => source.id === 'uploaded_document:ordenanza-prc-vina')?.excerpt ?? '';
-    expect(excerpt).toContain('TABLA 2');
-    expect(excerpt).toContain('Tabla 2');
-    expect(excerpt).toContain('V 7');
-  });
+  it.each(['densidad zona V7', MIXED_QUERY])(
+    'reads the V7 density table for "%s" and cites the uploaded_document source',
+    async (consulta) => {
+      const model = scriptedModel(turns(consulta));
+      const deps: CaseFileDeps = {
+        client: model.client,
+        config: CONFIG,
+        systemPrompt: SYSTEM_PROMPT,
+        port: {
+          ...fakeLegalResearch(),
+          readDocument: createDocumentReader({
+            documentsDir: resolve(REPO, 'data/documents'),
+            sources: SOURCES,
+          }),
+        },
+        now: () => new Date('2026-12-05T22:00:00-03:00'),
+      };
+      const { run, delivery, sources } = await runCaseFileAgent(INPUT, deps);
+      expect(run.status).toBe('completed');
+      expect(checkContract('agent-run', run)).toEqual({ valid: true, errors: [] });
+      expect(sources.map((source) => source.id)).toContain('uploaded_document:ordenanza-prc-vina');
+      expect(delivery?.summary.source_ids).toContain('uploaded_document:ordenanza-prc-vina');
+      const excerpt =
+        sources.find((source) => source.id === 'uploaded_document:ordenanza-prc-vina')?.excerpt ??
+        '';
+      expect(excerpt).toContain('TABLA 2');
+      expect(excerpt).toContain('Sobre 1.000 2,00 1.734 434');
+      expect(excerpt).toContain('Se aplica sobre Zonas V7');
+      expect(excerpt).toContain('V 7');
+      expect(JSON.stringify(model.requests[1]?.messages)).toContain('1.734 434');
+    },
+  );
 });

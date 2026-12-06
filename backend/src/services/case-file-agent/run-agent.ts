@@ -44,6 +44,7 @@ export interface CaseFileInput {
   land_id: string | null;
   case_context: CaseContext;
   route: ProcedureRoute | null;
+  locked_step_orders?: number[];
   known_sources: Source[];
   available_norms: AvailableNorm[];
   available_documents: AvailableDocument[];
@@ -88,16 +89,27 @@ const UNEXPECTED_FAILURE: StopOutcome = {
   summary: RUN_MESSAGES.unexpectedFailure,
 };
 
-const routeForModel = (route: ProcedureRoute | null) =>
+const routeForModel = (route: ProcedureRoute | null, lockedOrders: number[]) =>
   route && {
     template_id: route.template_id,
     steps: route.steps.map(
-      ({ order, title, requirement, responsible, legal_basis_source_ids }) => ({
+      ({
         order,
         title,
         requirement,
         responsible,
         legal_basis_source_ids,
+        status,
+        evidence_source_ids,
+      }) => ({
+        order,
+        title,
+        requirement,
+        responsible,
+        legal_basis_source_ids,
+        ...(lockedOrders.includes(order)
+          ? { system_status: status, system_evidence_source_ids: evidence_source_ids }
+          : {}),
       }),
     ),
   };
@@ -116,7 +128,7 @@ const userMessage = (input: CaseFileInput, maxToolCalls: number): string =>
         settlement_id: input.settlement_id,
         land_id: input.land_id,
         ...input.case_context,
-        procedure_route: routeForModel(input.route),
+        procedure_route: routeForModel(input.route, input.locked_step_orders ?? []),
       },
       null,
       2,
@@ -177,6 +189,7 @@ const tools = (session: Session) => [
     registry: session.registry,
     recorder: session.recorder,
     route: session.input.route,
+    lockedStepOrders: session.input.locked_step_orders ?? [],
     reportId: session.input.report_id,
     draftFacts: session.input.draft_facts ?? {},
     onDelivered: (delivery) => {
