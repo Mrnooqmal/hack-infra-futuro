@@ -84,6 +84,13 @@ Las pruebas están en `backend/test/reports/` (69): idempotencia, transiciones, 
 - Falta: mapa base con color. Hoy es el estilo `positron` (grises) de OpenFreeMap; para tener áreas verdes y agua hay que cambiar `VITE_MAP_STYLE_URL` (por ejemplo al estilo `bright`) y actualizar `knowledge/decisions/frontend-foundation.md`.
 - Falta: el ancho del panel lateral no se guarda al recargar; se probó un tirador para ajustarlo y se descartó.
 
+## T10, ficha conectada a la API (rama feat/frontend-t10-connect-api)
+- `VITE_CASE_FILE_MODE`: `api` usa las rutas de T09; `mock` (por defecto) simula con datos ficticios. `VITE_API_BASE_URL` es opcional: vacía significa el mismo origen, que es el caso de CloudFront (`/api/*`). Hay que agregar ambas claves a `frontend/.env.example`; no lo hice porque las reglas no me dejan leer ese archivo.
+- Para el despliegue: compilar el frontend con `VITE_CASE_FILE_MODE=api`.
+- Respaldo: si la API falla o no tiene la ficha, `caseFile.ts` muestra la ficha pregenerada (`data/processed/reports/{settlementId}.json`) y su registro (`data/processed/agent-runs/{runId}.json`). Hoy existen para Manuel Bustos y Miraflores Granadillas 6 y 5. Para los demás campamentos, con la API caída, se avisa que el servicio no está disponible.
+- Si "Volver a ejecutar" falla, se mantiene la ficha visible y se muestra un aviso.
+- Probado con una API local que sigue los contratos, con respuesta normal y con 503. Falta probar contra la API desplegada.
+
 ## T22, robustez del primer lugar (rama feat/frontend-t22-robustness)
 - `robustness.ts`: `simulateRobustness(candidates, weights)` devuelve `topLandId`, `topCandidateShare`, `simulations`, `stable` y el terreno alternativo más frecuente. Usa `config/rules.json` (`robustness`) y una semilla fija (`ROBUSTNESS_SEED` en `constants/map.ts`), así que el resultado es reproducible.
 - `RobustnessNote.tsx` se muestra sobre la lista de candidatos cuando hay dos o más elegibles, y se recalcula al mover los pesos (unos 1,5 ms por campamento).

@@ -10,6 +10,7 @@ import { config } from '../../config';
 import { API_PATHS } from '../../constants/caseFile';
 import { REQUEST_TIMEOUT_MS } from '../../constants/network';
 import { mockCaseFileApi } from './caseFileMock';
+import { getPregeneratedAgentRun, getPregeneratedReport } from './staticData';
 
 export type CaseDocument = {
   id: string;
@@ -81,6 +82,53 @@ const httpCaseFileApi: CaseFileApi = {
   },
 };
 
-export const isMockApi = config.apiBaseUrl === '';
+export const isMockApi = config.caseFileMode === 'mock';
 
-export const caseFileApi: CaseFileApi = isMockApi ? mockCaseFileApi : httpCaseFileApi;
+const primaryApi: CaseFileApi = isMockApi ? mockCaseFileApi : httpCaseFileApi;
+
+const pregeneratedJob = async (settlementId: string): Promise<ReportJob | null> => {
+  const report = await getPregeneratedReport(settlementId);
+  if (!report) return null;
+  return {
+    report_id: report.id,
+    settlement_id: report.settlement_id,
+    land_id: report.land_id ?? null,
+    status: 'done',
+    report,
+    created_at: report.generated_at,
+    updated_at: report.generated_at,
+    agent_run_id: report.agent_run_id,
+  };
+};
+
+const withFallback = async <T>(
+  primary: () => Promise<T | null>,
+  fallback: () => Promise<T | null>,
+): Promise<T | null> => {
+  try {
+    const result = await primary();
+    if (result) return result;
+  } catch (error) {
+    const backup = await fallback();
+    if (backup) return backup;
+    throw error;
+  }
+  return fallback();
+};
+
+export const caseFileApi: CaseFileApi = {
+  ...primaryApi,
+  getReportJob: (settlementId) =>
+    withFallback(
+      () => primaryApi.getReportJob(settlementId),
+      () => pregeneratedJob(settlementId),
+    ),
+  getAgentRun: async (runId) => {
+    const run = await withFallback(
+      () => primaryApi.getAgentRun(runId),
+      () => getPregeneratedAgentRun(runId),
+    );
+    if (!run) throw new Error(`Agent run ${runId} not found`);
+    return run;
+  },
+};

@@ -1,4 +1,5 @@
 import { TEXTS } from '../../constants/texts';
+import { LOCALE, fillTemplate } from '../map/format';
 import type { ChatMessage } from '../../hooks/useAgentChat';
 import type { CaseFileState } from '../../hooks/useCaseFile';
 import { Button, EmptyState, ErrorState, Spinner } from '../ui';
@@ -8,10 +9,13 @@ import { RunMeter } from './RunMeter';
 import section from './section.module.css';
 import styles from './AgentTab.module.css';
 
+const dateFormat = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium', timeStyle: 'short' });
+
 type AgentTabProps = {
   state: CaseFileState;
   messages: ChatMessage[];
   starting: boolean;
+  startFailed: boolean;
   onGenerate: () => void;
   onRetry: () => void;
 };
@@ -19,9 +23,18 @@ type AgentTabProps = {
 const RunView = ({ state }: { state: Extract<CaseFileState, { status: 'job' }> }) => {
   const { job, run } = state;
   const working = job.status === 'pending' || job.status === 'running';
+  const pregeneratedAt =
+    job.report?.generated_by === 'pregenerated' ? job.report.generated_at : null;
   return (
     <section className={section.section}>
       <h3 className={section.heading}>{TEXTS.caseFile.activityTitle}</h3>
+      {pregeneratedAt && (
+        <p className={section.hint}>
+          {fillTemplate(TEXTS.caseFile.pregenerated, {
+            date: dateFormat.format(new Date(pregeneratedAt)),
+          })}
+        </p>
+      )}
       {job.status === 'failed' && <p className={styles.alert}>{TEXTS.caseFile.jobFailed}</p>}
       {run?.status === 'stopped_by_limit' && (
         <p className={styles.alert}>{TEXTS.caseFile.stoppedByLimit}</p>
@@ -32,7 +45,12 @@ const RunView = ({ state }: { state: Extract<CaseFileState, { status: 'job' }> }
   );
 };
 
-const StateView = ({ state, starting, onGenerate, onRetry }: Omit<AgentTabProps, 'messages'>) => {
+const StateView = ({
+  state,
+  starting,
+  onGenerate,
+  onRetry,
+}: Omit<AgentTabProps, 'messages' | 'startFailed'>) => {
   if (state.status === 'loading') {
     return (
       <div role="status" className={styles.status}>
@@ -44,8 +62,8 @@ const StateView = ({ state, starting, onGenerate, onRetry }: Omit<AgentTabProps,
   if (state.status === 'error') {
     return (
       <ErrorState
-        title={TEXTS.caseFile.errorTitle}
-        description={TEXTS.caseFile.errorBody}
+        title={state.unavailable ? TEXTS.caseFile.unavailableTitle : TEXTS.caseFile.errorTitle}
+        description={state.unavailable ? TEXTS.caseFile.unavailableBody : TEXTS.caseFile.errorBody}
         retryLabel={TEXTS.caseFile.retry}
         onRetry={onRetry}
       />
@@ -67,8 +85,13 @@ const StateView = ({ state, starting, onGenerate, onRetry }: Omit<AgentTabProps,
   return <RunView state={state} />;
 };
 
-export const AgentTab = ({ messages, ...stateProps }: AgentTabProps) => (
+export const AgentTab = ({ messages, startFailed, ...stateProps }: AgentTabProps) => (
   <div className={styles.tab}>
+    {startFailed && (
+      <p className={styles.alert} role="alert">
+        {TEXTS.caseFile.startFailed}
+      </p>
+    )}
     <StateView {...stateProps} />
     {messages.length > 0 && (
       <section className={section.section}>
