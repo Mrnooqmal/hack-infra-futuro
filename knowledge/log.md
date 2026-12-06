@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- G4 (#141): `POST /api/voice/query` responde preguntas simples del expediente con Haiku, usando solo la ficha y los veredictos, y con fuentes validadas en código. Se registra [decisions/case-assistant-query](decisions/case-assistant-query.md).
 - G5 (#142): el modelo clasifica los documentos que el código no reconoce y el código los revisa con la checklist elegida. Contrato: `document_review.identified_by` e `identification_note`. Ver [decisions/document-verdict](decisions/document-verdict.md).
 - G6 (#143): el briefing nombra el documento que falta en cada paso pendiente y en la siguiente acción. Ver [decisions/report-step-updates](decisions/report-step-updates.md).
 - D4: el código cruza comuna, superficie (tolerancia 1 %), uso residencial, densidad (tolerancia 1 %) y viviendas cubiertas (la factibilidad debe cubrir al menos la capacidad estimada del terreno). La densidad se busca por el número seguido de "hab/ha" porque el PDF corta la línea y deja el número sin su etiqueta. Con el terreno de Miraflores, los puntos cruzables del CIP, el dominio vigente y Bienes Nacionales quedan ok; los veredictos siguen en meets_with_observations por los puntos sin cruce. Ver [decisions/document-checklists](decisions/document-checklists.md).

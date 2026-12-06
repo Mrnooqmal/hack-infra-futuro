@@ -20,7 +20,9 @@ export type ContractName =
   | 'case-document'
   | 'case-document-list'
   | 'decision-request'
-  | 'decision';
+  | 'decision'
+  | 'voice-query-request'
+  | 'voice-query-response';
 
 export interface ContractCheck {
   valid: boolean;
@@ -52,6 +54,8 @@ const SCHEMA_IDS: Record<ContractName, string> = {
   'case-document-list': `${apiSchema.$id}#/$defs/case_document_list`,
   'decision-request': decisionRequestSchema.$id,
   decision: decisionSchema.$id,
+  'voice-query-request': `${apiSchema.$id}#/$defs/voice_query_request`,
+  'voice-query-response': `${apiSchema.$id}#/$defs/voice_query_response`,
 };
 
 export const checkContract = (contract: ContractName, value: unknown): ContractCheck => {
