@@ -120,7 +120,7 @@ describe('document checklists for the case file agent', () => {
     expect(crossCheck(LAND, 'riesgo')?.note).toContain('no de las áreas de riesgo del PRC');
   });
 
-  it('leaves the other items to the agent', () => {
+  it('checks by code only the items with a cross check and leaves the rest to the agent', () => {
     const ids = review()?.documents[0]?.cross_checks.map((check) => check.item_id);
     expect(ids).toEqual([
       'emisor_fecha_numero',
@@ -128,6 +128,8 @@ describe('document checklists for the case file agent', () => {
       'emisor_fecha_numero',
       'rol',
       'zona_prc',
+      'usos_de_suelo',
+      'densidad',
       'riesgo',
     ]);
   });

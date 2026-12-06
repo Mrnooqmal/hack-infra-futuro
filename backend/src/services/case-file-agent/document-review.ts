@@ -1,17 +1,27 @@
 import type { Land, Source } from '@hif/contracts';
 import type { DocumentChecklist, DocumentChecklists } from '../../config/document-checklists';
 import {
+  AREA_TOLERANCE_RATIO,
   CROSS_CHECK_FIELDS,
   CROSS_CHECK_RESULTS,
+  DECLARED_AREA_PATTERN,
+  DECLARED_CAPACITY_PATTERN,
+  DECLARED_COMMUNE_PATTERN,
   DECLARED_DATE_PATTERN,
+  DECLARED_DENSITY_PATTERN,
   DECLARED_ISSUER_PATTERN,
   DECLARED_NUMBER_PATTERN,
+  DECLARED_RESIDENTIAL_PATTERN,
   DECLARED_ROL_PATTERN,
   DECLARED_ZONE_PATTERN,
+  DENSITY_TOLERANCE_RATIO,
   DOCUMENT_IDENTITY_FIELDS,
   DOCUMENT_IDENTITY_ITEM_ID,
   DOCUMENT_REVIEW_NOTES,
   FICTIONAL_MARKER_PATTERN,
+  LAND_AREA_SOURCE_PREFIX,
+  PROHIBITED_USES_PATTERN,
+  RESIDENTIAL_USE_PATTERN,
   ZONE_WORD_PATTERN,
 } from '../../constants/document-checklists';
 import { DOCUMENT_SOURCE_TYPE } from '../../constants/document-uploads';
@@ -86,6 +96,27 @@ const zoneKey = (value: string): string =>
     .replace(/[^a-z0-9]/g, '')
     .toUpperCase() ?? '';
 
+const communeKey = (value: string): string => fold(value).replace(/\s+/g, ' ').trim();
+
+const residentialKey = (value: string): string => {
+  const permitted = fold(value).split(PROHIBITED_USES_PATTERN)[0] ?? '';
+  return String(RESIDENTIAL_USE_PATTERN.test(permitted));
+};
+
+const sameText = (value: string): string => value;
+
+const declaredNumber = (value: string): number | null => {
+  const parsed = Number(value.replace(/\./g, '').replace(',', '.'));
+  return Number.isFinite(parsed) ? parsed : null;
+};
+
+const withinRatio =
+  (ratio: number) =>
+  (declared: number, expected: number): boolean =>
+    Math.abs(declared - expected) <= Math.abs(expected) * ratio;
+
+const atLeast = (declared: number, expected: number): boolean => declared >= expected;
+
 const firstMention = (folded: string, terms: string[]): number =>
   Math.min(
     ...terms.map((term) => folded.indexOf(fold(term))).filter((index) => index >= 0),
@@ -101,37 +132,72 @@ const identifyChecklist = (text: string, checklists: DocumentChecklists): string
   return earliest?.id ?? null;
 };
 
-interface CompareInput {
+type CaseSourceIds = Array<string | null | undefined>;
+
+interface CompareTarget {
   itemId: string;
   field: string;
   found: FoundLine | null;
-  caseValue: string | null;
-  caseSourceId: string | null | undefined;
-  key: (value: string) => string;
+  caseSourceIds: CaseSourceIds;
   documentSourceId: string;
 }
 
+interface CompareInput extends CompareTarget {
+  caseValue: string | null;
+  key: (value: string) => string;
+  caseKey?: (value: string) => string;
+}
+
+interface CompareNumberInput extends CompareTarget {
+  caseValue: number | null | undefined;
+  matches: (declared: number, expected: number) => boolean;
+}
+
+const resultOf = (
+  declaredPresent: boolean,
+  casePresent: boolean,
+  matches: () => boolean,
+): CrossCheckResult =>
+  !declaredPresent
+    ? CROSS_CHECK_RESULTS.notDeclared
+    : !casePresent
+      ? CROSS_CHECK_RESULTS.noCaseValue
+      : matches()
+        ? CROSS_CHECK_RESULTS.match
+        : CROSS_CHECK_RESULTS.mismatch;
+
+const factSources = (target: CompareTarget, casePresent: boolean): string[] => [
+  ...(target.found ? [target.documentSourceId] : []),
+  ...(casePresent
+    ? target.caseSourceIds.filter((id): id is string => typeof id === 'string' && id !== '')
+    : []),
+];
+
 const compare = (input: CompareInput): CrossCheckFact => {
   const declared = input.found ? input.key(input.found.value) : null;
-  const caseValue = input.caseValue === null ? null : input.key(input.caseValue);
-  const result =
-    declared === null
-      ? CROSS_CHECK_RESULTS.notDeclared
-      : caseValue === null
-        ? CROSS_CHECK_RESULTS.noCaseValue
-        : declared === caseValue
-          ? CROSS_CHECK_RESULTS.match
-          : CROSS_CHECK_RESULTS.mismatch;
+  const caseValue = input.caseValue === null ? null : (input.caseKey ?? input.key)(input.caseValue);
   return {
     item_id: input.itemId,
     field: input.field,
-    result,
+    result: resultOf(declared !== null, caseValue !== null, () => declared === caseValue),
     declared,
     case_value: caseValue,
-    source_ids: [
-      ...(input.found ? [input.documentSourceId] : []),
-      ...(input.caseSourceId && caseValue !== null ? [input.caseSourceId] : []),
-    ],
+    source_ids: factSources(input, caseValue !== null),
+  };
+};
+
+const compareNumber = (input: CompareNumberInput): CrossCheckFact => {
+  const declared = input.found ? declaredNumber(input.found.value) : null;
+  const caseValue = input.caseValue ?? null;
+  return {
+    item_id: input.itemId,
+    field: input.field,
+    result: resultOf(declared !== null, caseValue !== null, () =>
+      input.matches(declared ?? 0, caseValue ?? 0),
+    ),
+    declared: declared === null ? null : String(declared),
+    case_value: caseValue,
+    source_ids: factSources(input, caseValue !== null),
   };
 };
 
@@ -151,6 +217,11 @@ interface DocumentLines {
   number: FoundLine | null;
   rol: FoundLine | null;
   zone: FoundLine | null;
+  commune: FoundLine | null;
+  area: FoundLine | null;
+  residential: FoundLine | null;
+  density: FoundLine | null;
+  capacity: FoundLine | null;
   fictional: FoundLine | null;
 }
 
@@ -160,6 +231,11 @@ const documentLines = (text: string): DocumentLines => ({
   number: findLine(text, DECLARED_NUMBER_PATTERN),
   rol: findLine(text, DECLARED_ROL_PATTERN),
   zone: findLine(text, DECLARED_ZONE_PATTERN),
+  commune: findLine(text, DECLARED_COMMUNE_PATTERN),
+  area: findLine(text, DECLARED_AREA_PATTERN),
+  residential: findLine(text, DECLARED_RESIDENTIAL_PATTERN),
+  density: findLine(text, DECLARED_DENSITY_PATTERN),
+  capacity: findLine(text, DECLARED_CAPACITY_PATTERN),
   fictional: findLine(text, FICTIONAL_MARKER_PATTERN),
 });
 
@@ -200,32 +276,78 @@ const itemChecks = (
   return [...identityChecks(item, lines, documentSourceId), ...(landCheck ? [landCheck] : [])];
 };
 
+const landAreaSourceId = (land: Land): string | undefined =>
+  land.source_ids.find((id) => id.startsWith(LAND_AREA_SOURCE_PREFIX));
+
 const crossCheck = (
   item: DocumentChecklist['items'][number],
   lines: DocumentLines,
   land: Land,
   documentSourceId: string,
 ): CrossCheckFact | null => {
+  if (!item.cross_check) {
+    return null;
+  }
+  const target = { itemId: item.id, field: item.cross_check, documentSourceId };
+  const zone = land.prc_zone;
   switch (item.cross_check) {
     case CROSS_CHECK_FIELDS.rol:
       return compare({
-        itemId: item.id,
-        field: item.cross_check,
+        ...target,
         found: lines.rol,
         caseValue: land.rol,
-        caseSourceId: land.vacant.source_id,
+        caseSourceIds: [land.vacant.source_id],
         key: rolKey,
-        documentSourceId,
       });
     case CROSS_CHECK_FIELDS.zone:
       return compare({
-        itemId: item.id,
-        field: item.cross_check,
+        ...target,
         found: lines.zone,
-        caseValue: land.prc_zone?.code ?? null,
-        caseSourceId: land.prc_zone?.source_id,
+        caseValue: zone?.code ?? null,
+        caseSourceIds: [zone?.source_id],
         key: zoneKey,
-        documentSourceId,
+      });
+    case CROSS_CHECK_FIELDS.commune:
+      return compare({
+        ...target,
+        found: lines.commune,
+        caseValue: land.commune.trim() || null,
+        caseSourceIds: [land.vacant.source_id],
+        key: communeKey,
+      });
+    case CROSS_CHECK_FIELDS.residential:
+      return compare({
+        ...target,
+        found: lines.residential,
+        caseValue:
+          typeof zone?.residential_allowed === 'boolean' ? String(zone.residential_allowed) : null,
+        caseSourceIds: [zone?.source_id],
+        key: residentialKey,
+        caseKey: sameText,
+      });
+    case CROSS_CHECK_FIELDS.area:
+      return compareNumber({
+        ...target,
+        found: lines.area,
+        caseValue: land.area_m2 > 0 ? land.area_m2 : null,
+        caseSourceIds: [landAreaSourceId(land)],
+        matches: withinRatio(AREA_TOLERANCE_RATIO),
+      });
+    case CROSS_CHECK_FIELDS.density:
+      return compareNumber({
+        ...target,
+        found: lines.density,
+        caseValue: zone?.max_density_hab_ha,
+        caseSourceIds: [zone?.source_id],
+        matches: withinRatio(DENSITY_TOLERANCE_RATIO),
+      });
+    case CROSS_CHECK_FIELDS.capacity:
+      return compareNumber({
+        ...target,
+        found: lines.capacity,
+        caseValue: land.estimated_capacity_households,
+        caseSourceIds: [zone?.source_id, landAreaSourceId(land)],
+        matches: atLeast,
       });
     case CROSS_CHECK_FIELDS.risks:
       return risksReference(item.id, land);
@@ -235,7 +357,19 @@ const crossCheck = (
 };
 
 const documentSource = (document: CaseDocumentText, lines: DocumentLines): Source | null => {
-  const excerpt = [lines.fictional, lines.number, lines.issuer, lines.date, lines.rol, lines.zone]
+  const excerpt = [
+    lines.fictional,
+    lines.number,
+    lines.issuer,
+    lines.date,
+    lines.rol,
+    lines.commune,
+    lines.area,
+    lines.zone,
+    lines.residential,
+    lines.density,
+    lines.capacity,
+  ]
     .flatMap((found) => (found ? [found.line] : []))
     .filter((line, index, all) => all.indexOf(line) === index)
     .join(EXCERPT_SEPARATOR);

@@ -2,6 +2,11 @@ export const CROSS_CHECK_FIELDS = {
   rol: 'land.rol',
   zone: 'land.prc_zone.code',
   risks: 'land.risks',
+  commune: 'land.commune',
+  area: 'land.area_m2',
+  residential: 'land.prc_zone.residential_allowed',
+  density: 'land.prc_zone.max_density_hab_ha',
+  capacity: 'land.estimated_capacity_households',
 } as const;
 
 export const DECLARED_ROL_PATTERN =
@@ -10,6 +15,28 @@ export const DECLARED_ROL_PATTERN =
 export const DECLARED_ZONE_PATTERN = /zona\s+o\s+subzona[^:\n]*:\s*([^\n]+)/;
 
 export const ZONE_WORD_PATTERN = /\bzona\b/g;
+
+export const DECLARED_COMMUNE_PATTERN = /\bcomuna\s*:\s*([^\n.;,]+)/;
+
+export const DECLARED_AREA_PATTERN =
+  /\bsuperficie(?![^:\n]*\bminima\b)[^:\n]*:\s*(\d[\d.]*(?:,\d+)?)\s*m\s*(?:2|²)/;
+
+export const DECLARED_RESIDENTIAL_PATTERN =
+  /(?:\busos?\s+de\s+suelo\s+permitidos?|\bdestino\s+de\s+la\s+edificacion)[^:\n]*:\s*([^\n]+)/;
+
+export const RESIDENTIAL_USE_PATTERN = /\b(?:residencial|vivienda)/;
+
+export const PROHIBITED_USES_PATTERN = /\busos?\s+prohibidos?/;
+
+export const DECLARED_DENSITY_PATTERN = /(\d[\d.]*(?:,\d+)?)\s*hab\s*\/\s*ha\b/;
+
+export const DECLARED_CAPACITY_PATTERN = /(\d[\d.]*)\s+viviendas\b/;
+
+export const AREA_TOLERANCE_RATIO = 0.01;
+
+export const DENSITY_TOLERANCE_RATIO = 0.01;
+
+export const LAND_AREA_SOURCE_PREFIX = 'bienes_nacionales:';
 
 export const DOCUMENT_IDENTITY_ITEM_ID = 'emisor_fecha_numero';
 

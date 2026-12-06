@@ -27,6 +27,24 @@ npm run typecheck && npm run lint && npm test && npm run format:check
 cd backend && AWS_REGION=us-east-1 ALLOWED_ORIGINS=http://localhost:5173 npx serverless package --param=infraSource=local
 ```
 
+## D4, cruces que faltan en el veredicto (Benja P, rama feat/data-document-cross-checks)
+
+### Qué hice
+
+- `document-review.ts`: cruces de comuna, superficie, uso residencial, densidad y viviendas cubiertas, con el patrón de rol y zona (`DECLARED_*_PATTERN` en `constants/document-checklists.ts`, línea en `documentLines` y un `case` en `crossCheck`). Los números usan `compareNumber` con tolerancia o con mínimo.
+- Las líneas nuevas entran al extracto con que el agente cita el documento.
+- Pruebas: `test/case-documents/document-cross-checks.test.ts` (coincide, no coincide, no declarado y sin dato del caso por cada cruce) y `compliance-fixtures.test.ts` con `buildDocumentReview`.
+- Los PDF de D2 no se regeneraron: ya traen comuna, superficie, uso y densidad escritos de forma que los patrones los encuentran.
+
+### Qué falta
+
+- Los veredictos siguen en `meets_with_observations` por los puntos sin cruce (inscripción, titular, vigencia). Que "Cumple" dependa solo de los puntos cruzables es una decisión pendiente del orquestador y va en otra tarea (`verdictOf`).
+- El uso residencial se lee de la primera línea de "Usos de suelo permitidos". Si un PDF corta la línea antes de "Residencial", daría no coincide; en los documentos actuales no pasa.
+
+### Cómo probarlo
+
+- `npx vitest run test/case-documents/document-cross-checks.test.ts test/case-documents/compliance-fixtures.test.ts` en `backend`.
+
 ## D2, documentos ficticios de cumplimiento (Benja P, rama feat/data-compliance-fixtures)
 
 ### Qué hice
