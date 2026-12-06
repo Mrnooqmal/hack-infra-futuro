@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "tsc --noEmit",
     "fetch-raw": "tsx src/commands/fetch-raw.ts",
     "sii-lands": "tsx src/commands/sii-lands.ts",
     "settlements": "tsx src/commands/settlements.ts",
@@ -20,11 +21,12 @@
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
+    "@hif/contracts": "0.1.0",
     "@types/geojson": "7946.0.16",
     "@types/node": "22.20.7",
     "@types/shapefile": "0.6.4",
-    "ajv": "^8.17.1",
-    "ajv-formats": "^3.0.1",
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1",
     "eslint": "9.39.5",
     "prettier": "3.10.2",
     "tsx": "4.23.15",

@@ -1,3 +1,4 @@
+import type { ApiError } from '@hif/contracts';
 import type { APIGatewayProxyEventV2, APIGatewayProxyResultV2 } from 'aws-lambda';
 import { ERRORS } from '../constants/errors';
 import { HTTP_STATUS } from '../constants/http';
@@ -13,8 +14,9 @@ export const handler = async (event: APIGatewayProxyEventV2): Promise<APIGateway
   if (route) {
     return route();
   }
-  return jsonResponse(HTTP_STATUS.serviceUnavailable, {
+  const error: ApiError = {
     ...ERRORS.serviceUnavailable,
     trace_id: event.requestContext.requestId,
-  });
+  };
+  return jsonResponse(HTTP_STATUS.serviceUnavailable, error);
 };

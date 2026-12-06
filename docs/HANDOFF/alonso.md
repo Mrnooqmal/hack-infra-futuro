@@ -7,7 +7,7 @@
 Claude Code, cuenta de Alonso
 
 ## Qué hice
-- T02: port a TypeScript en `packages/pipeline/` del cliente de Croma y de `sii_terrenos.py`.
+- T02: port a TypeScript en `backend/pipeline/` del cliente de Croma y de `sii_terrenos.py`.
 - La caché es compatible con la de Python: el nombre de archivo reproduce `json.dumps(sort_keys=True)` con `ensure_ascii` (prueba en `test/cache-key.test.ts`).
 - `npm run fetch-raw` descarga los datos crudos a `data/raw/` desde `config/data-sources.json` (campamentos MINVU 2022, Bienes Nacionales región 5, PRC de Viña).
 - `npm run sii-lands` regenera `data/processed/terrenos_sii.json`.
@@ -26,7 +26,7 @@ Claude Code, cuenta de Alonso
 
 ## Cómo probarlo
 ```
-cd packages/pipeline
+cd backend/pipeline
 npm install
 npm run fetch-raw
 npm test

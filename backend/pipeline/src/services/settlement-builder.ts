@@ -11,6 +11,8 @@ import type { PrcZone } from '../sources/prc.ts';
 import { householdsOf, type SettlementFeature } from '../sources/settlements.ts';
 import type { PrcZoneRef, Risk, SettlementProperties } from '../types/settlement.ts';
 
+type CitedPrcZone = PrcZoneRef & { source_id: string };
+
 export interface SettlementLayers {
   fiscalParcels: IndexedGeometry<FiscalParcel>[];
   prcZones: IndexedGeometry<PrcZone>[];
@@ -32,7 +34,7 @@ const dominantZone = (geometry: Geometry, zones: IndexedGeometry<PrcZone>[]): Pr
   return matches[0]?.value ?? null;
 };
 
-const prcZoneRef = (zone: PrcZone | null, communeCode: string): PrcZoneRef | null =>
+const prcZoneRef = (zone: PrcZone | null, communeCode: string): CitedPrcZone | null =>
   zone
     ? {
         code: zone.code,

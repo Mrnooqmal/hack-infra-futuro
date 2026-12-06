@@ -47,7 +47,7 @@ const catastroSources = (items: SettlementProperties[]): SourceRecord[] =>
   );
 
 const fiscalSources = (items: SettlementProperties[]): SourceRecord[] =>
-  [...new Set(items.flatMap((s) => s.fiscal_land_ids))].map((landId) =>
+  [...new Set(items.flatMap((s) => s.fiscal_land_ids ?? []))].map((landId) =>
     rawSourceRecord(FISCAL_LANDS_SOURCE, {
       id: `bienes_nacionales:${landId}`,
       type: 'bienes_nacionales',

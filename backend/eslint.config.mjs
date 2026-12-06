@@ -2,7 +2,7 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['.esbuild/', '.serverless/', 'node_modules/', 'deploy-settings.cjs'] },
+  { ignores: ['.esbuild/', '.serverless/', 'node_modules/', 'pipeline/', 'deploy-settings.cjs'] },
   js.configs.recommended,
   ...tseslint.configs.strict,
   {
