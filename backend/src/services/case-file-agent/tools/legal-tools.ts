@@ -1,10 +1,6 @@
 import { z } from 'zod/v4';
 import toolPrompts from '../../../../prompts/case-file-agent/tools.json' with { type: 'json' };
-import {
-  CASE_FILE_TOOL_NAMES,
-  EXCERPT_SEPARATOR,
-  MAX_RESULTS_PER_SEARCH,
-} from '../../../constants/case-file-agent';
+import { CASE_FILE_TOOL_NAMES, MAX_RESULTS_PER_SEARCH } from '../../../constants/case-file-agent';
 import { SOURCE_TITLES, TOOL_STEP_MESSAGES } from '../../../constants/case-file-agent-messages';
 import {
   ArticleUnavailableError,
@@ -13,7 +9,7 @@ import {
   type DocumentPassage,
   type RulingHit,
 } from '../legal-research-port';
-import { clipExcerpt, sourceIdFor, type CapturedSource } from '../source-registry';
+import { clipExcerpt, sharedExcerpt, sourceIdFor, type CapturedSource } from '../source-registry';
 import { researchTool, type ToolContext } from './research-tool';
 
 const PROMPTS = {
@@ -100,7 +96,7 @@ const documentSource = (
           .map((passage) => passage.location)
           .filter(Boolean)
           .join(', ') || null,
-      excerpt: clipExcerpt(passages.map(passageText).join(EXCERPT_SEPARATOR)),
+      excerpt: sharedExcerpt(passages.map(passageText)),
       data_date: null,
       retrieved_at: retrievedAt,
     },

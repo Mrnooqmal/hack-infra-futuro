@@ -28,31 +28,53 @@ const assertWellFormed = (source: CapturedSource): void => {
 export const clipExcerpt = (text: string | null): string | null =>
   text === null ? null : text.slice(0, MAX_EXCERPT_CHARS);
 
-const mergedExcerpt = (current: string | null, next: string | null): string | null => {
-  if (!current?.trim()) {
-    return next;
-  }
-  if (!next?.trim() || current.includes(next)) {
-    return current;
-  }
-  return clipExcerpt(`${current}${EXCERPT_SEPARATOR}${next}`);
+const fairShares = (lengths: number[], budget: number): number[] => {
+  const shares = lengths.map(() => 0);
+  let remaining = budget;
+  const ordered = lengths
+    .map((length, index) => ({ length, index }))
+    .sort((a, b) => a.length - b.length);
+  ordered.forEach(({ length, index }, position) => {
+    const share = Math.min(length, Math.floor(remaining / (ordered.length - position)));
+    shares[index] = share;
+    remaining -= share;
+  });
+  return shares;
 };
 
-const withExcerpt = (current: CapturedSource | undefined, next: CapturedSource): CapturedSource =>
-  current
-    ? { ...next, excerpt: mergedExcerpt(current.excerpt ?? null, next.excerpt ?? null) }
-    : next;
+export const sharedExcerpt = (parts: string[]): string => {
+  const budget = MAX_EXCERPT_CHARS - EXCERPT_SEPARATOR.length * Math.max(parts.length - 1, 0);
+  const shares = fairShares(
+    parts.map((part) => part.length),
+    budget,
+  );
+  return parts.map((part, index) => part.slice(0, shares[index])).join(EXCERPT_SEPARATOR);
+};
+
+interface StoredSource {
+  source: CapturedSource;
+  parts: string[];
+}
+
+const withPart = (parts: string[], excerpt: string | null | undefined): string[] =>
+  !excerpt?.trim() || parts.some((part) => part.includes(excerpt)) ? parts : [...parts, excerpt];
+
+const stored = (current: StoredSource | undefined, next: CapturedSource): StoredSource => {
+  const parts = withPart(current?.parts ?? [], next.excerpt);
+  const excerpt = parts.length > 0 ? sharedExcerpt(parts) : (next.excerpt ?? null);
+  return { source: { ...next, excerpt }, parts };
+};
 
 export const createSourceRegistry = (): SourceRegistry => {
-  const sources = new Map<string, CapturedSource>();
+  const sources = new Map<string, StoredSource>();
   return {
     capture: (source) => {
       assertWellFormed(source);
-      const stored = withExcerpt(sources.get(source.id), source);
-      sources.set(source.id, stored);
-      return stored;
+      const next = stored(sources.get(source.id), source);
+      sources.set(source.id, next);
+      return next.source;
     },
-    find: (sourceId) => sources.get(sourceId),
-    all: () => [...sources.values()],
+    find: (sourceId) => sources.get(sourceId)?.source,
+    all: () => [...sources.values()].map(({ source }) => source),
   };
 };

@@ -12,6 +12,7 @@ import {
   type LegalArticleRef,
 } from '../src/services/ley-chile-articles.ts';
 import {
+  applyRiskRule,
   buildProcedureRoute,
   procedureTemplates,
   type TemplateId,
@@ -132,5 +133,57 @@ describe('ley chile articles', () => {
     };
     expect(findArticle(norm, '2').text).toBe('dos');
     expect(() => findArticle(norm, '3')).toThrow();
+  });
+});
+
+type Risk = Parameters<typeof applyRiskRule>[1][number];
+
+const risk = (type: Risk['type'], level: Risk['level']): Risk => ({
+  type,
+  level,
+  source_id: `manual:riesgo-ficticio-${type}`,
+});
+
+describe('applyRiskRule', () => {
+  it('marks the building permit at_risk in a relocation route with medium wildfire and landslide', () => {
+    const { route, lockedStepOrders } = applyRiskRule(buildProcedureRoute('fiscal_residential'), [
+      risk('tsunami', 'none'),
+      risk('wildfire', 'medium'),
+      risk('landslide', 'medium'),
+      risk('flood', 'unknown'),
+    ]);
+    const permit = route.steps.find((step) => step.title === 'Obtener el permiso de edificación');
+    expect(lockedStepOrders).toEqual([permit?.order]);
+    expect(permit?.status).toBe('at_risk');
+    expect(permit?.evidence_source_ids).toEqual([
+      'manual:riesgo-ficticio-wildfire',
+      'manual:riesgo-ficticio-landslide',
+    ]);
+  });
+
+  it('prefers the risk area step when the route has one', () => {
+    const { route, lockedStepOrders } = applyRiskRule(buildProcedureRoute('stay_fiscal'), [
+      risk('wildfire', 'high'),
+    ]);
+    const riskStep = route.steps.find((step) => step.title.includes('área de riesgo'));
+    expect(lockedStepOrders).toEqual([riskStep?.order]);
+    expect(route.steps.filter((step) => step.status === 'at_risk')).toHaveLength(1);
+  });
+
+  it.each([['low'], ['none'], ['unknown']] as const)(
+    'leaves the route unchanged with %s risk',
+    (level) => {
+      const base = buildProcedureRoute('fiscal_residential');
+      const { route, lockedStepOrders } = applyRiskRule(base, [risk('landslide', level)]);
+      expect(lockedStepOrders).toEqual([]);
+      expect(route).toEqual(base);
+    },
+  );
+
+  it('ignores risk types the engine does not rule on', () => {
+    const { lockedStepOrders } = applyRiskRule(buildProcedureRoute('fiscal_residential'), [
+      risk('flood', 'high'),
+    ]);
+    expect(lockedStepOrders).toEqual([]);
   });
 });

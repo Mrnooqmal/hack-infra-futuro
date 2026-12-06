@@ -22,6 +22,7 @@ import { documentSlug, readableDocumentSources } from '../services/readable-docu
 import { upsertSources } from '../services/source-registry.ts';
 import { cleanDocumentPath, legalDocuments } from '../sources/legal-documents.ts';
 import {
+  applyRiskRule,
   buildProcedureRoute,
   procedureSources,
   type TemplateId,
@@ -123,12 +124,18 @@ const runDemoCase = async (
   const caseDocuments = readScannedPdf
     ? await loadCaseDocuments(demoCase.settlement_id, { readScannedPdf, now: deps.now })
     : NO_CASE_DOCUMENTS;
-  const route = buildProcedureRoute(demoCase.template_id);
+  const land = demoCase.land_id ? required(lands.get(demoCase.land_id), demoCase.land_id) : null;
+  const settlement = required(settlements.get(demoCase.settlement_id), demoCase.settlement_id);
+  const { route, lockedStepOrders } = applyRiskRule(
+    buildProcedureRoute(demoCase.template_id),
+    (land ?? settlement).risks,
+  );
   const input = buildCaseInput({
-    settlement: required(settlements.get(demoCase.settlement_id), demoCase.settlement_id),
-    land: demoCase.land_id ? required(lands.get(demoCase.land_id), demoCase.land_id) : null,
+    settlement,
+    land,
     evaluation: required(evaluation, demoCase.settlement_id),
     route,
+    lockedStepOrders,
     routeSources: procedureSources(route),
     availableNorms: await listCachedNorms(cacheDir()),
     availableDocuments: availableDocuments([...documents, ...caseDocuments.sources]),

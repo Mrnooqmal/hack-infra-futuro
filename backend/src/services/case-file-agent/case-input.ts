@@ -13,6 +13,7 @@ export interface CaseSelection {
   land: Land | null;
   evaluation: Evaluation | null;
   route: ProcedureRoute | null;
+  lockedStepOrders: number[];
   routeSources: Source[];
   availableNorms: AvailableNorm[];
   availableDocuments: AvailableDocument[];
@@ -89,6 +90,7 @@ export const buildCaseInput = (selection: CaseSelection): CaseFileInput => {
     land_id: selection.land?.id ?? null,
     case_context: caseContext,
     route: selection.route,
+    locked_step_orders: selection.lockedStepOrders,
     available_norms: selection.availableNorms,
     available_documents: selection.availableDocuments,
     known_sources: [
