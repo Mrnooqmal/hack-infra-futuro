@@ -1,6 +1,6 @@
 # Hack Infra Futuro 2026 · The Code Cookers
 
-Nombre del producto: por definir (provisional: hif).
+Nombre del producto: Urbee. El prefijo `hif` se mantiene en código y recursos.
 
 Proyecto de The Code Cookers para Hack Infra Futuro 2026, track 01, Sociedad, Ciudades y Territorio.
 

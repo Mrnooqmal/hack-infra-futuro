@@ -1,4 +1,4 @@
-# PLAN del producto (nombre por definir)
+# PLAN de Urbee
 
 El nombre se decide durante el proceso: ver [decisions/product-name-pending](../knowledge/decisions/product-name-pending.md).
 

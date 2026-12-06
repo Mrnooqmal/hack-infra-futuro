@@ -4,7 +4,7 @@ Instrucciones para cualquier agente (Claude Code, Antigravity u otro) y para cua
 
 ## 1. Proyecto
 
-- Nombre: por definir durante el proceso. Mientras tanto se usa "el producto" en textos y `hif` en código y recursos. No crear marca, dominio ni logos hasta decidirlo.
+- Nombre: Urbee (knowledge/decisions/product-name-urbee.md). En código, rutas y recursos se mantiene el prefijo `hif`. No crear dominio ni logos hasta decidirlo.
 - Track: 01, Sociedad, Ciudades y Territorio (CChC)
 - Problema que resolvemos: el PEH cumplió su meta general, pero en campamentos solo entregó cerca del 27% de lo comprometido; hay suelo, pero no existen criterios explícitos para decidir qué terreno sirve para qué familias, y tramitarlo toma años.
 - Qué entrega el producto: si hay suelo, cuánto cubre y cuánto falta (knowledge/decisions/coverage-gap.md), y un agente de expediente que investiga la capa legal, revisa la ruta de trámites y prepara borradores; los números los calcula código determinista (knowledge/decisions/case-file-agent.md).
