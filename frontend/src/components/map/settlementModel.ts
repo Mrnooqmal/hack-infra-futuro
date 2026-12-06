@@ -5,6 +5,7 @@ import type { StatusTone } from '../ui';
 import { TEXTS } from '../../constants/texts';
 import type { SettlementCollection } from '../../services/api/staticData';
 import { fillTemplate, formatNumber } from './format';
+import type { Weights } from './ranking';
 
 export type Recommendation = Evaluation['recommendation'] | 'pending';
 
@@ -46,7 +47,9 @@ export type CandidateView = {
   distanceText: string;
   capacityText: string;
   eligible: boolean;
-  statusText: string;
+  distanceM: number;
+  normalized: Partial<Weights>;
+  reasonText: string | null;
 };
 
 type Candidate = Evaluation['candidates'][number];
@@ -141,12 +144,11 @@ const MAX_DISTANCE_TEXT = formatNumber(rules.candidate_filters.max_distance_m);
 
 const isEligible = (candidate: Candidate) => (candidate.blocking_issues ?? []).length === 0;
 
-const candidateStatus = (candidate: Candidate) => {
+const discardReason = (candidate: Candidate) => {
   const issues = candidate.blocking_issues ?? [];
-  if (issues.length === 0) {
-    return fillTemplate(TEXTS.map.candidateScore, { score: Math.round(candidate.score) });
-  }
-  return issues.map((issue) => TEXTS.map.blockingIssues[issue]).join(' · ');
+  return issues.length === 0
+    ? null
+    : issues.map((issue) => TEXTS.map.blockingIssues[issue]).join(' · ');
 };
 
 const toCandidateView = (candidate: Candidate, land: Land | undefined): CandidateView => {
@@ -163,7 +165,11 @@ const toCandidateView = (candidate: Candidate, land: Land | undefined): Candidat
         ? TEXTS.map.candidateNoCapacity
         : fillTemplate(TEXTS.map.candidateCapacity, { n: formatNumber(capacity) }),
     eligible: isEligible(candidate),
-    statusText: candidateStatus(candidate),
+    distanceM: candidate.distance_m,
+    normalized: Object.fromEntries(
+      candidate.breakdown.map((item) => [item.key, item.normalized]),
+    ) as Partial<Weights>,
+    reasonText: discardReason(candidate),
   };
 };
 

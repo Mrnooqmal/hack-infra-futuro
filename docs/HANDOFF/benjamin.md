@@ -84,6 +84,14 @@ Las pruebas están en `backend/test/reports/` (69): idempotencia, transiciones, 
 - Falta: mapa base con color. Hoy es el estilo `positron` (grises) de OpenFreeMap; para tener áreas verdes y agua hay que cambiar `VITE_MAP_STYLE_URL` (por ejemplo al estilo `bright`) y actualizar `knowledge/decisions/frontend-foundation.md`.
 - Falta: el ancho del panel lateral no se guarda al recargar; se probó un tirador para ajustarlo y se descartó.
 
+## T21, pesos editables y ranking (rama feat/frontend-t21-weights)
+- `ranking.ts`: `scoreFor` (100 por la suma de peso por `normalized`, dividida por la suma de pesos) y `rankCandidates` (elegibles por puntaje, distancia e id; descartados al final con 0). Con el perfil base da el mismo puntaje y orden que el motor en todas las evaluaciones.
+- Estado en `hooks/useRankingWeights.ts` y `RankingContext` (en `MapView`): perfil de `config/rules.json` o "Personalizado" al mover un deslizador. Los pesos valen para todos los campamentos.
+- `RankingWeights.tsx` se abre con "Ajustar pesos del ranking" en la lista de candidatos. Componente base nuevo: `Slider` (agregado al catálogo de CLAUDE.md).
+- Pruebas: `npm test` en `frontend/` (vitest 5.1.2, misma versión que el pipeline).
+- Demo: en Nueva Constitución, los perfiles base y SERVIU ponen primero el rol 2184-21 y los perfiles municipio y comité el 2223-21.
+- Falta: T22 (robustez) puede reutilizar `scoreFor` y `rankCandidates`.
+
 ## T06, candidatos y cobertura por campamento (rama feat/frontend-t06-candidates)
 - `settlementModel.ts` arma `candidates` (rol, dirección, distancia, capacidad, puntaje o motivo de descarte) y `coverage` (cubiertos, faltantes y nota si hay terrenos sin capacidad) desde `evaluations.json` y `lands.geojson`.
 - `CandidateList.tsx` muestra los candidatos en el detalle del campamento: los primeros `VISIBLE_CANDIDATES` y un botón para ver el resto.

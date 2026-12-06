@@ -9,12 +9,14 @@ Claude Code, cuenta de Adrean
 ## T11: fichas pre-generadas
 
 ### Qué hice
-- `config/case-file-demo.json`: los casos que decidió el usuario (V06). Radicar: Manuel Bustos (`cnc2022-510930`, `land_id: null`, `stay_unknown_ownership`). Trasladar: Miraflores Granadillas 6 y 5 (`cnc2022-510994`, terreno `05109-2223-21`, `fiscal_residential`).
+- `config/case-file-demo.json`: los casos que decidió el usuario (V06). Radicar: Manuel Bustos (`cnc2022-510930`, `land_id: null`, `stay_fiscal` desde el catastro MINVU 2026; antes `stay_unknown_ownership`). Trasladar: Miraflores Granadillas 6 y 5 (`cnc2022-510994`, terreno `05109-2223-21`, `fiscal_residential`).
 - Volví a correr el agente con el modelo real:
-  - Manuel Bustos: `completed`, USD 0,283, 7 llamadas a herramientas. Pasos: 1 `missing`, 2 `at_risk` y 3 `unknown`.
+  - Manuel Bustos con `stay_unknown_ownership`: `completed`, USD 0,283. Reemplazada.
+  - Manuel Bustos con `stay_fiscal`, después del catastro 2026 (tope USD 0,5, aprobado por el usuario): `completed`, USD 0,200, 7 llamadas, sin errores. Pasos: 1 `at_risk` (área de riesgo) y 5 `unknown`. El dominio fiscal queda en `unknown`: el catastro 2026 lo dice, pero no hay registro de Bienes Nacionales.
   - Miraflores, primera corrida: USD 0,256. Una lectura falló por el error de documentos de abajo, así que la reemplacé.
   - Miraflores, segunda corrida (tope USD 0,46): `completed`, USD 0,273, 7 llamadas, todas las lecturas sin error. Pasos: 1 `met` (dominio fiscal) y 4 `unknown`. No hay evidencia para la transferencia, el CIP, la factibilidad ni el permiso.
-  - Total gastado en T11: USD 0,811, de un tope de USD 1,0 que puso el usuario en esta sesión.
+  - Total gastado en T11: USD 1,011. El usuario subió el tope para la última corrida.
+- Después del catastro 2026 volví a armar la ficha de Miraflores sin volver a correr su agente: cambió su evaluación, porque el campamento ahora cae en la zona EE-2.
 - Borré la entrega y la corrida de Simpson, y las corridas viejas de Manuel Bustos y de Miraflores.
 - Arreglo en `case-files.ts`, con el servicio `services/readable-documents.ts`: los documentos que el agente puede leer salen de `config/legal-documents.json`, solo los que tienen archivo en `data/documents/`. Antes salían de todas las fuentes `uploaded_document` de `sources.json`, incluidas las de artículo de T27 (`oguc-art2.1.17`), que no tienen archivo; además, LGUC, OGUC y DL 1.939 no se podían leer completos. Las fuentes de artículo siguen siendo citables. Pruebas en `test/readable-documents.test.ts`.
 - En la ficha, cada fuente conserva los metadatos de `sources.json` (url, referencia y fecha), pero lleva el extracto que leyó el agente. El lector devuelve pasajes según la consulta, así que el extracto de `sources.json` no siempre respalda lo que la ficha afirma.
@@ -28,7 +30,6 @@ Claude Code, cuenta de Adrean
 ### Qué falta
 - Revisar las fichas en la vista de T10 de punta a punta en el entorno de desarrollo.
 - Ninguna ficha trae borradores (`drafts: []`). Los borradores a Bienes Nacionales son T26.
-- Manuel Bustos espera el catastro MINVU 2026 de Alonso. Con eso pasa a `stay_fiscal` y hay que volver a correrlo. El tope de USD 1,0 de esta sesión deja solo USD 0,189, así que el usuario debe aprobar más presupuesto antes.
 
 ### Qué está roto o a medias
 - El mismo id `uploaded_document:ordenanza-prc-vina` tiene distinto extracto y metadatos en `sources.json` y en cada entrega, porque el extracto depende de la consulta. La ficha lo resuelve como se explica arriba, pero la regla del README de un id estable con un solo contenido no se cumple para los documentos. Es decisión del orquestador.
