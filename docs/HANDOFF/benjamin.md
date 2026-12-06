@@ -2,7 +2,30 @@
 
 ## Última actualización
 
-2026-12-06 (D1, checklists de documentos; T29, documentos del caso; T23, actas de decisión)
+2026-12-06 (B2, ficha actualizada con el veredicto; D1, checklists de documentos; T29, documentos del caso; T23, actas de decisión)
+
+## B2, ficha actualizada al quedar listo el veredicto (Benja S, rama feat/backend-document-verdict-trigger)
+
+### Qué hice
+
+- `handlers/document-extractor-handler.ts`: tras procesar un mensaje, si el documento quedó `ready` (o ya lo estaba), llama a `updateReport(settlementId)`; si falla, el mensaje se reintenta. `handlers/documentExtractor.ts` lo conecta con `updateReportFromDocuments`.
+- Configuración: la Lambda lee `REPORTS_TABLE_NAME`, `REPORTS_SETTLEMENT_INDEX_NAME`, `REPORTS_QUERY_PAGE_SIZE` y `REPORTS_PREFIX`. `REPORTS_SETTLEMENT_INDEX_NAME` y `REPORTS_QUERY_PAGE_SIZE` se agregaron al `serverless.yml` de la función; las otras dos ya eran comunes.
+- Terraform (`infra/modules/access/iam.tf`): la Lambda gana `dynamodb:Query` sobre el índice de fichas y `s3:GetObject` y `s3:PutObject` sobre `reports/`.
+- Pruebas nuevas en `backend/test/case-documents/report-refresh-after-document.test.ts`. Typecheck, lint, formato y pruebas pasan; `serverless package` funciona.
+
+### Qué falta
+
+1. `terraform -chdir=infra plan` y revisar: solo debe cambiar la política IAM `aws_iam_role_policy.document_extractor`. Terraform no está instalado en este equipo; no se validó el `.tf` con `terraform validate`.
+2. Aplicar Terraform y después `npm run deploy` desde `backend/`, con el extractor y el worker activos (`EXTRACTOR_ENABLED` y `WORKER_ENABLED` en `true`).
+3. Probar en dev con el CIP de Miraflores: generar la ficha, subir `cip-ficticio.pdf` y comprobar con `GET /api/reports/{settlementId}` que el paso del CIP pasó a cumplido o con observaciones, citando el documento (`report_step_updated` en los logs).
+4. Volver a subir el CIP de Miraflores después de desplegar: los documentos subidos antes quedaron con `step_ids` vacío. Los vínculos de checklist a paso los fijaron #134 y #135, ya en main.
+
+### Cómo probarlo
+
+```
+npm run typecheck && npm run lint && npm test && npm run format:check
+cd backend && AWS_REGION=us-east-1 ALLOWED_ORIGINS=http://localhost:5173 npx serverless package --param=infraSource=local
+```
 
 ## D4, cruces que faltan en el veredicto (Benja P, rama feat/data-document-cross-checks)
 

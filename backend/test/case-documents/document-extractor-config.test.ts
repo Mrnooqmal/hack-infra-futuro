@@ -12,6 +12,10 @@ const ENV = {
   ANTHROPIC_API_KEY_PARAMETER_NAME: '/hif-dev/anthropic-api-key',
   PUBLISHED_DATA_BUCKET_NAME: 'publicado',
   PUBLISHED_DATA_PREFIX: 'data/',
+  REPORTS_TABLE_NAME: 'tabla-fichas',
+  REPORTS_SETTLEMENT_INDEX_NAME: 'por-campamento',
+  REPORTS_QUERY_PAGE_SIZE: '50',
+  REPORTS_PREFIX: 'reports/',
 };
 
 describe('document extractor configuration', () => {
@@ -27,6 +31,10 @@ describe('document extractor configuration', () => {
       anthropicKeyParameterName: '/hif-dev/anthropic-api-key',
       publishedDataBucketName: 'publicado',
       publishedDataPrefix: 'data/',
+      reportsTableName: 'tabla-fichas',
+      reportsSettlementIndexName: 'por-campamento',
+      reportsQueryPageSize: 50,
+      reportsPrefix: 'reports/',
     });
   });
 
@@ -35,7 +43,7 @@ describe('document extractor configuration', () => {
     expect(() => loadDocumentExtractorConfig(env)).toThrow(key);
   });
 
-  it.each(['DOCUMENT_MAX_BYTES', 'DOCUMENT_EXTRACTION_MAX_RECEIVES'])(
+  it.each(['DOCUMENT_MAX_BYTES', 'DOCUMENT_EXTRACTION_MAX_RECEIVES', 'REPORTS_QUERY_PAGE_SIZE'])(
     'rejects %s when it is not a positive integer',
     (key) => {
       expect(() => loadDocumentExtractorConfig({ ...ENV, [key]: '0' })).toThrow(key);

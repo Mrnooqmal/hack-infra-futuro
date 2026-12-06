@@ -252,6 +252,18 @@ data "aws_iam_policy_document" "document_extractor" {
   }
 
   statement {
+    sid       = "FindLatestReportBySettlement"
+    actions   = ["dynamodb:Query"]
+    resources = [local.reports_index_arn]
+  }
+
+  statement {
+    sid       = "ReadAndUpdateReportFiles"
+    actions   = ["s3:GetObject", "s3:PutObject"]
+    resources = [local.reports_objects_arn]
+  }
+
+  statement {
     sid       = "UseDataKey"
     actions   = ["kms:Decrypt", "kms:GenerateDataKey"]
     resources = [var.kms_key_arn]

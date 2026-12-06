@@ -72,6 +72,7 @@ export interface ExtractorOptions {
   land?: Land | null;
   loadLand?: ExtractorDeps['loadLand'];
   checklists?: ExtractorDeps['checklists'];
+  updateReport?: ExtractorDeps['updateReport'];
 }
 
 export const buildExtractor = (options: ExtractorOptions = {}) => {
@@ -93,12 +94,16 @@ export const buildExtractor = (options: ExtractorOptions = {}) => {
     typeof original === 'string' ? new TextEncoder().encode(original) : original,
   );
   const readScannedPdf = options.readScannedPdf ?? vi.fn(async () => '');
+  const updateReport =
+    options.updateReport ??
+    vi.fn<ExtractorDeps['updateReport']>(async () => ({ outcome: 'no_report' }));
   const deps: ExtractorDeps = {
     documents,
     objects,
     readScannedPdf,
     checklists: options.checklists ?? loadDocumentChecklists(),
     loadLand: options.loadLand ?? (async () => options.land ?? null),
+    updateReport,
     documentsPrefix: DOCUMENTS_PREFIX,
     maxBytes: options.maxBytes ?? EXTRACTOR_MAX_BYTES,
     maxReceives: MAX_RECEIVES,
@@ -108,5 +113,5 @@ export const buildExtractor = (options: ExtractorOptions = {}) => {
     bucket: BUCKET,
     documentsPrefix: DOCUMENTS_PREFIX,
   });
-  return { handler, documents, objects, deps, logLines, readScannedPdf };
+  return { handler, documents, objects, deps, logLines, readScannedPdf, updateReport };
 };
