@@ -20,13 +20,23 @@ Claude Code, cuenta de Adrean
 - Pruebas en `backend/pipeline/test/procedure-templates.test.ts`: rutas válidas contra `report.schema.json`, fuentes válidas contra `source.schema.json`, cada id citado existe, y cada fuente se regenera desde la caché y debe coincidir con la guardada (nadie puede editar un extracto a mano).
 
 ### Qué falta
-- 8 pasos siguen `pending`: `confirm_fiscal_ownership`, `confirm_residential_use`, `confirm_current_land_use`, `check_risk_area`, `title_study`, `sanitary_feasibility`, `approve_subdivision` y `building_permit`. Su base estaría en la LGUC, la OGUC y el DL 1.939, que Croma no tiene indexados (ver abajo). Por eso el criterio "cada paso tiene `legal_basis_source_ids`" se cumple solo en parte.
-- Opciones para cerrarlos (decide el equipo): citar los artículos de leyes recientes que reescriben esos artículos (por ejemplo, Ley 21.718 sobre permisos), lo que requiere extractos por fragmento y no por artículo completo; o pedir a Croma que indexe la LGUC y la OGUC.
+1. Abrir el PR de `feat/agent-procedure-templates` hacia main con `/pr` (sin firma) y pasarle el número al orquestador. La rama está en origin y no tiene PR.
+2. Decidir el criterio de terminado de T08 (decide el orquestador). TASKS.md pide "cada paso tiene `legal_basis_source_ids`" y hoy 8 de 12 pasos siguen `pending`:
+   - Sin base: `confirm_fiscal_ownership`, `confirm_residential_use`, `confirm_current_land_use`, `check_risk_area`, `title_study`, `sanitary_feasibility`, `approve_subdivision` y `building_permit`.
+   - Cobertura por plantilla: `fiscal_residential` 1 de 5, `fiscal_non_residential` 2 de 6, `stay_fiscal` 2 de 6 y `stay_unknown_ownership` 2 de 6.
+   - Opciones: aceptar T08 como parcial y dejar los pendientes en TASKS.md; citar las leyes recientes que reescriben artículos de la LGUC (Ley 21.718, ya en caché, o Ley 21.826), lo que exige extraer un fragmento del artículo en vez del artículo completo (cambio en `excerptOf`); o pedir a Croma que indexe la LGUC, la OGUC y el DL 1.939.
+3. `title_study` no tiene hipótesis de búsqueda (`legal_basis_search: null`). Alguien con criterio legal debe decir qué norma lo respalda o si el paso queda sin base.
+4. Si se buscan más artículos: quedan 6 de las 22 consultas aprobadas. Cada consulta nueva se pide antes al usuario y se guarda en `data/cache/`. Después se agrega el id en `legal_articles`, se corre `npm run procedure-sources` y se pasa el paso a `confirmed`.
+5. Confirmar con el orquestador que la caché `cl_leychile_*` se sube con las URLs firmadas de files.croma.run, y que el id `ley_chile:1176603:artcuarto` respeta la convención del README.
+6. El orquestador registra en knowledge/ la decisión de las plantillas y el hallazgo de que Croma no indexa las normas base. Yo no edito knowledge/ en esta rama.
+7. Marcar T08 en docs/TASKS.md según lo que se decida en el punto 2. Hoy sigue `pendiente`.
+8. Verificar que T07 mezcle la rama y que sus fichas de Manuel Bustos y Simpson usen `buildProcedureRoute`, sin base legal inventada para los pasos `pending`.
+9. Revisar las rutas en la ficha de punta a punta en el entorno de desarrollo cuando T07 y T09 estén integrados (definición de terminado, CLAUDE.md sección 11). Hasta ahora solo hay pruebas locales.
 
 ### Estado de Croma
-- 16 consultas usadas de 22 aprobadas (2 de fase 1 y 14 de fase 2). Toda la caché está en `data/cache/cl_leychile_*` y va en el repo.
+- 16 consultas usadas de 22 aprobadas (2 de fase 1 y 14 de fase 2), así que quedan 6. Toda la caché está en `data/cache/cl_leychile_*` y va en el repo.
 - Croma no tiene indexadas las normas base: `norms-search` por tipo y número (DFL 458, DL 1.939, DL 2.695, Decreto 47 de 1992) da 0 o trae otra norma, y `norm/v1` con "DFL 458" responde `found: false`. Sí tiene normas recientes: Ley 21.450 (1176603), Ley 21.558 (1191531) y Ley 21.718 (1208743), con su texto en caché.
-- Forma de `norm/v1`: `cuerpo.data.{found, norm_id, norm: {official_url, articles[]}}`; cada parte trae `kind` ("Artículo", "Párrafo", "Capítulo"...), `name` (número como texto, null en transitorios), `text`, `transitory`, `version_date`, `part_id`.
+- Forma de `norm/v1`: `cuerpo.data.{found, norm_id, norm: {official_url, has_more, next_offset, articles[]}}`; cada parte trae `kind` ("Artículo", "Párrafo", "Capítulo"...), `name` (número como texto, "cuarto" en la ley principal, null en transitorios), `text`, `transitory`, `version_date`, `part_id`.
 
 ### Qué está roto o a medias
 - Nada roto. El `.env` del worktree lo creó el usuario; el checkout principal no tiene `.env`.
@@ -45,7 +55,7 @@ npm run lint
 `npm run procedure-sources` no consulta Croma: la cantidad de archivos `data/cache/cl_leychile_*` no cambia y `git diff config/` queda vacío.
 
 ### Rama y último commit
-feat/agent-procedure-templates / ver git log
+feat/agent-procedure-templates (en origin, sin PR) / ver git log
 
 ### Decisiones que tomé y que otros deben saber
 - Las plantillas viven en `config/procedure-templates.json` (aprobado). Las fuentes `ley_chile` van en el mismo archivo, en `sources`, como en `config/prc-density.json`. `legal_articles` declara qué se cita (título y referencia) y el comando completa extracto, URL y fecha desde la caché.
