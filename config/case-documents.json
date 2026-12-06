@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "decided_by": "orquestador, 2026-12-06",
+  "max_bytes": 10000000,
+  "documents": [
+    {
+      "settlement_id": "cnc2022-510994",
+      "document_id": "cip-ficticio",
+      "title": "Certificado de informaciones previas del rol 2223-21 (documento ficticio de demostración)",
+      "file": "backend/test/case-documents/fixtures/cip-ficticio.pdf",
+      "content_type": "application/pdf"
+    }
+  ]
+}

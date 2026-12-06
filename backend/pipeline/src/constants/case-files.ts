@@ -13,3 +13,5 @@ export const REPORTS_DIR = ['processed', 'reports'] as const;
 export const REPORT_SCHEMA = 'report.schema.json';
 export const PREGENERATED = 'pregenerated';
 export const STAY_TEMPLATE_PREFIX = 'stay_';
+export const CASE_DOCUMENTS_CONFIG = 'case-documents.json';
+export const CASE_DOCUMENTS_DIR = ['processed', 'case-documents'] as const;

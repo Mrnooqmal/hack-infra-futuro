@@ -1,4 +1,5 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import type { Evaluation, Land, Settlement, Source } from '@hif/contracts';
 import { getConfig, getRepoRoot } from '../config/index.ts';
@@ -15,6 +16,7 @@ import {
   REPORT_ID_PREFIX,
 } from '../constants/case-files.ts';
 import { queryCroma } from '../integrations/croma/client.ts';
+import { loadCaseDocuments, type CaseDocuments } from '../services/case-documents.ts';
 import { documentSlug, readableDocumentSources } from '../services/readable-documents.ts';
 import { upsertSources } from '../services/source-registry.ts';
 import { cleanDocumentPath, legalDocuments } from '../sources/legal-documents.ts';
@@ -28,7 +30,8 @@ import { MAX_RESULTS_PER_SEARCH } from '../../../src/constants/case-file-agent.t
 import { createAnthropicClient } from '../../../src/integrations/anthropic/client.ts';
 import { createCromaLegalResearch } from '../../../src/integrations/croma/legal-research.ts';
 import { listCachedNorms } from '../../../src/integrations/croma/ley-chile-cache.ts';
-import { createDocumentReader } from '../../../src/integrations/documents/document-reader.ts';
+import { createScannedPdfReader } from '../../../src/integrations/anthropic/scanned-pdf-reader.ts';
+import { createDocumentReaderFrom } from '../../../src/integrations/documents/document-reader.ts';
 import { buildCaseInput } from '../../../src/services/case-file-agent/case-input.ts';
 import type { LegalResearchPort } from '../../../src/services/case-file-agent/legal-research-port.ts';
 import {
@@ -70,13 +73,23 @@ const compactTimestamp = (date: Date): string => date.toISOString().replace(/[-:
 
 const cacheDir = (): string => dataPath(...CACHE_DIR);
 
-const legalResearchPort = (sources: Source[]): LegalResearchPort => ({
+const NO_CASE_DOCUMENTS: CaseDocuments = { sources: [], texts: new Map() };
+
+const legalResearchPort = (
+  sources: Source[],
+  caseDocuments: CaseDocuments = NO_CASE_DOCUMENTS,
+): LegalResearchPort => ({
   ...createCromaLegalResearch({
     query: queryCroma,
     perPage: MAX_RESULTS_PER_SEARCH,
     leyChileCacheDir: cacheDir(),
   }),
-  readDocument: createDocumentReader({ documentsDir: dataPath(...DOCUMENTS_DIR), sources }),
+  readDocument: createDocumentReaderFrom({
+    loadText: async (slug) =>
+      caseDocuments.texts.get(slug) ??
+      readFile(join(dataPath(...DOCUMENTS_DIR), `${slug}.md`), 'utf-8'),
+    sources: [...sources, ...caseDocuments.sources],
+  }),
 });
 
 const documentSources = (known: Source[]): Source[] =>
@@ -92,7 +105,13 @@ const newSources = (incoming: Source[]): Source[] => {
   return incoming.filter((source) => !existing.has(source.id));
 };
 
-const runDemoCase = async (demoCase: DemoCase, deps: CaseFileDeps): Promise<void> => {
+type ReadScannedPdf = (bytes: Uint8Array) => Promise<string>;
+
+const runDemoCase = async (
+  demoCase: DemoCase,
+  deps: CaseFileDeps,
+  readScannedPdf: ReadScannedPdf,
+): Promise<void> => {
   const settlements = byId(featureProperties<Settlement>(SETTLEMENTS_OUTPUT));
   const lands = byId(featureProperties<Land>(LANDS_OUTPUT));
   const sources = readJson<Source[]>(dataPath(...SOURCES_OUTPUT));
@@ -100,6 +119,10 @@ const runDemoCase = async (demoCase: DemoCase, deps: CaseFileDeps): Promise<void
     (item) => item.settlement_id === demoCase.settlement_id,
   );
   const documents = documentSources(sources);
+  const caseDocuments = await loadCaseDocuments(demoCase.settlement_id, {
+    readScannedPdf,
+    now: deps.now,
+  });
   const route = buildProcedureRoute(demoCase.template_id);
   const input = buildCaseInput({
     settlement: required(settlements.get(demoCase.settlement_id), demoCase.settlement_id),
@@ -108,7 +131,7 @@ const runDemoCase = async (demoCase: DemoCase, deps: CaseFileDeps): Promise<void
     route,
     routeSources: procedureSources(route),
     availableNorms: await listCachedNorms(cacheDir()),
-    availableDocuments: availableDocuments(documents),
+    availableDocuments: availableDocuments([...documents, ...caseDocuments.sources]),
     knownSources: sources,
     runId: `${AGENT_RUN_ID_PREFIX}-${demoCase.settlement_id}-${compactTimestamp(deps.now())}`,
     reportId: `${REPORT_ID_PREFIX}-${demoCase.settlement_id}`,
@@ -117,7 +140,7 @@ const runDemoCase = async (demoCase: DemoCase, deps: CaseFileDeps): Promise<void
   mkdirSync(dataPath(...CASE_FILE_DELIVERIES_DIR), { recursive: true });
   const result = await runCaseFileAgent(input, {
     ...deps,
-    port: legalResearchPort(documents),
+    port: legalResearchPort(documents, caseDocuments),
     onRunChange: (run) => writeJson(agentRunPath(run.id), run),
   });
   writeJson(agentRunPath(result.run.id), result.run);
@@ -146,8 +169,10 @@ const runDemoCase = async (demoCase: DemoCase, deps: CaseFileDeps): Promise<void
 const main = async (): Promise<void> => {
   getConfig();
   const agentConfig = loadAgentConfig();
+  const client = await createAnthropicClient(agentConfig);
+  const readScannedPdf = createScannedPdfReader({ client, model: agentConfig.extractModel });
   const deps: CaseFileDeps = {
-    client: await createAnthropicClient(agentConfig),
+    client,
     config: agentConfig,
     systemPrompt: readFileSync(resolve(getRepoRoot(), ...CASE_FILE_SYSTEM_PROMPT), 'utf-8'),
     port: legalResearchPort([]),
@@ -159,7 +184,7 @@ const main = async (): Promise<void> => {
     (demoCase) => !onlySettlement || demoCase.settlement_id === onlySettlement,
   );
   for (const demoCase of selected) {
-    await runDemoCase(demoCase, deps).catch((error: unknown) => {
+    await runDemoCase(demoCase, deps, readScannedPdf).catch((error: unknown) => {
       process.exitCode = 1;
       console.error(
         JSON.stringify({
