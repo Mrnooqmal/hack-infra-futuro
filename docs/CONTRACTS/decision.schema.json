@@ -3,8 +3,17 @@
   "$id": "decision.schema.json",
   "title": "DecisionRecord",
   "description": "Acta de decisión: deja registro de los pesos y el ranking con que una persona responsable eligió. Sin datos personales: solo rol",
-  "type": "object",
-  "additionalProperties": false,
+  "$ref": "decision-request.schema.json#/$defs/fields",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Lo asigna el servidor"
+    },
+    "content_hash": {
+      "type": "string",
+      "description": "SHA-256 en hexadecimal del acta sin id ni content_hash, serializada como JSON canónico (ver README). Lo calcula el servidor"
+    }
+  },
   "required": [
     "id",
     "settlement_id",
@@ -18,116 +27,5 @@
     "decided_at",
     "content_hash"
   ],
-  "properties": {
-    "id": {
-      "type": "string"
-    },
-    "settlement_id": {
-      "type": "string"
-    },
-    "decision": {
-      "type": "object",
-      "required": [
-        "type"
-      ],
-      "properties": {
-        "type": {
-          "type": "string",
-          "enum": [
-            "stay",
-            "relocate",
-            "defer"
-          ]
-        },
-        "land_id": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "justification": {
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      }
-    },
-    "profile": {
-      "type": "string",
-      "description": "Perfil de pesos usado: default, serviu, municipio, comite o custom"
-    },
-    "weights": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "number",
-        "minimum": 0,
-        "maximum": 1
-      }
-    },
-    "weights_deviate_from_default": {
-      "type": "boolean"
-    },
-    "ranking_snapshot": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "land_id",
-          "score",
-          "rank"
-        ],
-        "properties": {
-          "land_id": {
-            "type": "string"
-          },
-          "score": {
-            "type": "number"
-          },
-          "rank": {
-            "type": "integer"
-          }
-        }
-      }
-    },
-    "robustness": {
-      "type": "object",
-      "required": [
-        "top_candidate_share",
-        "simulations"
-      ],
-      "properties": {
-        "top_candidate_share": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1,
-          "description": "Fracción de simulaciones con pesos perturbados en que el candidato elegido queda primero"
-        },
-        "simulations": {
-          "type": "integer"
-        }
-      }
-    },
-    "source_ids": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "rules_version": {
-      "type": "string"
-    },
-    "decided_by_role": {
-      "type": "string",
-      "description": "Rol, no nombre. Ej: encargado de suelo SERVIU Valparaíso"
-    },
-    "decided_at": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "content_hash": {
-      "type": "string",
-      "description": "SHA-256 del acta sin este campo, para detectar alteraciones"
-    }
-  }
+  "unevaluatedProperties": false
 }

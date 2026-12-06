@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "decision-request.schema.json",
+  "title": "DecisionRequest",
+  "description": "Cuerpo de POST /api/decisions: el acta sin id ni content_hash, que asigna el servidor",
+  "$defs": {
+    "fields": {
+      "type": "object",
+      "properties": {
+        "settlement_id": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "stay",
+                "relocate",
+                "defer"
+              ]
+            },
+            "land_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "justification": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Texto libre. Clasificado personal: no debe incluir nombres ni RUT"
+            }
+          }
+        },
+        "profile": {
+          "type": "string",
+          "enum": [
+            "default",
+            "serviu",
+            "municipio",
+            "comite",
+            "custom"
+          ],
+          "description": "Perfil de pesos usado"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "propertyNames": {
+            "enum": [
+              "distance",
+              "capacity_fit",
+              "risk",
+              "services",
+              "legal_clean"
+            ]
+          }
+        },
+        "weights_deviate_from_default": {
+          "type": "boolean"
+        },
+        "ranking_snapshot": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "land_id",
+              "score",
+              "rank"
+            ],
+            "properties": {
+              "land_id": {
+                "type": "string"
+              },
+              "score": {
+                "type": "number"
+              },
+              "rank": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "robustness": {
+          "type": "object",
+          "required": [
+            "top_candidate_share",
+            "simulations"
+          ],
+          "properties": {
+            "top_candidate_share": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Fracción de simulaciones con pesos perturbados en que el candidato elegido queda primero"
+            },
+            "simulations": {
+              "type": "integer"
+            }
+          }
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rules_version": {
+          "type": "string"
+        },
+        "decided_by_role": {
+          "type": "string",
+          "description": "Rol, no nombre. Ej: encargado de suelo SERVIU Valparaíso"
+        },
+        "decided_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  },
+  "$ref": "#/$defs/fields",
+  "required": [
+    "settlement_id",
+    "decision",
+    "profile",
+    "weights",
+    "ranking_snapshot",
+    "robustness",
+    "rules_version",
+    "decided_by_role",
+    "decided_at"
+  ],
+  "unevaluatedProperties": false
+}

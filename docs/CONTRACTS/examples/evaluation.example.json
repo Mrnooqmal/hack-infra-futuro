@@ -1,0 +1,117 @@
+{
+  "settlement_id": "ejemplo-001",
+  "recommendation": "relocate",
+  "criteria": [
+    {
+      "key": "residential_allowed",
+      "label": "Uso residencial permitido en la zona",
+      "value": null,
+      "passes": null,
+      "source_ids": [
+        "prc:vina-del-mar:ZONA-EJEMPLO"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "land_id": "9999-1",
+      "score": 75.5,
+      "distance_m": 520.0,
+      "breakdown": [
+        {
+          "key": "distance",
+          "raw_value": null,
+          "normalized": 0.8,
+          "weight": 0.3,
+          "points": 24.0,
+          "source_ids": []
+        },
+        {
+          "key": "capacity_fit",
+          "raw_value": null,
+          "normalized": 0.5,
+          "weight": 0.25,
+          "points": 12.5,
+          "source_ids": []
+        },
+        {
+          "key": "risk",
+          "raw_value": null,
+          "normalized": 1.0,
+          "weight": 0.2,
+          "points": 20.0,
+          "source_ids": []
+        },
+        {
+          "key": "services",
+          "raw_value": null,
+          "normalized": 0.6,
+          "weight": 0.15,
+          "points": 9.0,
+          "source_ids": []
+        },
+        {
+          "key": "legal_clean",
+          "raw_value": null,
+          "normalized": 1.0,
+          "weight": 0.1,
+          "points": 10.0,
+          "source_ids": []
+        }
+      ],
+      "blocking_issues": []
+    },
+    {
+      "land_id": "9999-2",
+      "score": 0,
+      "distance_m": 300.0,
+      "breakdown": [
+        {
+          "key": "distance",
+          "raw_value": null,
+          "normalized": 0,
+          "weight": 0.3,
+          "points": 0,
+          "source_ids": []
+        },
+        {
+          "key": "capacity_fit",
+          "raw_value": null,
+          "normalized": 0,
+          "weight": 0.25,
+          "points": 0,
+          "source_ids": []
+        },
+        {
+          "key": "risk",
+          "raw_value": null,
+          "normalized": 0,
+          "weight": 0.2,
+          "points": 0,
+          "source_ids": []
+        },
+        {
+          "key": "services",
+          "raw_value": null,
+          "normalized": 0,
+          "weight": 0.15,
+          "points": 0,
+          "source_ids": []
+        },
+        {
+          "key": "legal_clean",
+          "raw_value": null,
+          "normalized": 0,
+          "weight": 0.1,
+          "points": 0,
+          "source_ids": []
+        }
+      ],
+      "blocking_issues": [
+        "not_vacant"
+      ]
+    }
+  ],
+  "rules_version": "0.1.0",
+  "generated_at": "2026-12-05T21:00:00-03:00"
+}

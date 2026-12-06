@@ -2,6 +2,7 @@
 
 ## 2026-12-05
 
+- Se registra la decisión [decisions/contract-conventions](decisions/contract-conventions.md): convenciones de los contratos de T01, en `draft` hasta que confirmen los cuatro roles.
 - El orquestador confirma la decisión [decisions/serverless-backend](decisions/serverless-backend.md), que pasa a `stable`.
 - Se registra la decisión [decisions/serverless-backend](decisions/serverless-backend.md): Serverless despliega el backend y Terraform el resto.
 - Se registra la decisión [decisions/terraform-layout](decisions/terraform-layout.md): los archivos .tf quedan en `infra/`.
