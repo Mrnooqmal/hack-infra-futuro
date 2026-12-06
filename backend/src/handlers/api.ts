@@ -3,15 +3,19 @@ import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { S3Client } from '@aws-sdk/client-s3';
 import { SQSClient } from '@aws-sdk/client-sqs';
 import { DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
+import { loadCaseAssistantConfig } from '../config/case-assistant';
 import { loadAllowedSettlementIds } from '../config/demo-cases';
 import { loadDocumentsApiConfig } from '../config/documents-api';
 import { loadDecisionsApiConfig } from '../config/decisions-api';
 import { loadReportsApiConfig } from '../config/reports-api';
 import { DOCUMENT_ID_BYTES } from '../constants/document-uploads';
 import { LOG_COMPONENTS } from '../constants/logging';
+import { createAnthropicClient } from '../integrations/anthropic/client';
+import { createCaseAssistantModel } from '../integrations/anthropic/case-assistant';
 import { createReportQueue } from '../integrations/queue/report-queue';
 import { createS3UploadUrlSigner } from '../integrations/storage/upload-url-signer';
 import { createLogger } from '../logging/logger';
+import { lazy } from '../services/report-worker/lazy';
 import { createCaseDocumentsRepository } from '../repositories/case-documents-repository';
 import { createDecisionArtifactsRepository } from '../repositories/decision-artifacts-repository';
 import { createDecisionsRepository } from '../repositories/decisions-repository';
@@ -22,6 +26,7 @@ import {
   createReportJobsRepository,
 } from '../repositories/report-jobs-repository';
 import { createApiHandler } from './api-router';
+import { buildAssistantRoutes } from './assistant-routes';
 import { buildDocumentRoutes } from './documents-routes';
 import { buildDecisionRoutes } from './decisions-routes';
 import { health } from './health';
@@ -32,6 +37,16 @@ const documentSettings = loadDocumentsApiConfig();
 const allowedSettlementIds = loadAllowedSettlementIds();
 const decisionSettings = loadDecisionsApiConfig();
 const documents = DynamoDBDocumentClient.from(new DynamoDBClient({}));
+const assistantSettings = loadCaseAssistantConfig();
+const assistantModel = lazy(async () =>
+  createCaseAssistantModel({
+    client: await createAnthropicClient({
+      apiKeyParameterName: assistantSettings.anthropicKeyParameterName,
+      baseUrl: assistantSettings.anthropicBaseUrl,
+    }),
+    model: assistantSettings.model,
+  }),
+);
 
 export const handler = createApiHandler(
   {
@@ -92,6 +107,28 @@ export const handler = createApiHandler(
       uploadUrlTtlSeconds: documentSettings.uploadUrlTtlSeconds,
       pendingUploadExpirySeconds: documentSettings.pendingUploadExpirySeconds,
       logger: createLogger({ component: LOG_COMPONENTS.api }),
+    }),
+    ...buildAssistantRoutes({
+      query: createReportJobsQuery({
+        client: documents,
+        tableName: settings.reportsTableName,
+        settlementIndexName: settings.settlementIndexName,
+        pageSize: settings.queryPageSize,
+      }),
+      artifacts: createReportArtifactsRepository({
+        store: createS3ObjectStore({
+          client: new S3Client({}),
+          bucket: settings.artifactsBucketName,
+        }),
+        reportsPrefix: settings.reportsPrefix,
+        agentRunsPrefix: settings.agentRunsPrefix,
+      }),
+      documents: createCaseDocumentsRepository({
+        client: documents,
+        tableName: assistantSettings.caseDocumentsTableName,
+      }),
+      ask: async (caseFile, question) => (await assistantModel())(caseFile, question),
+      allowedSettlementIds,
     }),
   },
   createLogger({ component: LOG_COMPONENTS.api }),

@@ -45,7 +45,7 @@ custom:
     subPrefix: agent-runs/
   api:
     memorySize: 512
-    timeoutSeconds: 10
+    timeoutSeconds: 25
     reportsQueryPageSize: 50
     staleMarginSeconds: 60
     pendingRequeueSeconds: 120
@@ -129,6 +129,9 @@ functions:
       DOCUMENT_MAX_PER_SETTLEMENT: ${self:custom.infra.documentMaxPerSettlement}
       DOCUMENT_UPLOAD_URL_TTL_SECONDS: ${self:custom.infra.documentUploadUrlTtlSeconds}
       DOCUMENT_PENDING_UPLOAD_EXPIRY_SECONDS: ${self:custom.infra.documentPendingUploadExpirySeconds}
+      ANTHROPIC_API_KEY_PARAMETER_NAME: ${self:custom.infra.anthropicKeyParameterName}
+      ANTHROPIC_MODEL_ASSISTANT: ${self:custom.infra.anthropicModelExtract}
+      ANTHROPIC_BASE_URL: ${self:custom.infra.anthropicBaseUrl}
     events:
       - httpApi: 'GET /api/health'
       - httpApi: 'GET /api/reports/{settlementId}'

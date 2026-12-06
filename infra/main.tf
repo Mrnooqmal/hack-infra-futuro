@@ -41,6 +41,7 @@ module "access" {
   report_queue_arn          = module.data.report_queue_arn
   case_document_queue_arn   = module.data.case_document_queue_arn
   secret_parameter_arns     = module.data.secret_parameter_arns
+  api_secret_keys           = ["anthropic"]
   published_data_bucket_arn = module.edge.web_bucket_arn
   enable_bedrock            = var.enable_bedrock
   bedrock_model_arns        = var.bedrock_model_arns

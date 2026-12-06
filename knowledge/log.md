@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- G4 (#141): `POST /api/voice/query` responde preguntas simples del expediente con Haiku, usando solo la ficha y los veredictos, y con fuentes validadas en código. Se registra [decisions/case-assistant-query](decisions/case-assistant-query.md).
 - D4: el código cruza comuna, superficie (tolerancia 1 %), uso residencial, densidad (tolerancia 1 %) y viviendas cubiertas (la factibilidad debe cubrir al menos la capacidad estimada del terreno). La densidad se busca por el número seguido de "hab/ha" porque el PDF corta la línea y deja el número sin su etiqueta. Con el terreno de Miraflores, los puntos cruzables del CIP, el dominio vigente y Bienes Nacionales quedan ok; los veredictos siguen en meets_with_observations por los puntos sin cruce. Ver [decisions/document-checklists](decisions/document-checklists.md).
 - Corrección en [decisions/report-step-updates](decisions/report-step-updates.md), detectada por Alonso: un documento con observaciones ya no baja a `at_risk` un paso `met`. El paso se mantiene y la nota registra la observación.
 - `step_ids` de las checklists ajustados (aprobado por el usuario): Bienes Nacionales respalda `confirm_fiscal_ownership` y no `request_serviu_transfer`; dominio vigente suma `title_study`. Ver [decisions/document-verdict](decisions/document-verdict.md).
