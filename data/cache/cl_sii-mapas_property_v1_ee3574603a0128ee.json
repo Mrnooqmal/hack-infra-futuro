@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-3001-155",
+   "checked_at": "2026-12-06T01:57:43.029Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-3001-155",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 3001,
+    "lot": 155,
+    "address": "J T RAMOS 111 EST 205 B",
+    "zone": "URBANA",
+    "land_use": "ESTACIONAMIENTO",
+    "appraisal_total": 10123126,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 10123126,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.039982,
+    "longitude": -71.630403,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HMM017",
+     "area_range": null,
+     "unit_value": null,
+     "median": null,
+     "samples": null,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-06T01:57:43.029Z"
+   }
+  }
+ },
+ "restantes": "19929",
+ "cache": "MISS"
+}

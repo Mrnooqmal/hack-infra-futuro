@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-3-2",
+   "checked_at": "2026-12-06T01:57:50.365Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-3-2",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 3,
+    "lot": 2,
+    "address": "AV. ERRAZURIZ 36 - 70 PZA WHEELRIGHT",
+    "zone": "URBANA",
+    "land_use": "OFICINA",
+    "appraisal_total": 1117871460,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 1117871460,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.034843,
+    "longitude": -71.62962,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "XMM020",
+     "area_range": "200 - 800",
+     "unit_value": 313618,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-06T01:57:50.365Z"
+   }
+  }
+ },
+ "restantes": "19819",
+ "cache": "MISS"
+}

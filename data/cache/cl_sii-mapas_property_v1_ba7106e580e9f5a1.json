@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-1002-13",
+   "checked_at": "2026-12-06T01:57:49.720Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-1002-13",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 1002,
+    "lot": 13,
+    "address": "PLAZA WHEELWRIGHT 144 SECTOR PUERTO",
+    "zone": "URBANA",
+    "land_use": "OFICINA",
+    "appraisal_total": 311413043,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 311413043,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.033833,
+    "longitude": -71.630425,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "EMB230",
+     "area_range": "70 - 2.800",
+     "unit_value": 96979,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-06T01:57:49.720Z"
+   }
+  }
+ },
+ "restantes": "19829",
+ "cache": "MISS"
+}

@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-06
+
+- Se registra la decisión [decisions/land-layer-rules](decisions/land-layer-rules.md): reglas de T04 para lands.geojson. Personas por hogar (2,8, Censo 2024) queda en config/rules.json con su fuente.
+
 ## 2026-12-05
 
 - Se registra la decisión [decisions/settlement-layer-rules](decisions/settlement-layer-rules.md): reglas de cruce de T03 para propiedad fiscal, zona PRC, uso residencial y tsunami.

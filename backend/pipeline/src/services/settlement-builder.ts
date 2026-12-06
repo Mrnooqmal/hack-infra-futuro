@@ -1,17 +1,12 @@
 import type { Geometry } from 'geojson';
-import {
-  MISSING_DATA_SOURCE_ID,
-  TSUNAMI_SOURCE_ID,
-  UNAVAILABLE_RISK_TYPES,
-} from '../constants/sources.ts';
+import { MISSING_DATA_SOURCE_ID, TSUNAMI_SOURCE_ID } from '../constants/sources.ts';
 import { COMMUNE_CODES, MIN_OVERLAP_M2 } from '../constants/territory.ts';
 import { areaM2, overlapping, type IndexedGeometry } from '../geo/overlap.ts';
+import { dominantZone, prcZoneRef, risksOf } from './territory-layers.ts';
 import type { FiscalParcel } from '../sources/fiscal-lands.ts';
 import type { PrcZone } from '../sources/prc.ts';
 import { householdsOf, type SettlementFeature } from '../sources/settlements.ts';
-import type { PrcZoneRef, Risk, SettlementProperties } from '../types/settlement.ts';
-
-type CitedPrcZone = PrcZoneRef & { source_id: string };
+import type { SettlementProperties } from '../types/settlement.ts';
 
 export interface SettlementLayers {
   fiscalParcels: IndexedGeometry<FiscalParcel>[];
@@ -23,38 +18,8 @@ export const settlementId = (folio: string | number): string => `cnc2022-${Numbe
 
 export const catastroSourceId = (id: string): string => `minvu_catastro:${id}`;
 
-export const prcSourceId = (communeCode: string, zone: string): string =>
-  `prc:${communeCode}:${zone}`;
-
 const fiscalMatches = (geometry: Geometry, layers: SettlementLayers) =>
   overlapping(geometry, layers.fiscalParcels, MIN_OVERLAP_M2);
-
-const dominantZone = (geometry: Geometry, zones: IndexedGeometry<PrcZone>[]): PrcZone | null => {
-  const matches = overlapping(geometry, zones, 0).sort((a, b) => b.overlapM2 - a.overlapM2);
-  return matches[0]?.value ?? null;
-};
-
-const prcZoneRef = (zone: PrcZone | null, communeCode: string): CitedPrcZone | null =>
-  zone
-    ? {
-        code: zone.code,
-        residential_allowed: zone.residentialAllowed,
-        source_id: prcSourceId(communeCode, zone.code),
-      }
-    : null;
-
-const risksOf = (geometry: Geometry, layers: SettlementLayers): Risk[] => [
-  {
-    type: 'tsunami',
-    level: overlapping(geometry, layers.tsunamiAreas, MIN_OVERLAP_M2).length > 0 ? 'high' : 'none',
-    source_id: TSUNAMI_SOURCE_ID,
-  },
-  ...UNAVAILABLE_RISK_TYPES.map((type): Risk => ({
-    type,
-    level: 'unknown',
-    source_id: MISSING_DATA_SOURCE_ID,
-  })),
-];
 
 export const buildSettlement = (
   feature: SettlementFeature,
@@ -67,7 +32,7 @@ export const buildSettlement = (
   const fiscalLandIds = [...new Set(fiscal.map((m) => m.value.landId).filter(Boolean))] as string[];
   const zone = dominantZone(geometry, layers.prcZones);
   const prcZone = prcZoneRef(zone, communeCode);
-  const risks = risksOf(geometry, layers);
+  const risks = risksOf(geometry, layers.tsunamiAreas);
   return {
     zone,
     properties: {

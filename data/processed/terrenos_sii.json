@@ -1887,7 +1887,17 @@
   "campamento_mas_cercano": "Sin Nombre 17 - El Pimentón",
   "distancia_m": 972,
   "dist_prioritario_m": 6776,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "EDUCACION Y CULTURA",
+   "direccion": "PLAZA SIMON BOLIVAR 1653",
+   "avaluo": 1299073048,
+   "lat": -33.045032,
+   "lon": -71.61937,
+   "consultado": "2026-12-06T01:57:37.851Z",
+   "error": null
+  }
  },
  {
   "iduc": 1311917,
@@ -1902,7 +1912,17 @@
   "campamento_mas_cercano": "La Frontera",
   "distancia_m": 1086,
   "dist_prioritario_m": 7541,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OTROS NO CONSIDERADOS",
+   "direccion": "CARCEL 491 LT 3 B C. CARCEL",
+   "avaluo": 8871731010,
+   "lat": -33.046787,
+   "lon": -71.628479,
+   "consultado": "2026-12-06T01:57:38.476Z",
+   "error": null
+  }
  },
  {
   "iduc": 1311889,
@@ -1917,7 +1937,17 @@
   "campamento_mas_cercano": "La Frontera",
   "distancia_m": 1143,
   "dist_prioritario_m": 7497,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "ADM. PUBLICA Y DEFENSA",
+   "direccion": "CARCEL LT 3 A C CARCEL",
+   "avaluo": 4131279458,
+   "lat": -33.046448,
+   "lon": -71.627651,
+   "consultado": "2026-12-06T01:57:39.089Z",
+   "error": null
+  }
  },
  {
   "iduc": 50323,
@@ -1957,7 +1987,17 @@
   "campamento_mas_cercano": "La Frontera",
   "distancia_m": 1204,
   "dist_prioritario_m": 7465,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OTROS NO CONSIDERADOS",
+   "direccion": "CARCEL 491 C CARCEL",
+   "avaluo": 2491832520,
+   "lat": -33.045848,
+   "lon": -71.627056,
+   "consultado": "2026-12-06T01:57:39.724Z",
+   "error": null
+  }
  },
  {
   "iduc": 263376,
@@ -1972,7 +2012,17 @@
   "campamento_mas_cercano": "La Frontera",
   "distancia_m": 1263,
   "dist_prioritario_m": 7960,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OFICINA",
+   "direccion": "J T RAMOS 207",
+   "avaluo": 599075844,
+   "lat": -33.039983,
+   "lon": -71.631024,
+   "consultado": "2026-12-06T01:57:41.720Z",
+   "error": null
+  }
  },
  {
   "iduc": 50334,
@@ -1987,7 +2037,17 @@
   "campamento_mas_cercano": "Bellavista",
   "distancia_m": 1305,
   "dist_prioritario_m": 8373,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "CAJILLA 811 815 CERRO TORO",
+   "avaluo": 16080893,
+   "lat": -33.036764,
+   "lon": -71.634703,
+   "consultado": "2026-12-06T01:57:42.442Z",
+   "error": null
+  }
  },
  {
   "iduc": 263412,
@@ -2002,7 +2062,17 @@
   "campamento_mas_cercano": "La Frontera",
   "distancia_m": 1336,
   "dist_prioritario_m": 7895,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "ESTACIONAMIENTO",
+   "direccion": "J T RAMOS 111 EST 205 B",
+   "avaluo": 10123126,
+   "lat": -33.039982,
+   "lon": -71.630403,
+   "consultado": "2026-12-06T01:57:43.029Z",
+   "error": null
+  }
  },
  {
   "iduc": 263356,
@@ -2017,7 +2087,17 @@
   "campamento_mas_cercano": "La Frontera",
   "distancia_m": 1337,
   "dist_prioritario_m": 7942,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OFICINA",
+   "direccion": "JOSE TOMAS RAMOS 130",
+   "avaluo": 587896775,
+   "lat": -33.039549,
+   "lon": -71.630803,
+   "consultado": "2026-12-06T01:57:43.694Z",
+   "error": null
+  }
  },
  {
   "iduc": 263581,
@@ -2032,7 +2112,17 @@
   "campamento_mas_cercano": "Sin Nombre 17 - El Pimentón",
   "distancia_m": 1355,
   "dist_prioritario_m": 7145,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "BODEGA Y ALMACENAJE",
+   "direccion": "BELLAVISTA 1678 BD 2",
+   "avaluo": 31886019,
+   "lat": -33.043324,
+   "lon": -71.62306,
+   "consultado": "2026-12-06T01:57:44.293Z",
+   "error": null
+  }
  },
  {
   "iduc": 263556,
@@ -2047,7 +2137,17 @@
   "campamento_mas_cercano": "Sin Nombre 17 - El Pimentón",
   "distancia_m": 1358,
   "dist_prioritario_m": 7152,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OFICINA",
+   "direccion": "BELLAVISTA 168 PJ 16",
+   "avaluo": 262574713,
+   "lat": -33.043324,
+   "lon": -71.62306,
+   "consultado": "2026-12-06T01:57:44.866Z",
+   "error": null
+  }
  },
  {
   "iduc": 559420,
@@ -2062,7 +2162,17 @@
   "campamento_mas_cercano": "La Frontera",
   "distancia_m": 1365,
   "dist_prioritario_m": 7753,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "EDUCACION Y CULTURA",
+   "direccion": "MONTE ALEGRE 132 138",
+   "avaluo": 134488689,
+   "lat": -33.040523,
+   "lon": -71.629005,
+   "consultado": "2026-12-06T01:57:45.519Z",
+   "error": null
+  }
  },
  {
   "iduc": 1283778,
@@ -2077,7 +2187,17 @@
   "campamento_mas_cercano": "La Frontera",
   "distancia_m": 1418,
   "dist_prioritario_m": 8171,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "ADM. PUBLICA Y DEFENSA",
+   "direccion": "PZ LA SAN FRANCISCO 261 LT 1",
+   "avaluo": 741078533,
+   "lat": -33.037628,
+   "lon": -71.632782,
+   "consultado": "2026-12-06T01:57:46.337Z",
+   "error": null
+  }
  },
  {
   "iduc": 263389,
@@ -2092,7 +2212,17 @@
   "campamento_mas_cercano": "La Frontera",
   "distancia_m": 1429,
   "dist_prioritario_m": 7910,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "EDUCACION Y CULTURA",
+   "direccion": "MERLET 195",
+   "avaluo": 270966698,
+   "lat": -33.038688,
+   "lon": -71.630142,
+   "consultado": "2026-12-06T01:57:47.108Z",
+   "error": null
+  }
  },
  {
   "iduc": 263359,
@@ -2107,7 +2237,17 @@
   "campamento_mas_cercano": "La Frontera",
   "distancia_m": 1437,
   "dist_prioritario_m": 7620,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "URRIOLA 365",
+   "avaluo": 308653683,
+   "lat": -33.040829,
+   "lon": -71.627656,
+   "consultado": "2026-12-06T01:57:47.804Z",
+   "error": null
+  }
  },
  {
   "iduc": 263390,
@@ -2122,7 +2262,17 @@
   "campamento_mas_cercano": "La Frontera",
   "distancia_m": 1445,
   "dist_prioritario_m": 7796,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OFICINA",
+   "direccion": "PLAZA JUSTICIA 45 OF. 702",
+   "avaluo": 19128472,
+   "lat": -33.039668,
+   "lon": -71.629259,
+   "consultado": "2026-12-06T01:57:48.375Z",
+   "error": null
+  }
  },
  {
   "iduc": 263168,
@@ -2137,7 +2287,17 @@
   "campamento_mas_cercano": "Bellavista",
   "distancia_m": 1459,
   "dist_prioritario_m": 8238,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "ADM. PUBLICA Y DEFENSA",
+   "direccion": "S SEVERIN 10",
+   "avaluo": 493009974,
+   "lat": -33.036293,
+   "lon": -71.633016,
+   "consultado": "2026-12-06T01:57:49.087Z",
+   "error": null
+  }
  },
  {
   "iduc": 263172,
@@ -2152,7 +2312,17 @@
   "campamento_mas_cercano": "Bellavista",
   "distancia_m": 1737,
   "dist_prioritario_m": 8078,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OFICINA",
+   "direccion": "PLAZA WHEELWRIGHT 144 SECTOR PUERTO",
+   "avaluo": 311413043,
+   "lat": -33.033833,
+   "lon": -71.630425,
+   "consultado": "2026-12-06T01:57:49.720Z",
+   "error": null
+  }
  },
  {
   "iduc": 263357,
@@ -2167,7 +2337,17 @@
   "campamento_mas_cercano": "Bellavista",
   "distancia_m": 1795,
   "dist_prioritario_m": 7974,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OFICINA",
+   "direccion": "AV. ERRAZURIZ 36 - 70 PZA WHEELRIGHT",
+   "avaluo": 1117871460,
+   "lat": -33.034843,
+   "lon": -71.62962,
+   "consultado": "2026-12-06T01:57:50.365Z",
+   "error": null
+  }
  },
  {
   "iduc": 263371,
@@ -2182,7 +2362,17 @@
   "campamento_mas_cercano": "Ampliación Viento Sur",
   "distancia_m": 1876,
   "dist_prioritario_m": 8768,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OTROS NO CONSIDERADOS",
+   "direccion": "WADDINGTON 712 PYA ANCHA",
+   "avaluo": 23623139,
+   "lat": -33.023753,
+   "lon": -71.63348,
+   "consultado": "2026-12-06T01:57:51.031Z",
+   "error": null
+  }
  },
  {
   "iduc": 712814,
@@ -2197,6 +2387,16 @@
   "campamento_mas_cercano": "Altos De Placilla",
   "distancia_m": 8074,
   "dist_prioritario_m": 14172,
-  "sii": null
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "AGRICOLA",
+   "direccion": "RN LAGO PENUELAS",
+   "avaluo": 7321985201,
+   "lat": -33.159058,
+   "lon": -71.519989,
+   "consultado": "2026-12-06T01:57:52.687Z",
+   "error": null
+  }
  }
 ]

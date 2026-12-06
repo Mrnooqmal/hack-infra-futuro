@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-40-31",
+   "checked_at": "2026-12-06T01:57:44.866Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-40-31",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 40,
+    "lot": 31,
+    "address": "BELLAVISTA 168 PJ 16",
+    "zone": "URBANA",
+    "land_use": "OFICINA",
+    "appraisal_total": 262574713,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 262574713,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.043324,
+    "longitude": -71.62306,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "CMM015",
+     "area_range": null,
+     "unit_value": null,
+     "median": null,
+     "samples": null,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-06T01:57:44.866Z"
+   }
+  }
+ },
+ "restantes": "19899",
+ "cache": "MISS"
+}
