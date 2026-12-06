@@ -36,9 +36,9 @@
       "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 20: permisos en campamentos en saneamiento",
       "reference": "Ley 21.450, art. cuarto, art. 20"
     },
-    "ley_chile:1176603:art28": {
-      "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 28: regularización ante Bienes Nacionales",
-      "reference": "Ley 21.450, art. cuarto, art. 28"
+    "ley_chile:1176603:artcuarto": {
+      "title": "Ley 21.450, artículo cuarto: aprueba la Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional y fija su vigencia",
+      "reference": "Ley 21.450, art. cuarto"
     }
   },
   "steps": {
@@ -57,11 +57,11 @@
     },
     "request_serviu_transfer": {
       "title": "Solicitar la transferencia del terreno fiscal al SERVIU",
-      "requirement": "Bienes Nacionales calificó el terreno como apto para vivienda social y hay una solicitud de transferencia al SERVIU ingresada.",
-      "responsible": "SERVIU",
+      "requirement": "Bienes Nacionales calificó el terreno como apto para vivienda social y el Ministerio de Vivienda y Urbanismo solicitó su transferencia para un proyecto del Plan de Emergencia Habitacional.",
+      "responsible": "Ministerio de Vivienda y Urbanismo",
       "legal_basis_search": null,
       "legal_basis_status": "confirmed",
-      "legal_basis_source_ids": ["ley_chile:1176603:art14"],
+      "legal_basis_source_ids": ["ley_chile:1176603:artcuarto", "ley_chile:1176603:art14"],
       "legal_term_status": "pending",
       "legal_term_days": null
     },
@@ -98,13 +98,14 @@
       "legal_basis_search": null,
       "legal_basis_status": "confirmed",
       "legal_basis_source_ids": [
+        "ley_chile:1176603:artcuarto",
         "ley_chile:1176603:art3",
         "ley_chile:1176603:art4",
         "ley_chile:1176603:art8",
         "ley_chile:1176603:art9"
       ],
-      "legal_term_status": "confirmed",
-      "legal_term_days": 30
+      "legal_term_status": "pending",
+      "legal_term_days": null
     },
     "check_risk_area": {
       "title": "Verificar que el terreno no esté en un área de riesgo que impida habitarlo",
@@ -130,12 +131,12 @@
       "legal_term_days": null
     },
     "define_acquisition_route": {
-      "title": "Definir la vía de adquisición o regularización del terreno",
-      "requirement": "Está definida y documentada la vía para que el terreno pase al SERVIU o se regularice: adquisición con recursos del Fondo Solidario de Elección de Vivienda o regularización ante Bienes Nacionales.",
+      "title": "Definir la vía de adquisición del terreno",
+      "requirement": "El SERVIU propuso el terreno para su adquisición con recursos del Fondo Solidario de Elección de Vivienda y hay resolución fundada del Ministro de Vivienda y Urbanismo sobre su financiamiento.",
       "responsible": "SERVIU",
       "legal_basis_search": null,
       "legal_basis_status": "confirmed",
-      "legal_basis_source_ids": ["ley_chile:1176603:art1", "ley_chile:1176603:art28"],
+      "legal_basis_source_ids": ["ley_chile:1176603:artcuarto", "ley_chile:1176603:art1"],
       "legal_term_status": "pending",
       "legal_term_days": null
     },
@@ -184,7 +185,7 @@
       "responsible": "Dirección de Obras Municipales",
       "legal_basis_search": null,
       "legal_basis_status": "confirmed",
-      "legal_basis_source_ids": ["ley_chile:1176603:art20"],
+      "legal_basis_source_ids": ["ley_chile:1176603:artcuarto", "ley_chile:1176603:art20"],
       "legal_term_status": "pending",
       "legal_term_days": null
     }
@@ -294,13 +295,13 @@
       "retrieved_at": "2026-12-06T00:40:00-03:00"
     },
     {
-      "id": "ley_chile:1176603:art28",
+      "id": "ley_chile:1176603:artcuarto",
       "type": "ley_chile",
-      "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 28: regularización ante Bienes Nacionales",
+      "title": "Ley 21.450, artículo cuarto: aprueba la Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional y fija su vigencia",
       "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
-      "reference": "Ley 21.450, art. cuarto, art. 28",
-      "excerpt": "Artículo 28.- Los poseedores materiales de bienes raíces urbanos o rurales en los cuales se ejecuten proyectos que formen parte del Plan de Emergencia Habitacional podrán solicitar al Ministerio de Bienes Nacionales la regularización de sus deslindes y el reconocimiento de la calidad de poseedores regulares de aquella superficie que no se encuentra amparada en la respectiva inscripción conservatoria de acuerdo con la normativa y el procedimiento establecido en el decreto ley Nº 2.695, de 1979, en lo que fuera procedente. Lo anterior, siempre que se dé cumplimiento a los siguientes requisitos mínimos: a) Que, teniendo título inscrito, los deslindes amparados por la inscripción conservatoria del inmueble se encuentren indefinidos o no coincidan con el estudio de levantamiento topográfico efectuado al efecto. b) Que el solicitante detente la posesión del inmueble, por si o por otra persona a su nombre, en forma continua y exclusiva, sin violencia ni clandestinidad, durante cinco años a lo menos. c) Que no exista juicio pendiente en contra del solicitante en que se discuta el dominio o posesión del inmueble, iniciado con anterioridad a la fecha de entrada en vigor de esta ley. d) Que no exista en contra del solicitante juicio pendiente o sentencia condenatoria respecto del delito de usurpación regulado en los artículos 457, 457 bis, 458 y 458 bis del Código Penal. No será obstáculo para el ejercicio de este derecho la circunstancia de que existan inscripciones de dominio...",
-      "data_date": "2025-04-26",
+      "reference": "Ley 21.450, art. cuarto",
+      "excerpt": "Artículo cuarto.- Apruébase, hasta el 31 de diciembre de 2029, la siguiente Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional:",
+      "data_date": "2025-12-31",
       "retrieved_at": "2026-12-06T00:40:00-03:00"
     }
   ]

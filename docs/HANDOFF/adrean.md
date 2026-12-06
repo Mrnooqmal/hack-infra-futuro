@@ -10,11 +10,11 @@ Claude Code, cuenta de Adrean
 
 ### Qué hice
 - `config/procedure-templates.json`: las cuatro plantillas (`fiscal_residential`, `fiscal_non_residential`, `stay_fiscal`, `stay_unknown_ownership`). Cada paso se define una vez en `steps` y cada plantilla lista sus pasos en orden. Todos tienen `requirement`, una frase verificable.
-- Base legal verificada desde Croma para 4 de 12 pasos, todos con artículos de la Ley 21.450 (norm_id 1176603), en la ley que aprueba su artículo cuarto (Gestión de Suelo y Plan de Emergencia Habitacional):
-  - `request_serviu_transfer`: art. 14 (transferencia de terrenos fiscales calificados como aptos por Bienes Nacionales).
-  - `enable_residential_use`: art. 3, 4, 8 y 9 (normas urbanísticas especiales). `legal_term_days: 30` sale del art. 8: plazo del Concejo Municipal para pronunciarse, con silencio positivo. Es el plazo de esa etapa, no del paso completo.
-  - `define_acquisition_route`: art. 1 (adquisición por el SERVIU) y art. 28 (regularización ante Bienes Nacionales según el DL 2.695).
-  - `stay_building_permit` (nuevo, solo en las plantillas de radicación): art. 20 (permisos en campamentos en saneamiento por la Ley 20.234).
+- Base legal verificada desde Croma para 4 de 12 pasos, todos con artículos de la Ley 21.450 (norm_id 1176603), en la ley que aprueba su artículo cuarto (Gestión de Suelo y Plan de Emergencia Habitacional). Cada paso confirmado cita además el art. cuarto (`ley_chile:1176603:artcuarto`), que en su versión del 2025-12-31 fija la vigencia hasta el 31-12-2029. El art. 29 (versión 2025-04-26) decía 31-12-2025 "sin perjuicio de una eventual prórroga legal"; el art. cuarto vigente es esa prórroga.
+  - `request_serviu_transfer`: art. 14. Responsable: Ministerio de Vivienda y Urbanismo, que es quien solicita la transferencia según el artículo; el requisito incluye que sea para un proyecto del Plan de Emergencia Habitacional.
+  - `enable_residential_use`: art. 3, 4, 8 y 9 (normas urbanísticas especiales). Sin plazo del paso: el art. 8 fija plazos de etapas (10 días del alcalde, 30 del Concejo con silencio positivo, 30 de la SEREMI si hay rechazo), pero no del paso completo.
+  - `define_acquisition_route`: solo art. 1 (adquisición con recursos del FSEV y resolución fundada del Ministro). Se quitó el art. 28: regulariza deslindes de poseedores con título inscrito y no sirve para un terreno de dominio desconocido.
+  - `stay_building_permit` (nuevo, solo en las plantillas de radicación): art. 20, que aplica solo a campamentos en saneamiento por la Ley 20.234. El requisito lo dice; el agente debe marcar `unknown` o `missing` si el campamento no está en ese proceso.
 - `npm run procedure-sources` (en `backend/pipeline`) arma `sources` desde la caché de Ley Chile, sin consultas nuevas; falla si la norma no está en caché. Los extractos son el texto del artículo con espacios normalizados, cortado en 1.500 caracteres.
 - `backend/pipeline/src/sources/procedure-templates.ts`: `buildProcedureRoute(templateId)` y `procedureSources(route)`. No lee disco: el JSON entra con import.
 - Pruebas en `backend/pipeline/test/procedure-templates.test.ts`: rutas válidas contra `report.schema.json`, fuentes válidas contra `source.schema.json`, cada id citado existe, y cada fuente se regenera desde la caché y debe coincidir con la guardada (nadie puede editar un extracto a mano).
@@ -30,6 +30,8 @@ Claude Code, cuenta de Adrean
 
 ### Qué está roto o a medias
 - Nada roto. El `.env` del worktree lo creó el usuario; el checkout principal no tiene `.env`.
+- Para el orquestador: la caché `cl_leychile_*` guarda la respuesta cruda de Croma, que incluye URLs firmadas de files.croma.run (`document_url`, `xml_url` con `?sig=`). No son la llave de la API, pero el escáner de secretos podría marcarlas. Confirmar si se suben tal cual.
+- Para el orquestador: el art. cuarto queda con id `ley_chile:1176603:artcuarto` (el `<n>` del README es el nombre del artículo en Ley Chile). Los artículos de la ley aprobada por el art. cuarto usan números, así que no chocan.
 
 ### Cómo probarlo
 ```

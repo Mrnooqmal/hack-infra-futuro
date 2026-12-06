@@ -72,8 +72,8 @@ describe('procedure templates', () => {
 
   it.each(procedureTemplates.sources.map((source) => [source.id, source] as const))(
     'source %s matches the cached Ley Chile text',
-    async (id, source) => {
-      const norm = await readCachedNorm(parseLeyChileId(id).normId);
+    (id, source) => {
+      const norm = readCachedNorm(parseLeyChileId(id).normId);
       const ref = procedureTemplates.legal_articles[id] as LegalArticleRef;
       expect(articleSource(id, ref, norm, procedureTemplates.legal_articles_retrieved_at)).toEqual(
         source,
@@ -94,6 +94,7 @@ describe('ley chile articles', () => {
   it('collapses whitespace and cuts long excerpts at a word boundary', () => {
     expect(excerptOf('  Artículo 1.-\n   texto  ')).toBe('Artículo 1.- texto');
     expect(excerptOf('uno dos tres cuatro', 9)).toBe('uno dos...');
+    expect(excerptOf('abcdefghij', 4)).toBe('abcd...');
   });
 
   it('finds only permanent articles by name', () => {

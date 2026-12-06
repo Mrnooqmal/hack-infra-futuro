@@ -4,7 +4,7 @@ import {
   LEYCHILE_NORM_ENDPOINT,
   LEYCHILE_NORM_PAGE_LIMIT,
 } from '../constants/croma.ts';
-import { isCached, queryCroma } from '../integrations/croma/client.ts';
+import { isCached, readCached } from '../integrations/croma/cache.ts';
 import type { SourceRecord } from '../types/settlement.ts';
 
 const LEY_CHILE_SOURCE_ID = /^ley_chile:(\d+):art(.+)$/;
@@ -25,6 +25,7 @@ export interface NormPart {
 
 export interface NormDocument {
   official_url: string | null;
+  has_more?: boolean;
   articles: NormPart[];
 }
 
@@ -42,7 +43,8 @@ export const excerptOf = (text: string, maxChars = LEYCHILE_EXCERPT_MAX_CHARS): 
     return clean;
   }
   const cut = clean.slice(0, maxChars);
-  return `${cut.slice(0, cut.lastIndexOf(' '))}${TRUNCATION_MARK}`;
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${lastSpace > 0 ? cut.slice(0, lastSpace) : cut}${TRUNCATION_MARK}`;
 };
 
 export const findArticle = (norm: NormDocument, article: string): NormPart => {
@@ -57,15 +59,18 @@ export const findArticle = (norm: NormDocument, article: string): NormPart => {
 
 const normBody = (normId: string) => ({ norm_id: normId, limit: LEYCHILE_NORM_PAGE_LIMIT });
 
-export const readCachedNorm = async (normId: string): Promise<NormDocument> => {
+export const readCachedNorm = (normId: string): NormDocument => {
   const body = normBody(normId);
   if (!isCached(LEYCHILE_NORM_ENDPOINT, body)) {
     throw new Error(`Norm ${normId} is not in data/cache; fetch it with an approved Croma query`);
   }
-  const response = await queryCroma(LEYCHILE_NORM_ENDPOINT, body);
-  const data = response.cuerpo?.data as { norm?: NormDocument | null } | undefined;
+  const data = readCached(LEYCHILE_NORM_ENDPOINT, body).cuerpo?.data as
+    { norm?: NormDocument | null } | undefined;
   if (!data?.norm) {
     throw new Error(`Cached response for norm ${normId} has no norm`);
+  }
+  if (data.norm.has_more) {
+    throw new Error(`Cached norm ${normId} is paginated; raise the page limit or read next_offset`);
   }
   return data.norm;
 };
