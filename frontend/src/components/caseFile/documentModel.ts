@@ -1,4 +1,4 @@
-import type { CaseDocument, DocumentUploadRequest } from '@hif/contracts';
+import type { CaseDocument, DocumentReview, DocumentUploadRequest } from '@hif/contracts';
 import { DOCUMENT_CONTENT_TYPES, DOCUMENT_UPLOAD } from '../../constants/caseFile';
 
 export type DocumentProblem = 'tooLarge' | 'unsupported' | 'uploadFailed' | 'incomplete';
@@ -16,6 +16,8 @@ export type DocumentEntry = {
   extraction: CaseDocument['extraction'];
   pages: number | null;
   updatedAt: string | null;
+  review: DocumentReview | null;
+  stepId: string | null;
 };
 
 const IN_PROGRESS: DocumentStatus[] = ['uploading', 'pending_upload', 'processing'];
@@ -32,7 +34,11 @@ export const problemOf = (file: File): DocumentProblem | null => {
   return null;
 };
 
-export const localEntry = (file: File, problem: DocumentProblem | null): DocumentEntry => ({
+export const localEntry = (
+  file: File,
+  problem: DocumentProblem | null,
+  stepId: string | null = null,
+): DocumentEntry => ({
   key: crypto.randomUUID(),
   documentId: null,
   fileName: file.name,
@@ -43,6 +49,8 @@ export const localEntry = (file: File, problem: DocumentProblem | null): Documen
   extraction: null,
   pages: null,
   updatedAt: null,
+  review: null,
+  stepId,
 });
 
 const fromServer = (doc: CaseDocument, local: DocumentEntry | undefined): DocumentEntry => {
@@ -58,6 +66,8 @@ const fromServer = (doc: CaseDocument, local: DocumentEntry | undefined): Docume
     extraction: doc.extraction ?? null,
     pages: doc.pages ?? null,
     updatedAt: doc.updated_at,
+    review: doc.review ?? null,
+    stepId: local?.stepId ?? null,
   };
 };
 

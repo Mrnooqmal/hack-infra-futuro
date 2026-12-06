@@ -4,6 +4,7 @@ import { TEXTS } from '../../constants/texts';
 import { fillTemplate, formatNumber } from '../map/format';
 import { Button, FileUpload, IconButton, Spinner, StatusPill, type StatusTone } from '../ui';
 import { isInProgress, type DocumentEntry, type DocumentStatus } from './documentModel';
+import { DocumentVerdict, type StepLabel } from './DocumentVerdict';
 import section from './section.module.css';
 import styles from './DocumentsPane.module.css';
 
@@ -47,6 +48,7 @@ type DocumentsPaneProps = {
   documents: DocumentEntry[];
   loadFailed: boolean;
   rerun: RerunOffer | null;
+  stepLabel: StepLabel;
   onFiles: (files: FileList) => void;
   onRemove: (key: string) => void;
   onReload: () => void;
@@ -54,27 +56,36 @@ type DocumentsPaneProps = {
 
 const DocumentRow = ({
   doc,
+  stepLabel,
   onRemove,
 }: {
   doc: DocumentEntry;
+  stepLabel: StepLabel;
   onRemove: (key: string) => void;
 }) => {
   const name = doc.fileName ?? T.documentUnnamed;
   return (
     <li className={styles.row}>
-      {isInProgress(doc) ? <Spinner size="sm" /> : <FileText aria-hidden className={styles.icon} />}
-      <div className={styles.info}>
-        <span className={styles.name}>{name}</span>
-        <span className={section.meta}>{detailsOf(doc)}</span>
+      <div className={styles.rowHead}>
+        {isInProgress(doc) ? (
+          <Spinner size="sm" />
+        ) : (
+          <FileText aria-hidden className={styles.icon} />
+        )}
+        <div className={styles.info}>
+          <span className={styles.name}>{name}</span>
+          <span className={section.meta}>{detailsOf(doc)}</span>
+        </div>
+        <StatusPill tone={STATUS_TONES[doc.status]} label={T.documentStatus[doc.status]} />
+        {doc.problem && (
+          <IconButton
+            label={fillTemplate(T.removeDocument, { name })}
+            icon={<X aria-hidden />}
+            onClick={() => onRemove(doc.key)}
+          />
+        )}
       </div>
-      <StatusPill tone={STATUS_TONES[doc.status]} label={T.documentStatus[doc.status]} />
-      {doc.problem && (
-        <IconButton
-          label={fillTemplate(T.removeDocument, { name })}
-          icon={<X aria-hidden />}
-          onClick={() => onRemove(doc.key)}
-        />
-      )}
+      {doc.review && <DocumentVerdict review={doc.review} stepLabel={stepLabel} />}
     </li>
   );
 };
@@ -101,6 +112,7 @@ export const DocumentsPane = ({
   documents,
   loadFailed,
   rerun,
+  stepLabel,
   onFiles,
   onRemove,
   onReload,
@@ -134,7 +146,7 @@ export const DocumentsPane = ({
     ) : (
       <ul className={section.list}>
         {documents.map((doc) => (
-          <DocumentRow key={doc.key} doc={doc} onRemove={onRemove} />
+          <DocumentRow key={doc.key} doc={doc} stepLabel={stepLabel} onRemove={onRemove} />
         ))}
       </ul>
     )}

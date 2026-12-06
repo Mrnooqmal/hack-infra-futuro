@@ -11,7 +11,7 @@ export const DOCUMENT_CONTENT_TYPES: Record<string, DocumentUploadRequest['conte
 
 export const DOCUMENT_UPLOAD = {
   accept: Object.keys(DOCUMENT_CONTENT_TYPES).join(','),
-  maxSizeBytes: 20 * 1024 * 1024,
+  maxSizeBytes: 10 * 1024 * 1024,
   putTimeoutMs: 120000,
   pollIntervalMs: 2000,
   maxPollAttempts: 90,

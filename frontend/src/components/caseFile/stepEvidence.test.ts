@@ -1,0 +1,82 @@
+import type { DocumentReview, Report } from '@hif/contracts';
+import { describe, expect, it } from 'vitest';
+import type { DocumentEntry } from './documentModel';
+import { evidenceForStep, withDocumentEvidence } from './stepEvidence';
+
+const review = (verdict: DocumentReview['verdict'], stepIds: string[]): DocumentReview => ({
+  checklist_id: stepIds.length > 0 ? 'cip' : null,
+  title: 'Certificado de informaciones previas',
+  step_ids: stepIds,
+  verdict,
+  items: [],
+  reviewed_at: '2026-12-06T10:00:00-03:00',
+});
+
+const doc = (over: Partial<DocumentEntry>): DocumentEntry => ({
+  key: over.documentId ?? 'k',
+  documentId: 'd1',
+  fileName: 'cip.pdf',
+  sizeBytes: 100,
+  status: 'ready',
+  problem: null,
+  serverMessage: null,
+  extraction: 'text',
+  pages: 1,
+  updatedAt: '2026-12-06T10:00:00-03:00',
+  review: null,
+  stepId: null,
+  ...over,
+});
+
+describe('evidenceForStep', () => {
+  it('marks the step met when a document meets it', () => {
+    const docs = [doc({ review: review('meets_with_observations', ['confirm_residential_use']) })];
+    expect(evidenceForStep(docs, 'confirm_residential_use')?.kind).toBe('met');
+    expect(evidenceForStep(docs, 'building_permit')).toBeNull();
+  });
+
+  it('reports a document that does not meet the step', () => {
+    const docs = [doc({ review: review('does_not_meet', ['confirm_residential_use']) })];
+    expect(evidenceForStep(docs, 'confirm_residential_use')?.kind).toBe('does_not_meet');
+  });
+
+  it('tells when a document uploaded for a step belongs elsewhere', () => {
+    const docs = [doc({ stepId: 'building_permit', review: review('unidentified', []) })];
+    expect(evidenceForStep(docs, 'building_permit')?.kind).toBe('wrong_step');
+  });
+
+  it('shows a document still in review for its step', () => {
+    const docs = [doc({ stepId: 'building_permit', status: 'processing' })];
+    expect(evidenceForStep(docs, 'building_permit')?.kind).toBe('reviewing');
+  });
+
+  it('prefers a meeting document over a failing one', () => {
+    const docs = [
+      doc({ documentId: 'a', review: review('does_not_meet', ['confirm_residential_use']) }),
+      doc({ documentId: 'b', review: review('meets', ['confirm_residential_use']) }),
+    ];
+    expect(evidenceForStep(docs, 'confirm_residential_use')?.doc.documentId).toBe('b');
+  });
+
+  it('ignores steps without id', () => {
+    expect(evidenceForStep([doc({})], undefined)).toBeNull();
+  });
+});
+
+describe('withDocumentEvidence', () => {
+  it('turns met steps into met in the route', () => {
+    const report = {
+      missing_data: [],
+      procedure_route: {
+        template_id: 'fiscal_residential',
+        steps: [
+          { step_id: 'confirm_residential_use', order: 3, status: 'unknown' },
+          { step_id: 'building_permit', order: 5, status: 'at_risk' },
+        ],
+      },
+    } as unknown as Report;
+    const docs = [doc({ review: review('meets', ['confirm_residential_use']) })];
+    const steps = withDocumentEvidence(report, docs).procedure_route?.steps ?? [];
+    expect(steps.map((step) => step.status)).toEqual(['met', 'at_risk']);
+  });
+});

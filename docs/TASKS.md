@@ -35,7 +35,7 @@ Objetivo: al abrir el expediente se ven primero los trámites y el agente explic
 |---|---|---|---|---|---|
 | O1 | Contrato del veredicto del documento (`checklist_id`, `step_ids`, `verdict`, `items` en `case_document`) | Alonso | terminado | #115 | — |
 | F1 | Expediente con los trámites primero y la explicación del agente arriba | Alonso | en revisión | #116 | G1 |
-| F2 | Subida por paso y repositorio de documentos con veredicto | Alonso | pendiente | #117 | O1, B1 |
+| F2 | Subida por paso y repositorio de documentos con veredicto | Alonso | en curso | #117 | O1, B1 |
 | O2 | Orquestación y prueba de punta a punta en el sitio publicado | Alonso | en curso | #118 | todas |
 | B1 | Veredicto inmediato al terminar la extracción | Benja S | en revisión | #119 | O1 |
 | B2 | Conectar el veredicto con la actualización del agente y desplegar | Benja S | en curso: código y pruebas listos en la rama; falta aplicar Terraform, desplegar y probar en dev con el CIP de Miraflores | #120 | B1, G2 |

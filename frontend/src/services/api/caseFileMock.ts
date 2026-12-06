@@ -11,6 +11,7 @@ import documentListExample from '../../../../docs/CONTRACTS/examples/api-case-do
 import uploadTicketExample from '../../../../docs/CONTRACTS/examples/api-document-upload-ticket.example.json';
 import { MOCK_AGENT } from '../../constants/caseFile';
 import type { CaseFileApi } from './caseFile';
+import { mockReviewFor } from './caseFileMockReviews';
 
 const MOCK_MODEL = 'modelo-simulado';
 const MOCK_LIMITS = { max_tool_calls: 20, max_cost_usd: 1 };
@@ -162,6 +163,7 @@ const buildReport = (settlementId: string, runId: string, at: string): Report =>
     template_id: 'fiscal_residential',
     steps: [
       {
+        step_id: 'confirm_fiscal_ownership',
         order: 1,
         title: 'Verificar condición del terreno',
         requirement: 'El terreno está eriazo y sin ocupación.',
@@ -172,6 +174,7 @@ const buildReport = (settlementId: string, runId: string, at: string): Report =>
         evidence_source_ids: ['sii_mapas:ficticio-1'],
       },
       {
+        step_id: 'request_serviu_transfer',
         order: 2,
         title: 'Calificación de Bienes Nacionales',
         requirement: 'Bienes Nacionales calificó el terreno como apto para vivienda social.',
@@ -182,6 +185,7 @@ const buildReport = (settlementId: string, runId: string, at: string): Report =>
         evidence_source_ids: [],
       },
       {
+        step_id: 'confirm_residential_use',
         order: 3,
         title: 'Certificado de informaciones previas',
         requirement: 'El CIP reconoce las áreas de riesgo vigentes.',
@@ -235,7 +239,13 @@ const withProgress = ({ uploadedAt, ...doc }: MockDocument): CaseDocument => {
   if (uploadedAt === null) return doc;
   const readyAt = uploadedAt + MOCK_AGENT.documentProcessingMs;
   if (Date.now() < readyAt) return { ...doc, status: 'processing', updated_at: toIso(uploadedAt) };
-  return { ...doc, status: 'ready', extraction: 'text', updated_at: toIso(readyAt) };
+  return {
+    ...doc,
+    status: 'ready',
+    extraction: 'text',
+    updated_at: toIso(readyAt),
+    review: mockReviewFor(doc.file_name, toIso(readyAt)),
+  };
 };
 
 const runs = new Map<string, MockRun>();

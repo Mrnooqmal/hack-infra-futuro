@@ -11,9 +11,11 @@ import { Button, Card, IconButton, StatusPill, Tabs, type StatusTone } from '../
 import { AgentTab } from './AgentTab';
 import { Composer } from './Composer';
 import { countUnread } from './documentModel';
+import type { StepLabel } from './DocumentVerdict';
 import { DocumentsPane } from './DocumentsPane';
 import { ProcedureRoute } from './ProcedureRoute';
 import { ReportSummary } from './ReportSummary';
+import { withDocumentEvidence } from './stepEvidence';
 import { SourceContext, buildSourceIndex, sourceAnchorId, type SourceLookup } from './sources';
 import section from './section.module.css';
 import styles from './CaseFilePanel.module.css';
@@ -71,6 +73,19 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
     target?.focus({ preventScroll: true });
     focusSourceRef.current = null;
   });
+
+  const routeReport = useMemo(
+    () => (report ? withDocumentEvidence(report, docs.documents) : null),
+    [report, docs.documents],
+  );
+  const stepLabel = useMemo<StepLabel>(() => {
+    const steps = new Map(
+      (report?.procedure_route?.steps ?? []).flatMap((step) =>
+        step.step_id ? [[step.step_id, `${step.order}. ${step.title}`] as const] : [],
+      ),
+    );
+    return (id) => steps.get(id) ?? null;
+  }, [report]);
 
   const generate = () => caseFile.generate(report?.land_id ?? null);
   const unread = countUnread(docs.documents, report?.generated_at ?? null);
@@ -163,8 +178,12 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
               <p className={section.hint}>{TEXTS.caseFile.reportPending}</p>
             ))}
           {tab === 'route' &&
-            (report ? (
-              <ProcedureRoute report={report} />
+            (routeReport ? (
+              <ProcedureRoute
+                report={routeReport}
+                documents={docs.documents}
+                onUpload={(files, stepId) => docs.upload(files, stepId)}
+              />
             ) : (
               <p className={section.hint}>{TEXTS.caseFile.reportPending}</p>
             ))}
@@ -173,6 +192,7 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
               documents={docs.documents}
               loadFailed={docs.loadFailed}
               rerun={rerun}
+              stepLabel={stepLabel}
               onFiles={addFiles}
               onRemove={docs.remove}
               onReload={docs.refresh}
