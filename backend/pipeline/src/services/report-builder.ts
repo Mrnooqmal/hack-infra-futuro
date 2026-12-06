@@ -3,6 +3,7 @@ import type {
   CaseFileDelivery,
   ProcedureRoute,
 } from '../../../src/services/case-file-agent/tools/deliver-report.ts';
+import { rulesEngineSource } from '../../../src/services/case-file-agent/rules-engine-source.ts';
 import { PREGENERATED, REPORT_ID_PREFIX, STAY_TEMPLATE_PREFIX } from '../constants/case-files.ts';
 
 export interface DeliveryRecord {
@@ -120,6 +121,9 @@ export const buildReport = (input: ReportInput): Report => {
   const body = reportBody(input);
   return {
     ...body,
-    sources: resolveSources(citedSourceIds(body), record.delivery.sources, knownSources),
+    sources: resolveSources(citedSourceIds(body), record.delivery.sources, [
+      rulesEngineSource(evaluation),
+      ...knownSources,
+    ]),
   };
 };

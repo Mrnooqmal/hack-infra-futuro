@@ -76,6 +76,29 @@ export const SOURCE_TITLES = {
   rulingCitedNorms: (norms: string[]): string => `Normas citadas: ${norms.join('; ')}.`,
 } as const;
 
+const RECOMMENDATION_LABELS: Record<string, string> = {
+  stay: 'radicar',
+  relocate: 'trasladar',
+  insufficient_information: 'información insuficiente',
+};
+
+const COVERAGE_STATUS_LABELS: Record<string, string> = {
+  covered: 'completa',
+  partial: 'parcial',
+  none: 'sin candidatos elegibles',
+  unknown: 'sin capacidad calculable',
+};
+
+export const RULES_ENGINE_SOURCE_TEXTS = {
+  title: (rulesVersion: string): string =>
+    `Motor de reglas, versión ${rulesVersion}: evaluación del campamento`,
+  recommendation: (recommendation: string): string =>
+    `Recomendación del motor: ${RECOMMENDATION_LABELS[recommendation] ?? recommendation}.`,
+  coverage: (covered: number, households: number, missing: number, status: string): string =>
+    `Los terrenos elegibles cubren ${covered} de ${households} hogares; faltan ${missing}. Cobertura ${COVERAGE_STATUS_LABELS[status] ?? status}.`,
+  eligible: (count: number): string => `Candidatos elegibles: ${count}.`,
+} as const;
+
 export const DRAFT_FACT_VALUES = {
   landFiscal: 'sí, en el registro de inmuebles fiscales del Ministerio de Bienes Nacionales',
 } as const;

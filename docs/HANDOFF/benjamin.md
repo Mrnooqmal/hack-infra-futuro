@@ -2,7 +2,7 @@
 
 ## Última actualización
 
-2026-12-06 (pesos del ranking en el panel lateral)
+2026-12-06 (pesos del ranking en el panel lateral; T23, acta de decisión: frontend y backend)
 
 ## Herramienta y cuenta en uso
 
@@ -27,6 +27,22 @@ Elegir un campamento con candidatos elegibles (por ejemplo Nueva Constitución),
 
 ### Qué falta
 - No se revisó en navegador en 360, 768 y 1280 px.
+
+## T23 backend (rama feat/backend-t23-decisions)
+
+### Qué hice
+
+- `POST/GET /api/decisions` en `backend/src/handlers/decisions-routes.ts`, servicio en `backend/src/services/decisions/`, repositorios de DynamoDB y de S3, configuración en `backend/src/config/decisions-api.ts`. Los lectores de cuerpo, llave y parámetros de ruta quedaron compartidos en `request-readers.ts`.
+- Pruebas en `backend/test/decisions/decisions-routes.test.ts`; lint, tipos y las 193 pruebas del backend pasan.
+
+### Qué falta
+
+- Desplegar con `npm run deploy` y probar en dev: no se probó contra AWS.
+- Las rutas y los permisos ya existían en `serverless.yml` e `infra/`; no hubo cambios de infraestructura.
+
+### Cómo probarlo
+
+- `POST <sitio>/api/decisions` con el ejemplo de `docs/CONTRACTS/examples/decision-request.example.json` y una `Idempotency-Key`: 201 con `id` y `content_hash`. `GET <sitio>/api/decisions/<id>` devuelve el acta. Repetir la llave con otro cuerpo da 409.
 
 ## Subida de documentos del caso en el frontend (rama feat/frontend-document-upload)
 
