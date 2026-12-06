@@ -42,7 +42,7 @@ Objetivo: al abrir el expediente se ven primero los trámites y el agente explic
 | G1 | Explicación amigable del agente al abrir el expediente | Adrean | pendiente | #121 | — |
 | G2 | Actualización del paso con el veredicto del documento | Adrean | pendiente | #122 | B1 |
 | G3 | Pitch con el nuevo flujo y nombre del producto (V07) | Adrean | pendiente | #123 | F1, F2, G2 |
-| D1 | Checklists de Bienes Nacionales, dominio vigente, factibilidad y permiso | Benja P | pendiente | #124 | — |
+| D1 | Checklists de Bienes Nacionales, dominio vigente, factibilidad y permiso | Benja P | en revisión: cinco checklists; la prueba del pipeline pasa para las cinco | #124 | — |
 | D2 | Documentos ficticios para la demo de cumplimiento | Benja P | pendiente | #125 | D1 |
 | D3 | Video de respaldo del flujo | Benja P | pendiente | #126 | F2, G2 |
 

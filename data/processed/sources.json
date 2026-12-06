@@ -5960,6 +5960,16 @@
     "retrieved_at": "2026-12-06T06:37:32.539Z"
   },
   {
+    "id": "uploaded_document:oguc-art1.4.17",
+    "type": "uploaded_document",
+    "title": "OGUC, artículo 1.4.17: caducidad del permiso si las obras no se inician o quedan paralizadas durante tres años",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=8201",
+    "reference": "OGUC (D.S. 47/1992), art. 1.4.17",
+    "excerpt": "Artículo 1.4.17. El permiso caducará automáticamente a los tres años de concedido si no se hubieren iniciado las obras correspondientes o si éstas hubieren permanecido paralizadas durante el mismo lapso. Una obra se entenderá iniciada una vez realizados los trazados y comenzadas las excavaciones contempladas en los planos del proyecto.",
+    "data_date": "2026-10-02",
+    "retrieved_at": "2026-12-06T03:06:00-03:00"
+  },
+  {
     "id": "uploaded_document:oguc-art1.4.4",
     "type": "uploaded_document",
     "title": "OGUC, artículo 1.4.4: Certificado de Informaciones Previas de la Dirección de Obras Municipales",
