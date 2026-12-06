@@ -144,6 +144,22 @@ describe('buildReport', () => {
     });
   });
 
+  it('builds the rules engine source from the evaluation when the summary cites it', () => {
+    const engineId = 'rules_engine:0.0.0-test:cnc2022-0000001';
+    const delivered = record('fiscal_residential', LAND_ID);
+    delivered.delivery.summary = { text: 'Cubre 10 de 12 hogares.', source_ids: [engineId] };
+    const report = buildReport({
+      evaluation: evaluation('relocate'),
+      record: delivered,
+      knownSources: [CRITERION_SOURCE],
+      generatedAt: RETRIEVED_AT,
+    });
+    const engine = report.sources.find((item) => item.id === engineId);
+    expect(engine).toMatchObject({ type: 'rules_engine', reference: SETTLEMENT_ID });
+    expect(engine?.excerpt).toContain('Recomendación del motor: trasladar.');
+    expect(contractErrors(REPORT_SCHEMA, report)).toEqual([]);
+  });
+
   it('rejects a cited source that is not known', () => {
     expect(() =>
       buildReport({

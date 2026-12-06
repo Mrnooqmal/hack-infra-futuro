@@ -1,6 +1,7 @@
 import type { Evaluation, Land, Settlement, Source } from '@hif/contracts';
 import { describe, expect, it } from 'vitest';
 import { buildCaseInput } from '../../src/services/case-file-agent/case-input';
+import { checkContract } from '../../src/schemas/contracts';
 import {
   FICTIONAL_ROUTE,
   FICTIONAL_ROUTE_SOURCES,
@@ -79,6 +80,8 @@ const EVALUATION: Evaluation = {
   },
 };
 
+const ENGINE_ID = 'rules_engine:0.0.0-ficticia:cnc2022-510930';
+
 const LAND_WITH_ZONE_SOURCE: Land = {
   ...LAND,
   prc_zone: { code: 'V7', residential_allowed: true, source_id: 'prc:05109:V7' },
@@ -149,19 +152,32 @@ describe('case input', () => {
         status: 'partial',
       },
       eligible_candidates: 1,
+      source_id: ENGINE_ID,
     });
     expect(input(LAND, null).case_context.engine).toBeNull();
   });
 
-  it('builds coverage facts for the draft with the catastro and the land zone as sources', () => {
+  it('builds coverage facts for the draft that cite the rules engine source', () => {
     const facts = input(LAND_WITH_ZONE_SOURCE).draft_facts ?? {};
     expect(facts).toMatchObject({
-      coverage_households: { value: '1647', source_id: 'minvu_catastro:cnc2022-510930' },
-      coverage_covered: { value: '368', source_id: 'prc:05109:V7' },
-      coverage_missing: { value: '1279', source_id: 'minvu_catastro:cnc2022-510930' },
+      coverage_households: { value: '1647', source_id: ENGINE_ID },
+      coverage_covered: { value: '368', source_id: ENGINE_ID },
+      coverage_missing: { value: '1279', source_id: ENGINE_ID },
     });
     expect(
       input(LAND_WITH_ZONE_SOURCE, { ...EVALUATION, coverage: null }).draft_facts,
     ).not.toHaveProperty('coverage_households');
+  });
+
+  it('knows the rules engine source with the coverage result as its excerpt', () => {
+    const engine = input().known_sources.find((item) => item.id === ENGINE_ID);
+    expect(engine).toMatchObject({ type: 'rules_engine', reference: 'cnc2022-510930' });
+    expect(engine?.excerpt).toContain('cubren 368 de 1647 hogares; faltan 1279');
+    expect(engine?.excerpt).toContain('Recomendación del motor: trasladar.');
+    expect(engine?.excerpt).toContain('Candidatos elegibles: 1.');
+    expect(checkContract('source', engine)).toEqual({ valid: true, errors: [] });
+    expect(input(LAND, null).known_sources.some((item) => item.type === 'rules_engine')).toBe(
+      false,
+    );
   });
 });
