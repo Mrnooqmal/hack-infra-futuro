@@ -21,7 +21,7 @@ import {
 import { AssistantSummaryBar } from './AssistantSummaryBar';
 import { AssistantTab } from './AssistantTab';
 import { Composer } from './Composer';
-import { countUnread } from './documentModel';
+import { countUnread, followAfterSuccess } from './documentModel';
 import type { StepLabel } from './DocumentVerdict';
 import { DocumentsPane } from './DocumentsPane';
 import { printCaseFile } from './exportCaseFile';
@@ -126,6 +126,11 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
       return confirmation;
     },
     [view.id, revision, followUpdates],
+  );
+  const { retire } = docs;
+  const retireDocument = useCallback(
+    (key: string) => followAfterSuccess(() => retire(key), followUpdates),
+    [retire, followUpdates],
   );
   const confirmEnabled = CASE_FILE_FEATURES.stepConfirmation || isMockApi;
   const chatEnabled = CASE_FILE_FEATURES.agentChat || isMockApi;
@@ -316,7 +321,7 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
               onRemove={docs.remove}
               onReload={docs.refresh}
               handlers={{
-                onRetire: docs.retire,
+                onRetire: retireDocument,
                 onReplace: docs.replace,
                 loadVersions: docs.versions,
               }}

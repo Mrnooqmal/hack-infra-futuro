@@ -117,3 +117,12 @@ export const countUnread = (entries: DocumentEntry[], reportGeneratedAt: string 
       entry.status === 'ready' && entry.updatedAt !== null && Date.parse(entry.updatedAt) > since,
   ).length;
 };
+
+export const followAfterSuccess = async (
+  action: () => Promise<boolean>,
+  follow: () => void,
+): Promise<boolean> => {
+  const done = await action();
+  if (done) follow();
+  return done;
+};
