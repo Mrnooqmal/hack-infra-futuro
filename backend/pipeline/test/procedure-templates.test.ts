@@ -1,5 +1,8 @@
+import { readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { CACHE_DIR, dataPath } from '../src/constants/paths.ts';
 import { contractErrors } from '../src/schemas/contracts.ts';
+import { documentArticleSources } from '../src/services/procedure-document-sources.ts';
 import {
   articleSource,
   excerptOf,
@@ -20,7 +23,7 @@ const TEMPLATE_IDS: TemplateId[] = [
   'stay_fiscal',
   'stay_unknown_ownership',
 ];
-const LEY_CHILE_ID = /^ley_chile:\d+:art[0-9a-z_]+$/;
+const CITED_ID = /^(?:ley_chile:\d+:art[0-9a-z_]+|uploaded_document:[a-z0-9-]+-art[0-9.]+)$/;
 const ROUTE_SCHEMA = 'report.schema.json#/properties/procedure_route';
 const SOURCE_SCHEMA = 'source.schema.json';
 
@@ -46,9 +49,9 @@ describe('procedure templates', () => {
     }
   });
 
-  it.each(stepEntries)('step %s cites only known Ley Chile articles', (_, step) => {
+  it.each(stepEntries)('step %s cites only known articles', (_, step) => {
     step.legal_basis_source_ids.forEach((id) => {
-      expect(id).toMatch(LEY_CHILE_ID);
+      expect(id).toMatch(CITED_ID);
       expect(sourceIds.has(id)).toBe(true);
     });
   });
@@ -67,19 +70,41 @@ describe('procedure templates', () => {
   });
 
   it('has one source for each cited article', () => {
-    expect([...sourceIds].sort()).toEqual(Object.keys(procedureTemplates.legal_articles).sort());
+    expect([...sourceIds].sort()).toEqual(
+      [
+        ...Object.keys(procedureTemplates.legal_articles),
+        ...Object.keys(procedureTemplates.document_articles),
+      ].sort(),
+    );
   });
 
-  it.each(procedureTemplates.sources.map((source) => [source.id, source] as const))(
-    'source %s matches the cached Ley Chile text',
-    (id, source) => {
-      const norm = readCachedNorm(parseLeyChileId(id).normId);
-      const ref = procedureTemplates.legal_articles[id] as LegalArticleRef;
-      expect(articleSource(id, ref, norm, procedureTemplates.legal_articles_retrieved_at)).toEqual(
-        source,
-      );
-    },
-  );
+  it('regenerates every uploaded_document source from data/documents', () => {
+    const stored = procedureTemplates.sources.filter(
+      (source) => source.type === 'uploaded_document',
+    );
+    expect(documentArticleSources(procedureTemplates)).toEqual(stored);
+  });
+
+  it('regenerates the sources without new Croma queries', () => {
+    const before = readdirSync(dataPath(...CACHE_DIR)).length;
+    documentArticleSources(procedureTemplates);
+    Object.keys(procedureTemplates.legal_articles).forEach((id) =>
+      readCachedNorm(parseLeyChileId(id).normId),
+    );
+    expect(readdirSync(dataPath(...CACHE_DIR)).length).toBe(before);
+  });
+
+  it.each(
+    procedureTemplates.sources
+      .filter((source) => source.type === 'ley_chile')
+      .map((source) => [source.id, source] as const),
+  )('source %s matches the cached Ley Chile text', (id, source) => {
+    const norm = readCachedNorm(parseLeyChileId(id).normId);
+    const ref = procedureTemplates.legal_articles[id] as LegalArticleRef;
+    expect(articleSource(id, ref, norm, procedureTemplates.legal_articles_retrieved_at)).toEqual(
+      source,
+    );
+  });
 });
 
 describe('ley chile articles', () => {

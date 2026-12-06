@@ -1,0 +1,41 @@
+{
+  "description": "Documentos oficiales completos que se publican limpios en data/documents/<slug>.md. El texto sale de la caché del extractor web de Croma (data/cache/global_extract_*, fuera del repo) y cada nombre de quien firma se reemplaza por su cargo. La vista de impresión de Ley Chile trae el texto completo; la vista normal solo trae los primeros artículos.",
+  "documents": [
+    {
+      "slug": "ordenanza-prc-vina",
+      "title": "Ordenanza del Plan Regulador Comunal de Viña del Mar, D.A. 10.949 de 2002, versión limpia",
+      "reference": "D.A. 10.949/2002",
+      "official_url": "https://www.bcn.cl/leychile/navegar?idNorma=208029",
+      "extract_url": "https://www.bcn.cl/leychile/navegar?idNorma=208029",
+      "data_date": "2002-12-13",
+      "retrieved_at": "2026-12-06T01:50:00-03:00"
+    },
+    {
+      "slug": "lguc",
+      "title": "Ley General de Urbanismo y Construcciones, DFL 458 de 1975 (MINVU), versión limpia",
+      "reference": "LGUC (DFL 458/1975)",
+      "official_url": "https://www.bcn.cl/leychile/navegar?idNorma=13560",
+      "extract_url": "https://www.bcn.cl/leychile/navegar/imprimir?idNorma=13560",
+      "data_date": "2026-02-11",
+      "retrieved_at": "2026-12-06T03:05:00-03:00"
+    },
+    {
+      "slug": "oguc",
+      "title": "Ordenanza General de Urbanismo y Construcciones, Decreto 47 de 1992 (MINVU), versión limpia",
+      "reference": "OGUC (D.S. 47/1992)",
+      "official_url": "https://www.bcn.cl/leychile/navegar?idNorma=8201",
+      "extract_url": "https://www.bcn.cl/leychile/navegar/imprimir?idNorma=8201",
+      "data_date": "2026-10-02",
+      "retrieved_at": "2026-12-06T03:06:00-03:00"
+    },
+    {
+      "slug": "dl-1939",
+      "title": "Decreto Ley 1.939 de 1977, normas sobre adquisición, administración y disposición de bienes del Estado, versión limpia",
+      "reference": "D.L. 1.939/1977",
+      "official_url": "https://www.bcn.cl/leychile/navegar?idNorma=6778",
+      "extract_url": "https://www.bcn.cl/leychile/navegar/imprimir?idNorma=6778",
+      "data_date": "2023-12-11",
+      "retrieved_at": "2026-12-06T03:07:00-03:00"
+    }
+  ]
+}

@@ -20,4 +20,15 @@ describe('redactSignatories', () => {
   it('reports no remaining signatories after redaction', () => {
     expect(remainingSignatories(redactSignatories(fictionalDecree))).toEqual([]);
   });
+
+  it('redacts upper-case names, initials and signatures after a plain period', () => {
+    const decree =
+      'publíquese.- ANA EJEMPLO PRUEBA, Presidente de la República.- Luis Ficticio D., ' +
+      'Contralor General. Mario Demo Ficticio, Ministro de Hacienda.';
+    const clean = redactSignatories(decree);
+    expect(clean).toContain('[presidente], Presidente de la República');
+    expect(clean).toContain('[contralor], Contralor General');
+    expect(clean).toContain('[ministro], Ministro de Hacienda');
+    expect(clean).not.toMatch(/EJEMPLO|Ficticio/);
+  });
 });

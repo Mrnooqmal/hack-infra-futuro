@@ -10,7 +10,7 @@
     "procedure-sources": "tsx src/commands/procedure-sources.ts",
     "settlements": "tsx src/commands/settlements.ts",
     "lands": "tsx src/commands/lands.ts",
-    "ordinance-document": "tsx src/commands/ordinance-document.ts",
+    "documents": "tsx src/commands/legal-documents.ts",
     "case-files": "tsx src/commands/case-files.ts",
     "legal-corpus": "tsx src/commands/legal-corpus.ts",
     "evaluate": "tsx src/commands/evaluate.ts",
