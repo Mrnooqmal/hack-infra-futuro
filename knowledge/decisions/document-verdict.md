@@ -43,6 +43,7 @@ generated:
 ## Pasos que respalda cada documento
 
 - Cada checklist de `config/document-checklists.json` declara `step_ids`, los pasos de la ruta que respalda el tipo de documento. El veredicto los copia a `review.step_ids`; si el documento no se identifica, queda vacío.
-- CIP: `confirm_residential_use` y `confirm_current_land_use`. Dominio vigente: `confirm_fiscal_ownership`. Bienes Nacionales: `request_serviu_transfer`. Factibilidad sanitaria: `sanitary_feasibility`. Permiso de edificación: `building_permit` y `stay_building_permit`.
+- CIP: `confirm_residential_use` y `confirm_current_land_use`. Dominio vigente: `confirm_fiscal_ownership` y `title_study`. Bienes Nacionales: `confirm_fiscal_ownership`. Factibilidad sanitaria: `sanitary_feasibility`. Permiso de edificación: `building_permit` y `stay_building_permit`.
 - Una plantilla de la ruta contiene solo uno de los pasos de una checklist (por ejemplo, el CIP respalda `confirm_residential_use` en la ruta de radicación y `confirm_current_land_use` en la de uso no residencial), así que quien consume el veredicto debe cruzar `step_ids` con los pasos de la ruta del caso.
+- La ficha o calificación de Bienes Nacionales no respalda `request_serviu_transfer`: que el terreno sea apto no significa que la transferencia esté hecha, y un `meets` dejaría ese paso cumplido sin serlo. Respalda el dominio fiscal (punto `inmueble_fiscal`). La calificación sigue siendo lo que se pide para el paso de transferencia. Ajuste aprobado por el usuario el 2026-12-06.
 - Una prueba exige que cada id exista en el catálogo de `config/procedure-templates.json`.
