@@ -18,6 +18,7 @@ import {
 import { MIN_OVERLAP_M2 } from '../constants/territory.ts';
 import { overlapping, type IndexedGeometry } from '../geo/overlap.ts';
 import { loadHazardLayer, type HazardLayer } from '../sources/hazards.ts';
+import { PRC_VINA_COMMUNE_CODE } from '../sources/prc.ts';
 import { loadTsunamiAreas } from '../sources/tsunami.ts';
 import type { PrcZone } from '../sources/prc.ts';
 import { hazardLevel } from './hazard-level.ts';
@@ -31,7 +32,11 @@ export const prcSourceId = (communeCode: string, zone: string): string =>
 export const dominantZone = (
   geometry: Geometry,
   zones: IndexedGeometry<PrcZone>[],
+  communeCode: string,
 ): PrcZone | null => {
+  if (communeCode !== PRC_VINA_COMMUNE_CODE) {
+    return null;
+  }
   const matches = overlapping(geometry, zones, 0).sort((a, b) => b.overlapM2 - a.overlapM2);
   return matches[0]?.value ?? null;
 };
@@ -41,7 +46,7 @@ export const prcZoneRef = (zone: PrcZone | null, communeCode: string): CitedPrcZ
     ? {
         code: zone.code,
         residential_allowed: zone.residentialAllowed,
-        source_id: prcSourceId(communeCode, zone.code),
+        source_id: prcSourceId(communeCode, zone.sourceKey),
       }
     : null;
 

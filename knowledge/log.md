@@ -2,6 +2,8 @@
 
 ## 2026-12-06
 
+- Se integra el catastro MINVU 2026 ([data/minvu-settlements-2026](data/minvu-settlements-2026.md)) con las reglas de contratos: propiedad fiscal y radicación en curso. Corrección: el PRC de Viña del Mar ya no se aplica a campamentos ni terrenos de Valparaíso cercanos al límite comunal (4 campamentos y 2 terrenos lo tenían).
+- Corrección: en el PRC de Viña del Mar cinco códigos de zona se repiten en sectores con usos distintos, y su fuente guardaba un solo extracto. El id de esas fuentes agrega el sector; cambio de convención propuesto en el README de contratos, pendiente del orquestador.
 - [decisions/contract-conventions](decisions/contract-conventions.md): ids `prc` con sector cuando el código de zona se repite, y catastro MINVU 2026 como fuente de propiedad fiscal y estrategia de radicación (consultas de P1).
 - V06: el usuario cambia los casos de la demo según el motor de T05: Manuel Bustos (radicar, `stay_unknown_ownership`) y Miraflores Granadillas 6 y 5 (trasladar a 05109-2223-21, que cubre 68 de 88 hogares). Simpson queda fuera porque el motor lo deja en `insufficient_information`.
 - El extracto del catastro incluye la superficie geodésica del campamento. `SUP_M2` del MINVU no se usa: está en Web Mercator y sobrestima cerca de un 42 % (ver [data/minvu-settlements-2022](data/minvu-settlements-2022.md)). Se registra la propuesta [decisions/title-study-basis](decisions/title-study-basis.md), sin validar.

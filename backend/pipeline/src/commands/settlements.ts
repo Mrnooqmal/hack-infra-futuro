@@ -22,7 +22,9 @@ import {
   type SettlementLayers,
 } from '../services/settlement-builder.ts';
 import {
+  catastro2026Excerpt,
   catastroExcerpt,
+  missingIn2026Note,
   fiscalLandExcerpt,
   missingDataExcerpt,
   prcExcerpt,
@@ -35,6 +37,8 @@ import {
 } from '../sources/fiscal-lands.ts';
 import { loadPrcZones, PRC_VINA_SOURCE, type PrcZone } from '../sources/prc.ts';
 import { loadSettlementFeatures } from '../sources/settlements.ts';
+import { CATASTRO_2026_SOURCE, loadCatastro2026 } from '../sources/catastro-2026.ts';
+import { catastro2026SourceId } from '../constants/catastro.ts';
 import { TSUNAMI_SOURCE } from '../sources/tsunami.ts';
 import { loadHazardLayers } from '../services/territory-layers.ts';
 import type { SettlementProperties, SourceRecord } from '../types/settlement.ts';
@@ -43,6 +47,7 @@ const SETTLEMENTS_SOURCE = 'settlements_shapefile_zip';
 const ROL_IN_LAND_ID = /^\d{5}-(.+)$/;
 
 const layers: SettlementLayers = {
+  catastro2026: loadCatastro2026(),
   fiscalParcels: loadFiscalParcels(),
   prcZones: loadPrcZones(),
   hazards: loadHazardLayers(),
@@ -60,13 +65,16 @@ const recordById = new Map(
 
 const catastroExcerptFor = (s: SettlementProperties): string => {
   const record = recordById.get(s.id);
-  return catastroExcerpt(
+  const missing = layers.catastro2026.has(Number(s.id.replace('cnc2022-', '')))
+    ? ''
+    : missingIn2026Note();
+  return `${catastroExcerpt(
     s.name,
     s.commune,
     s.households,
     s.area_m2 ?? null,
     record?.AN_CAT ?? null,
-  );
+  )}${missing}`;
 };
 
 const catastroSources = (items: SettlementProperties[]): SourceRecord[] =>
@@ -108,8 +116,24 @@ const prcSources = (items: { properties: SettlementProperties; zone: PrcZone | n
       }),
     );
 
+const catastro2026Sources = (items: SettlementProperties[]): SourceRecord[] =>
+  items.flatMap((s) => {
+    const record = layers.catastro2026.get(Number(s.id.replace('cnc2022-', '')));
+    return record
+      ? [
+          rawSourceRecord(CATASTRO_2026_SOURCE, {
+            id: catastro2026SourceId(record.FOLIO),
+            type: 'minvu_catastro',
+            reference: String(record.FOLIO),
+            excerpt: catastro2026Excerpt(record),
+          }),
+        ]
+      : [];
+  });
+
 const sources: SourceRecord[] = [
   ...catastroSources(properties),
+  ...catastro2026Sources(properties),
   ...fiscalSources(properties),
   ...prcSources(built),
   rawSourceRecord(TSUNAMI_SOURCE, { id: TSUNAMI_SOURCE_ID, type: 'senapred' }),
