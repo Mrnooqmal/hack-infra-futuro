@@ -4,6 +4,11 @@
 
 2026-12-06 (T29, documentos del caso; T23, actas de decisión)
 
+## Publicación del frontend (rama chore/publish-frontend-script)
+
+- `npm run publish:frontend` compila el frontend y lo sube al bucket web sin tocar `data/`, e invalida `index.html` en CloudFront. Exige `VITE_DATA_BASE_URL`, `VITE_MAP_STYLE_URL` y `VITE_CASE_FILE_MODE` en el entorno; `VITE_API_BASE_URL` va vacío para usar el mismo origen. El bucket sale de Parameter Store y la distribución de `terraform output` o de `DISTRIBUTION_ID`.
+- Publicado el 2026-12-06 desde `main` con `VITE_DATA_BASE_URL=/data`, `VITE_MAP_STYLE_URL=https://tiles.openfreemap.org/styles/positron`, `VITE_CASE_FILE_MODE=api` y `VITE_API_BASE_URL` vacío.
+
 ## Herramienta y cuenta en uso
 
 Claude Code, perfil AWS local `hif`
