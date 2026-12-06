@@ -94,6 +94,7 @@
   --size-drawer: 288px;
   --size-drawer-max: 85vw;
   --size-content-max: 1440px;
+  --size-workspace-min: 560px;
   --size-map-panel: 400px;
   --size-agent-panel: 720px;
   --size-ruler: 14px;
