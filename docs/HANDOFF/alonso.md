@@ -50,6 +50,15 @@ feat/data-port-scripts / ver git log
 - La capacidad usa viviendas por hectárea de la ordenanza, no 2,8 personas por hogar: la ordenanza equivale 1.734 hab/há a 434 viv/há. Hay que alinearlo con el README de contratos (Adrean).
 - V05: incendio desde SERVIU Valparaíso (cubre Viña y Valparaíso) y remoción desde SERNAGEOMIN 2005 (cubre Viña, no la ciudad de Valparaíso: ahí queda `unknown`). `npm run fetch-raw` las baja; la de remoción viene en páginas de 2.000. `settlements` tarda unos 4,5 min y `lands` unos 2,5 min por el cruce con 60.000 polígonos de remoción.
 - 28 campamentos de Viña con incendio alto, incluidos los tres más grandes. Con las reglas actuales eso bloquea la radicación: decisión pendiente de P3 y del orquestador.
-- T12: `npm run ordinance-document` genera `data/documents/ordenanza-prc-vina.md` desde la caché de Croma (sin consultas nuevas). Reemplaza nombres de firmantes por su cargo con un patrón, sin guardar los nombres en ninguna parte. La respuesta original de Croma (`data/cache/global_extract_*`) queda fuera del repo por `.gitignore`.
+- T12: `npm run documents` genera `data/documents/ordenanza-prc-vina.md` desde la caché de Croma (sin consultas nuevas). Reemplaza nombres de firmantes por su cargo con un patrón, sin guardar los nombres en ninguna parte. La respuesta original de Croma (`data/cache/global_extract_*`) queda fuera del repo por `.gitignore`.
 - La herramienta `readDocument` del agente todavía no tiene implementación que lea `data/documents/` (es opcional en `legal-research-port.ts`): la debe conectar P2 o P3.
 - T28: cada fuente del pipeline tiene `excerpt` citable. Las capas (tsunami, incendio, remoción) describen la capa y su clasificación en `config/data-sources.json`; el nivel de cada sitio está en sus `risks`. Después de cambiar datos hay que correr, en orden, `npm run settlements`, `npm run lands` y `npm run evaluate`.
+
+## T27: base legal desde la LGUC, la OGUC y el DL 1.939
+
+- Texto: extractor de Croma sobre la vista de impresión de Ley Chile (`/leychile/navegar/imprimir?idNorma=`). La vista normal de la LGUC solo trae los artículos 1 a 6 y 18. idNorma: LGUC 13560, OGUC 8201, DL 1.939 6778. 4 consultas a Croma (una de prueba con la vista normal de la LGUC).
+- `config/legal-documents.json` lista los documentos; `npm run documents` (antes `ordinance-document`) escribe `data/documents/<slug>.md` limpios y `npm run documents -- --review` muestra lo que aún parece un nombre. Revisado a mano: solo quedan cargos y nombres de calles o regiones.
+- La caché de las extracciones (`data/cache/global_extract_*`) está fuera del repo. Para regenerar los documentos en otro equipo hay que copiar esos archivos o volver a consultar (4 consultas).
+- `document_articles` en `config/procedure-templates.json`; `npm run procedure-sources` arma los extractos desde `data/documents` y los agrega a `sources.json`.
+- Citas: confirm_fiscal_ownership → DL 1.939 art. 1; confirm_residential_use y confirm_current_land_use → OGUC 1.4.4; check_risk_area → OGUC 2.1.17; sanitary_feasibility → OGUC 1.4.5 y 5.1.6 (fragmento del certificado de factibilidad); approve_subdivision → LGUC 65 y OGUC 3.1.5; building_permit → LGUC 116 y 118.
+- Pendiente: `title_study` (sin hipótesis de norma) y los plazos (`legal_term_days`): la LGUC 118 fija 25 días hábiles, pero el campo no distingue hábiles de corridos.
