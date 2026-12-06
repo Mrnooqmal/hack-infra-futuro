@@ -1,9 +1,10 @@
 import type { CaseDocument } from '@hif/contracts';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { DOCUMENT_UPLOAD } from '../../constants/caseFile';
 import {
   contentTypeOf,
   countUnread,
+  followAfterSuccess,
   isInProgress,
   localEntry,
   mergeDocuments,
@@ -106,5 +107,19 @@ describe('countUnread', () => {
 
   it('counts every ready document when there is no report', () => {
     expect(countUnread(ready, null)).toBe(1);
+  });
+});
+
+describe('followAfterSuccess', () => {
+  it('asks for the updated case file once the action went through', async () => {
+    const follow = vi.fn();
+    expect(await followAfterSuccess(async () => true, follow)).toBe(true);
+    expect(follow).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not ask for the case file when the action failed', async () => {
+    const follow = vi.fn();
+    expect(await followAfterSuccess(async () => false, follow)).toBe(false);
+    expect(follow).not.toHaveBeenCalled();
   });
 });

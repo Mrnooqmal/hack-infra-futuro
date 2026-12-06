@@ -75,7 +75,9 @@ const StepItem = ({ step, documents, onUpload, onConfirm }: StepItemProps) => {
         )}
       </div>
       {note && <StatusNote note={note} />}
-      {evidence && !evidenceInNote && <StepEvidenceLine evidence={evidence} />}
+      {evidence && !evidenceInNote && (
+        <StepEvidenceLine evidence={evidence} riskLocked={isRiskLocked(step)} />
+      )}
       {canUpload && (
         <StepUpload
           label={fillTemplate(TEXTS.caseFile.evidence.uploadFor, {

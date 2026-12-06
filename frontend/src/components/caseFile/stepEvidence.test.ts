@@ -1,7 +1,7 @@
 import type { DocumentReview, Report } from '@hif/contracts';
 import { describe, expect, it } from 'vitest';
 import type { DocumentEntry } from './documentModel';
-import { evidenceForStep, withDocumentEvidence } from './stepEvidence';
+import { evidenceForStep, evidenceMessageKey, withDocumentEvidence } from './stepEvidence';
 
 const review = (verdict: DocumentReview['verdict'], stepIds: string[]): DocumentReview => ({
   checklist_id: stepIds.length > 0 ? 'cip' : null,
@@ -101,5 +101,21 @@ describe('withDocumentEvidence', () => {
     const docs = [doc({ review: review('meets', ['confirm_residential_use']) })];
     const steps = withDocumentEvidence(report, docs).report.procedure_route?.steps ?? [];
     expect(steps.map((step) => step.status)).toEqual(['met', 'at_risk']);
+  });
+});
+
+describe('evidenceMessageKey', () => {
+  it('says the step stays at risk when a document that meets cannot release a risk-locked step', () => {
+    expect(evidenceMessageKey('met', true)).toBe('risk_locked');
+    expect(evidenceMessageKey('observations', true)).toBe('risk_locked');
+  });
+
+  it('keeps the plain message when the step is not risk-locked', () => {
+    expect(evidenceMessageKey('met', false)).toBe('met');
+  });
+
+  it('keeps the message of a document that does not meet or is still being reviewed', () => {
+    expect(evidenceMessageKey('does_not_meet', true)).toBe('does_not_meet');
+    expect(evidenceMessageKey('reviewing', true)).toBe('reviewing');
   });
 });
