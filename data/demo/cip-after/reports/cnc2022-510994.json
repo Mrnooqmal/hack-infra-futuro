@@ -139,7 +139,8 @@
         "evidence_source_ids": [
           "bienes_nacionales:05109-2223-21",
           "sii_mapas:05109-2223-21"
-        ]
+        ],
+        "step_id": "confirm_fiscal_ownership"
       },
       {
         "order": 2,
@@ -154,7 +155,8 @@
         "status": "unknown",
         "evidence_source_ids": [
           "ley_chile:1176603:art14"
-        ]
+        ],
+        "step_id": "request_serviu_transfer"
       },
       {
         "order": 3,
@@ -171,7 +173,8 @@
           "uploaded_document:oguc-art1.4.4",
           "prc:05109:V7",
           "uploaded_document:ordenanza-prc-vina"
-        ]
+        ],
+        "step_id": "confirm_residential_use"
       },
       {
         "order": 4,
@@ -184,7 +187,8 @@
           "uploaded_document:oguc-art5.1.6"
         ],
         "status": "unknown",
-        "evidence_source_ids": []
+        "evidence_source_ids": [],
+        "step_id": "sanitary_feasibility"
       },
       {
         "order": 5,
@@ -200,7 +204,18 @@
         "evidence_source_ids": [
           "web:serviu-riesgo-incendios-amv",
           "web:sernageomin-remociones-2005"
-        ]
+        ],
+        "step_id": "building_permit",
+        "status_note": {
+          "text": "El terreno tiene riesgo medio o alto según las capas de riesgo; el paso exige un estudio fundado antes de darlo por cumplido.",
+          "source_ids": [
+            "web:serviu-riesgo-incendios-amv",
+            "web:sernageomin-remociones-2005"
+          ],
+          "origin": "risk_rule",
+          "document_id": null,
+          "updated_at": "2026-12-06T12:14:55.412Z"
+        }
       }
     ]
   },
@@ -215,7 +230,7 @@
     "Solución para los 20 hogares que no cubre este terreno: se necesita otro terreno candidato, a definir por el SERVIU de Valparaíso."
   ],
   "rules_version": "0.2.0",
-  "generated_at": "2026-12-06T10:23:41.666Z",
+  "generated_at": "2026-12-06T12:14:55.412Z",
   "generated_by": "pregenerated",
   "coverage": {
     "households": 88,
@@ -457,5 +472,78 @@
       "id": "web:serviu-riesgo-incendios-amv",
       "type": "web"
     }
-  ]
+  ],
+  "revision": 1,
+  "updated_at": "2026-12-06T12:14:55.412Z",
+  "briefing": {
+    "progress": {
+      "met": 1,
+      "at_risk": 2,
+      "missing": 0,
+      "unknown": 2,
+      "total": 5
+    },
+    "lines": [
+      {
+        "kind": "coverage",
+        "text": "El terreno cubre 68 de 88 hogares; 20 quedan sin solución.",
+        "source_ids": [
+          "rules_engine:0.2.0:cnc2022-510994"
+        ],
+        "step_orders": []
+      },
+      {
+        "kind": "ready",
+        "text": "Cumplido: Confirmar el dominio fiscal del terreno.",
+        "source_ids": [
+          "bienes_nacionales:05109-2223-21",
+          "sii_mapas:05109-2223-21"
+        ],
+        "step_orders": [
+          1
+        ]
+      },
+      {
+        "kind": "observation",
+        "text": "Con observaciones: Obtener el certificado de informaciones previas con uso residencial; Obtener el permiso de edificación.",
+        "source_ids": [
+          "uploaded_document:cnc2022-510994-cip-ficticio",
+          "uploaded_document:oguc-art1.4.4",
+          "prc:05109:V7",
+          "uploaded_document:ordenanza-prc-vina",
+          "web:serviu-riesgo-incendios-amv",
+          "web:sernageomin-remociones-2005"
+        ],
+        "step_orders": [
+          3,
+          5
+        ]
+      },
+      {
+        "kind": "pending",
+        "text": "Faltan 2 trámites: Solicitar la transferencia del terreno fiscal al SERVIU; Obtener la factibilidad de agua potable y alcantarillado.",
+        "source_ids": [
+          "ley_chile:1176603:artcuarto",
+          "ley_chile:1176603:art14",
+          "uploaded_document:oguc-art1.4.5",
+          "uploaded_document:oguc-art5.1.6"
+        ],
+        "step_orders": [
+          2,
+          4
+        ]
+      },
+      {
+        "kind": "next_action",
+        "text": "Ahora: solicitar la transferencia del terreno fiscal al SERVIU (Ministerio de Vivienda y Urbanismo). Pedir: acto de Bienes Nacionales (SEREMI de Valparaíso) que califique el rol 2223-21 como apto para vivienda social, y la solicitud de transferencia del MINVU al SERVIU. Sirve para el paso 2.",
+        "source_ids": [
+          "ley_chile:1176603:artcuarto",
+          "ley_chile:1176603:art14"
+        ],
+        "step_orders": [
+          2
+        ]
+      }
+    ]
+  }
 }

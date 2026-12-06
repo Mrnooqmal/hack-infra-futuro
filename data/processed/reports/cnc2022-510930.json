@@ -131,7 +131,8 @@
         "status": "unknown",
         "evidence_source_ids": [
           "minvu_catastro:cnc2026-510930"
-        ]
+        ],
+        "step_id": "confirm_fiscal_ownership"
       },
       {
         "order": 2,
@@ -146,7 +147,8 @@
         "evidence_source_ids": [
           "prc:05109:V7",
           "uploaded_document:ordenanza-prc-vina"
-        ]
+        ],
+        "step_id": "confirm_residential_use"
       },
       {
         "order": 3,
@@ -162,7 +164,18 @@
           "web:serviu-riesgo-incendios-amv",
           "web:sernageomin-remociones-2005",
           "uploaded_document:oguc-art2.1.17"
-        ]
+        ],
+        "step_id": "check_risk_area",
+        "status_note": {
+          "text": "El terreno tiene riesgo medio o alto según las capas de riesgo; el paso exige un estudio fundado antes de darlo por cumplido.",
+          "source_ids": [
+            "web:serviu-riesgo-incendios-amv",
+            "web:sernageomin-remociones-2005"
+          ],
+          "origin": "risk_rule",
+          "document_id": null,
+          "updated_at": "2026-12-06T12:14:40.038Z"
+        }
       },
       {
         "order": 4,
@@ -175,7 +188,8 @@
           "ley_chile:1176603:art14"
         ],
         "status": "unknown",
-        "evidence_source_ids": []
+        "evidence_source_ids": [],
+        "step_id": "request_serviu_transfer"
       },
       {
         "order": 5,
@@ -188,7 +202,8 @@
           "uploaded_document:oguc-art3.1.5"
         ],
         "status": "unknown",
-        "evidence_source_ids": []
+        "evidence_source_ids": [],
+        "step_id": "approve_subdivision"
       },
       {
         "order": 6,
@@ -201,7 +216,8 @@
           "ley_chile:1176603:art20"
         ],
         "status": "unknown",
-        "evidence_source_ids": []
+        "evidence_source_ids": [],
+        "step_id": "stay_building_permit"
       }
     ]
   },
@@ -215,7 +231,7 @@
     "Acto que declare al campamento en saneamiento por la Ley 20.234, emitido por la SEREMI MINVU, para el paso 6."
   ],
   "rules_version": "0.2.0",
-  "generated_at": "2026-12-06T09:28:07.598Z",
+  "generated_at": "2026-12-06T12:14:40.038Z",
   "generated_by": "pregenerated",
   "coverage": null,
   "drafts": [
@@ -410,5 +426,59 @@
       "id": "web:serviu-riesgo-incendios-amv",
       "type": "web"
     }
-  ]
+  ],
+  "revision": 1,
+  "updated_at": "2026-12-06T12:14:40.038Z",
+  "briefing": {
+    "progress": {
+      "met": 0,
+      "at_risk": 1,
+      "missing": 0,
+      "unknown": 5,
+      "total": 6
+    },
+    "lines": [
+      {
+        "kind": "observation",
+        "text": "Con observaciones: verificar que el terreno no esté en un área de riesgo que impida habitarlo. El terreno tiene riesgo medio o alto según las capas de riesgo; el paso exige un estudio fundado antes de darlo por cumplido.",
+        "source_ids": [
+          "web:serviu-riesgo-incendios-amv",
+          "web:sernageomin-remociones-2005",
+          "uploaded_document:oguc-art2.1.17"
+        ],
+        "step_orders": [
+          3
+        ]
+      },
+      {
+        "kind": "pending",
+        "text": "Faltan 5 trámites: Confirmar el dominio fiscal del terreno; Obtener el certificado de informaciones previas con uso residencial; Solicitar la transferencia del terreno fiscal al SERVIU y 2 más.",
+        "source_ids": [
+          "uploaded_document:dl-1939-art1",
+          "uploaded_document:oguc-art1.4.4",
+          "ley_chile:1176603:artcuarto",
+          "ley_chile:1176603:art14",
+          "uploaded_document:lguc-art65",
+          "uploaded_document:oguc-art3.1.5"
+        ],
+        "step_orders": [
+          1,
+          2,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "kind": "next_action",
+        "text": "Ahora: confirmar el dominio fiscal del terreno (Bienes Nacionales). Pedir: certificado de dominio vigente y ficha del catastro de bienes fiscales del Ministerio de Bienes Nacionales, con el rol de avalúo del SII, para el paso 1.",
+        "source_ids": [
+          "uploaded_document:dl-1939-art1"
+        ],
+        "step_orders": [
+          1
+        ]
+      }
+    ]
+  }
 }

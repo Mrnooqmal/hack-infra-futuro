@@ -138,7 +138,8 @@
         "evidence_source_ids": [
           "bienes_nacionales:05109-2223-21",
           "sii_mapas:05109-2223-21"
-        ]
+        ],
+        "step_id": "confirm_fiscal_ownership"
       },
       {
         "order": 2,
@@ -151,7 +152,8 @@
           "ley_chile:1176603:art14"
         ],
         "status": "unknown",
-        "evidence_source_ids": []
+        "evidence_source_ids": [],
+        "step_id": "request_serviu_transfer"
       },
       {
         "order": 3,
@@ -166,7 +168,8 @@
         "evidence_source_ids": [
           "prc:05109:V7",
           "uploaded_document:ordenanza-prc-vina"
-        ]
+        ],
+        "step_id": "confirm_residential_use"
       },
       {
         "order": 4,
@@ -179,7 +182,8 @@
           "uploaded_document:oguc-art5.1.6"
         ],
         "status": "unknown",
-        "evidence_source_ids": []
+        "evidence_source_ids": [],
+        "step_id": "sanitary_feasibility"
       },
       {
         "order": 5,
@@ -196,7 +200,18 @@
           "contraloria_dictamen:E144502N25",
           "web:sernageomin-remociones-2005",
           "web:serviu-riesgo-incendios-amv"
-        ]
+        ],
+        "step_id": "building_permit",
+        "status_note": {
+          "text": "El terreno tiene riesgo medio o alto según las capas de riesgo; el paso exige un estudio fundado antes de darlo por cumplido.",
+          "source_ids": [
+            "web:serviu-riesgo-incendios-amv",
+            "web:sernageomin-remociones-2005"
+          ],
+          "origin": "risk_rule",
+          "document_id": null,
+          "updated_at": "2026-12-06T12:14:40.038Z"
+        }
       }
     ]
   },
@@ -210,7 +225,7 @@
     "Solución para los 20 hogares que no cubre este terreno: hace falta otro terreno candidato evaluado por SERVIU Valparaíso."
   ],
   "rules_version": "0.2.0",
-  "generated_at": "2026-12-06T07:35:22.440Z",
+  "generated_at": "2026-12-06T12:14:40.038Z",
   "generated_by": "pregenerated",
   "coverage": {
     "households": 88,
@@ -463,6 +478,87 @@
       "retrieved_at": "2026-12-06T02:16:13.994Z",
       "id": "web:serviu-riesgo-incendios-amv",
       "type": "web"
+    },
+    {
+      "id": "rules_engine:0.2.0:cnc2022-510994",
+      "type": "rules_engine",
+      "title": "Motor de reglas, versión 0.2.0: evaluación del campamento",
+      "url": null,
+      "reference": "cnc2022-510994",
+      "excerpt": "Recomendación del motor: trasladar. Los terrenos elegibles cubren 68 de 88 hogares; faltan 20. Cobertura parcial. Candidatos elegibles: 1.",
+      "data_date": "2026-12-06",
+      "retrieved_at": "2026-12-06T06:51:36.148Z"
     }
-  ]
+  ],
+  "revision": 1,
+  "updated_at": "2026-12-06T12:14:40.038Z",
+  "briefing": {
+    "progress": {
+      "met": 1,
+      "at_risk": 1,
+      "missing": 0,
+      "unknown": 3,
+      "total": 5
+    },
+    "lines": [
+      {
+        "kind": "coverage",
+        "text": "El terreno cubre 68 de 88 hogares; 20 quedan sin solución.",
+        "source_ids": [
+          "rules_engine:0.2.0:cnc2022-510994"
+        ],
+        "step_orders": []
+      },
+      {
+        "kind": "ready",
+        "text": "Cumplido: Confirmar el dominio fiscal del terreno.",
+        "source_ids": [
+          "bienes_nacionales:05109-2223-21",
+          "sii_mapas:05109-2223-21"
+        ],
+        "step_orders": [
+          1
+        ]
+      },
+      {
+        "kind": "observation",
+        "text": "Con observaciones: obtener el permiso de edificación. El terreno tiene riesgo medio o alto según las capas de riesgo; el paso exige un estudio fundado antes de darlo por cumplido.",
+        "source_ids": [
+          "web:serviu-riesgo-incendios-amv",
+          "web:sernageomin-remociones-2005",
+          "contraloria_dictamen:E144502N25"
+        ],
+        "step_orders": [
+          5
+        ]
+      },
+      {
+        "kind": "pending",
+        "text": "Faltan 3 trámites: Solicitar la transferencia del terreno fiscal al SERVIU; Obtener el certificado de informaciones previas con uso residencial; Obtener la factibilidad de agua potable y alcantarillado.",
+        "source_ids": [
+          "ley_chile:1176603:artcuarto",
+          "ley_chile:1176603:art14",
+          "uploaded_document:oguc-art1.4.4",
+          "uploaded_document:oguc-art1.4.5",
+          "uploaded_document:oguc-art5.1.6"
+        ],
+        "step_orders": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "kind": "next_action",
+        "text": "Ahora: solicitar la transferencia del terreno fiscal al SERVIU (Ministerio de Vivienda y Urbanismo). Pedir: resolución o acto de Bienes Nacionales (Seremi de Bienes Nacionales de Valparaíso) que califique el rol 2223-21 como apto para vivienda social, para el paso 2.",
+        "source_ids": [
+          "ley_chile:1176603:artcuarto",
+          "ley_chile:1176603:art14"
+        ],
+        "step_orders": [
+          2
+        ]
+      }
+    ]
+  }
 }

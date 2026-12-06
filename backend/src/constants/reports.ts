@@ -33,3 +33,5 @@ export const PUBLISHED_FILES = {
   evaluations: 'evaluations.json',
   sources: 'sources.json',
 } as const;
+
+export const STEP_UPDATE_MAX_ATTEMPTS = 3;
