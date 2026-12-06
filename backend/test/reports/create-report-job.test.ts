@@ -54,7 +54,7 @@ describe('POST /api/reports', () => {
     const api = buildApi();
     await api.handler(post(REQUEST, 'llave-0001'));
     const { status, body } = parsed(
-      await api.handler(post({ settlement_id: 'cnc2022-otro' }, 'llave-0001')),
+      await api.handler(post({ settlement_id: SETTLEMENT_ID }, 'llave-0001')),
     );
     expect(status).toBe(409);
     expect(body).toMatchObject({ code: 'idempotency_key_conflict', trace_id: TRACE_ID });

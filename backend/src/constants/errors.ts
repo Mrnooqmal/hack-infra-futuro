@@ -37,6 +37,11 @@ export const ERRORS = {
     message: 'La llave de idempotencia ya se usó con otra solicitud.',
     status: HTTP_STATUS.conflict,
   },
+  reportNotAllowed: {
+    code: 'report_not_allowed',
+    message: 'Por ahora solo se pueden generar fichas de los campamentos de la demostración.',
+    status: HTTP_STATUS.forbidden,
+  },
   reportNotFound: {
     code: 'report_not_found',
     message: 'No hay ficha para este campamento.',
