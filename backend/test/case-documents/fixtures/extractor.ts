@@ -2,11 +2,13 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { CaseDocument } from '@hif/contracts';
 import type { SQSEvent } from 'aws-lambda';
+import type { Land } from '@hif/contracts';
 import { vi } from 'vitest';
 import {
   createDocumentExtractorHandler,
   type ExtractorDeps,
 } from '../../../src/handlers/document-extractor-handler';
+import { loadDocumentChecklists } from '../../../src/config/document-checklists';
 import { createLogger } from '../../../src/logging/logger';
 import {
   cleanTextObjectKey,
@@ -67,6 +69,9 @@ export interface ExtractorOptions {
   readScannedPdf?: ExtractorDeps['readScannedPdf'];
   maxBytes?: number;
   seedDocument?: boolean;
+  land?: Land | null;
+  loadLand?: ExtractorDeps['loadLand'];
+  checklists?: ExtractorDeps['checklists'];
 }
 
 export const buildExtractor = (options: ExtractorOptions = {}) => {
@@ -92,6 +97,8 @@ export const buildExtractor = (options: ExtractorOptions = {}) => {
     documents,
     objects,
     readScannedPdf,
+    checklists: options.checklists ?? loadDocumentChecklists(),
+    loadLand: options.loadLand ?? (async () => options.land ?? null),
     documentsPrefix: DOCUMENTS_PREFIX,
     maxBytes: options.maxBytes ?? EXTRACTOR_MAX_BYTES,
     maxReceives: MAX_RECEIVES,

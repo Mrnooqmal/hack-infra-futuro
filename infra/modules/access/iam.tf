@@ -246,6 +246,12 @@ data "aws_iam_policy_document" "document_extractor" {
   }
 
   statement {
+    sid       = "ReadPublishedDataForReview"
+    actions   = ["s3:GetObject"]
+    resources = ["${var.published_data_bucket_arn}/${var.published_data_prefix}*"]
+  }
+
+  statement {
     sid       = "UseDataKey"
     actions   = ["kms:Decrypt", "kms:GenerateDataKey"]
     resources = [var.kms_key_arn]

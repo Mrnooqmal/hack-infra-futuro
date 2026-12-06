@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- Se registra la decisión [decisions/document-verdict](decisions/document-verdict.md) (B1): la Lambda de extracción calcula el veredicto del documento por código y lo guarda como `review`; un fallo del veredicto no deja el documento en `failed`. Queda en `draft`.
 - Etapa "del documento al trámite cumplido" (orquestador: Alonso). O1: `case_document.review` agrega el veredicto del documento (`checklist_id`, `step_ids`, `verdict`, `items`); lo calcula el código al terminar la extracción (B1) y el agente lo usa para fijar el paso (G2). Ver la sección "Veredicto del documento" del README de contratos.
 - Rutas de datos del frontend sin `processed/`: el sitio en dev pedía `/data/processed/*` y `publish-data.sh` publica el contenido de `data/processed/` directo en `/data/`, así que el mapa no cargaba. En desarrollo, Vite sirve `data/processed/` en `/data/`; ver [decisions/frontend-foundation](decisions/frontend-foundation.md).
 - T13 cerrada: búsqueda manual sin causas de desalojo vinculadas a los dos casos de la demo; `eviction_rulings` queda vacío. T31 cerrada: extractor y regla de riesgo desplegados en dev.

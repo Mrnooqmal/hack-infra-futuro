@@ -314,3 +314,10 @@ Despliegue:
 - Claves nuevas para `.env` y `backend/.env.example` (no pude tocarlas): `EXTRACTOR_ENABLED` (por ejemplo `true`). `DOCUMENT_EXTRACTOR_TIMEOUT_SECONDS` y `DOCUMENT_EXTRACTION_MAX_RECEIVES` solo cuentan para `infraSource=local`, con valores por defecto.
 - Antes de aplicar: `terraform plan` debe mostrar solo recursos nuevos (colas, política, notificación del bucket, rol, política del rol, log group y parámetros SSM) y ningún cambio en la notificación existente, porque no había otra.
 - Probar: `npm test` en `backend/` (pruebas sin red) y `serverless package --param=infraSource=local`.
+
+## B1: veredicto del documento al terminar la extracción (rama feat/document-verdict)
+
+- Hecho: `build-document-review.ts` traduce `reviewCaseDocuments` a `document_review`; la Lambda de extracción lo guarda como `review` en la misma actualización que pasa a `ready`. El terreno sale de `case-file-demo.json` y los datos publicados. Concepto: [decisions/document-verdict](../../knowledge/decisions/document-verdict.md).
+- Falta: `terraform apply` (nueva sentencia `ReadPublishedDataForReview` en el rol del extractor) y `serverless deploy` (el extractor recibe `PUBLISHED_DATA_BUCKET_NAME` y `PUBLISHED_DATA_PREFIX`); no se ejecutaron.
+- Pendiente de decisión: `step_ids` queda vacío porque la config no vincula tipo de documento con pasos. Con la checklist actual un CIP real da `meets_with_observations`, porque varios puntos no tienen revisión automática.
+- Probar: `npm test` en `backend/` (`test/case-documents/document-verdict.test.ts`, sin red).
