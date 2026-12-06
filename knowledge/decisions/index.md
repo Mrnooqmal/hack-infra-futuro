@@ -17,3 +17,4 @@
 - [decisions/frontend-foundation](frontend-foundation.md): tokens del boceto, lucide-react, Source Sans 3 empaquetada y MapLibre con teselas de OpenFreeMap.
 - [decisions/wildfire-warning](wildfire-warning.md): solo tsunami y remoción alta bloquean; el incendio alto es advertencia.
 - [decisions/procedure-templates](procedure-templates.md): plantillas de ruta de trámites en config, con artículos de Ley Chile.
+- [decisions/engine-rules](engine-rules.md): reglas del motor: recomendación, bloqueos, tabla de riesgo, puntaje, cobertura y resumen por comuna.

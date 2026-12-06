@@ -12,6 +12,7 @@
     "lands": "tsx src/commands/lands.ts",
     "ordinance-document": "tsx src/commands/ordinance-document.ts",
     "case-files": "tsx src/commands/case-files.ts",
+    "evaluate": "tsx src/commands/evaluate.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
