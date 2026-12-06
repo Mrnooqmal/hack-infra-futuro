@@ -96,12 +96,14 @@ describe('POST /api/voice/query', () => {
     expect(Object.keys(caseFile as object).sort()).toEqual(
       [
         'briefing',
+        'campamento',
+        'conteos',
         'coverage',
         'documents',
         'missing_data',
-        'recommendation',
         'sources',
         'steps',
+        'terreno_propuesto',
       ].sort(),
     );
     expect((caseFile as { documents: unknown[] }).documents).toHaveLength(1);
