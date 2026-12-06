@@ -3,3 +3,7 @@ export const CROMA_CACHE_KEY_LENGTH = 16;
 export const SII_PROPERTY_ENDPOINT = '/cl/sii-mapas/property/v1';
 export const HTTP_OK = 200;
 export const HTTP_TOO_MANY_REQUESTS = 429;
+export const LEYCHILE_NORM_ENDPOINT = '/cl/leychile/norm/v1';
+export const LEYCHILE_NORM_PAGE_LIMIT = 100;
+export const LEYCHILE_ARTICLE_KIND = 'Artículo';
+export const LEYCHILE_EXCERPT_MAX_CHARS = 1500;

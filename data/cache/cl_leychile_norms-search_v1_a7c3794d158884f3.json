@@ -1,0 +1,25 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "as_of": "2026-11-04T11:01:50.650Z",
+   "query": "ordenanza general urbanismo construcciones",
+   "type": "decreto",
+   "number": null,
+   "year": 1992,
+   "from_date": null,
+   "to_date": null,
+   "status": null,
+   "modified_by": null,
+   "total": 0,
+   "total_is_exact": true,
+   "page": 1,
+   "per_page": 20,
+   "total_pages": 0,
+   "count": 0,
+   "results": []
+  }
+ },
+ "restantes": "19989",
+ "cache": "MISS"
+}

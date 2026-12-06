@@ -7,6 +7,7 @@
     "build": "tsc --noEmit",
     "fetch-raw": "tsx src/commands/fetch-raw.ts",
     "sii-lands": "tsx src/commands/sii-lands.ts",
+    "procedure-sources": "tsx src/commands/procedure-sources.ts",
     "settlements": "tsx src/commands/settlements.ts",
     "lands": "tsx src/commands/lands.ts",
     "case-files": "tsx src/commands/case-files.ts",
