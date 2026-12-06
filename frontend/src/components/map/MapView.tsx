@@ -91,7 +91,7 @@ export const MapView = ({ data, commune, query, onQueryChange }: MapViewProps) =
         onChange={setPane}
         options={[
           { id: 'map', label: TEXTS.map.tabMap },
-          { id: 'list', label: fillTemplate(TEXTS.map.tabList, { n: rows.length }) },
+          { id: 'list', label: TEXTS.map.tabList, count: rows.length },
         ]}
       />
       <div className={[styles.layout, agentView && styles.agentOpen].filter(Boolean).join(' ')}>

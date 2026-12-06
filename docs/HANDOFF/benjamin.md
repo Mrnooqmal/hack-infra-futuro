@@ -39,6 +39,15 @@ Claude Code, perfil AWS local `hif`
 - Falta: mapa base con color. Hoy es el estilo `positron` (grises) de OpenFreeMap; para tener áreas verdes y agua hay que cambiar `VITE_MAP_STYLE_URL` (por ejemplo al estilo `bright`) y actualizar `knowledge/decisions/frontend-foundation.md`.
 - Falta: el ancho del panel lateral no se guarda al recargar; se probó un tirador para ajustarlo y se descartó.
 
+## T10, esqueleto del agente de expediente (rama feat/frontend-case-file-skeleton)
+- `AgentPanel` ahora monta `components/caseFile/CaseFilePanel.tsx`: encabezado con estado de la ficha y "Volver a ejecutar"; pestañas Agente (pasos del agente en vivo, llamadas, gasto y modelo, conversación), Ficha (resumen, recomendación, cobertura, criterios, capa legal, datos faltantes y fuentes con extracto), Trámites (ruta con estado por paso, base legal, evidencia y borradores con copiar) y Documentos (carga de varios archivos con arrastrar y soltar); compositor fijo abajo con adjuntar, texto y dictado por micrófono (Web Speech API, `es-CL`; deshabilitado si el navegador no lo soporta).
+- Cada número de fuente abre la pestaña Ficha y enfoca la fuente citada.
+- Servicio en `services/api/caseFile.ts`, con tipos de `@hif/contracts` (`ReportJob`, `AgentRun`, `VoiceQuery*`). Si `VITE_API_BASE_URL` está vacía, usa `caseFileMock.ts`, que simula la ejecución paso a paso con datos ficticios y muestra el aviso "Modo simulado". Para conectar el backend basta con definir `VITE_API_BASE_URL` (falta agregarla a `.env.example`).
+- Hooks: `useCaseFile` (consulta `GET /api/reports/{id}` y `GET /api/agent-runs/{id}` cada `REPORT_POLL_INTERVAL_MS` mientras está en curso), `useAgentChat`, `useCaseDocuments`, `useSpeechInput`.
+- Componentes base nuevos: `Textarea` y `FileUpload`; `StatusPill` suma los tonos `success` y `danger`.
+- Pendiente de contrato: carga de documentos y conversación (ver hallazgos en docs/TASKS.md).
+- Probar: `npm run dev` en `frontend/`, abrir un campamento, "Abrir expediente", "Generar ficha". Pasan typecheck, lint y prettier. Revisado en navegador real en 1280 y 360 px; falta 768 px.
+
 ## T00, monorepo (rama chore/monorepo-workspaces)
 - npm workspaces con un solo lockfile en la raíz; `packages/pipeline/` se movió a `backend/pipeline/`.
 - Tipos generados en `shared/contracts/` (`@hif/contracts`).
