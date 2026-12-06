@@ -3,6 +3,9 @@ import type { DocumentReview } from '@hif/contracts';
 const OGUC_SOURCE = 'uploaded_document:oguc-art1.4.4';
 
 const CIP_PATTERN = /cip|informaciones[-_ ]previas/i;
+const BBNN_PATTERN = /bienes[-_ ]nacionales|bbnn|calificaci/i;
+const DOMINIO_PATTERN = /dominio/i;
+const BBNN_SOURCE = 'ley_chile:1176603:art14';
 
 const cipReview = (reviewedAt: string): DocumentReview => ({
   checklist_id: 'cip',
@@ -63,6 +66,66 @@ const cipReview = (reviewedAt: string): DocumentReview => ({
   reviewed_at: reviewedAt,
 });
 
+const bienesNacionalesReview = (reviewedAt: string): DocumentReview => ({
+  checklist_id: 'bienes_nacionales',
+  title: 'Ficha o calificación del inmueble fiscal de Bienes Nacionales',
+  step_ids: ['confirm_fiscal_ownership'],
+  verdict: 'meets',
+  items: [
+    {
+      id: 'rol',
+      requirement: 'Rol de avalúo del inmueble fiscal',
+      expected: '2223-21',
+      found: '2223-21',
+      result: 'ok',
+      source_id: BBNN_SOURCE,
+    },
+    {
+      id: 'calificacion',
+      requirement: 'Calificación del inmueble como apto para vivienda social',
+      expected: true,
+      found: true,
+      result: 'ok',
+      source_id: BBNN_SOURCE,
+    },
+  ],
+  reviewed_at: reviewedAt,
+});
+
+const dominioReview = (reviewedAt: string): DocumentReview => ({
+  checklist_id: 'dominio_vigente',
+  title: 'Certificado de dominio vigente',
+  step_ids: ['confirm_fiscal_ownership', 'title_study'],
+  verdict: 'meets_with_observations',
+  items: [
+    {
+      id: 'rol',
+      requirement: 'Rol de avalúo de la propiedad inscrita',
+      expected: '2223-21',
+      found: '2223-21',
+      result: 'ok',
+      source_id: null,
+    },
+    {
+      id: 'titular',
+      requirement: 'Titular del dominio: Fisco de Chile',
+      expected: 'Fisco de Chile',
+      found: 'Fisco de Chile',
+      result: 'ok',
+      source_id: null,
+    },
+    {
+      id: 'fecha_emision',
+      requirement: 'Fecha de emisión del certificado',
+      expected: null,
+      found: null,
+      result: 'not_checked',
+      source_id: null,
+    },
+  ],
+  reviewed_at: reviewedAt,
+});
+
 const unidentifiedReview = (reviewedAt: string): DocumentReview => ({
   checklist_id: null,
   title: null,
@@ -72,5 +135,13 @@ const unidentifiedReview = (reviewedAt: string): DocumentReview => ({
   reviewed_at: reviewedAt,
 });
 
-export const mockReviewFor = (fileName: string | null | undefined, reviewedAt: string) =>
-  fileName && CIP_PATTERN.test(fileName) ? cipReview(reviewedAt) : unidentifiedReview(reviewedAt);
+const MOCK_REVIEWS: [RegExp, (reviewedAt: string) => DocumentReview][] = [
+  [CIP_PATTERN, cipReview],
+  [BBNN_PATTERN, bienesNacionalesReview],
+  [DOMINIO_PATTERN, dominioReview],
+];
+
+export const mockReviewFor = (fileName: string | null | undefined, reviewedAt: string) => {
+  const match = fileName ? MOCK_REVIEWS.find(([pattern]) => pattern.test(fileName)) : undefined;
+  return match ? match[1](reviewedAt) : unidentifiedReview(reviewedAt);
+};

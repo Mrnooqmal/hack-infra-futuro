@@ -22,6 +22,7 @@
   background: var(--color-danger-bg);
 }
 
+.observations,
 .wrong_step {
   background: var(--color-gap-bg);
 }

@@ -2,6 +2,8 @@ import type { DocumentUploadRequest } from '@hif/contracts';
 
 export const REPORT_POLL_INTERVAL_MS = 2000;
 
+export const REPORT_UPDATE_ATTEMPTS = 8;
+
 export const DOCUMENT_CONTENT_TYPES: Record<string, DocumentUploadRequest['content_type']> = {
   '.pdf': 'application/pdf',
   '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -21,6 +23,7 @@ export const SPEECH_LANG = 'es-CL';
 
 export const CASE_FILE_FEATURES = {
   agentChat: false,
+  stepConfirmation: false,
 } as const;
 
 export const MOCK_AGENT = {
@@ -40,4 +43,8 @@ export const API_PATHS = {
   decision: (id: string) => `/api/decisions/${encodeURIComponent(id)}`,
   documents: (settlementId: string) =>
     `/api/case-files/${encodeURIComponent(settlementId)}/documents`,
+  stepConfirmations: (settlementId: string, stepId: string) =>
+    `/api/reports/${encodeURIComponent(settlementId)}/steps/${encodeURIComponent(stepId)}/confirmations`,
 } as const;
+
+export const STEP_CONFIRMATION_SOURCE_PREFIX = 'manual:step-confirmation:';

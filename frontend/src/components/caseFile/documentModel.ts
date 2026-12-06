@@ -17,6 +17,7 @@ export type DocumentEntry = {
   pages: number | null;
   updatedAt: string | null;
   review: DocumentReview | null;
+  sourceId: string | null;
   stepId: string | null;
 };
 
@@ -50,6 +51,7 @@ export const localEntry = (
   pages: null,
   updatedAt: null,
   review: null,
+  sourceId: null,
   stepId,
 });
 
@@ -67,6 +69,7 @@ const fromServer = (doc: CaseDocument, local: DocumentEntry | undefined): Docume
     pages: doc.pages ?? null,
     updatedAt: doc.updated_at,
     review: doc.review ?? null,
+    sourceId: doc.source_id,
     stepId: local?.stepId ?? null,
   };
 };

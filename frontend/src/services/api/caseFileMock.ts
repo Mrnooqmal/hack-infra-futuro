@@ -6,10 +6,14 @@ import type {
   Report,
   ReportJob,
   Source,
+  StepConfirmation,
 } from '@hif/contracts';
 import documentListExample from '../../../../docs/CONTRACTS/examples/api-case-document-list.example.json';
 import uploadTicketExample from '../../../../docs/CONTRACTS/examples/api-document-upload-ticket.example.json';
-import { MOCK_AGENT } from '../../constants/caseFile';
+import { MOCK_AGENT, STEP_CONFIRMATION_SOURCE_PREFIX } from '../../constants/caseFile';
+import { TEXTS } from '../../constants/texts';
+import { canonicalJson, sha256Hex } from '../../components/decision/contentHash';
+import { applyDocumentVerdicts, type ReviewedDocument } from '../reportVerdicts';
 import type { CaseFileApi } from './caseFile';
 import { mockReviewFor } from './caseFileMockReviews';
 
@@ -306,6 +310,137 @@ const buildJob = (settlementId: string, run: MockRun): ReportJob => {
   };
 };
 
+type RouteStep = NonNullable<Report['procedure_route']>['steps'][number];
+
+const mockConfirmations = new Map<string, StepConfirmation[]>();
+const mockConfirmationsByKey = new Map<string, StepConfirmation>();
+
+const NOTES = TEXTS.caseFile.mockNotes;
+
+const reviewedMockDocuments = (settlementId: string): ReviewedDocument[] =>
+  (mockDocuments.get(settlementId) ?? [])
+    .map(withProgress)
+    .flatMap((doc) =>
+      doc.status === 'ready' && doc.review
+        ? [{ documentId: doc.document_id, sourceId: doc.source_id, review: doc.review }]
+        : [],
+    );
+
+const verdictNote = (
+  step: RouteStep,
+  document: ReviewedDocument,
+): NonNullable<RouteStep['status_note']> => ({
+  text: NOTES[document.review.verdict].replace(
+    '{document}',
+    document.review.title ?? TEXTS.caseFile.documentUnnamed,
+  ),
+  source_ids: document.sourceId ? [document.sourceId] : step.legal_basis_source_ids.slice(0, 1),
+  origin: step.status_note?.origin === 'risk_rule' ? 'risk_rule' : 'document_review',
+  document_id: document.documentId,
+  updated_at: document.review.reviewed_at,
+});
+
+const documentSource = (document: ReviewedDocument): Source[] =>
+  document.sourceId
+    ? [
+        {
+          id: document.sourceId,
+          type: 'uploaded_document',
+          title: document.review.title ?? TEXTS.caseFile.documentUnnamed,
+          url: null,
+          reference: document.documentId,
+          excerpt: document.review.items
+            .flatMap((item) =>
+              item.found === null || item.found === undefined
+                ? []
+                : [`${item.requirement}: ${String(item.found)}`],
+            )
+            .join('. '),
+          data_date: null,
+          retrieved_at: document.review.reviewed_at,
+        },
+      ]
+    : [];
+
+const withSources = (report: Report, added: Source[]): Report => {
+  const known = new Set(report.sources.map((source) => source.id));
+  return {
+    ...report,
+    sources: [...report.sources, ...added.filter((source) => !known.has(source.id))],
+  };
+};
+
+const confirmationSource = (confirmation: StepConfirmation): Source => ({
+  id: `${STEP_CONFIRMATION_SOURCE_PREFIX}${confirmation.id}`,
+  type: 'manual',
+  title: NOTES.confirmationTitle,
+  url: null,
+  reference: confirmation.id,
+  excerpt: NOTES[confirmation.decision]
+    .replace('{role}', confirmation.confirmed_by_role)
+    .concat(` ${confirmation.confirmed_at} · ${confirmation.content_hash.slice(0, 12)}`),
+  data_date: null,
+  retrieved_at: confirmation.confirmed_at,
+});
+
+const applyConfirmations = (report: Report, confirmations: StepConfirmation[]): Report => {
+  const route = report.procedure_route;
+  if (!route || confirmations.length === 0) return report;
+  const latest = new Map(confirmations.map((item) => [item.step_id, item]));
+  const steps = route.steps.map((step) => {
+    const confirmation = step.step_id ? latest.get(step.step_id) : undefined;
+    if (!confirmation) return step;
+    return {
+      ...step,
+      status: confirmation.status_after,
+      status_note: {
+        text: NOTES[confirmation.decision].replace('{role}', confirmation.confirmed_by_role),
+        source_ids: [`${STEP_CONFIRMATION_SOURCE_PREFIX}${confirmation.id}`],
+        origin: 'person' as const,
+        document_id: null,
+        updated_at: confirmation.confirmed_at,
+      },
+    };
+  });
+  return withSources(
+    { ...report, procedure_route: { ...route, steps } },
+    confirmations.map(confirmationSource),
+  );
+};
+
+const latestAt = (dates: string[], fallback: string) =>
+  dates.reduce((latest, date) => (date > latest ? date : latest), fallback);
+
+export const withMockUpdates = (job: ReportJob): ReportJob => {
+  if (!job.report) return job;
+  const documents = reviewedMockDocuments(job.settlement_id);
+  const confirmations = mockConfirmations.get(job.settlement_id) ?? [];
+  const confirmed = applyConfirmations(job.report, confirmations);
+  const applied = applyDocumentVerdicts(confirmed, documents, verdictNote);
+  const changed = applied.changed;
+  const report = changed
+    ? withSources(applied.report, documents.flatMap(documentSource))
+    : applied.report;
+  const updates = (changed ? documents.length : 0) + confirmations.length;
+  if (updates === 0) return job;
+  const base = job.report.updated_at ?? job.report.generated_at;
+  return {
+    ...job,
+    report: {
+      ...report,
+      briefing: null,
+      revision: (job.report.revision ?? 1) + updates,
+      updated_at: latestAt(
+        [
+          ...documents.map((doc) => doc.review.reviewed_at),
+          ...confirmations.map((item) => item.confirmed_at),
+        ],
+        base,
+      ),
+    },
+  };
+};
+
 export const mockCaseFileApi: CaseFileApi = {
   getReportJob: async (settlementId) => {
     const run = runs.get(settlementId);
@@ -359,5 +494,32 @@ export const mockCaseFileApi: CaseFileApi = {
       .find((item) => item.document_id === ticket.document_id);
     if (!doc) throw new Error(`Unknown document ${ticket.document_id}`);
     doc.uploadedAt = Date.now();
+  },
+  confirmStep: async (settlementId, stepId, body, idempotencyKey) => {
+    const existing = mockConfirmationsByKey.get(idempotencyKey);
+    if (existing) return existing;
+    await delay(MOCK_AGENT.uploadDelayMs);
+    const list = mockConfirmations.get(settlementId) ?? [];
+    const record = {
+      settlement_id: settlementId,
+      report_id: `report-${settlementId}`,
+      step_id: stepId,
+      step_order: 0,
+      decision: body.decision,
+      confirmed_by_role: body.confirmed_by_role,
+      note: body.note ?? null,
+      status_before: 'unknown' as const,
+      status_after: body.decision === 'confirm' ? ('met' as const) : ('missing' as const),
+      report_revision: (body.report_revision ?? 1) + 1,
+      confirmed_at: toIso(Date.now()),
+    };
+    const confirmation: StepConfirmation = {
+      ...record,
+      id: `step-confirmation-${crypto.randomUUID()}`,
+      content_hash: await sha256Hex(canonicalJson(record)),
+    };
+    mockConfirmations.set(settlementId, [...list, confirmation]);
+    mockConfirmationsByKey.set(idempotencyKey, confirmation);
+    return confirmation;
   },
 };

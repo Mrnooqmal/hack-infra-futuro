@@ -24,15 +24,21 @@ const doc = (over: Partial<DocumentEntry>): DocumentEntry => ({
   pages: 1,
   updatedAt: '2026-12-06T10:00:00-03:00',
   review: null,
+  sourceId: 'uploaded_document:d1',
   stepId: null,
   ...over,
 });
 
 describe('evidenceForStep', () => {
   it('marks the step met when a document meets it', () => {
-    const docs = [doc({ review: review('meets_with_observations', ['confirm_residential_use']) })];
+    const docs = [doc({ review: review('meets', ['confirm_residential_use']) })];
     expect(evidenceForStep(docs, 'confirm_residential_use')?.kind).toBe('met');
     expect(evidenceForStep(docs, 'building_permit')).toBeNull();
+  });
+
+  it('reports observations when the document meets with observations', () => {
+    const docs = [doc({ review: review('meets_with_observations', ['confirm_residential_use']) })];
+    expect(evidenceForStep(docs, 'confirm_residential_use')?.kind).toBe('observations');
   });
 
   it('reports a document that does not meet the step', () => {
@@ -52,8 +58,16 @@ describe('evidenceForStep', () => {
 
   it('prefers a meeting document over a failing one', () => {
     const docs = [
-      doc({ documentId: 'a', review: review('does_not_meet', ['confirm_residential_use']) }),
-      doc({ documentId: 'b', review: review('meets', ['confirm_residential_use']) }),
+      doc({
+        documentId: 'a',
+        sourceId: 'uploaded_document:a',
+        review: review('does_not_meet', ['confirm_residential_use']),
+      }),
+      doc({
+        documentId: 'b',
+        sourceId: 'uploaded_document:b',
+        review: review('meets', ['confirm_residential_use']),
+      }),
     ];
     expect(evidenceForStep(docs, 'confirm_residential_use')?.doc.documentId).toBe('b');
   });
@@ -64,19 +78,24 @@ describe('evidenceForStep', () => {
 });
 
 describe('withDocumentEvidence', () => {
-  it('turns met steps into met in the route', () => {
+  it('applies the contract rules to the route', () => {
     const report = {
       missing_data: [],
       procedure_route: {
         template_id: 'fiscal_residential',
         steps: [
-          { step_id: 'confirm_residential_use', order: 3, status: 'unknown' },
-          { step_id: 'building_permit', order: 5, status: 'at_risk' },
+          {
+            step_id: 'confirm_residential_use',
+            order: 3,
+            status: 'unknown',
+            evidence_source_ids: [],
+          },
+          { step_id: 'building_permit', order: 5, status: 'at_risk', evidence_source_ids: [] },
         ],
       },
     } as unknown as Report;
     const docs = [doc({ review: review('meets', ['confirm_residential_use']) })];
-    const steps = withDocumentEvidence(report, docs).procedure_route?.steps ?? [];
+    const steps = withDocumentEvidence(report, docs).report.procedure_route?.steps ?? [];
     expect(steps.map((step) => step.status)).toEqual(['met', 'at_risk']);
   });
 });

@@ -3,11 +3,95 @@ import { TEXTS } from '../../constants/texts';
 import { fillTemplate } from '../map/format';
 import { StatusPill } from '../ui';
 import { buildRouteBrief } from './routeBrief';
+import { SourceRefs } from './SourceRefs';
 import { ROUTE_TONES, RECOMMENDATION_TONES } from './tones';
 import section from './section.module.css';
 import styles from './AgentBrief.module.css';
 
-export const AgentBrief = ({ report }: { report: Report }) => {
+type Briefing = NonNullable<Report['briefing']>;
+type BriefingLine = Briefing['lines'][number];
+
+const LINE_ORDER: BriefingLine['kind'][] = [
+  'next_action',
+  'coverage',
+  'ready',
+  'observation',
+  'pending',
+];
+
+const focusStep = (order: number) => {
+  const target = document.getElementById(`route-step-${order}`);
+  target?.scrollIntoView({ block: 'center' });
+  target?.focus({ preventScroll: true });
+};
+
+const StepLinks = ({ orders }: { orders: number[] }) =>
+  orders.length > 0 ? (
+    <span className={styles.stepLinks}>
+      {orders.map((order) => (
+        <button
+          key={order}
+          type="button"
+          className={styles.stepLink}
+          onClick={() => focusStep(order)}
+        >
+          {fillTemplate(TEXTS.caseFile.brief.stepLink, { order })}
+        </button>
+      ))}
+    </span>
+  ) : null;
+
+const ServerBrief = ({ report, briefing }: { report: Report; briefing: Briefing }) => {
+  const lines = [...briefing.lines].sort(
+    (a, b) => LINE_ORDER.indexOf(a.kind) - LINE_ORDER.indexOf(b.kind),
+  );
+  const texts = TEXTS.caseFile.brief;
+  return (
+    <section className={styles.brief} aria-labelledby="agent-brief-title">
+      <div className={section.itemHead}>
+        <h3 id="agent-brief-title" className={section.itemTitle}>
+          {texts.title}
+        </h3>
+        <StatusPill
+          tone={RECOMMENDATION_TONES[report.recommendation]}
+          label={TEXTS.map.recs[report.recommendation]}
+        />
+      </div>
+      {briefing.progress.total > 0 && (
+        <p className={styles.label}>
+          {fillTemplate(texts.ready, {
+            done: briefing.progress.met,
+            total: briefing.progress.total,
+          })}
+        </p>
+      )}
+      <ul className={styles.lines}>
+        {lines.map((line) => (
+          <li
+            key={`${line.kind}-${line.text}`}
+            className={line.kind === 'next_action' ? styles.nextLine : styles.line}
+          >
+            <span>
+              {line.text} <SourceRefs ids={line.source_ids} />
+            </span>
+            <StepLinks orders={line.step_orders} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+};
+
+type AgentBriefProps = { report: Report; useBriefing?: boolean };
+
+export const AgentBrief = ({ report, useBriefing = true }: AgentBriefProps) =>
+  useBriefing && report.briefing && report.briefing.lines.length > 0 ? (
+    <ServerBrief report={report} briefing={report.briefing} />
+  ) : (
+    <LocalBrief report={report} />
+  );
+
+const LocalBrief = ({ report }: { report: Report }) => {
   const brief = buildRouteBrief(report);
   const total = brief.done.length + brief.pending.length;
   const texts = TEXTS.caseFile.brief;

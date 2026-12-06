@@ -1,11 +1,11 @@
 import { RotateCw, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CASE_FILE_FEATURES } from '../../constants/caseFile';
 import { TEXTS } from '../../constants/texts';
 import { useAgentChat } from '../../hooks/useAgentChat';
 import { useCaseDocuments } from '../../hooks/useCaseDocuments';
 import { useCaseFile, type CaseFileState } from '../../hooks/useCaseFile';
-import { isMockApi } from '../../services/api/caseFile';
+import { caseFileApi, isMockApi } from '../../services/api/caseFile';
 import type { SettlementView } from '../map/settlementModel';
 import { Button, Card, IconButton, StatusPill, Tabs, type StatusTone } from '../ui';
 import { AgentTab } from './AgentTab';
@@ -15,7 +15,8 @@ import type { StepLabel } from './DocumentVerdict';
 import { DocumentsPane } from './DocumentsPane';
 import { ProcedureRoute } from './ProcedureRoute';
 import { ReportSummary } from './ReportSummary';
-import { withDocumentEvidence } from './stepEvidence';
+import type { ConfirmStep } from './StepConfirm';
+import { reviewedDocuments, withDocumentEvidence } from './stepEvidence';
 import { SourceContext, buildSourceIndex, sourceAnchorId, type SourceLookup } from './sources';
 import section from './section.module.css';
 import styles from './CaseFilePanel.module.css';
@@ -74,10 +75,21 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
     focusSourceRef.current = null;
   });
 
-  const routeReport = useMemo(
+  const routeView = useMemo(
     () => (report ? withDocumentEvidence(report, docs.documents) : null),
     [report, docs.documents],
   );
+  const reviewedKey = reviewedDocuments(docs.documents.filter((doc) => doc.key !== doc.documentId))
+    .map((doc) => `${doc.documentId}:${doc.review.reviewed_at}`)
+    .sort()
+    .join('|');
+  const seenReviews = useRef<string | null>(null);
+  const { followUpdates } = caseFile;
+
+  useEffect(() => {
+    if (seenReviews.current !== null && seenReviews.current !== reviewedKey) followUpdates();
+    seenReviews.current = reviewedKey;
+  }, [reviewedKey, followUpdates]);
   const stepLabel = useMemo<StepLabel>(() => {
     const steps = new Map(
       (report?.procedure_route?.steps ?? []).flatMap((step) =>
@@ -87,8 +99,24 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
     return (id) => steps.get(id) ?? null;
   }, [report]);
 
+  const revision = report?.revision ?? null;
+  const confirmStep = useCallback<ConfirmStep>(
+    async (stepId, body, idempotencyKey) => {
+      const confirmation = await caseFileApi.confirmStep(
+        view.id,
+        stepId,
+        { ...body, report_revision: revision },
+        idempotencyKey,
+      );
+      followUpdates();
+      return confirmation;
+    },
+    [view.id, revision, followUpdates],
+  );
+  const confirmEnabled = CASE_FILE_FEATURES.stepConfirmation || isMockApi;
+
   const generate = () => caseFile.generate(report?.land_id ?? null);
-  const unread = countUnread(docs.documents, report?.generated_at ?? null);
+  const unread = countUnread(docs.documents, report?.updated_at ?? report?.generated_at ?? null);
   const rerun =
     caseFile.state.status === 'job' && unread > 0
       ? {
@@ -178,11 +206,13 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
               <p className={section.hint}>{TEXTS.caseFile.reportPending}</p>
             ))}
           {tab === 'route' &&
-            (routeReport ? (
+            (routeView ? (
               <ProcedureRoute
-                report={routeReport}
+                report={routeView.report}
+                briefingStale={routeView.changed}
                 documents={docs.documents}
                 onUpload={(files, stepId) => docs.upload(files, stepId)}
+                onConfirm={confirmEnabled ? confirmStep : undefined}
               />
             ) : (
               <p className={section.hint}>{TEXTS.caseFile.reportPending}</p>

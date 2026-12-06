@@ -46,6 +46,7 @@ Objetivo: al abrir el expediente se ven primero los trámites y el agente explic
 | D2 | Documentos ficticios para la demo de cumplimiento | Benja P | en revisión: dominio vigente y Bienes Nacionales del rol 2223-21 cumplen (meets_with_observations); CIP del rol 2184-21 no cumple (does_not_meet) | #125 | D1 |
 | D3 | Video de respaldo del flujo | Benja P | pendiente | #126 | F2, G2 |
 | D4 | Cruces que faltan en el veredicto del documento (comuna, superficie, uso residencial, densidad, viviendas cubiertas) | Benja P | en revisión: con el terreno de Miraflores, los puntos cruzables del CIP, dominio vigente y Bienes Nacionales quedan ok; el CIP del rol 2184-21 sigue does_not_meet | #136 | D2 |
+| F3 | Confirmación o rechazo de un paso por una persona, con rol, fecha y hash (propuesta) | Alonso (contrato, frontend y mock); Benja P (backend) | en curso: contrato en PR #140 (confirmar un paso fijado por la regla de riesgo responde 409 risk_locked; rechazar se permite); frontend y mock en local | #140 | G2 |
 
 Orden: primero O1, D1 y G1 en paralelo (F1 puede partir); con O1, B1 y F2; con B1, G2 y B2; al final O2, D3 y G3.
 

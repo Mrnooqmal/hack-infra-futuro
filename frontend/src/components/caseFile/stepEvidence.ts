@@ -1,58 +1,56 @@
 import type { Report } from '@hif/contracts';
+import {
+  applyDocumentVerdicts,
+  bestDocumentFor,
+  type ReviewedDocument,
+} from '../../services/reportVerdicts';
 import { isInProgress, type DocumentEntry } from './documentModel';
 
-export type StepEvidenceKind = 'met' | 'reviewing' | 'does_not_meet' | 'wrong_step' | 'no_verdict';
+export type StepEvidenceKind =
+  'met' | 'observations' | 'does_not_meet' | 'reviewing' | 'wrong_step' | 'no_verdict';
 
 export type StepEvidence = { kind: StepEvidenceKind; doc: DocumentEntry };
 
-const PRIORITY: StepEvidenceKind[] = [
-  'met',
-  'reviewing',
-  'does_not_meet',
-  'no_verdict',
-  'wrong_step',
-];
-
-const MEETS = new Set(['meets', 'meets_with_observations']);
-
-const kindFor = (doc: DocumentEntry, stepId: string): StepEvidenceKind | null => {
-  if (doc.problem || doc.status === 'failed') return null;
-  const review = doc.review;
-  if (review?.step_ids.includes(stepId)) {
-    return MEETS.has(review.verdict) ? 'met' : 'does_not_meet';
-  }
-  if (doc.stepId !== stepId) return null;
-  if (isInProgress(doc)) return 'reviewing';
-  return review ? 'wrong_step' : 'no_verdict';
+const VERDICT_KINDS: Record<string, StepEvidenceKind> = {
+  meets: 'met',
+  meets_with_observations: 'observations',
+  does_not_meet: 'does_not_meet',
 };
+
+export const reviewedDocuments = (docs: DocumentEntry[]): ReviewedDocument[] =>
+  docs.flatMap((doc) =>
+    doc.documentId && doc.review && doc.status === 'ready' && !doc.problem
+      ? [{ documentId: doc.documentId, sourceId: doc.sourceId, review: doc.review }]
+      : [],
+  );
 
 const latestFirst = (a: DocumentEntry, b: DocumentEntry) =>
   (b.updatedAt ?? '').localeCompare(a.updatedAt ?? '');
+
+const uploadedFor = (docs: DocumentEntry[], stepId: string): StepEvidence | null => {
+  const doc = docs
+    .filter((item) => item.stepId === stepId && !item.problem && item.status !== 'failed')
+    .sort(latestFirst)[0];
+  if (!doc) return null;
+  if (isInProgress(doc)) return { kind: 'reviewing', doc };
+  if (!doc.review) return { kind: 'no_verdict', doc };
+  return doc.review.step_ids.includes(stepId) ? null : { kind: 'wrong_step', doc };
+};
 
 export const evidenceForStep = (
   docs: DocumentEntry[],
   stepId: string | undefined,
 ): StepEvidence | null => {
   if (!stepId) return null;
-  const found = [...docs]
-    .sort(latestFirst)
-    .flatMap((doc) => {
-      const kind = kindFor(doc, stepId);
-      return kind ? [{ kind, doc }] : [];
-    })
-    .sort((a, b) => PRIORITY.indexOf(a.kind) - PRIORITY.indexOf(b.kind));
-  return found[0] ?? null;
+  const pending = uploadedFor(docs, stepId);
+  if (pending?.kind === 'reviewing') return pending;
+  const best = bestDocumentFor(stepId, reviewedDocuments(docs));
+  const doc = best && docs.find((item) => item.documentId === best.documentId);
+  const kind = best && VERDICT_KINDS[best.review.verdict];
+  return doc && kind ? { kind, doc } : pending;
 };
 
-export const withDocumentEvidence = (report: Report, docs: DocumentEntry[]): Report =>
-  report.procedure_route
-    ? {
-        ...report,
-        procedure_route: {
-          ...report.procedure_route,
-          steps: report.procedure_route.steps.map((step) =>
-            evidenceForStep(docs, step.step_id)?.kind === 'met' ? { ...step, status: 'met' } : step,
-          ),
-        },
-      }
-    : report;
+export const withDocumentEvidence = (
+  report: Report,
+  docs: DocumentEntry[],
+): { report: Report; changed: boolean } => applyDocumentVerdicts(report, reviewedDocuments(docs));
