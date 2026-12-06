@@ -11,6 +11,7 @@ export interface SettlementRecord {
   COMUNA: string;
   CUT_C: string | number;
   N_HOG: number | null;
+  AN_CAT?: string | null;
 }
 
 export interface RawSettlement {

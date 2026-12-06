@@ -1,5 +1,4 @@
 import type { Geometry } from 'geojson';
-import { MISSING_DATA_SOURCE_ID, TSUNAMI_SOURCE_ID } from '../constants/sources.ts';
 import { COMMUNE_CODES, MIN_OVERLAP_M2 } from '../constants/territory.ts';
 import { areaM2, overlapping, type IndexedGeometry } from '../geo/overlap.ts';
 import { dominantZone, prcZoneRef, risksOf, type HazardLayers } from './territory-layers.ts';
@@ -7,6 +6,7 @@ import type { FiscalParcel } from '../sources/fiscal-lands.ts';
 import type { PrcZone } from '../sources/prc.ts';
 import { householdsOf, type SettlementFeature } from '../sources/settlements.ts';
 import type { SettlementProperties } from '../types/settlement.ts';
+import { uniqueIds } from './unique-ids.ts';
 
 export interface SettlementLayers {
   fiscalParcels: IndexedGeometry<FiscalParcel>[];
@@ -47,13 +47,12 @@ export const buildSettlement = (
       risks,
       eviction_rulings: [],
       policy_status: 'unknown',
-      source_ids: [
+      source_ids: uniqueIds([
         catastroSourceId(id),
         ...fiscalLandIds.map((landId) => `bienes_nacionales:${landId}`),
         ...(prcZone ? [prcZone.source_id] : []),
-        TSUNAMI_SOURCE_ID,
-        MISSING_DATA_SOURCE_ID,
-      ],
+        ...risks.map((risk) => risk.source_id),
+      ]),
     },
   };
 };

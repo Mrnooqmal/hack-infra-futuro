@@ -83,6 +83,31 @@ export const loadFiscalLandFeatures = (): FiscalLandFeature[] =>
     }))
     .filter((f): f is FiscalLandFeature => f.landId !== null);
 
+export interface FiscalLandInfo {
+  rol: string;
+  communeBn: string;
+  condition: string;
+  records: number;
+}
+
+export const loadFiscalLandInfo = (): Map<string, FiscalLandInfo> => {
+  const info = new Map<string, FiscalLandInfo>();
+  readRawGeoJson<FiscalLandProperties>(FISCAL_LANDS_SOURCE).features.forEach((f) => {
+    const landId = landIdOf(f.properties);
+    if (!landId) {
+      return;
+    }
+    const existing = info.get(landId);
+    info.set(landId, {
+      rol: normalizedRol(f.properties.rol) ?? '',
+      communeBn: f.properties.comuna,
+      condition: f.properties.condicion,
+      records: (existing?.records ?? 0) + 1,
+    });
+  });
+  return info;
+};
+
 export const loadFiscalParcels = (): IndexedGeometry<FiscalParcel>[] =>
   indexGeometries(
     readRawGeoJson<FiscalLandProperties>(FISCAL_LANDS_SOURCE).features.map((f) => ({

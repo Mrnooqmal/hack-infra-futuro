@@ -1,0 +1,46 @@
+import { EXCERPT_TEMPLATES, UNKNOWN_TEXT } from '../constants/excerpts.ts';
+import type { PrcZone } from '../sources/prc.ts';
+import type { SiiResult } from './sii-lookup.ts';
+
+const fill = (template: string, values: Record<string, string | number | null | undefined>) =>
+  template.replace(/\{(\w+)\}/g, (_m, key: string) => String(values[key] ?? UNKNOWN_TEXT));
+
+const clp = (value: number | null): string | null =>
+  value === null ? null : value.toLocaleString('es-CL');
+
+export const catastroExcerpt = (
+  name: string,
+  commune: string,
+  households: number,
+  entry: string | null,
+): string => fill(EXCERPT_TEMPLATES.catastro, { name, commune, households, entry });
+
+export const fiscalLandExcerpt = (
+  rol: string,
+  commune: string,
+  condition: string,
+  records: number,
+): string =>
+  fill(EXCERPT_TEMPLATES.fiscalLand, {
+    rol,
+    commune,
+    condition,
+    duplicates: records > 1 ? fill(EXCERPT_TEMPLATES.fiscalDuplicates, { count: records }) : '',
+  });
+
+export const siiExcerpt = (rol: string, sii: SiiResult): string =>
+  fill(EXCERPT_TEMPLATES.sii, {
+    rol,
+    destination: sii.destino,
+    address: sii.direccion,
+    appraisal: clp(sii.avaluo),
+  });
+
+export const prcExcerpt = (zone: PrcZone): string =>
+  fill(EXCERPT_TEMPLATES.prc, {
+    zone: zone.code,
+    permitted: zone.permittedUses.trim() || null,
+    prohibited: zone.prohibitedUses.trim() || null,
+  });
+
+export const missingDataExcerpt = (): string => EXCERPT_TEMPLATES.missingData;

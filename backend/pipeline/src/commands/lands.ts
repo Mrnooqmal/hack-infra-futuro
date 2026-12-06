@@ -22,8 +22,18 @@ import {
   type BuiltLand,
   type LandLayers,
 } from '../services/land-builder.ts';
+import {
+  fiscalLandExcerpt,
+  missingDataExcerpt,
+  prcExcerpt,
+  siiExcerpt,
+} from '../services/excerpts.ts';
 import { rawSourceRecord, upsertSources } from '../services/source-registry.ts';
-import { FISCAL_LANDS_SOURCE, loadFiscalLandFeatures } from '../sources/fiscal-lands.ts';
+import {
+  FISCAL_LANDS_SOURCE,
+  loadFiscalLandFeatures,
+  loadFiscalLandInfo,
+} from '../sources/fiscal-lands.ts';
 import { loadPrcZones, PRC_VINA_SOURCE } from '../sources/prc.ts';
 import { loadDensityConfig } from '../sources/prc-density.ts';
 import { loadSiiResults } from '../sources/sii-results.ts';
@@ -43,12 +53,19 @@ const properties = built.map((b) => b.properties);
 
 assertContract('land.schema.json', properties, 'lands');
 
-const fiscalSource = (land: LandProperties): SourceRecord =>
-  rawSourceRecord(FISCAL_LANDS_SOURCE, {
+const fiscalInfo = loadFiscalLandInfo();
+
+const fiscalSource = (land: LandProperties): SourceRecord => {
+  const info = fiscalInfo.get(land.id);
+  return rawSourceRecord(FISCAL_LANDS_SOURCE, {
     id: `bienes_nacionales:${land.id}`,
     type: 'bienes_nacionales',
     reference: land.rol,
+    excerpt: info
+      ? fiscalLandExcerpt(info.rol, info.communeBn, info.condition, info.records)
+      : null,
   });
+};
 
 const siiSource = (b: BuiltLand): SourceRecord[] =>
   b.sii?.encontrado
@@ -59,7 +76,7 @@ const siiSource = (b: BuiltLand): SourceRecord[] =>
           title: `${SII_SOURCE_TITLE_PREFIX} ${b.properties.rol}`,
           url: null,
           reference: b.properties.rol,
-          excerpt: b.sii.destino,
+          excerpt: siiExcerpt(b.properties.rol, b.sii),
           data_date: null,
           retrieved_at: b.sii.consultado ?? new Date().toISOString(),
         },
@@ -73,7 +90,7 @@ const prcSource = (b: BuiltLand): SourceRecord[] =>
           id: b.properties.prc_zone.source_id,
           type: 'prc',
           reference: b.zone.code,
-          excerpt: b.zone.permittedUses || null,
+          excerpt: prcExcerpt(b.zone),
         }),
       ]
     : [];
@@ -87,6 +104,7 @@ const sources: SourceRecord[] = [
   {
     ...rawSourceRecord(FISCAL_LANDS_SOURCE, { id: MISSING_DATA_SOURCE_ID, type: 'manual' }),
     title: MISSING_DATA_TITLE,
+    excerpt: missingDataExcerpt(),
     url: null,
     data_date: null,
   },

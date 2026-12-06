@@ -16,7 +16,7 @@ export const rawSourceRecord = (
     title: source?.title ?? sourceName,
     url: source?.page_url ?? source?.url ?? null,
     reference: null,
-    excerpt: null,
+    excerpt: source?.excerpt ?? null,
     data_date: source?.data_date ?? null,
     retrieved_at: rawRetrievedAt(sourceName),
     ...fields,

@@ -16,6 +16,7 @@ interface DensityTable {
 interface ZoneDensityRef {
   table: string;
   source_id: string;
+  document_source_id?: string;
 }
 
 export interface DensityConfig {
@@ -54,6 +55,10 @@ export const densityFor = (
   return {
     maxDensityHabHa: row.max_density_hab_ha,
     maxDensityVivHa: row.max_density_viv_ha,
-    sourceIds: [zone.source_id, table.source_id],
+    sourceIds: [
+      zone.source_id,
+      table.source_id,
+      ...(zone.document_source_id ? [zone.document_source_id] : []),
+    ],
   };
 };
