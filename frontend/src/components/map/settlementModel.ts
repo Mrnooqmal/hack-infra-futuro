@@ -30,6 +30,8 @@ export type SettlementView = {
   riskChecks: SettlementCheck[];
   nearbyText: string;
   coverage: CoverageView | null;
+  rulesVersion: string | null;
+  sourceIds: string[];
   candidates: CandidateView[];
 };
 
@@ -51,6 +53,7 @@ export type CandidateView = {
   distanceM: number;
   normalized: Partial<Weights>;
   reasonText: string | null;
+  sourceIds: string[];
 };
 
 type Candidate = Evaluation['candidates'][number];
@@ -172,6 +175,7 @@ const toCandidateView = (candidate: Candidate, land: Land | undefined): Candidat
       candidate.breakdown.map((item) => [item.key, item.normalized]),
     ) as Partial<Weights>,
     reasonText: discardReason(candidate),
+    sourceIds: [...new Set(candidate.breakdown.flatMap((item) => item.source_ids))],
   };
 };
 
@@ -242,6 +246,13 @@ export const buildSettlementViews = (
         riskChecks: riskChecks(settlement),
         nearbyText: nearbyText(evaluation),
         coverage: coverageView(evaluation),
+        rulesVersion: evaluation?.rules_version ?? null,
+        sourceIds: [
+          ...new Set([
+            ...settlement.source_ids,
+            ...(evaluation?.criteria ?? []).flatMap((criterion) => criterion.source_ids),
+          ]),
+        ],
         candidates: (evaluation?.candidates ?? []).map((candidate) =>
           toCandidateView(candidate, lands.get(candidate.land_id)),
         ),
