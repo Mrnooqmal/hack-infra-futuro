@@ -12,6 +12,7 @@ interface ChecklistItem {
 }
 
 interface Checklist {
+  step_ids: string[];
   validity: { source_id?: string; note?: string };
   items: ChecklistItem[];
 }
@@ -23,6 +24,9 @@ const checklists = read<{ checklists: Record<string, Checklist> }>(
   'config',
   'document-checklists.json',
 ).checklists;
+const procedureSteps = new Set(
+  Object.keys(read<{ steps: Record<string, unknown> }>('config', 'procedure-templates.json').steps),
+);
 const sourceIds = new Set(
   read<{ id: string }[]>('data', 'processed', 'sources.json').map((source) => source.id),
 );
@@ -76,5 +80,28 @@ describe('document checklists', () => {
   it.each(entries)('%s has unique item ids', (_name, checklist) => {
     const ids = checklist.items.map((item) => item.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe('document checklists and the procedure route', () => {
+  it('link every checklist to at least one step', () => {
+    for (const [id, checklist] of Object.entries(checklists)) {
+      expect(checklist.step_ids.length, id).toBeGreaterThan(0);
+    }
+  });
+
+  it('only point at steps that exist in the procedure catalog', () => {
+    const unknown = Object.entries(checklists).flatMap(([id, checklist]) =>
+      checklist.step_ids
+        .filter((stepId) => !procedureSteps.has(stepId))
+        .map((stepId) => `${id}:${stepId}`),
+    );
+    expect(unknown).toEqual([]);
+  });
+
+  it('do not repeat a step inside the same checklist', () => {
+    for (const [id, checklist] of Object.entries(checklists)) {
+      expect(new Set(checklist.step_ids).size, id).toBe(checklist.step_ids.length);
+    }
   });
 });
