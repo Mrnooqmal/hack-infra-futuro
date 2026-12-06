@@ -1,0 +1,285 @@
+{
+  "settlement_id": "cnc2022-510930",
+  "land_id": "05109-2184-21",
+  "agent_run_id": "agent-run-cnc2022-510930-20261206T041819953Z",
+  "delivery": {
+    "summary": {
+      "text": "El terreno rol 2184-21 figura en el SII como sitio eriazo y está en la zona V7 del PRC de Viña del Mar, que permite el uso residencial. El dominio fiscal no está confirmado: la fuente de Bienes Nacionales no tiene texto. La transferencia al SERVIU que permite el artículo 14 de la Ley 21.450 exige que Bienes Nacionales haya calificado antes el terreno como apto para vivienda social, y no hay constancia de esa calificación. Ningún paso de la ruta tiene evidencia que permita darlo por cumplido.",
+      "source_ids": [
+        "sii_mapas:05109-2184-21",
+        "prc:05109:V7",
+        "ley_chile:1176603:art14"
+      ]
+    },
+    "legal_layer": [
+      {
+        "kind": "norm",
+        "statement": "El MINVU puede pedir la transferencia de terrenos fiscales que Bienes Nacionales haya calificado como aptos para vivienda social, para proyectos del Plan de Emergencia Habitacional. También puede pedir que se declare la prescindencia de otros terrenos públicos o fiscales y luego transferirlos al SERVIU.",
+        "source_ids": [
+          "ley_chile:1176603:art14"
+        ]
+      },
+      {
+        "kind": "norm",
+        "statement": "La Ley sobre Gestión de Suelo y Plan de Emergencia Habitacional rige hasta el 31 de diciembre de 2029. La transferencia tiene que hacerse dentro de ese plazo.",
+        "source_ids": [
+          "ley_chile:1176603:artcuarto"
+        ]
+      },
+      {
+        "kind": "norm",
+        "statement": "El MINVU puede crear un sistema especial para proyectos de vivienda social de gran escala, coordinado por la SEREMI y el SERVIU, y financiado como proyecto. Es una vía a evaluar dado el número de hogares del campamento.",
+        "source_ids": [
+          "ley_chile:1176603:art15"
+        ]
+      },
+      {
+        "kind": "norm",
+        "statement": "La zona V7 del PRC de Viña del Mar admite uso residencial, además de equipamiento, actividades productivas inofensivas e infraestructura. Para predios de más de 1.000 m2 rige una densidad neta máxima de 1.734 hab/ha (434 viv/ha) y un coeficiente de constructibilidad de 2,0.",
+        "source_ids": [
+          "prc:05109:V7",
+          "ley_chile:208029:art17",
+          "ley_chile:208029:art6"
+        ]
+      },
+      {
+        "kind": "dictamen",
+        "statement": "Para la Contraloría no se ajustan a derecho los certificados de informaciones previas ni los permisos de edificación que omiten las áreas de riesgo de un plan regulador intercomunal vigente. Hay que verificar que el CIP y el permiso de este terreno las reconozcan, si existen.",
+        "source_ids": [
+          "contraloria_dictamen:00E310N25"
+        ]
+      },
+      {
+        "kind": "dictamen",
+        "statement": "Se pueden aprobar proyectos particulares de agua potable y alcantarillado si cumplen las condiciones de la normativa. La SEREMI de Salud tiene atribuciones para evaluarlos. Es una alternativa si no hay factibilidad de la sanitaria.",
+        "source_ids": [
+          "contraloria_dictamen:E280428N22",
+          "contraloria_dictamen:102845N15"
+        ]
+      },
+      {
+        "kind": "dictamen",
+        "statement": "Para la Contraloría, cumplir las normas de accesibilidad universal no es requisito para otorgar el permiso de edificación ni la recepción definitiva, en el caso de repavimentación que analiza.",
+        "source_ids": [
+          "contraloria_dictamen:E10529N25"
+        ]
+      },
+      {
+        "kind": "ruling",
+        "statement": "Al buscar desalojos en Viña del Mar aparecieron recursos de protección de la Corte de Apelaciones de Valparaíso. Su extracto no identifica el terreno ni el campamento, así que no consta una causa vinculada al caso.",
+        "source_ids": [
+          "court_ruling:c-a-de-valparaiso:5091-2023",
+          "court_ruling:c-a-de-valparaiso:6411-2025"
+        ]
+      }
+    ],
+    "procedure_route": {
+      "template_id": "fiscal_residential",
+      "steps": [
+        {
+          "order": 1,
+          "title": "Confirmar el dominio fiscal del terreno",
+          "requirement": "El terreno figura como inmueble fiscal en el catastro de Bienes Nacionales y tiene rol vigente en el SII.",
+          "responsible": "Bienes Nacionales",
+          "legal_term_days": null,
+          "legal_basis_source_ids": [],
+          "status": "unknown",
+          "evidence_source_ids": [
+            "sii_mapas:05109-2184-21"
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Solicitar la transferencia del terreno fiscal al SERVIU",
+          "requirement": "Bienes Nacionales calificó el terreno como apto para vivienda social y el Ministerio de Vivienda y Urbanismo solicitó su transferencia para un proyecto del Plan de Emergencia Habitacional.",
+          "responsible": "Ministerio de Vivienda y Urbanismo",
+          "legal_term_days": null,
+          "legal_basis_source_ids": [
+            "ley_chile:1176603:artcuarto",
+            "ley_chile:1176603:art14"
+          ],
+          "status": "unknown",
+          "evidence_source_ids": [
+            "ley_chile:1176603:art14"
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Obtener el certificado de informaciones previas con uso residencial",
+          "requirement": "La DOM emitió un certificado de informaciones previas que indica uso residencial permitido en la zona del terreno.",
+          "responsible": "Dirección de Obras Municipales",
+          "legal_term_days": null,
+          "legal_basis_source_ids": [],
+          "status": "unknown",
+          "evidence_source_ids": [
+            "prc:05109:V7",
+            "contraloria_dictamen:00E310N25"
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Obtener la factibilidad de agua potable y alcantarillado",
+          "requirement": "La empresa sanitaria emitió un certificado de factibilidad de agua potable y alcantarillado para el terreno.",
+          "responsible": "Empresa sanitaria",
+          "legal_term_days": null,
+          "legal_basis_source_ids": [],
+          "status": "unknown",
+          "evidence_source_ids": []
+        },
+        {
+          "order": 5,
+          "title": "Obtener el permiso de edificación",
+          "requirement": "La DOM otorgó el permiso de edificación del proyecto habitacional en el terreno.",
+          "responsible": "Dirección de Obras Municipales",
+          "legal_term_days": null,
+          "legal_basis_source_ids": [],
+          "status": "unknown",
+          "evidence_source_ids": []
+        }
+      ]
+    },
+    "missing_data": [
+      "Certificado o ficha de Bienes Nacionales que confirme que el rol 2184-21 es fiscal. La fuente cargada no tiene texto.",
+      "Certificado de avalúo o de rol vigente del SII. Hay que aclarar la mención a equipamiento en la dirección y cuál es el destino real del terreno.",
+      "Acto de Bienes Nacionales que califique el terreno como apto para vivienda social y solicitud de transferencia del MINVU, o en su defecto la declaración de prescindencia.",
+      "Certificado de informaciones previas de la DOM de Viña del Mar, con uso residencial y las áreas de riesgo del plan regulador intercomunal o comunal que afecten el terreno.",
+      "Textos de las capas de riesgo de incendio (SERVIU) y de remoción en masa (SERNAGEOMIN 2005), que no tienen texto citable. Tampoco hay capa de inundación.",
+      "Certificado de factibilidad de agua potable y alcantarillado de la empresa sanitaria.",
+      "Información sobre el permiso de edificación del proyecto. No hay antecedentes.",
+      "Dominio del terreno donde está el campamento y causas judiciales vinculadas: el catastro no tiene texto y la búsqueda no encontró causas identificables."
+    ],
+    "drafts": [],
+    "sources": [
+      {
+        "id": "sii_mapas:05109-2184-21",
+        "type": "sii_mapas",
+        "title": "SII Mapas (vía Croma), rol 2184-21",
+        "url": null,
+        "reference": "2184-21",
+        "excerpt": "SITIO ERIAZO",
+        "data_date": null,
+        "retrieved_at": "2026-12-05T21:24:31.902Z"
+      },
+      {
+        "title": "Plan Regulador Comunal de Viña del Mar, zonificación",
+        "url": "https://hub.arcgis.com/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0",
+        "reference": "V7",
+        "excerpt": "Residencial. Equipamiento de: comercio, culto, cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, salud. Actividades productivas inofensivas. Infraestructura, espacio público y áreas verdes. Más detalle en Ordena",
+        "data_date": null,
+        "retrieved_at": "2026-12-06T00:49:07.321Z",
+        "id": "prc:05109:V7",
+        "type": "prc"
+      },
+      {
+        "id": "ley_chile:1176603:art14",
+        "type": "ley_chile",
+        "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 14: transferencia de terrenos fiscales",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+        "reference": "Ley 21.450, art. cuarto, art. 14",
+        "excerpt": "Artículo 14.- El Ministerio de Vivienda y Urbanismo podrá solicitar la transferencia de terrenos fiscales que hubieren sido calificados por el Ministerio de Bienes Nacionales como aptos para la construcción de viviendas sociales. Con el mismo objeto, el Ministerio de Vivienda y Urbanismo podrá solicitar la transferencia de bienes raíces que sean parte del Patrimonio de Afectación Fiscal de las Fuerzas Armadas. Todo lo anterior, con el objeto de destinar tales inmuebles a la ejecución de proyectos habitacionales o urbanos que formen parte del Plan de Emergencia Habitacional. Sin perjuicio de lo señalado en el inciso precedente, el Ministerio de Vivienda y Urbanismo también podrá solicitar la declaración de prescindencia de otros terrenos públicos o fiscales. Una vez declarada la prescindencia de un terreno, éste podrá ser transferido al correspondiente Servicio Regional de Vivienda y Urbanización para la ejecución de un proyecto habitacional o urbano que forme parte del Plan de Emergencia Habitacional. El Ministerio de Vivienda y Urbanismo mediante resolución propondrá un mecanismo para que las referidas declaraciones de prescindencia y transferencias de los terrenos se efectúen de manera expedita, tomando en consideración el tipo de terreno y el órgano que lo transfiere.",
+        "data_date": "2022-05-27",
+        "retrieved_at": "2026-12-06T00:40:00-03:00"
+      },
+      {
+        "id": "ley_chile:1176603:artcuarto",
+        "type": "ley_chile",
+        "title": "Ley 21.450, artículo cuarto: aprueba la Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional y fija su vigencia",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+        "reference": "Ley 21.450, art. cuarto",
+        "excerpt": "Artículo cuarto.- Apruébase, hasta el 31 de diciembre de 2029, la siguiente Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional:",
+        "data_date": "2025-12-31",
+        "retrieved_at": "2026-12-06T00:40:00-03:00"
+      },
+      {
+        "id": "ley_chile:1176603:art15",
+        "type": "ley_chile",
+        "title": "Ley 21450, artículo 15",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+        "reference": "art. 15",
+        "excerpt": "     Artículo 15.- El Ministerio de Vivienda y Urbanismo,\nen cumplimiento de sus funciones y como complemento de los\nprogramas que promueven la postulación individual o\ncolectiva a soluciones habitacionales, podrá establecer un\nsistema especial que permita la construcción de proyectos\nde viviendas sociales de gran escala y la ejecución de las\nobras de equipamiento necesarias para la integración urbana\nde dichos proyectos.\n     La coordinación general de estos proyectos de gran\nescala corresponderá al Ministerio de Vivienda y Urbanismo,\na través de las Secretarías Regionales Ministeriales y los\nServicios Regionales de Vivienda y Urbanización, sin\nperjuicio de la participación de otras instituciones o\nactores en la presentación y ejecución de los proyectos,\ntales como municipios, gobiernos regionales, cooperativas de\nvivienda, entidades patrocinantes, empresas u otras personas\njurídicas de derecho público o privado.\n     El establecimiento de un sistema especial para la\nconstrucción de proyectos de viviendas sociales de gran\nescala tiene por objeto que dichas viviendas y el\nequipamiento necesario no dependan exclusivamente de la\nasignación de subsidios habitacionales a un número\ndeterminado de familias, sino que puedan ser financiados\ncomo proyecto y ejecutados de manera global o mediante otras\nmodalidades mixtas de gestión y/o financiamiento, que\ncontemplen aportes de fuentes diversas, tales como las\nprovenientes de otros órganos públicos, gobiernos\nregionales, municipios, empresas u otras personas jurídicas\nde derecho público o privado.",
+        "data_date": null,
+        "retrieved_at": "2026-12-06T04:18:27.621Z"
+      },
+      {
+        "id": "ley_chile:208029:art17",
+        "type": "ley_chile",
+        "title": "Ordenanza del Plan Regulador Comunal de Viña del Mar (D.A. 10.949 de 2002), artículo 17, Zona V7",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=208029",
+        "reference": "D.A. 10.949/2002, art. 17, Zona V7, numeral 2.9",
+        "excerpt": "Zona V 7. [...] 2.9. Densidad neta máxima: se determinará de acuerdo a la Tabla 2 incluida en el Artículo 6 de la presente Ordenanza.",
+        "data_date": "2002-12-13",
+        "retrieved_at": "2026-12-06T00:05:00-03:00"
+      },
+      {
+        "id": "ley_chile:208029:art6",
+        "type": "ley_chile",
+        "title": "Ordenanza del Plan Regulador Comunal de Viña del Mar (D.A. 10.949 de 2002), artículo 6, Tabla 2",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=208029",
+        "reference": "D.A. 10.949/2002, art. 6, Tabla 2",
+        "excerpt": "TABLA 2 (**) SUPERFICIE PREDIAL SEGÚN RANGOS M2 | COEFICIENTE MÁXIMO DE CONSTRUCTIBILIDAD | DENSIDAD NETA MAXIMA (háb/há) | (viv/há) ... Sobre 1.000 | 2,00 | 1.734 | 434. (**) Se aplica sobre Zonas V7, E3, E5, E5E.",
+        "data_date": "2002-12-13",
+        "retrieved_at": "2026-12-06T00:05:00-03:00"
+      },
+      {
+        "id": "contraloria_dictamen:00E310N25",
+        "type": "contraloria_dictamen",
+        "title": "Dictamen E310/2025 de la Contraloría",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/00E310N25/html",
+        "reference": "E310/2025",
+        "excerpt": "Las áreas de riesgos de un plan regulador intercomunal deben aplicarse en el territorio de dicho plan. Por ello, los certificados de informaciones previas y permisos de edificación que indica, emitidos por la [destinatario] con posterioridad a su entrada en vigor, sin reconocer esas áreas, no se ajusta a derecho",
+        "data_date": "2025-01-02",
+        "retrieved_at": "2026-12-06T04:18:28.570Z"
+      },
+      {
+        "id": "contraloria_dictamen:E280428N22",
+        "type": "contraloria_dictamen",
+        "title": "Dictamen E280428/2022 de la Contraloría",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/E280428N22/html",
+        "reference": "E280428/2022",
+        "excerpt": "[destinatario] pueden aprobar proyectos particulares de agua potable y alcantarillado, siempre que se cumpla con las condiciones que exige la normativa. Complementa dictamen N° 102.845, de 2015, de esta Contraloría General. Reconsidera el oficio E208889, de 2022, de la Contraloría Regional de Valparaíso.",
+        "data_date": "2022-11-23",
+        "retrieved_at": "2026-12-06T04:18:33.334Z"
+      },
+      {
+        "id": "contraloria_dictamen:102845N15",
+        "type": "contraloria_dictamen",
+        "title": "Dictamen 102845/2015 de la Contraloría",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/102845N15/html",
+        "reference": "102845/2015",
+        "excerpt": "Las Secretarías Regionales Ministeriales de Salud poseen atribuciones para ponderar la procedencia de los proyectos de agua potable particulares.",
+        "data_date": "2015-12-30",
+        "retrieved_at": "2026-12-06T04:18:33.334Z"
+      },
+      {
+        "id": "contraloria_dictamen:E10529N25",
+        "type": "contraloria_dictamen",
+        "title": "Dictamen E10529/2025 de la Contraloría",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/E10529N25/html",
+        "reference": "E10529/2025",
+        "excerpt": "No procede exigir la presentación al director de obras municipales de un proyecto de accesibilidad universal respecto de obras de repavimentación en situaciones que indica. El cumplimiento de las normas de accesibilidad universal no es requisito para el otorgamiento de un permiso de edificación ni de su recepción definitiva.",
+        "data_date": "2025-01-21",
+        "retrieved_at": "2026-12-06T04:18:28.570Z"
+      },
+      {
+        "id": "court_ruling:c-a-de-valparaiso:5091-2023",
+        "type": "court_ruling",
+        "title": "Fallo de C.A. de Valparaiso, rol 5091-2023",
+        "url": null,
+        "reference": "C.A. de Valparaiso rol 5091-2023",
+        "excerpt": "Recurso: Protección-Protección. Resultado: ACOGIDA.",
+        "data_date": "2023-07-31",
+        "retrieved_at": "2026-12-06T04:18:28.551Z"
+      },
+      {
+        "id": "court_ruling:c-a-de-valparaiso:6411-2025",
+        "type": "court_ruling",
+        "title": "Fallo de C.A. de Valparaiso, rol 6411-2025",
+        "url": null,
+        "reference": "C.A. de Valparaiso rol 6411-2025",
+        "excerpt": "Recurso: Protección-Protección. Resultado: RECHAZADA.",
+        "data_date": "2026-08-12",
+        "retrieved_at": "2026-12-06T04:18:28.551Z"
+      }
+    ]
+  }
+}

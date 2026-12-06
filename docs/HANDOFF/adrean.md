@@ -73,10 +73,11 @@ feat/agent-procedure-templates / ver git log
   - `data/processed/case-file-deliveries/<settlement_id>.json`;
   - las fuentes nuevas en `data/processed/sources.json`, con `upsertSources` del pipeline.
 - Corridas reales del 2026-12-06:
-  - Manuel Bustos (`cnc2022-510930`, terreno `05109-2184-21`, `fiscal_residential`): `completed`, 8 búsquedas, 14 pasos.
-  - Simpson (`cnc2022-510181`, terreno `05101-7278-2`, `stay_fiscal`): `completed`, 7 búsquedas, 14 pasos.
-  - Gasto real según el proxy: USD 0,52 en total, contando una primera corrida cortada por un error del límite que ya está corregido. El aprobado era USD 3.
-- 38 pruebas con el modelo simulado y respuestas ficticias con la forma de Croma.
+  - Manuel Bustos (`cnc2022-510930`, terreno `05109-2184-21`, `fiscal_residential`): `completed`, plan, 7 búsquedas, 5 pasos revisados y validación.
+  - Simpson (`cnc2022-510181`, terreno `05101-7278-2`, `stay_fiscal`): `completed`, plan, 6 búsquedas, 6 pasos revisados y validación.
+  - Todos los pasos quedan en `unknown`, porque las fuentes de Bienes Nacionales y de riesgos no traen texto. Las fichas dicen qué falta, incluida la nota de equipamiento del rol 2184-21 y el riesgo de incendio.
+  - Gasto real según el proxy: USD 0,78 en total. Incluye una corrida cortada por un error del límite y dos corridas completas sin paso de plan; las tres se descartaron después de corregir. El aprobado era USD 3. Las dos corridas que quedaron costaron USD 0,32 según el código.
+- 43 pruebas con el modelo simulado y respuestas ficticias con la forma de Croma.
 
 ### Qué falta
 - Fichas completas en `data/processed/reports/` (T11): esperan a T05, porque `recommendation`, `criteria`, `coverage` y `rules_version` salen de la evaluación. La entrega del agente ya está en `data/processed/case-file-deliveries/`. T11 solo tiene que unirla con la evaluación, sin volver a correr el agente.
@@ -92,7 +93,8 @@ feat/agent-procedure-templates / ver git log
 - `serverless.yml` (T09): agregar `ANTHROPIC_BASE_URL` y las `AGENT_*` al entorno de la Lambda del worker.
 - `leer_documento` no tiene implementación real: el almacén de documentos cargados es de T12 y T09. En el comando de la demo responde con error.
 - Las capas de riesgo (`senapred`, `web:serviu-riesgo-incendios-amv`, `web:sernageomin-remociones-2005`) y `bienes_nacionales:*` no tienen `excerpt` en `sources.json`, así que el agente no las puede citar y lo deja en `missing_data`. Le toca al pipeline (Alonso).
-- Confirmar el precio de lectura de caché en `backend/config/model-pricing.json`: el costo que calcula el código (USD 0,26 en Manuel Bustos) fue mayor que lo que cobró el proxy (USD 0,22), así que el tope queda del lado seguro.
+- Confirmar el precio de lectura de caché en `backend/config/model-pricing.json`: el costo que calcula el código fue algo mayor que lo que cobró el proxy, así que el tope queda del lado seguro.
+- Sugerencias del revisor que no apliqué: usar la fecha del archivo de caché como `retrieved_at` de Ley Chile (hoy es la hora de la lectura), y unificar `LEY_CHILE_ARTICLE_KIND` y `CROMA_HTTP_OK`, que están en `backend/src/constants/croma-legal.ts` y en `backend/pipeline/src/constants/croma.ts`.
 
 ### Qué está roto o a medias
 - Croma en Lambda: `queryCroma` lee y escribe `data/cache/` en disco. Cambio mínimo propuesto para Alonso: que `cache.ts` reciba un almacén con `has`, `read` y `write` (disco por defecto, S3 en Lambda bajo el prefijo de evidencias), con la misma llave `cacheFileName`.
@@ -118,6 +120,9 @@ feat/agent-case-file / ver git log
 - Títulos de fallos con tribunal y rol, nunca con la carátula.
 - Llave de Anthropic en Parameter Store (`/hif-dev/anthropic-api-key`, cargada el 2026-12-06 con la llave del proxy del equipo), leída con `@aws-sdk/client-ssm` 3.1185.0. `ANTHROPIC_BASE_URL` es una clave nueva y necesaria para usar el proxy.
 - El comando vive en `backend/pipeline` porque el pipeline es ESM, ya tiene `queryCroma`, las plantillas y `upsertSources`, y es dueño de `data/processed`.
+- El comando guarda en `sources.json` todas las fuentes que capturó el agente y que no existían, para que cada id de un `agent-run` se pueda resolver. Nunca reemplaza una fuente que ya existe, incluidas las de T08.
+- Al modelo le llega la lista de normas que hay en la caché de Ley Chile, y no recibe el nombre del campamento: trabaja con su id y la comuna.
+- Apenas se acepta `entregar_ficha`, la ejecución termina sin pedir otra respuesta al modelo.
 - Límites: `entregar_ficha` no cuenta contra `max_tool_calls`. Pasado el máximo, cada búsqueda devuelve `is_error` y pide entregar con lo que hay. La ejecución termina en `stopped_by_limit` solo si se rechazó una búsqueda y no hubo entrega, o si se llega al tope de gasto, que corta siempre.
 - Tool runner con `thread: false` y sin respaldo automático de modelo.
 - Una fuente se puede citar solo si fue capturada, tiene extracto y cumple `source.schema.json`.
