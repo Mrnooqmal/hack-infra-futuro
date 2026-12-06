@@ -300,6 +300,17 @@
         "updated_at": {
           "type": "string",
           "format": "date-time"
+        },
+        "review": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/document_review"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Veredicto que calcula el código al terminar la extracción (B1). null o ausente mientras no se revisa"
         }
       }
     },
@@ -319,6 +330,112 @@
           "items": {
             "$ref": "#/$defs/case_document"
           }
+        }
+      }
+    },
+    "document_review_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "requirement",
+        "result"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Id del punto en config/document-checklists.json"
+        },
+        "requirement": {
+          "type": "string"
+        },
+        "expected": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ],
+          "description": "Valor del caso con el que se compara (por ejemplo el rol del terreno). null si el punto no tiene cruce"
+        },
+        "found": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ],
+          "description": "Valor que trae el documento, o null si no lo informa"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "mismatch",
+            "missing",
+            "not_checked"
+          ],
+          "description": "ok: coincide o está presente; mismatch: no coincide con el caso; missing: el documento no lo informa; not_checked: no se pudo revisar"
+        },
+        "source_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Norma que exige el punto"
+        }
+      }
+    },
+    "document_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checklist_id",
+        "step_ids",
+        "verdict",
+        "items",
+        "reviewed_at"
+      ],
+      "properties": {
+        "checklist_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Tipo de documento según config/document-checklists.json (por ejemplo cip). null si no se pudo identificar"
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "step_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Pasos de la ruta de trámites que el documento respalda"
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "meets",
+            "meets_with_observations",
+            "does_not_meet",
+            "unidentified"
+          ],
+          "description": "meets: todos los puntos ok; meets_with_observations: sin mismatch pero con puntos missing o not_checked; does_not_meet: al menos un mismatch; unidentified: no corresponde a ninguna checklist"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/document_review_item"
+          }
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
         }
       }
     }

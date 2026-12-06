@@ -113,6 +113,12 @@ El rol de una causa se repite entre tribunales; por eso el tribunal va en el id.
 
 - Las cifras que calcula el motor (recomendación, hogares cubiertos y faltantes) se citan como `rules_engine:<rules_version>:<settlement_id>`, con `excerpt` que dice el resultado (por ejemplo, "cubre 68 de 88 hogares; faltan 20"). Así una afirmación sobre cobertura no cita el catastro ni la zona como si fueran su origen.
 
+### Veredicto del documento
+
+- `case_document.review` lo calcula el código al terminar la extracción (B1), sin el modelo: identifica el tipo con `config/document-checklists.json`, los pasos de la ruta que respalda (`step_ids`) y revisa cada punto de la checklist (`items`). Para los puntos con `cross_check`, `expected` es el valor del caso y `found` el del documento.
+- `verdict`: `meets` si todos los puntos están `ok`; `meets_with_observations` si no hay `mismatch` pero hay puntos `missing` o `not_checked`; `does_not_meet` si hay al menos un `mismatch` (por ejemplo, el rol del documento no es el del terreno); `unidentified` si el documento no corresponde a ninguna checklist.
+- El agente usa el veredicto para fijar el estado del paso (G2) y lo cita con el `source_id` del documento. El veredicto no reemplaza la revisión de una persona.
+
 ## Acta de decisión y hash
 
 - El frontend envía `decision-request`. El servidor asigna `id`, calcula `content_hash` y guarda `decision`.

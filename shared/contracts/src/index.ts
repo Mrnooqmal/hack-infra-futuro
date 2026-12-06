@@ -176,6 +176,23 @@ export interface CaseDocument {
   error?: ApiError;
   created_at: string;
   updated_at: string;
+  review?: DocumentReview | null;
+}
+export interface DocumentReview {
+  checklist_id: string | null;
+  title?: string | null;
+  step_ids: string[];
+  verdict: 'meets' | 'meets_with_observations' | 'does_not_meet' | 'unidentified';
+  items: DocumentReviewItem[];
+  reviewed_at: string;
+}
+export interface DocumentReviewItem {
+  id: string;
+  requirement: string;
+  expected?: string | number | boolean | null;
+  found?: string | number | boolean | null;
+  result: 'ok' | 'mismatch' | 'missing' | 'not_checked';
+  source_id?: string | null;
 }
 export interface CaseDocumentList {
   settlement_id: string;
