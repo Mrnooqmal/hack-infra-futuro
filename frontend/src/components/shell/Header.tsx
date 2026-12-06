@@ -21,6 +21,7 @@ type HeaderProps = {
   onSearchChange: (value: string) => void;
   user: HeaderUser;
   crumbs: Crumb[];
+  onHome: () => void;
   navOpen: boolean;
   onToggleNav: () => void;
   showModulesMenu?: boolean;
@@ -85,6 +86,7 @@ export const Header = ({
   onSearchChange,
   user,
   crumbs,
+  onHome,
   navOpen,
   onToggleNav,
   showModulesMenu = true,
@@ -102,7 +104,15 @@ export const Header = ({
   return (
     <header className={styles.header}>
       <div className={styles.bar}>
-        <a href="#map" className={styles.barButton} aria-label={TEXTS.product.homeLabel}>
+        <a
+          href="#map"
+          className={styles.barButton}
+          aria-label={TEXTS.product.homeLabel}
+          onClick={(event) => {
+            event.preventDefault();
+            onHome();
+          }}
+        >
           <span className={styles.mark}>{TEXTS.product.short}</span>
         </a>
         {showModulesMenu && (

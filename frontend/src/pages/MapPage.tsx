@@ -6,16 +6,20 @@ import { TEXTS } from '../constants/texts';
 import { useMapData } from '../hooks/useMapData';
 import { AppLayout } from '../layouts/AppLayout';
 
-const ignoreNavigation = () => undefined;
-
 export const MapPage = () => {
   const { state, retry } = useMapData();
   const [commune, setCommune] = useState(DEFAULT_COMMUNE);
   const [query, setQuery] = useState('');
+  const [homeKey, setHomeKey] = useState(0);
   const communes = useMemo(
     () => (state.status === 'ready' ? listCommunes(state.data.settlements) : [DEFAULT_COMMUNE]),
     [state],
   );
+  const goHome = () => {
+    setQuery('');
+    setHomeKey((key) => key + 1);
+    window.scrollTo({ top: 0 });
+  };
   const changeCommune = (next: string) => {
     setCommune(next);
     setQuery('');
@@ -24,8 +28,13 @@ export const MapPage = () => {
   return (
     <AppLayout
       activeId="map"
-      onNavigate={ignoreNavigation}
-      crumbs={[{ label: TEXTS.breadcrumbs.home }, { label: commune }, { label: TEXTS.map.title }]}
+      onNavigate={goHome}
+      onHome={goHome}
+      crumbs={[
+        { label: TEXTS.breadcrumbs.home, onSelect: goHome },
+        { label: commune, onSelect: goHome },
+        { label: TEXTS.map.title },
+      ]}
       communes={communes}
       commune={commune}
       onCommuneChange={changeCommune}
@@ -33,6 +42,7 @@ export const MapPage = () => {
       onSearchChange={setQuery}
     >
       <MapScreen
+        key={homeKey}
         state={state}
         onRetry={retry}
         commune={commune}

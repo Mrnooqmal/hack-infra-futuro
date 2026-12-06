@@ -16,6 +16,7 @@ type AppLayoutProps = {
   onCommuneChange: (commune: string) => void;
   search: string;
   onSearchChange: (value: string) => void;
+  onHome: () => void;
   children: ReactNode;
 };
 
