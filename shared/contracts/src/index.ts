@@ -99,6 +99,7 @@ export interface Report {
     steps: {
       order: number;
       title: string;
+      requirement: string;
       responsible: string;
       legal_term_days?: number | null;
       legal_basis_source_ids: string[];
