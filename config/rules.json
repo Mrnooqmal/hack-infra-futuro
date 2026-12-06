@@ -10,6 +10,16 @@
       "prc_zone"
     ]
   },
+  "risk_rules": {
+    "blocking_types": [
+      "tsunami",
+      "landslide"
+    ],
+    "warning_types": [
+      "wildfire"
+    ],
+    "notes": "Solo un riesgo alto de un tipo en blocking_types genera risk_high, bloquea la radicación y descarta candidatos. Un riesgo alto de warning_types es mitigable: no bloquea, se muestra como advertencia y descuenta en el criterio risk. Ver knowledge/decisions/wildfire-warning.md."
+  },
   "candidate_filters": {
     "max_distance_m": 1500,
     "require_vacant": true,
