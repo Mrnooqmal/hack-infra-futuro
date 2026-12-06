@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- [decisions/contract-conventions](decisions/contract-conventions.md): formato de fuentes `web` y regla para textos oficiales completos con nombres de firmantes (consultas de P1 tras V05 y T12).
 - Se registra la decisión [decisions/frontend-foundation](decisions/frontend-foundation.md) en T06: el frontend toma los tokens y componentes del boceto de diseño, usa lucide-react, Source Sans 3 empaquetada y MapLibre con teselas de OpenFreeMap. En `draft` hasta el visto bueno del orquestador.
 - Se agregan los conceptos [data/serviu-wildfire](data/serviu-wildfire.md) y [data/sernageomin-landslide](data/sernageomin-landslide.md), se actualizan [data/prc-vina](data/prc-vina.md) (densidad desde la ordenanza) y [data/senapred](data/senapred.md). Se borra `legacy/python/`: el port de T02 pasó su prueba.
 - [decisions/contract-conventions](decisions/contract-conventions.md): los pasos de la ruta llevan `requirement`; los registros del agente de las fichas pre-generadas van en `data/processed/agent-runs/<id>.json`; la caché de Croma de Contraloría y del Poder Judicial queda fuera del repo y solo se guardan extractos sin nombres.
