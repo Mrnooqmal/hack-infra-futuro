@@ -154,7 +154,6 @@ backend/pipeline/      pipeline offline y motor de reglas
 shared/contracts/      tipos generados desde docs/CONTRACTS, usados por frontend y backend
 config/                rules.json
 data/                  raw, cache y processed
-legacy/python/         scripts de Alonso, solo hasta validar el port a TypeScript
 docs/
 ```
 

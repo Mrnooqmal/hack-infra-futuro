@@ -7,4 +7,6 @@ Estado validado el 5 de diciembre de 2026.
 - [data/sii-mapas](sii-mapas.md): destino SII por rol, para saber si un terreno es eriazo.
 - [data/prc-vina](prc-vina.md): usos del plan regulador de Viña del Mar.
 - [data/senapred](senapred.md): riesgo de tsunami.
+- [data/serviu-wildfire](serviu-wildfire.md): riesgo de incendio urbano forestal, SERVIU Valparaíso.
+- [data/sernageomin-landslide](sernageomin-landslide.md): peligro de remociones en masa, SERNAGEOMIN 2005.
 - [data/croma](croma.md): API de acceso a SII, Contraloría, tribunales y Ley Chile.
