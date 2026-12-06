@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-9332-131",
+   "checked_at": "2026-12-05T21:25:33.809Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-9332-131",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 9332,
+    "lot": 131,
+    "address": "PJE. LA MERCED V- 6 - 4577 C.U RODELILLO",
+    "zone": "URBANA",
+    "land_use": "SALUD",
+    "appraisal_total": 1314974088,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 1314974088,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.058808,
+    "longitude": -71.577224,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HBB242",
+     "area_range": "50 - 24.000",
+     "unit_value": 36434,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:33.809Z"
+   }
+  }
+ },
+ "restantes": "19334",
+ "cache": "MISS"
+}

@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5302-160-180",
+   "checked_at": "2026-12-05T21:25:08.414Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5302-160-180",
+    "comuna_code": "5302",
+    "comuna": "VIÑA DEL MAR",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 160,
+    "lot": 180,
+    "address": "SAN MARTIN 928 EST 19",
+    "zone": "URBANA",
+    "land_use": "ESTACIONAMIENTO",
+    "appraisal_total": 5807777,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 5807777,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.012473,
+    "longitude": -71.55303,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HAA047",
+     "area_range": null,
+     "unit_value": null,
+     "median": null,
+     "samples": null,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:08.414Z"
+   }
+  }
+ },
+ "restantes": "19504",
+ "cache": "MISS"
+}

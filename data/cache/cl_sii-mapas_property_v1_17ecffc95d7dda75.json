@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-9300-433",
+   "checked_at": "2026-12-05T21:25:34.603Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-9300-433",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 9300,
+    "lot": 433,
+    "address": "AV RODELILLO 11 DE SLT 109 RE AURORA DE CHILE",
+    "zone": "URBANA",
+    "land_use": "HABITACIONAL",
+    "appraisal_total": 26553224,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 26553224,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.065015,
+    "longitude": -71.569725,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HBB242",
+     "area_range": "50 - 24.000",
+     "unit_value": 36434,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:34.603Z"
+   }
+  }
+ },
+ "restantes": "19324",
+ "cache": "MISS"
+}

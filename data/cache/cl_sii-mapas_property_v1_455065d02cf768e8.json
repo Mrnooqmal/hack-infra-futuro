@@ -1,0 +1,14 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": false,
+   "rol": "5101-3023-3",
+   "checked_at": "2026-12-05T20:28:29.451Z",
+   "served_from": "upstream",
+   "property": null
+  }
+ },
+ "restantes": "19943",
+ "cache": "MISS"
+}

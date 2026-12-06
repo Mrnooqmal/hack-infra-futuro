@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-206-42",
+   "checked_at": "2026-12-05T21:25:19.763Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-206-42",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 206,
+    "lot": 42,
+    "address": "AV.FRANCIA 814 - 836 (FUSION 6 LOTES) VALPARAISO",
+    "zone": "URBANA",
+    "land_use": "SITIO ERIAZO",
+    "appraisal_total": 827044383,
+    "appraisal_taxable": 827044383,
+    "appraisal_exempt": 0,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.051499,
+    "longitude": -71.613535,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV SNE 2025",
+    "valuation_year": 2025,
+    "homogeneous_area": {
+     "code": "XBM033",
+     "area_range": "50 - 1.000",
+     "unit_value": 162219,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:19.763Z"
+   }
+  }
+ },
+ "restantes": "19454",
+ "cache": "MISS"
+}

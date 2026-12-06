@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5302-46-11",
+   "checked_at": "2026-12-05T21:24:59.553Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5302-46-11",
+    "comuna_code": "5302",
+    "comuna": "VIÑA DEL MAR",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 46,
+    "lot": 11,
+    "address": "3 NORTE 247 DP 24",
+    "zone": "URBANA",
+    "land_use": "HABITACIONAL",
+    "appraisal_total": 96636434,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 96636434,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.019391,
+    "longitude": -71.556445,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HMM062",
+     "area_range": null,
+     "unit_value": null,
+     "median": null,
+     "samples": null,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:24:59.553Z"
+   }
+  }
+ },
+ "restantes": "19574",
+ "cache": "MISS"
+}

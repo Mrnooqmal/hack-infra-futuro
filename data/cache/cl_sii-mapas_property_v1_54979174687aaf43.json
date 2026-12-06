@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5302-1221-25",
+   "checked_at": "2026-12-05T21:24:48.033Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5302-1221-25",
+    "comuna_code": "5302",
+    "comuna": "VIÑA DEL MAR",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 1221,
+    "lot": 25,
+    "address": "A BLEST GANA 398 INST SUP DE COMERCIO",
+    "zone": "URBANA",
+    "land_use": "EDUCACION Y CULTURA",
+    "appraisal_total": 6302240184,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 6302240184,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.028654,
+    "longitude": -71.548448,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HMM090",
+     "area_range": "90 - 1.500",
+     "unit_value": 445769,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:24:48.033Z"
+   }
+  }
+ },
+ "restantes": "19674",
+ "cache": "MISS"
+}

@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-9320-265",
+   "checked_at": "2026-12-05T20:29:01.760Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-9320-265",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 9320,
+    "lot": 265,
+    "address": "ABELARDO NUNEZ 271 LT 3 PLAYA ANCHA",
+    "zone": "URBANA",
+    "land_use": "TRANSPORTE Y TELEC.",
+    "appraisal_total": 155086552,
+    "appraisal_taxable": 155086552,
+    "appraisal_exempt": 0,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.054275,
+    "longitude": -71.647505,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HBB055",
+     "area_range": "50 - 300",
+     "unit_value": 35962,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T20:29:01.760Z"
+   }
+  }
+ },
+ "restantes": "19873",
+ "cache": "MISS"
+}

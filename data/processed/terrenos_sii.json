@@ -1,0 +1,2202 @@
+[
+ {
+  "iduc": 263674,
+  "rol": "2170-17",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 2170,
+  "predio": 17,
+  "centro": [
+   -7958489.519753945,
+   -3898104.95497145
+  ],
+  "campamento_mas_cercano": "Manuel Bustos",
+  "distancia_m": 295,
+  "dist_prioritario_m": 295,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OFICINA",
+   "direccion": "A DHALMAR",
+   "avaluo": 976454,
+   "lat": -33.021059,
+   "lon": -71.492305,
+   "consultado": "2026-12-05T21:24:30.243Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263673,
+  "rol": "2170-14",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 2170,
+  "predio": 14,
+  "centro": [
+   -7958526.1911772005,
+   -3898081.50472056
+  ],
+  "campamento_mas_cercano": "Manuel Bustos",
+  "distancia_m": 320,
+  "dist_prioritario_m": 320,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OTROS NO CONSIDERADOS",
+   "direccion": "MISQUEHUE LT A V INDEPENDENCIA",
+   "avaluo": 1534917,
+   "lat": -33.020885,
+   "lon": -71.492653,
+   "consultado": "2026-12-05T21:24:31.099Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 264000,
+  "rol": "2184-21",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 2184,
+  "predio": 21,
+  "centro": [
+   -7958583.285663851,
+   -3897972.774665705
+  ],
+  "campamento_mas_cercano": "Manuel Bustos",
+  "distancia_m": 363,
+  "dist_prioritario_m": 363,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SITIO ERIAZO",
+   "direccion": "MULCHEN SN EQUIP DEPORTIVO VILLA INDEPENDEN",
+   "avaluo": 28406255,
+   "lat": -33.019977,
+   "lon": -71.493243,
+   "consultado": "2026-12-05T21:24:31.902Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263645,
+  "rol": "3666-1",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 3666,
+  "predio": 1,
+  "centro": [
+   -7957909.60259211,
+   -3895563.223303455
+  ],
+  "campamento_mas_cercano": "Villa Rukan",
+  "distancia_m": 290,
+  "dist_prioritario_m": 703,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "LAS ANTILLAS 46 MZ N LT 1 RENACA ALTO SUR",
+   "avaluo": 22182352,
+   "lat": -33.001912,
+   "lon": -71.486963,
+   "consultado": "2026-12-05T21:24:32.834Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263961,
+  "rol": "3705-2",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 3705,
+  "predio": 2,
+  "centro": [
+   -7958227.891343345,
+   -3895593.5382720754
+  ],
+  "campamento_mas_cercano": "Villa Rukan",
+  "distancia_m": 379,
+  "dist_prioritario_m": 956,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "EDUCACION Y CULTURA",
+   "direccion": "LAGO PUYEHUE 1125 STA JULIA",
+   "avaluo": 492559620,
+   "lat": -33.002117,
+   "lon": -71.489893,
+   "consultado": "2026-12-05T21:24:34.354Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 50417,
+  "rol": "2223-21",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 2223,
+  "predio": 21,
+  "centro": [
+   -7959268.250687695,
+   -3897274.039503315
+  ],
+  "campamento_mas_cercano": "Amanecer",
+  "distancia_m": 498,
+  "dist_prioritario_m": 1120,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SITIO ERIAZO",
+   "direccion": "LOS RANUNCULOS S N LOMAS LATORRE",
+   "avaluo": 46407277,
+   "lat": -33.014789,
+   "lon": -71.499372,
+   "consultado": "2026-12-05T20:29:04.355Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 282462,
+  "rol": "1502-593",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 1502,
+  "predio": 593,
+  "centro": [
+   -7963253.0707316995,
+   -3902636.3711348
+  ],
+  "campamento_mas_cercano": "Nuevo Horizonte-Los Boldos Motrihue",
+  "distancia_m": 224,
+  "dist_prioritario_m": 1214,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SITIO ERIAZO",
+   "direccion": "ROGELIO ASTUDILLO S/N",
+   "avaluo": 41940775,
+   "lat": -33.055109,
+   "lon": -71.535073,
+   "consultado": "2026-12-05T21:24:35.272Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 1009177,
+  "rol": "1050-122",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 1050,
+  "predio": 122,
+  "centro": [
+   -7966675.213830395,
+   -3901529.575689265
+  ],
+  "campamento_mas_cercano": "Nueva Aurora",
+  "distancia_m": 771,
+  "dist_prioritario_m": 1980,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SITIO ERIAZO",
+   "direccion": "HUMACAO SIN N AGUA SANTA",
+   "avaluo": 148688327,
+   "lat": -33.046986,
+   "lon": -71.566001,
+   "consultado": "2026-12-05T21:24:36.128Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 928258,
+  "rol": "1437-5",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 1437,
+  "predio": 5,
+  "centro": [
+   -7963923.074694275,
+   -3900575.004077585
+  ],
+  "campamento_mas_cercano": "Las Rocas",
+  "distancia_m": 239,
+  "dist_prioritario_m": 1984,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "PJE ELQUI 103 BUENOS AMIGOS SUR",
+   "avaluo": 25733598,
+   "lat": -33.039699,
+   "lon": -71.541135,
+   "consultado": "2026-12-05T21:24:37.166Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 866118,
+  "rol": "663-25",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 663,
+  "predio": 25,
+  "centro": [
+   -7957694.283367986,
+   -3900549.263999945
+  ],
+  "campamento_mas_cercano": "Sauce 2",
+  "distancia_m": 964,
+  "dist_prioritario_m": 2161,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "CANCHA 61 C 8 CONCHA MARINA",
+   "avaluo": 50277073,
+   "lat": -33.027383,
+   "lon": -71.539475,
+   "consultado": "2026-12-05T21:24:38.044Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 864710,
+  "rol": "2397-6",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 2397,
+  "predio": 6,
+  "centro": [
+   -7960145.562767236,
+   -3895940.1135357646
+  ],
+  "campamento_mas_cercano": "Ulises Poirier",
+  "distancia_m": 269,
+  "dist_prioritario_m": 2407,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "POB FZAS ARMADMZ 15 ST 271 SEDAMAR",
+   "avaluo": 23119980,
+   "lat": -33.004826,
+   "lon": -71.5072,
+   "consultado": "2026-12-05T21:24:38.964Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 282464,
+  "rol": "2440-90",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 2440,
+  "predio": 90,
+  "centro": [
+   -7961550.34271734,
+   -3897763.91543977
+  ],
+  "campamento_mas_cercano": "Comité Marichiweu (Sar Miraflores)",
+  "distancia_m": 264,
+  "dist_prioritario_m": 2855,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "DEPORTE Y RECREACION",
+   "direccion": "CALLE MAQUI 3185 MIRAFLORES ALTO",
+   "avaluo": 410776663,
+   "lat": -33.018515,
+   "lon": -71.519763,
+   "consultado": "2026-12-05T21:24:42.331Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263644,
+  "rol": "1217-51",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 1217,
+  "predio": 51,
+  "centro": [
+   -7964693.50403265,
+   -3899388.24306778
+  ],
+  "campamento_mas_cercano": "Ilusión Y Progreso",
+  "distancia_m": 583,
+  "dist_prioritario_m": 2871,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "SUB MACKENA 960 MACKENNA",
+   "avaluo": 61722846,
+   "lat": -33.030703,
+   "lon": -71.547995,
+   "consultado": "2026-12-05T21:24:43.616Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263659,
+  "rol": "1239-1",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 1239,
+  "predio": 1,
+  "centro": [
+   -7964206.50664128,
+   -3899369.352276145
+  ],
+  "campamento_mas_cercano": "Ilusión Y Progreso",
+  "distancia_m": 726,
+  "dist_prioritario_m": 2915,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OFICINA",
+   "direccion": "S BOLIVAR 415",
+   "avaluo": 638714051,
+   "lat": -33.030563,
+   "lon": -71.5437,
+   "consultado": "2026-12-05T21:24:44.906Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263650,
+  "rol": "2473-1",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 2473,
+  "predio": 1,
+  "centro": [
+   -7960554.27583991,
+   -3895215.768505175
+  ],
+  "campamento_mas_cercano": "Caupolicán",
+  "distancia_m": 525,
+  "dist_prioritario_m": 2930,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OFICINA",
+   "direccion": "AVDA ALESSANDRI 4169",
+   "avaluo": 4693888276,
+   "lat": -32.999216,
+   "lon": -71.510865,
+   "consultado": "2026-12-05T21:24:46.376Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263651,
+  "rol": "1221-25",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 1221,
+  "predio": 25,
+  "centro": [
+   -7964740.660360444,
+   -3899119.5463766754
+  ],
+  "campamento_mas_cercano": "Ilusión Y Progreso",
+  "distancia_m": 809,
+  "dist_prioritario_m": 3096,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "EDUCACION Y CULTURA",
+   "direccion": "A BLEST GANA 398 INST SUP DE COMERCIO",
+   "avaluo": 6302240184,
+   "lat": -33.028654,
+   "lon": -71.548448,
+   "consultado": "2026-12-05T21:24:48.033Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263956,
+  "rol": "2431-257",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 2431,
+  "predio": 257,
+  "centro": [
+   -7961849.45640799,
+   -3897880.723107105
+  ],
+  "campamento_mas_cercano": "Comité Marichiweu (Sar Miraflores)",
+  "distancia_m": 145,
+  "dist_prioritario_m": 3100,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "DEPORTE Y RECREACION",
+   "direccion": "BELLAMAR SN MESETA EL GALLO",
+   "avaluo": 311996773,
+   "lat": -33.019517,
+   "lon": -71.522478,
+   "consultado": "2026-12-05T21:24:49.157Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 264009,
+  "rol": "2462-440",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 2462,
+  "predio": 440,
+  "centro": [
+   -7961018.16402857,
+   -3894939.700159285
+  ],
+  "campamento_mas_cercano": "Caupolicán",
+  "distancia_m": 521,
+  "dist_prioritario_m": 3356,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SITIO ERIAZO",
+   "direccion": "PJ S/NOMBRE LT 203 GOMEZ CARENO",
+   "avaluo": 320307524,
+   "lat": -32.997195,
+   "lon": -71.514961,
+   "consultado": "2026-12-05T21:24:50.273Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263672,
+  "rol": "1112-149",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 1112,
+  "predio": 149,
+  "centro": [
+   -7966255.373150105,
+   -3898948.38210724
+  ],
+  "campamento_mas_cercano": "Jose Ignacio Centena",
+  "distancia_m": 1285,
+  "dist_prioritario_m": 3494,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OFICINA",
+   "direccion": "VON SCHROEDERS 493",
+   "avaluo": 179122387,
+   "lat": -33.027491,
+   "lon": -71.562043,
+   "consultado": "2026-12-05T21:24:51.724Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 601735,
+  "rol": "704-36",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 704,
+  "predio": 36,
+  "centro": [
+   -7960566.25988403,
+   -3901605.5234000897
+  ],
+  "campamento_mas_cercano": "El Salto (Comité Medialuna De El Salto)",
+  "distancia_m": 1338,
+  "dist_prioritario_m": 3600,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "ESTACIONAMIENTO",
+   "direccion": "LIMACHE -REMANENTE S/N LT 10 A EL SALTO",
+   "avaluo": 54000344,
+   "lat": -33.047452,
+   "lon": -71.511054,
+   "consultado": "2026-12-05T21:24:52.985Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 261711,
+  "rol": "708-1",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 708,
+  "predio": 1,
+  "centro": [
+   -7959276.93271742,
+   -3902352.4334427547
+  ],
+  "campamento_mas_cercano": "El Salto (Comité Medialuna De El Salto)",
+  "distancia_m": 134,
+  "dist_prioritario_m": 3757,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "COMERCIO",
+   "direccion": "LIMACHE L 10",
+   "avaluo": 988339269,
+   "lat": -33.053059,
+   "lon": -71.499378,
+   "consultado": "2026-12-05T21:24:54.051Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263665,
+  "rol": "35-21",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 35,
+  "predio": 21,
+  "centro": [
+   -7964574.990853725,
+   -3898130.38753814
+  ],
+  "campamento_mas_cercano": "Ilusión Y Progreso",
+  "distancia_m": 1640,
+  "dist_prioritario_m": 3926,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "ADM. PUBLICA Y DEFENSA",
+   "direccion": "QUILLOTA 198",
+   "avaluo": 541690351,
+   "lat": -33.021255,
+   "lon": -71.546983,
+   "consultado": "2026-12-05T21:24:55.101Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263990,
+  "rol": "59-10",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 59,
+  "predio": 10,
+  "centro": [
+   -7963960.82185343,
+   -3898033.3985541603
+  ],
+  "campamento_mas_cercano": "Los 28",
+  "distancia_m": 1740,
+  "dist_prioritario_m": 4052,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OFICINA",
+   "direccion": "LS CASTANOS 297",
+   "avaluo": 210528831,
+   "lat": -33.020502,
+   "lon": -71.541494,
+   "consultado": "2026-12-05T21:24:56.455Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263668,
+  "rol": "886-7",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 886,
+  "predio": 7,
+  "centro": [
+   -7967640.462129435,
+   -3898962.687639975
+  ],
+  "campamento_mas_cercano": "Calle Colo-Colo",
+  "distancia_m": 1651,
+  "dist_prioritario_m": 4064,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "C ONDELL 154 RECREO",
+   "avaluo": 196248105,
+   "lat": -33.027532,
+   "lon": -71.574548,
+   "consultado": "2026-12-05T21:24:57.521Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263671,
+  "rol": "886-5",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 886,
+  "predio": 5,
+  "centro": [
+   -7967662.703708035,
+   -3898901.627255715
+  ],
+  "campamento_mas_cercano": "Calle Colo-Colo",
+  "distancia_m": 1704,
+  "dist_prioritario_m": 4116,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "SUBIDA CONDELL 100 RECREO",
+   "avaluo": 38417149,
+   "lat": -33.027052,
+   "lon": -71.574661,
+   "consultado": "2026-12-05T21:24:58.585Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263968,
+  "rol": "46-11",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 46,
+  "predio": 11,
+  "centro": [
+   -7965638.901283501,
+   -3897891.89060096
+  ],
+  "campamento_mas_cercano": "Ilusión Y Progreso",
+  "distancia_m": 1998,
+  "dist_prioritario_m": 4200,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "3 NORTE 247 DP 24",
+   "avaluo": 96636434,
+   "lat": -33.019391,
+   "lon": -71.556445,
+   "consultado": "2026-12-05T21:24:59.553Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 282454,
+  "rol": "80-36",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 80,
+  "predio": 36,
+  "centro": [
+   -7963890.86929767,
+   -3897783.402871445
+  ],
+  "campamento_mas_cercano": "Villa Libertad",
+  "distancia_m": 1636,
+  "dist_prioritario_m": 4268,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OFICINA",
+   "direccion": "LOS CASTANOS 377 VERGARA",
+   "avaluo": 585362313,
+   "lat": -33.018649,
+   "lon": -71.540849,
+   "consultado": "2026-12-05T21:25:00.586Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263661,
+  "rol": "80-73",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 80,
+  "predio": 73,
+  "centro": [
+   -7963915.13566649,
+   -3897777.94134353
+  ],
+  "campamento_mas_cercano": "Villa Libertad",
+  "distancia_m": 1646,
+  "dist_prioritario_m": 4269,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "EDUCACION Y CULTURA",
+   "direccion": "7 ORIENTE 384 VERGARA",
+   "avaluo": 312630255,
+   "lat": -33.018581,
+   "lon": -71.541117,
+   "consultado": "2026-12-05T21:25:01.631Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263962,
+  "rol": "2469-666",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 2469,
+  "predio": 666,
+  "centro": [
+   -7962151.489507945,
+   -3894047.21668733
+  ],
+  "campamento_mas_cercano": "Caupolicán",
+  "distancia_m": 1552,
+  "dist_prioritario_m": 4476,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OFICINA",
+   "direccion": "19 PONIENTE 5843 C MADRES ESTRELLA DE",
+   "avaluo": 95712635,
+   "lat": -32.990541,
+   "lon": -71.525211,
+   "consultado": "2026-12-05T21:25:02.637Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263663,
+  "rol": "104-19",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 104,
+  "predio": 19,
+  "centro": [
+   -7965432.080244955,
+   -3897495.386093435
+  ],
+  "campamento_mas_cercano": "Ilusión Y Progreso",
+  "distancia_m": 2254,
+  "dist_prioritario_m": 4499,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "6 NORTE 353",
+   "avaluo": 126606115,
+   "lat": -33.016485,
+   "lon": -71.554662,
+   "consultado": "2026-12-05T21:25:03.697Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 1036674,
+  "rol": "947-3",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 947,
+  "predio": 3,
+  "centro": [
+   -7968867.74432032,
+   -3899097.470352455
+  ],
+  "campamento_mas_cercano": "Calle Colo-Colo",
+  "distancia_m": 2310,
+  "dist_prioritario_m": 4683,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "EDUCACION Y CULTURA",
+   "direccion": "ESPANA",
+   "avaluo": 5328137097,
+   "lat": -33.028395,
+   "lon": -71.585796,
+   "consultado": "2026-12-05T21:25:06.693Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263648,
+  "rol": "2469-149",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 2469,
+  "predio": 149,
+  "centro": [
+   -7962464.086159655,
+   -3893936.058118065
+  ],
+  "campamento_mas_cercano": "Juventud Libertad",
+  "distancia_m": 1740,
+  "dist_prioritario_m": 4754,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "25 PONIENTE 5635",
+   "avaluo": 27691436,
+   "lat": -32.989611,
+   "lon": -71.52833,
+   "consultado": "2026-12-05T21:25:07.553Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263917,
+  "rol": "160-180",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 160,
+  "predio": 180,
+  "centro": [
+   -7965235.158681755,
+   -3896984.40307316
+  ],
+  "campamento_mas_cercano": "Villa Libertad",
+  "distancia_m": 2256,
+  "dist_prioritario_m": 4906,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "ESTACIONAMIENTO",
+   "direccion": "SAN MARTIN 928 EST 19",
+   "avaluo": 5807777,
+   "lat": -33.012473,
+   "lon": -71.55303,
+   "consultado": "2026-12-05T21:25:08.414Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263969,
+  "rol": "297-10",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 297,
+  "predio": 10,
+  "centro": [
+   -7963775.182464955,
+   -3895996.17746157
+  ],
+  "campamento_mas_cercano": "Villa Libertad",
+  "distancia_m": 988,
+  "dist_prioritario_m": 5004,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "CALLE 6 2290 A",
+   "avaluo": 27291563,
+   "lat": -33.005093,
+   "lon": -71.539717,
+   "consultado": "2026-12-05T21:25:13.627Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 282456,
+  "rol": "185-1",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 185,
+  "predio": 1,
+  "centro": [
+   -7965043.858808495,
+   -3896836.579115275
+  ],
+  "campamento_mas_cercano": "Villa Libertad",
+  "distancia_m": 2071,
+  "dist_prioritario_m": 5017,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "12 NTE X 1 PTE VERGARA",
+   "avaluo": 10912929687,
+   "lat": -33.011537,
+   "lon": -71.551203,
+   "consultado": "2026-12-05T21:25:15.795Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 50169,
+  "rol": "2476-452",
+  "comuna_bn": "VINA DEL MAR",
+  "manzana": 2476,
+  "predio": 452,
+  "centro": [
+   -7963094.93621867,
+   -3893318.5715800896
+  ],
+  "campamento_mas_cercano": "Teresita De Los Andes",
+  "distancia_m": 1234,
+  "dist_prioritario_m": 5432,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "PASAJE 16 MANZANA F 11 ST 4 ALEJANDRO NAVARRETE",
+   "avaluo": 62169802,
+   "lat": -32.985014,
+   "lon": -71.533651,
+   "consultado": "2026-12-05T20:29:02.952Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263394,
+  "rol": "7278-2",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 7278,
+  "predio": 2,
+  "centro": [
+   -7969768.989311155,
+   -3902057.19947304
+  ],
+  "campamento_mas_cercano": "Simpson",
+  "distancia_m": 73,
+  "dist_prioritario_m": 4298,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SITIO ERIAZO",
+   "direccion": "AV JOSE SANTOS OSSA LT 3 CERRO MOLINO",
+   "avaluo": 187914783,
+   "lat": -33.050891,
+   "lon": -71.594224,
+   "consultado": "2026-12-05T21:25:16.813Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 349964,
+  "rol": "5131-1",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 5131,
+  "predio": 1,
+  "centro": [
+   -7972028.02000547,
+   -3903428.905467885
+  ],
+  "campamento_mas_cercano": "Visión De Crecer II",
+  "distancia_m": 117,
+  "dist_prioritario_m": 6163,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "PJ LAS QUINTAS MZ Q CERRO LA CRUZ",
+   "avaluo": 509568488,
+   "lat": -33.060404,
+   "lon": -71.614658,
+   "consultado": "2026-12-05T21:25:17.830Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 1799067,
+  "rol": "206-42",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 206,
+  "predio": 42,
+  "centro": [
+   -7972000.653221855,
+   -3902117.88054604
+  ],
+  "campamento_mas_cercano": "Sin Nombre 17 - El Pimentón",
+  "distancia_m": 117,
+  "dist_prioritario_m": 6147,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SITIO ERIAZO",
+   "direccion": "AV.FRANCIA 814 - 836 (FUSION 6 LOTES) VALPARAISO",
+   "avaluo": 827044383,
+   "lat": -33.051499,
+   "lon": -71.613535,
+   "consultado": "2026-12-05T21:25:19.763Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263120,
+  "rol": "1258-1",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 1258,
+  "predio": 1,
+  "centro": [
+   -7976047.1807208955,
+   -3899946.473415855
+  ],
+  "campamento_mas_cercano": "Lomas Frente Al Mar",
+  "distancia_m": 174,
+  "dist_prioritario_m": 9807,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "PORVENIR 762",
+   "avaluo": 17103605,
+   "lat": -33.034967,
+   "lon": -71.650089,
+   "consultado": "2026-12-05T21:25:20.695Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263117,
+  "rol": "8404-51",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 8404,
+  "predio": 51,
+  "centro": [
+   -7966116.92988614,
+   -3902900.976318405
+  ],
+  "campamento_mas_cercano": "Colocolo",
+  "distancia_m": 198,
+  "dist_prioritario_m": 1196,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "EDUCACION Y CULTURA",
+   "direccion": "I ROIZBLAT LOTE 1",
+   "avaluo": 308939348,
+   "lat": -33.057159,
+   "lon": -71.560969,
+   "consultado": "2026-12-05T21:25:22.152Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263113,
+  "rol": "9320-265",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 9320,
+  "predio": 265,
+  "centro": [
+   -7975767.28166491,
+   -3902525.770487995
+  ],
+  "campamento_mas_cercano": "Pje. Los Lancheros - Ensenada (Ex Lancheros Del Bongo, Sector 2)",
+  "distancia_m": 204,
+  "dist_prioritario_m": 9276,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "TRANSPORTE Y TELEC.",
+   "direccion": "ABELARDO NUNEZ 271 LT 3 PLAYA ANCHA",
+   "avaluo": 155086552,
+   "lat": -33.054275,
+   "lon": -71.647505,
+   "consultado": "2026-12-05T20:29:01.760Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 1465501,
+  "rol": "2510-20",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 2510,
+  "predio": 20,
+  "centro": [
+   -7975511.02864989,
+   -3902831.03856119
+  ],
+  "campamento_mas_cercano": "Pje. Los Lancheros - Ensenada (Ex Lancheros Del Bongo, Sector 2)",
+  "distancia_m": 238,
+  "dist_prioritario_m": 9058,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SITIO ERIAZO",
+   "direccion": "LOS DONKEROS LOS FLETEROS P NEGRAS",
+   "avaluo": 27303572,
+   "lat": -33.05671,
+   "lon": -71.645217,
+   "consultado": "2026-12-05T21:25:23.188Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263143,
+  "rol": "5017-2",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 5017,
+  "predio": 2,
+  "centro": [
+   -7971565.8857667055,
+   -3902310.94332547
+  ],
+  "campamento_mas_cercano": "Sin Nombre 17 - El Pimentón",
+  "distancia_m": 284,
+  "dist_prioritario_m": 5771,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SALUD",
+   "direccion": "BLAS CUEVAS 998",
+   "avaluo": 2376067687,
+   "lat": -33.052732,
+   "lon": -71.609766,
+   "consultado": "2026-12-05T21:25:24.459Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263141,
+  "rol": "8055-5",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 8055,
+  "predio": 5,
+  "centro": [
+   -7969252.20460515,
+   -3900166.6304429946
+  ],
+  "campamento_mas_cercano": "Quebrada De Los Plátanos",
+  "distancia_m": 293,
+  "dist_prioritario_m": 4417,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SITIO ERIAZO",
+   "direccion": "BARTOLOME S/N C*LOS PLACERES",
+   "avaluo": 21773827,
+   "lat": -33.036617,
+   "lon": -71.588999,
+   "consultado": "2026-12-05T21:25:27.621Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263115,
+  "rol": "9320-261",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 9320,
+  "predio": 261,
+  "centro": [
+   -7975542.309983401,
+   -3902517.5353300152
+  ],
+  "campamento_mas_cercano": "Pje. Los Lancheros - Ensenada (Ex Lancheros Del Bongo, Sector 2)",
+  "distancia_m": 294,
+  "dist_prioritario_m": 9088,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "EDUCACION Y CULTURA",
+   "direccion": "ESTRELLA POLAR 25 PYA ANCHA",
+   "avaluo": 420968480,
+   "lat": -33.054317,
+   "lon": -71.645504,
+   "consultado": "2026-12-05T21:25:26.852Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263405,
+  "rol": "1350-3",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 1350,
+  "predio": 3,
+  "centro": [
+   -7976018.35548497,
+   -3901898.7714570547
+  ],
+  "campamento_mas_cercano": "Santa María",
+  "distancia_m": 354,
+  "dist_prioritario_m": 9514,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OFICINA",
+   "direccion": "LOS COPIHUES 121",
+   "avaluo": 9136240,
+   "lat": -33.049671,
+   "lon": -71.649744,
+   "consultado": "2026-12-05T21:25:28.381Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263580,
+  "rol": "5017-6",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 5017,
+  "predio": 6,
+  "centro": [
+   -7971433.04727212,
+   -3902335.277063435
+  ],
+  "campamento_mas_cercano": "Sin Nombre 17 - El Pimentón",
+  "distancia_m": 393,
+  "dist_prioritario_m": 5659,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SALUD",
+   "direccion": "ORELLA 978",
+   "avaluo": 677122510,
+   "lat": -33.052919,
+   "lon": -71.608579,
+   "consultado": "2026-12-05T21:25:30.414Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263395,
+  "rol": "1183-2",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 1183,
+  "predio": 2,
+  "centro": [
+   -7975748.858511825,
+   -3899339.80658592
+  ],
+  "campamento_mas_cercano": "Ampliación Viento Sur",
+  "distancia_m": 417,
+  "dist_prioritario_m": 9706,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SITIO ERIAZO",
+   "direccion": "LIBERTAD 916 LT 2 PLAYA ANCHA",
+   "avaluo": 22102860,
+   "lat": -33.030386,
+   "lon": -71.647356,
+   "consultado": "2026-12-05T21:25:31.320Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 1534597,
+  "rol": "3128-4",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 3128,
+  "predio": 4,
+  "centro": [
+   -7974085.264140874,
+   -3902198.662560345
+  ],
+  "campamento_mas_cercano": "Pasaje Lorena",
+  "distancia_m": 436,
+  "dist_prioritario_m": 7882,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "LO VENEGAS 481",
+   "avaluo": 14159921,
+   "lat": -33.051922,
+   "lon": -71.632429,
+   "consultado": "2026-12-05T21:25:32.164Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263578,
+  "rol": "1506-1",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 1506,
+  "predio": 1,
+  "centro": [
+   -7976546.389804751,
+   -3900565.474379625
+  ],
+  "campamento_mas_cercano": "John Kennedy",
+  "distancia_m": 452,
+  "dist_prioritario_m": 10103,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SALUD",
+   "direccion": "EL CUZCO 442 PYA ANCHA",
+   "avaluo": 3136387697,
+   "lat": -33.039597,
+   "lon": -71.654637,
+   "consultado": "2026-12-05T21:25:33.016Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263130,
+  "rol": "9332-131",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 9332,
+  "predio": 131,
+  "centro": [
+   -7967939.0658655,
+   -3903113.645088625
+  ],
+  "campamento_mas_cercano": "Tranque Seco II",
+  "distancia_m": 462,
+  "dist_prioritario_m": 2730,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SALUD",
+   "direccion": "PJE. LA MERCED V- 6 - 4577 C.U RODELILLO",
+   "avaluo": 1314974088,
+   "lat": -33.058808,
+   "lon": -71.577224,
+   "consultado": "2026-12-05T21:25:33.809Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263555,
+  "rol": "9300-433",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 9300,
+  "predio": 433,
+  "centro": [
+   -7967108.689756815,
+   -3903936.5176657652
+  ],
+  "campamento_mas_cercano": "Faro Vista Al Mar",
+  "distancia_m": 481,
+  "dist_prioritario_m": 2230,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "AV RODELILLO 11 DE SLT 109 RE AURORA DE CHILE",
+   "avaluo": 26553224,
+   "lat": -33.065015,
+   "lon": -71.569725,
+   "consultado": "2026-12-05T21:25:34.603Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 1026906,
+  "rol": "8023-12",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 8023,
+  "predio": 12,
+  "centro": [
+   -7969021.33833396,
+   -3899276.00213582
+  ],
+  "campamento_mas_cercano": "Quebrada De Los Plátanos",
+  "distancia_m": 497,
+  "dist_prioritario_m": 4684,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "EDUCACION Y CULTURA",
+   "direccion": "ESPANA",
+   "avaluo": 6120396688,
+   "lat": -33.029921,
+   "lon": -71.586586,
+   "consultado": "2026-12-05T21:25:35.596Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263368,
+  "rol": "8008-9",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 8008,
+  "predio": 9,
+  "centro": [
+   -7969688.9458661955,
+   -3899773.2776421
+  ],
+  "campamento_mas_cercano": "Quebrada De Los Plátanos",
+  "distancia_m": 524,
+  "dist_prioritario_m": 4900,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "ESPANA 1898",
+   "avaluo": 56900590,
+   "lat": -33.033653,
+   "lon": -71.592891,
+   "consultado": "2026-12-05T21:25:36.456Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263589,
+  "rol": "166-9",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 166,
+  "predio": 9,
+  "centro": [
+   -7971156.224919885,
+   -3901843.4017482447
+  ],
+  "campamento_mas_cercano": "Sin Nombre 17 - El Pimentón",
+  "distancia_m": 645,
+  "dist_prioritario_m": 5474,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OFICINA",
+   "direccion": "VICTORIA 2832 2846",
+   "avaluo": 3190140461,
+   "lat": -33.049201,
+   "lon": -71.606035,
+   "consultado": "2026-12-05T21:25:37.409Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263417,
+  "rol": "123-98",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 123,
+  "predio": 98,
+  "centro": [
+   -7972334.578354045,
+   -3901499.545921355
+  ],
+  "campamento_mas_cercano": "Sin Nombre 17 - El Pimentón",
+  "distancia_m": 671,
+  "dist_prioritario_m": 6494,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "PEDRO MONTT 1937 DP 87",
+   "avaluo": 49759505,
+   "lat": -33.046472,
+   "lon": -71.616601,
+   "consultado": "2026-12-05T21:25:38.232Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263419,
+  "rol": "123-111",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 123,
+  "predio": 111,
+  "centro": [
+   -7972330.52454347,
+   -3901461.05572569
+  ],
+  "campamento_mas_cercano": "Sin Nombre 17 - El Pimentón",
+  "distancia_m": 695,
+  "dist_prioritario_m": 6496,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "ESTACIONAMIENTO",
+   "direccion": "CHACABUCO 1948 BX 4",
+   "avaluo": 3294586,
+   "lat": -33.046472,
+   "lon": -71.616601,
+   "consultado": "2026-12-05T21:25:39.081Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263418,
+  "rol": "123-110",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 123,
+  "predio": 110,
+  "centro": [
+   -7972329.60871802,
+   -3901455.1419377252
+  ],
+  "campamento_mas_cercano": "Sin Nombre 17 - El Pimentón",
+  "distancia_m": 699,
+  "dist_prioritario_m": 6496,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "ESTACIONAMIENTO",
+   "direccion": "CHACABUCO 1948 BX 3",
+   "avaluo": 3294586,
+   "lat": -33.046472,
+   "lon": -71.616601,
+   "consultado": "2026-12-05T21:25:40.009Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263401,
+  "rol": "6129-15",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 6129,
+  "predio": 15,
+  "centro": [
+   -7969383.719566645,
+   -3902839.700493695
+  ],
+  "campamento_mas_cercano": "Tierras Rojas",
+  "distancia_m": 730,
+  "dist_prioritario_m": 3928,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SITIO ERIAZO",
+   "direccion": "AVENIDA IBSEN S/N SAN ROQUE",
+   "avaluo": 20404333,
+   "lat": -33.055255,
+   "lon": -71.590712,
+   "consultado": "2026-12-05T21:25:40.922Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263399,
+  "rol": "3110-5",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 3110,
+  "predio": 5,
+  "centro": [
+   -7973671.927301835,
+   -3902035.2628809297
+  ],
+  "campamento_mas_cercano": "Buena Vista",
+  "distancia_m": 759,
+  "dist_prioritario_m": 7547,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "PJE.DIGHERO SIN NUMERO",
+   "avaluo": 464185117,
+   "lat": -33.050566,
+   "lon": -71.628179,
+   "consultado": "2026-12-05T21:25:41.836Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263305,
+  "rol": "150-9",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 150,
+  "predio": 9,
+  "centro": [
+   -7971077.827723215,
+   -3901678.783404185
+  ],
+  "campamento_mas_cercano": "Sin Nombre 17 - El Pimentón",
+  "distancia_m": 767,
+  "dist_prioritario_m": 5431,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "ADM. PUBLICA Y DEFENSA",
+   "direccion": "PEDRO MONTT 2890",
+   "avaluo": 67091620103,
+   "lat": -33.047958,
+   "lon": -71.605341,
+   "consultado": "2026-12-05T21:25:42.738Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263292,
+  "rol": "177-3",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 177,
+  "predio": 3,
+  "centro": [
+   -7972641.19781702,
+   -3901646.992279445
+  ],
+  "campamento_mas_cercano": "Sin Nombre 17 - El Pimentón",
+  "distancia_m": 774,
+  "dist_prioritario_m": 6728,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "ADM. PUBLICA Y DEFENSA",
+   "direccion": "EDWARDS 681 699",
+   "avaluo": 2818270017,
+   "lat": -33.047753,
+   "lon": -71.619422,
+   "consultado": "2026-12-05T21:25:43.639Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263399,
+  "rol": "3110-5",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 3110,
+  "predio": 5,
+  "centro": [
+   -7973649.31347086,
+   -3902017.704970085
+  ],
+  "campamento_mas_cercano": "Buena Vista",
+  "distancia_m": 779,
+  "dist_prioritario_m": 7530,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "PJE.DIGHERO SIN NUMERO",
+   "avaluo": 464185117,
+   "lat": -33.050566,
+   "lon": -71.628179,
+   "consultado": "2026-12-05T21:25:41.836Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 50908,
+  "rol": "7100-3",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 7100,
+  "predio": 3,
+  "centro": [
+   -7970461.17435018,
+   -3901322.610717795
+  ],
+  "campamento_mas_cercano": "Simpson",
+  "distancia_m": 785,
+  "dist_prioritario_m": 4990,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SITIO ERIAZO",
+   "direccion": "STA LUCIA 437",
+   "avaluo": 123964642,
+   "lat": -33.045295,
+   "lon": -71.599813,
+   "consultado": "2026-12-05T21:25:44.547Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263139,
+  "rol": "1122-11",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 1122,
+  "predio": 11,
+  "centro": [
+   -7975330.103864485,
+   -3899140.6380230403
+  ],
+  "campamento_mas_cercano": "Ampliación Viento Sur",
+  "distancia_m": 792,
+  "dist_prioritario_m": 9425,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "DEPORTE Y RECREACION",
+   "direccion": "GALVARINO MZ A LT 10 PLAYA ANCHA",
+   "avaluo": 120698121,
+   "lat": -33.028745,
+   "lon": -71.643552,
+   "consultado": "2026-12-05T21:25:45.349Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263399,
+  "rol": "3110-5",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 3110,
+  "predio": 5,
+  "centro": [
+   -7973634.856130285,
+   -3901996.2547466448
+  ],
+  "campamento_mas_cercano": "Buena Vista",
+  "distancia_m": 800,
+  "dist_prioritario_m": 7519,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "PJE.DIGHERO SIN NUMERO",
+   "avaluo": 464185117,
+   "lat": -33.050566,
+   "lon": -71.628179,
+   "consultado": "2026-12-05T21:25:41.836Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 884536,
+  "rol": "1134-2",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 1134,
+  "predio": 2,
+  "centro": [
+   -7975301.270613555,
+   -3899216.285763775
+  ],
+  "campamento_mas_cercano": "Ampliación Viento Sur",
+  "distancia_m": 802,
+  "dist_prioritario_m": 9382,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SITIO ERIAZO",
+   "direccion": "SANTA MARTA S/N ST 1 MZ C PLAYA ANCHA",
+   "avaluo": 111468212,
+   "lat": -33.029498,
+   "lon": -71.64319,
+   "consultado": "2026-12-05T21:25:46.246Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 1430086,
+  "rol": "3110-29",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 3110,
+  "predio": 29,
+  "centro": [
+   -7973664.89530526,
+   -3901971.12201887
+  ],
+  "campamento_mas_cercano": "Buena Vista",
+  "distancia_m": 812,
+  "dist_prioritario_m": 7546,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SITIO ERIAZO",
+   "direccion": "CORNELIO GUZMAN",
+   "avaluo": 65433499,
+   "lat": -33.050319,
+   "lon": -71.628656,
+   "consultado": "2026-12-05T21:25:47.240Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263188,
+  "rol": "48-4",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 48,
+  "predio": 4,
+  "centro": [
+   -7972131.101631304,
+   -3901202.9776252396
+  ],
+  "campamento_mas_cercano": "Sin Nombre 17 - El Pimentón",
+  "distancia_m": 823,
+  "dist_prioritario_m": 6374,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "ADM. PUBLICA Y DEFENSA",
+   "direccion": "FREIRE 102",
+   "avaluo": 1677605010,
+   "lat": -33.044403,
+   "lon": -71.61482,
+   "consultado": "2026-12-05T21:25:48.103Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263136,
+  "rol": "1134-7",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 1134,
+  "predio": 7,
+  "centro": [
+   -7975268.202546565,
+   -3899248.397121015
+  ],
+  "campamento_mas_cercano": "Ampliación Viento Sur",
+  "distancia_m": 825,
+  "dist_prioritario_m": 9347,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "CULTO",
+   "direccion": "SANTA MARTA 304 PLAYA ANCHA",
+   "avaluo": 153763328,
+   "lat": -33.029711,
+   "lon": -71.64308,
+   "consultado": "2026-12-05T21:25:48.885Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263138,
+  "rol": "1134-8",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 1134,
+  "predio": 8,
+  "centro": [
+   -7975263.416309395,
+   -3899261.85928741
+  ],
+  "campamento_mas_cercano": "Ampliación Viento Sur",
+  "distancia_m": 828,
+  "dist_prioritario_m": 9339,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "SITIO ERIAZO",
+   "direccion": "SANTA TERESA 315 PLAYA ANCHA",
+   "avaluo": 11965458,
+   "lat": -33.029829,
+   "lon": -71.643056,
+   "consultado": "2026-12-05T21:25:49.669Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263285,
+  "rol": "73-1",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 73,
+  "predio": 1,
+  "centro": [
+   -7972436.938406941,
+   -3901322.234524175
+  ],
+  "campamento_mas_cercano": "Sin Nombre 17 - El Pimentón",
+  "distancia_m": 842,
+  "dist_prioritario_m": 6605,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "HABITACIONAL",
+   "direccion": "YUNGAY 1827",
+   "avaluo": 78874321,
+   "lat": -33.045304,
+   "lon": -71.617611,
+   "consultado": "2026-12-05T21:25:50.600Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263291,
+  "rol": "47-1",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 47,
+  "predio": 1,
+  "centro": [
+   -7972303.353181221,
+   -3901212.75524669
+  ],
+  "campamento_mas_cercano": "Sin Nombre 17 - El Pimentón",
+  "distancia_m": 865,
+  "dist_prioritario_m": 6513,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "EDUCACION Y CULTURA",
+   "direccion": "BRASIL 1901",
+   "avaluo": 6294727076,
+   "lat": -33.04448,
+   "lon": -71.616422,
+   "consultado": "2026-12-05T21:25:51.486Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263579,
+  "rol": "3118-29",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 3118,
+  "predio": 29,
+  "centro": [
+   -7973209.76673601,
+   -3902066.34858285
+  ],
+  "campamento_mas_cercano": "Buenavista",
+  "distancia_m": 894,
+  "dist_prioritario_m": 7159,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OTROS NO CONSIDERADOS",
+   "direccion": "GRAL MACKENNA 602 608 CO YUNGAY",
+   "avaluo": 93245761,
+   "lat": -33.050824,
+   "lon": -71.62449,
+   "consultado": "2026-12-05T21:25:52.417Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263176,
+  "rol": "71-1",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 71,
+  "predio": 1,
+  "centro": [
+   -7972637.336589165,
+   -3901282.814250255
+  ],
+  "campamento_mas_cercano": "Sin Nombre 17 - El Pimentón",
+  "distancia_m": 972,
+  "dist_prioritario_m": 6776,
+  "sii": null
+ },
+ {
+  "iduc": 1311917,
+  "rol": "3063-3",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 3063,
+  "predio": 3,
+  "centro": [
+   -7973603.485351564,
+   -3901513.61864947
+  ],
+  "campamento_mas_cercano": "La Frontera",
+  "distancia_m": 1086,
+  "dist_prioritario_m": 7541,
+  "sii": null
+ },
+ {
+  "iduc": 1311889,
+  "rol": "3063-1",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 3063,
+  "predio": 1,
+  "centro": [
+   -7973543.754708055,
+   -3901472.7075744
+  ],
+  "campamento_mas_cercano": "La Frontera",
+  "distancia_m": 1143,
+  "dist_prioritario_m": 7497,
+  "sii": null
+ },
+ {
+  "iduc": 50323,
+  "rol": "3023-3",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 3023,
+  "predio": 3,
+  "centro": [
+   -7973945.555229966,
+   -3900757.395457195
+  ],
+  "campamento_mas_cercano": "La Frontera",
+  "distancia_m": 1179,
+  "dist_prioritario_m": 7938,
+  "sii": {
+   "status": 200,
+   "encontrado": true,
+   "destino": "OFICINA",
+   "direccion": "HIGUERA 140 CO ALEGRE",
+   "avaluo": 712286092,
+   "lat": -33.041076,
+   "lon": -71.630974,
+   "consultado": "2026-12-05T20:29:00.473Z",
+   "error": null
+  }
+ },
+ {
+  "iduc": 263306,
+  "rol": "3063-2",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 3063,
+  "predio": 2,
+  "centro": [
+   -7973492.64748455,
+   -3901390.02742099
+  ],
+  "campamento_mas_cercano": "La Frontera",
+  "distancia_m": 1204,
+  "dist_prioritario_m": 7465,
+  "sii": null
+ },
+ {
+  "iduc": 263376,
+  "rol": "3001-6",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 3001,
+  "predio": 6,
+  "centro": [
+   -7973943.22169514,
+   -3900629.61977013
+  ],
+  "campamento_mas_cercano": "La Frontera",
+  "distancia_m": 1263,
+  "dist_prioritario_m": 7960,
+  "sii": null
+ },
+ {
+  "iduc": 50334,
+  "rol": "2043-11",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 2043,
+  "predio": 11,
+  "centro": [
+   -7974339.2008756,
+   -3900185.025439225
+  ],
+  "campamento_mas_cercano": "Bellavista",
+  "distancia_m": 1305,
+  "dist_prioritario_m": 8373,
+  "sii": null
+ },
+ {
+  "iduc": 263412,
+  "rol": "3001-155",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 3001,
+  "predio": 155,
+  "centro": [
+   -7973853.585515695,
+   -3900589.95565476
+  ],
+  "campamento_mas_cercano": "La Frontera",
+  "distancia_m": 1336,
+  "dist_prioritario_m": 7895,
+  "sii": null
+ },
+ {
+  "iduc": 263356,
+  "rol": "90-29",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 90,
+  "predio": 29,
+  "centro": [
+   -7973902.343508325,
+   -3900549.11246167
+  ],
+  "campamento_mas_cercano": "La Frontera",
+  "distancia_m": 1337,
+  "dist_prioritario_m": 7942,
+  "sii": null
+ },
+ {
+  "iduc": 263581,
+  "rol": "40-6",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 40,
+  "predio": 6,
+  "centro": [
+   -7973035.969181005,
+   -3901032.78691028
+  ],
+  "campamento_mas_cercano": "Sin Nombre 17 - El Pimentón",
+  "distancia_m": 1355,
+  "dist_prioritario_m": 7145,
+  "sii": null
+ },
+ {
+  "iduc": 263556,
+  "rol": "40-31",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 40,
+  "predio": 31,
+  "centro": [
+   -7973045.67913491,
+   -3901037.784186725
+  ],
+  "campamento_mas_cercano": "Sin Nombre 17 - El Pimentón",
+  "distancia_m": 1358,
+  "dist_prioritario_m": 7152,
+  "sii": null
+ },
+ {
+  "iduc": 559420,
+  "rol": "3002-2",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 3002,
+  "predio": 2,
+  "centro": [
+   -7973701.70977406,
+   -3900681.507988585
+  ],
+  "campamento_mas_cercano": "La Frontera",
+  "distancia_m": 1365,
+  "dist_prioritario_m": 7753,
+  "sii": null
+ },
+ {
+  "iduc": 1283778,
+  "rol": "2045-1",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 2045,
+  "predio": 1,
+  "centro": [
+   -7974121.121262055,
+   -3900302.52756986
+  ],
+  "campamento_mas_cercano": "La Frontera",
+  "distancia_m": 1418,
+  "dist_prioritario_m": 8171,
+  "sii": null
+ },
+ {
+  "iduc": 263389,
+  "rol": "90-6",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 90,
+  "predio": 6,
+  "centro": [
+   -7973839.457736485,
+   -3900459.28495087
+  ],
+  "campamento_mas_cercano": "La Frontera",
+  "distancia_m": 1429,
+  "dist_prioritario_m": 7910,
+  "sii": null
+ },
+ {
+  "iduc": 263359,
+  "rol": "92-1",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 92,
+  "predio": 1,
+  "centro": [
+   -7973548.4513330255,
+   -3900721.9137040246
+  ],
+  "campamento_mas_cercano": "La Frontera",
+  "distancia_m": 1437,
+  "dist_prioritario_m": 7620,
+  "sii": null
+ },
+ {
+  "iduc": 263390,
+  "rol": "91-71",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 91,
+  "predio": 71,
+  "centro": [
+   -7973718.250625875,
+   -3900533.36064421
+  ],
+  "campamento_mas_cercano": "La Frontera",
+  "distancia_m": 1445,
+  "dist_prioritario_m": 7796,
+  "sii": null
+ },
+ {
+  "iduc": 263168,
+  "rol": "2019-5",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 2019,
+  "predio": 5,
+  "centro": [
+   -7974155.039197706,
+   -3900125.253515655
+  ],
+  "campamento_mas_cercano": "Bellavista",
+  "distancia_m": 1459,
+  "dist_prioritario_m": 8238,
+  "sii": null
+ },
+ {
+  "iduc": 263172,
+  "rol": "1002-13",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 1002,
+  "predio": 13,
+  "centro": [
+   -7973853.481209335,
+   -3899793.65831005
+  ],
+  "campamento_mas_cercano": "Bellavista",
+  "distancia_m": 1737,
+  "dist_prioritario_m": 8078,
+  "sii": null
+ },
+ {
+  "iduc": 263357,
+  "rol": "3-2",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 3,
+  "predio": 2,
+  "centro": [
+   -7973765.339605375,
+   -3899927.0674703903
+  ],
+  "campamento_mas_cercano": "Bellavista",
+  "distancia_m": 1795,
+  "dist_prioritario_m": 7974,
+  "sii": null
+ },
+ {
+  "iduc": 263371,
+  "rol": "1018-8",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 1018,
+  "predio": 8,
+  "centro": [
+   -7974208.20054411,
+   -3898449.181860935
+  ],
+  "campamento_mas_cercano": "Ampliación Viento Sur",
+  "distancia_m": 1876,
+  "dist_prioritario_m": 8768,
+  "sii": null
+ },
+ {
+  "iduc": 712814,
+  "rol": "9318-3",
+  "comuna_bn": "VALPARAÍSO",
+  "manzana": 9318,
+  "predio": 3,
+  "centro": [
+   -7961589.78271199,
+   -3919470.848303975
+  ],
+  "campamento_mas_cercano": "Altos De Placilla",
+  "distancia_m": 8074,
+  "dist_prioritario_m": 14172,
+  "sii": null
+ }
+]

@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5302-59-10",
+   "checked_at": "2026-12-05T21:24:56.455Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5302-59-10",
+    "comuna_code": "5302",
+    "comuna": "VIÑA DEL MAR",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 59,
+    "lot": 10,
+    "address": "LS CASTANOS 297",
+    "zone": "URBANA",
+    "land_use": "OFICINA",
+    "appraisal_total": 210528831,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 210528831,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.020502,
+    "longitude": -71.541494,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HMB065",
+     "area_range": "80 - 320",
+     "unit_value": 381470,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:24:56.455Z"
+   }
+  }
+ },
+ "restantes": "19604",
+ "cache": "MISS"
+}

@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5302-1050-122",
+   "checked_at": "2026-12-05T21:24:36.128Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5302-1050-122",
+    "comuna_code": "5302",
+    "comuna": "VIÑA DEL MAR",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 1050,
+    "lot": 122,
+    "address": "HUMACAO SIN N AGUA SANTA",
+    "zone": "URBANA",
+    "land_use": "SITIO ERIAZO",
+    "appraisal_total": 148688327,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 148688327,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.046986,
+    "longitude": -71.566001,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HBB107",
+     "area_range": "180 - 280",
+     "unit_value": 52752,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:24:36.128Z"
+   }
+  }
+ },
+ "restantes": "19754",
+ "cache": "MISS"
+}

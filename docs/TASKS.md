@@ -31,7 +31,7 @@ Dependencias: P3 y P4 necesitan T03 y T04 de P1. Mientras tanto usan datos de ej
 |---|---|---|---|---|
 | T01 | Cerrar contratos de `docs/CONTRACTS/` con todo el equipo | Orq. | terminado | Los cuatro confirman que pueden producir o consumir su parte |
 | T00 | Monorepo con npm workspaces: `frontend`, `backend` (api y report-worker), `backend/pipeline` y `shared/contracts` (tipos generados) | P3 + P4 | pendiente | `npm run build` compila todo con los tipos compartidos |
-| T02 | Port a TypeScript de `croma.py` y `sii_terrenos.py` (originales en `legacy/python/`), con caché compatible | P1 | pendiente | Regenera `terrenos_sii.json` con los mismos resultados y cero consultas nuevas |
+| T02 | Port a TypeScript de `croma.py` y `sii_terrenos.py` (originales en `legacy/python/`), con caché compatible | P1 | en revisión | Regenera `terrenos_sii.json` con los mismos resultados y cero consultas nuevas |
 | T03 | Pipeline: `settlements.geojson` de Viña y Valparaíso con hogares, área, propiedad fiscal por cruce de polígonos y riesgo tsunami | P1 | pendiente | Valida contra `settlement.schema.json` |
 | T04 | Pipeline: `lands.geojson` deduplicado por rol, con área desde polígono, resultado SII, zona PRC y riesgos | P1 | pendiente | Sin roles repetidos, valida contra `land.schema.json` |
 | T05 | Motor de reglas en `backend/pipeline`: evaluación de radicación, ranking según `config/rules.json` con `normalized` por criterio, `coverage` por campamento y `commune_summary.json` | P3 | pendiente | `evaluations.json` y `commune_summary.json` validan, y cada puntaje muestra su desglose |

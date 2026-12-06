@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-3023-3",
+   "checked_at": "2026-12-05T20:29:00.473Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-3023-3",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 3023,
+    "lot": 3,
+    "address": "HIGUERA 140 CO ALEGRE",
+    "zone": "URBANA",
+    "land_use": "OFICINA",
+    "appraisal_total": 712286092,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 712286092,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.041076,
+    "longitude": -71.630974,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HMM017",
+     "area_range": "50 - 500",
+     "unit_value": 380056,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T20:29:00.473Z"
+   }
+  }
+ },
+ "restantes": "19883",
+ "cache": "MISS"
+}

@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5304-3721-198",
+   "checked_at": "2026-12-05T20:29:05.692Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5304-3721-198",
+    "comuna_code": "5304",
+    "comuna": "QUILPUÉ",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 3721,
+    "lot": 198,
+    "address": "PJE 610 V 612287 LT A ESTERO VIEJO",
+    "zone": "URBANA",
+    "land_use": "OTROS NO CONSIDERADOS",
+    "appraisal_total": 71164185,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 71164185,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.058901,
+    "longitude": -71.414988,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HBM064",
+     "area_range": "120 - 230",
+     "unit_value": 55722,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T20:29:05.692Z"
+   }
+  }
+ },
+ "restantes": "19843",
+ "cache": "MISS"
+}

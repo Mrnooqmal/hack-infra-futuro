@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-1122-11",
+   "checked_at": "2026-12-05T21:25:45.349Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-1122-11",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 1122,
+    "lot": 11,
+    "address": "GALVARINO MZ A LT 10 PLAYA ANCHA",
+    "zone": "URBANA",
+    "land_use": "DEPORTE Y RECREACION",
+    "appraisal_total": 120698121,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 120698121,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.028745,
+    "longitude": -71.643552,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HBB049",
+     "area_range": "50 - 600",
+     "unit_value": 30338,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:45.349Z"
+   }
+  }
+ },
+ "restantes": "19204",
+ "cache": "MISS"
+}

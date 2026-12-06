@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-1134-7",
+   "checked_at": "2026-12-05T21:25:48.885Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-1134-7",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 1134,
+    "lot": 7,
+    "address": "SANTA MARTA 304 PLAYA ANCHA",
+    "zone": "URBANA",
+    "land_use": "CULTO",
+    "appraisal_total": 153763328,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 153763328,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.029711,
+    "longitude": -71.64308,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HBB049",
+     "area_range": "50 - 600",
+     "unit_value": 30338,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:48.885Z"
+   }
+  }
+ },
+ "restantes": "19164",
+ "cache": "MISS"
+}

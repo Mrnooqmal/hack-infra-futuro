@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-150-9",
+   "checked_at": "2026-12-05T21:25:42.738Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-150-9",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 150,
+    "lot": 9,
+    "address": "PEDRO MONTT 2890",
+    "zone": "URBANA",
+    "land_use": "ADM. PUBLICA Y DEFENSA",
+    "appraisal_total": 67091620103,
+    "appraisal_taxable": 67091620103,
+    "appraisal_exempt": 0,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.047958,
+    "longitude": -71.605341,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "EAM128",
+     "area_range": "200 - 28.550",
+     "unit_value": 581693,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:42.738Z"
+   }
+  }
+ },
+ "restantes": "19234",
+ "cache": "MISS"
+}

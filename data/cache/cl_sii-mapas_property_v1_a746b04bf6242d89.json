@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-3118-29",
+   "checked_at": "2026-12-05T21:25:52.417Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-3118-29",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 3118,
+    "lot": 29,
+    "address": "GRAL MACKENNA 602 608 CO YUNGAY",
+    "zone": "URBANA",
+    "land_use": "OTROS NO CONSIDERADOS",
+    "appraisal_total": 93245761,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 93245761,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.050824,
+    "longitude": -71.62449,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HMM044",
+     "area_range": "50 - 600",
+     "unit_value": 106087,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:52.417Z"
+   }
+  }
+ },
+ "restantes": "19124",
+ "cache": "MISS"
+}

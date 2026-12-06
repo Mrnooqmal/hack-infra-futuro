@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5302-947-3",
+   "checked_at": "2026-12-05T21:25:06.693Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5302-947-3",
+    "comuna_code": "5302",
+    "comuna": "VIÑA DEL MAR",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 947,
+    "lot": 3,
+    "address": "ESPANA",
+    "zone": "URBANA",
+    "land_use": "EDUCACION Y CULTURA",
+    "appraisal_total": 5328137097,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 5328137097,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.028395,
+    "longitude": -71.585796,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HMM094",
+     "area_range": "9.140 - 11.570",
+     "unit_value": 234426,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:25:06.693Z"
+   }
+  }
+ },
+ "restantes": "19524",
+ "cache": "MISS"
+}

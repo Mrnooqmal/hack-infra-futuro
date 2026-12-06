@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5302-704-36",
+   "checked_at": "2026-12-05T21:24:52.985Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5302-704-36",
+    "comuna_code": "5302",
+    "comuna": "VIÑA DEL MAR",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 704,
+    "lot": 36,
+    "address": "LIMACHE -REMANENTE S/N LT 10 A EL SALTO",
+    "zone": "URBANA",
+    "land_use": "ESTACIONAMIENTO",
+    "appraisal_total": 54000344,
+    "appraisal_taxable": 54000344,
+    "appraisal_exempt": 0,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.047452,
+    "longitude": -71.511054,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV SNE 2025",
+    "valuation_year": 2025,
+    "homogeneous_area": {
+     "code": "IMB113",
+     "area_range": "580 - 15.930",
+     "unit_value": 62242,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T21:24:52.985Z"
+   }
+  }
+ },
+ "restantes": "19634",
+ "cache": "MISS"
+}

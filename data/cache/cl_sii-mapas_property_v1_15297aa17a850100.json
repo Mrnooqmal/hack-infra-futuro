@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5302-2476-452",
+   "checked_at": "2026-12-05T20:29:02.952Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5302-2476-452",
+    "comuna_code": "5302",
+    "comuna": "VIÑA DEL MAR",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 2476,
+    "lot": 452,
+    "address": "PASAJE 16 MANZANA F 11 ST 4 ALEJANDRO NAVARRETE",
+    "zone": "URBANA",
+    "land_use": "HABITACIONAL",
+    "appraisal_total": 62169802,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 62169802,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -32.985014,
+    "longitude": -71.533651,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HBB169",
+     "area_range": "240 - 250",
+     "unit_value": 137163,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-05T20:29:02.952Z"
+   }
+  }
+ },
+ "restantes": "19863",
+ "cache": "MISS"
+}
