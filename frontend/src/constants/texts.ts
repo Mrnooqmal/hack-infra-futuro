@@ -346,6 +346,7 @@ export const TEXTS = {
     weights: {
       toggle: 'Ajustar pesos del ranking',
       title: 'Pesos del ranking',
+      close: 'Cerrar pesos y volver al mapa',
       profile: 'Perfil',
       custom: 'Personalizado',
       share: '{n} %',

@@ -20,11 +20,11 @@ const profileOptions = (custom: boolean) => [
   ...(custom ? [{ value: CUSTOM_PROFILE, label: TEXTS.map.weights.custom }] : []),
 ];
 
-export const RankingWeights = ({ id }: { id: string }) => {
+export const RankingWeights = () => {
   const ranking = useRanking();
   const allZero = weightTotal(ranking.weights) === 0;
   return (
-    <div id={id} className={styles.panel}>
+    <div className={styles.panel}>
       <Select
         label={TEXTS.map.weights.profile}
         options={profileOptions(ranking.profile === CUSTOM_PROFILE)}

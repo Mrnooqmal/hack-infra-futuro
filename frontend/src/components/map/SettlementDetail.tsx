@@ -9,6 +9,7 @@ type SettlementDetailProps = {
   view: SettlementView;
   onOpen?: (id: string) => void;
   onDecide?: (id: string) => void;
+  onTuneWeights?: (id: string) => void;
 };
 
 const CheckList = ({ title, checks }: { title: string; checks: SettlementCheck[] }) => (
@@ -35,7 +36,12 @@ const Coverage = ({ coverage }: { coverage: CoverageView }) => (
   </div>
 );
 
-export const SettlementDetail = ({ view, onOpen, onDecide }: SettlementDetailProps) => (
+export const SettlementDetail = ({
+  view,
+  onOpen,
+  onDecide,
+  onTuneWeights,
+}: SettlementDetailProps) => (
   <div className={styles.detail}>
     <div className={styles.columns}>
       <CheckList title={TEXTS.map.currentLand} checks={view.landChecks} />
@@ -46,7 +52,12 @@ export const SettlementDetail = ({ view, onOpen, onDecide }: SettlementDetailPro
       <div className={styles.nearby}>
         <p className={styles.text}>{view.nearbyText}</p>
         {view.coverage && <Coverage coverage={view.coverage} />}
-        {view.candidates.length > 0 && <CandidateList candidates={view.candidates} />}
+        {view.candidates.length > 0 && (
+          <CandidateList
+            candidates={view.candidates}
+            onTuneWeights={onTuneWeights && (() => onTuneWeights(view.id))}
+          />
+        )}
       </div>
     </section>
     {onDecide && <DecisionSection view={view} onDecide={onDecide} />}

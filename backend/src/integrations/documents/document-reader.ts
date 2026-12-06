@@ -8,18 +8,7 @@ import {
   MAX_QUERY_TERMS,
   ZONE_CODE_PATTERN,
 } from '../../constants/documents';
-import { redactNames } from '../croma/name-redaction';
-
-const SIGNATORY_PATTERN =
-  /([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){1,4})(\s*,\s*)(Alcalde|Secretari[oa][^.,;]*|Director[^.,;]*)/g;
-
-const GREETING_PATTERN =
-  /(Saluda a usted,\s*)([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){1,4})(\s*,)/g;
-
-const redactSignatories = (text: string): string =>
-  text
-    .replace(SIGNATORY_PATTERN, (_match, _name, separator, role) => `[firmante]${separator}${role}`)
-    .replace(GREETING_PATTERN, (_match, greeting, _name, comma) => `${greeting}[firmante]${comma}`);
+import { redactDocumentText } from './document-redaction';
 import type { DocumentPassage } from '../../services/case-file-agent/legal-research-port';
 
 export interface DocumentReaderOptions {
@@ -169,6 +158,11 @@ const findSource = (sources: Source[], slug: string): Source | undefined =>
     (source) => source.type === 'uploaded_document' && source.id === `uploaded_document:${slug}`,
   );
 
+const searchableSections = (sections: Section[]): Section[] => {
+  const located = sections.filter((section) => section.location);
+  return located.length > 0 ? located : sections;
+};
+
 export const createDocumentReaderWith = (options: DocumentSourceReaderOptions): DocumentReader => {
   const { loadText, resolveSource, includeUnlabeledSections = false } = options;
   return async (slug, query) => {
@@ -185,8 +179,8 @@ export const createDocumentReaderWith = (options: DocumentSourceReaderOptions): 
     if (terms.length === 0 && zones.length === 0) {
       return [];
     }
-    return parseSections(text)
-      .filter((section) => includeUnlabeledSections || section.location)
+    const sections = parseSections(text);
+    return (includeUnlabeledSections ? sections : searchableSections(sections))
       .map((section) => rankSection(section, terms, zones))
       .filter(({ hits, zoneMatch }) => hits > 0 || zoneMatch)
       .sort(byRelevance)
@@ -195,7 +189,7 @@ export const createDocumentReaderWith = (options: DocumentSourceReaderOptions): 
         slug,
         title: source.title,
         location: section.location || null,
-        text: redactSignatories(redactNames(excerpt(section, terms), [])),
+        text: redactDocumentText(excerpt(section, terms)),
       }))
       .filter((passage) => passage.text.trim().length > 0);
   };

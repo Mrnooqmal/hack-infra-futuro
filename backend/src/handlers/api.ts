@@ -5,6 +5,7 @@ import { SQSClient } from '@aws-sdk/client-sqs';
 import { DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
 import { loadAllowedSettlementIds } from '../config/demo-cases';
 import { loadDocumentsApiConfig } from '../config/documents-api';
+import { loadDecisionsApiConfig } from '../config/decisions-api';
 import { loadReportsApiConfig } from '../config/reports-api';
 import { DOCUMENT_ID_BYTES } from '../constants/document-uploads';
 import { LOG_COMPONENTS } from '../constants/logging';
@@ -12,6 +13,8 @@ import { createReportQueue } from '../integrations/queue/report-queue';
 import { createS3UploadUrlSigner } from '../integrations/storage/upload-url-signer';
 import { createLogger } from '../logging/logger';
 import { createCaseDocumentsRepository } from '../repositories/case-documents-repository';
+import { createDecisionArtifactsRepository } from '../repositories/decision-artifacts-repository';
+import { createDecisionsRepository } from '../repositories/decisions-repository';
 import { createS3ObjectStore } from '../repositories/object-store';
 import { createReportArtifactsRepository } from '../repositories/report-artifacts-repository';
 import {
@@ -20,16 +23,31 @@ import {
 } from '../repositories/report-jobs-repository';
 import { createApiHandler } from './api-router';
 import { buildDocumentRoutes } from './documents-routes';
+import { buildDecisionRoutes } from './decisions-routes';
 import { health } from './health';
 import { buildReportRoutes } from './reports-routes';
 
 const settings = loadReportsApiConfig();
 const documentSettings = loadDocumentsApiConfig();
 const allowedSettlementIds = loadAllowedSettlementIds();
+const decisionSettings = loadDecisionsApiConfig();
 const documents = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 
 export const handler = createApiHandler(
   {
+    ...buildDecisionRoutes({
+      decisions: createDecisionsRepository({
+        client: documents,
+        tableName: decisionSettings.decisionsTableName,
+      }),
+      artifacts: createDecisionArtifactsRepository({
+        store: createS3ObjectStore({
+          client: new S3Client({}),
+          bucket: decisionSettings.artifactsBucketName,
+        }),
+        decisionsPrefix: decisionSettings.decisionsPrefix,
+      }),
+    }),
     'GET /api/health': async () => health(),
     ...buildReportRoutes({
       jobs: createReportJobsRepository({ client: documents, tableName: settings.reportsTableName }),

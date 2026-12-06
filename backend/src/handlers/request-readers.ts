@@ -1,5 +1,7 @@
 import type { APIGatewayProxyEventV2 } from 'aws-lambda';
 import { ERRORS } from '../constants/errors';
+import { IDEMPOTENCY_HEADER } from '../constants/http';
+import { IDEMPOTENCY_KEY_PATTERN } from '../constants/reports';
 import { AppError } from '../errors/app-error';
 
 export const readBody = (event: APIGatewayProxyEventV2): unknown => {
@@ -11,6 +13,14 @@ export const readBody = (event: APIGatewayProxyEventV2): unknown => {
   } catch {
     throw new AppError(ERRORS.invalidRequest);
   }
+};
+
+export const readIdempotencyKey = (event: APIGatewayProxyEventV2): string => {
+  const key = event.headers?.[IDEMPOTENCY_HEADER];
+  if (!key || !IDEMPOTENCY_KEY_PATTERN.test(key)) {
+    throw new AppError(ERRORS.idempotencyKeyRequired);
+  }
+  return key;
 };
 
 export const pathParameter = (event: APIGatewayProxyEventV2, name: string): string => {

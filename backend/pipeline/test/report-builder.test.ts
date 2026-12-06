@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Evaluation, Report, Source } from '@hif/contracts';
 import { describe, expect, it } from 'vitest';
-import { REPORT_SCHEMA, REPORTS_DIR } from '../src/constants/case-files.ts';
+import { DEMO_CIP_AFTER_DIR, REPORT_SCHEMA, REPORTS_DIR } from '../src/constants/case-files.ts';
 import { dataPath } from '../src/constants/paths.ts';
 import { contractErrors } from '../src/schemas/contracts.ts';
 import {
@@ -144,6 +144,22 @@ describe('buildReport', () => {
     });
   });
 
+  it('builds the rules engine source from the evaluation when the summary cites it', () => {
+    const engineId = 'rules_engine:0.0.0-test:cnc2022-0000001';
+    const delivered = record('fiscal_residential', LAND_ID);
+    delivered.delivery.summary = { text: 'Cubre 10 de 12 hogares.', source_ids: [engineId] };
+    const report = buildReport({
+      evaluation: evaluation('relocate'),
+      record: delivered,
+      knownSources: [CRITERION_SOURCE],
+      generatedAt: RETRIEVED_AT,
+    });
+    const engine = report.sources.find((item) => item.id === engineId);
+    expect(engine).toMatchObject({ type: 'rules_engine', reference: SETTLEMENT_ID });
+    expect(engine?.excerpt).toContain('Recomendación del motor: trasladar.');
+    expect(contractErrors(REPORT_SCHEMA, report)).toEqual([]);
+  });
+
   it('rejects a cited source that is not known', () => {
     expect(() =>
       buildReport({
@@ -156,12 +172,18 @@ describe('buildReport', () => {
   });
 });
 
-const reportsDir = dataPath(...REPORTS_DIR);
-const reportFiles = existsSync(reportsDir) ? readdirSync(reportsDir) : [];
+const SAVED_REPORT_DIRS = [dataPath(...REPORTS_DIR), dataPath(...DEMO_CIP_AFTER_DIR, 'reports')];
 
-describe.runIf(reportFiles.length > 0)('pregenerated reports', () => {
-  it.each(reportFiles)('%s follows the contract', (file) => {
-    const report = JSON.parse(readFileSync(join(reportsDir, file), 'utf-8')) as Report;
+const reportFiles = SAVED_REPORT_DIRS.filter((dir) => existsSync(dir)).flatMap((dir) =>
+  readdirSync(dir).map((file) => join(dir, file)),
+);
+
+describe.runIf(reportFiles.length > 0)('saved reports', () => {
+  it.each(reportFiles)('%s follows the contract and resolves its sources', (file) => {
+    const report = JSON.parse(readFileSync(file, 'utf-8')) as Report;
     expect(contractErrors(REPORT_SCHEMA, report)).toEqual([]);
+    const { sources, ...body } = report;
+    const present = new Set(sources.map((item) => item.id));
+    expect(citedSourceIds(body).filter((id) => !present.has(id))).toEqual([]);
   });
 });

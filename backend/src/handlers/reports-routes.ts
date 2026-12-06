@@ -1,8 +1,8 @@
 import type { ReportRequest } from '@hif/contracts';
 import type { APIGatewayProxyEventV2 } from 'aws-lambda';
 import { ERRORS } from '../constants/errors';
-import { HTTP_STATUS, IDEMPOTENCY_HEADER } from '../constants/http';
-import { IDEMPOTENCY_KEY_PATTERN, RESOURCE_ID_PATTERN } from '../constants/reports';
+import { HTTP_STATUS } from '../constants/http';
+import { RESOURCE_ID_PATTERN } from '../constants/reports';
 import { AppError } from '../errors/app-error';
 import { checkContract } from '../schemas/contracts';
 import { createReportJob, type CreateReportJobDeps } from '../services/reports/create-report-job';
@@ -12,7 +12,7 @@ import {
   type GetReportDeps,
 } from '../services/reports/get-report';
 import type { RouteTable } from './api-router';
-import { pathParameter, readBody } from './request-readers';
+import { pathParameter, readBody, readIdempotencyKey } from './request-readers';
 import { jsonResponse } from './responses';
 
 export type ReportRoutesDeps = CreateReportJobDeps &
@@ -36,14 +36,6 @@ const readReportRequest = (
     throw new AppError(ERRORS.reportNotAllowed);
   }
   return request;
-};
-
-const readIdempotencyKey = (event: APIGatewayProxyEventV2): string => {
-  const key = event.headers?.[IDEMPOTENCY_HEADER];
-  if (!key || !IDEMPOTENCY_KEY_PATTERN.test(key)) {
-    throw new AppError(ERRORS.idempotencyKeyRequired);
-  }
-  return key;
 };
 
 export const buildReportRoutes = (deps: ReportRoutesDeps): RouteTable => ({

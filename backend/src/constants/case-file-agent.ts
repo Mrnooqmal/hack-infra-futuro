@@ -5,6 +5,7 @@ export const EXCERPT_REQUIRED_SOURCE_TYPES: readonly Source['type'][] = [
   'court_ruling',
   'ley_chile',
   'uploaded_document',
+  'rules_engine',
 ];
 
 export const TOKENS_PER_MILLION = 1_000_000;

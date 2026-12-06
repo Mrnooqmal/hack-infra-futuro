@@ -3,6 +3,8 @@
 ## 2026-12-06
 
 - Se registra la decisión [decisions/case-documents-api](decisions/case-documents-api.md) (T29): API de subida de documentos del caso con URL firmada, tabla `case-documents`, CORS del bucket de artefactos y lectura del worker. Queda en `draft` y falta la Lambda de extracción.
+
+- T23 (backend): `POST /api/decisions` valida el cuerpo con `decision-request.schema.json`, asigna el id a partir de la `Idempotency-Key` y calcula `content_hash` con el mismo JSON canónico que verifica el frontend. Guarda el acta en DynamoDB (condicional, sin sobrescribir) y una copia en el bucket de artefactos, bajo `DECISIONS_PREFIX`, que tiene versionado. `GET /api/decisions/{id}` devuelve el acta o 404 `decision_not_found`. Misma llave con otro cuerpo responde 409. La justificación no se escribe en los logs.
 - Se registra la decisión [decisions/case-documents](decisions/case-documents.md): subida de documentos del caso (PDF, Word y texto) con URL firmada, extracción y lectura del agente. Contratos nuevos en `api.schema.json`.
 - [decisions/contract-conventions](decisions/contract-conventions.md): fuente `rules_engine` para las cifras del motor.
 - El usuario sube el tope de gasto del agente a USD 5 en total (llevaba USD 2,69) para probar la subida de documentos.

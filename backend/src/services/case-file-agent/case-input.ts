@@ -1,5 +1,10 @@
 import type { Evaluation, Land, Settlement, Source } from '@hif/contracts';
 import { buildDraftFacts } from './draft-facts';
+import {
+  eligibleCandidateCount,
+  rulesEngineSource,
+  rulesEngineSourceId,
+} from './rules-engine-source';
 import type { AvailableDocument, AvailableNorm, CaseFileInput } from './run-agent';
 import type { ProcedureRoute } from './tools/deliver-report';
 
@@ -52,9 +57,8 @@ const engineContext = (evaluation: Evaluation) => ({
     missing_households: evaluation.coverage.households - evaluation.coverage.covered_households,
     status: evaluation.coverage.status,
   },
-  eligible_candidates: evaluation.candidates.filter(
-    (candidate) => (candidate.blocking_issues ?? []).length === 0,
-  ).length,
+  eligible_candidates: eligibleCandidateCount(evaluation),
+  source_id: rulesEngineSourceId(evaluation),
 });
 
 const referencedSourceIds = (value: unknown): string[] => {
@@ -89,6 +93,7 @@ export const buildCaseInput = (selection: CaseSelection): CaseFileInput => {
     available_documents: selection.availableDocuments,
     known_sources: [
       ...selection.routeSources,
+      ...(selection.evaluation ? [rulesEngineSource(selection.evaluation)] : []),
       ...selection.knownSources.filter((source) => referenced.has(source.id)),
     ],
     draft_facts: buildDraftFacts(selection.settlement, selection.land, selection.evaluation),
