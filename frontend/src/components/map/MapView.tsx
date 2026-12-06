@@ -12,6 +12,7 @@ import { RankingContext } from './rankingContext';
 import { useRankingWeights } from '../../hooks/useRankingWeights';
 import { MapPanel } from './MapPanel';
 import { SettlementList } from './SettlementList';
+import { WeightsPanel } from './WeightsPanel';
 import {
   RECOMMENDATIONS,
   buildSettlementViews,
@@ -29,7 +30,7 @@ type MapViewProps = {
 
 type Pane = 'map' | 'list';
 
-type SidePanel = { kind: 'agent' | 'decision'; id: string };
+type SidePanel = { kind: 'agent' | 'decision' | 'weights'; id: string };
 
 const FILTER_ALL = 'all';
 
@@ -63,6 +64,7 @@ export const MapView = ({ data, commune, query, onQueryChange }: MapViewProps) =
   const panelView = views.find((view) => view.id === panel?.id) ?? null;
   const agentView = panel?.kind === 'agent' ? panelView : null;
   const decisionView = panel?.kind === 'decision' ? panelView : null;
+  const weightsView = panel?.kind === 'weights' ? panelView : null;
   const summary = data.communeSummaries?.find((item) => item.commune === commune) ?? null;
 
   const openPanel = (kind: SidePanel['kind']) => (id: string) => {
@@ -72,6 +74,7 @@ export const MapView = ({ data, commune, query, onQueryChange }: MapViewProps) =
   };
   const openAgent = openPanel('agent');
   const openDecision = openPanel('decision');
+  const openWeights = openPanel('weights');
   const closePanel = () => setPanel(null);
   const selectSettlement = (id: string) => {
     setSelectedId(id);
@@ -122,6 +125,7 @@ export const MapView = ({ data, commune, query, onQueryChange }: MapViewProps) =
             onSelect={selectSettlement}
             onOpen={openAgent}
             onDecide={openDecision}
+            onTuneWeights={openWeights}
           />
           <div
             className={[styles.side, pane === 'map' ? undefined : styles.inactive]
@@ -146,6 +150,7 @@ export const MapView = ({ data, commune, query, onQueryChange }: MapViewProps) =
               {decisionView && (
                 <DecisionPanel key={decisionView.id} view={decisionView} onClose={closePanel} />
               )}
+              {weightsView && <WeightsPanel view={weightsView} onClose={closePanel} />}
             </div>
           </div>
         </div>
