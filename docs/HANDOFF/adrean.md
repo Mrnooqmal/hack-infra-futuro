@@ -1,7 +1,7 @@
 # Handoff: adrean
 
 ## Última actualización
-2026-12-06 01:20
+2026-12-06 01:45
 
 ## Herramienta y cuenta en uso
 Claude Code, cuenta de Adrean
@@ -80,6 +80,7 @@ feat/agent-procedure-templates / ver git log
 - 43 pruebas con el modelo simulado y respuestas ficticias con la forma de Croma.
 
 ### Qué falta
+- PR #51 ya está mergeado en `main` (cierra #9) e incluye la rama `feat/agent-procedure-templates` de T08. Lo que sigue son pendientes de otras tareas o de configuración.
 - Fichas completas en `data/processed/reports/` (T11): esperan a T05, porque `recommendation`, `criteria`, `coverage` y `rules_version` salen de la evaluación. La entrega del agente ya está en `data/processed/case-file-deliveries/`. T11 solo tiene que unirla con la evaluación, sin volver a correr el agente.
 - `.env.example` (raíz y `backend/`): está bloqueado para las sesiones de agente; hay que agregar a mano:
   ```
@@ -91,14 +92,15 @@ feat/agent-procedure-templates / ver git log
   ```
   En las corridas se usó `ANTHROPIC_BASE_URL` = la URL del proxy de créditos del equipo, `ANTHROPIC_MODEL_REPORT=claude-opus-5-5` y `ANTHROPIC_MODEL_EXTRACT=claude-haiku-4-5` (el proxy no tiene `claude-haiku-5-5`). Las claves se pasaron por el entorno del comando y no quedaron en ningún archivo.
 - `serverless.yml` (T09): agregar `ANTHROPIC_BASE_URL` y las `AGENT_*` al entorno de la Lambda del worker.
-- `leer_documento` no tiene implementación real: el almacén de documentos cargados es de T12 y T09. En el comando de la demo responde con error.
+- `leer_documento` no tiene implementación real: el almacén de documentos cargados es de T12 y T09. Mientras el port no tenga `readDocument`, la herramienta no se le ofrece al modelo.
 - Las capas de riesgo (`senapred`, `web:serviu-riesgo-incendios-amv`, `web:sernageomin-remociones-2005`) y `bienes_nacionales:*` no tienen `excerpt` en `sources.json`, así que el agente no las puede citar y lo deja en `missing_data`. Le toca al pipeline (Alonso).
 - Confirmar el precio de lectura de caché en `backend/config/model-pricing.json`: el costo que calcula el código fue algo mayor que lo que cobró el proxy, así que el tope queda del lado seguro.
+- Rotar después de la hackathon las credenciales de AWS del perfil local `hif` y la llave del proxy en `/hif-dev/anthropic-api-key` (cuenta 692580092934): se compartieron por chat.
 - Sugerencias del revisor que no apliqué: usar la fecha del archivo de caché como `retrieved_at` de Ley Chile (hoy es la hora de la lectura), y unificar `LEY_CHILE_ARTICLE_KIND` y `CROMA_HTTP_OK`, que están en `backend/src/constants/croma-legal.ts` y en `backend/pipeline/src/constants/croma.ts`.
 
 ### Qué está roto o a medias
 - Croma en Lambda: `queryCroma` lee y escribe `data/cache/` en disco. Cambio mínimo propuesto para Alonso: que `cache.ts` reciba un almacén con `has`, `read` y `write` (disco por defecto, S3 en Lambda bajo el prefijo de evidencias), con la misma llave `cacheFileName`.
-- Riesgo abierto: el `input` de cada paso guarda la `consulta` que escribe el modelo. En las corridas solo llevó temas y el nombre público del campamento, pero el código no la filtra.
+- Riesgo abierto: el `input` de cada paso guarda la `consulta` que escribe el modelo. El prompt le prohíbe datos de personas y el nombre del campamento, y en las corridas finales solo llevó temas, comunas y normas, pero el código no la filtra.
 
 ### Cómo probarlo
 ```
