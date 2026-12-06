@@ -25,3 +25,11 @@ export const GENERIC_EXTRACTION_ERROR_CODE = 'document_extraction_failed';
 export const S3_OBJECT_CREATED_EVENT_PREFIX = 'ObjectCreated:';
 
 export const SQS_DEFAULT_RECEIVE_COUNT = 1;
+
+export const DOCUMENT_CLASSIFICATION = {
+  excerptChars: 6_000,
+  maxTokens: 400,
+  timeoutMs: 30_000,
+  reasonMaxChars: 300,
+  noChecklist: 'none',
+} as const;

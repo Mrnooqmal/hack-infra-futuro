@@ -33,6 +33,7 @@ export interface CaseDocumentText {
   title: string;
   text: string;
   retrieved_at: string;
+  agent_checklist_id?: string | null;
 }
 
 type CrossCheckResult = (typeof CROSS_CHECK_RESULTS)[keyof typeof CROSS_CHECK_RESULTS];
@@ -392,7 +393,7 @@ const reviewDocument = (
   checklists: DocumentChecklists,
   land: Land | null,
 ): { review: DocumentReview; source: Source | null } => {
-  const checklistId = identifyChecklist(document.text, checklists);
+  const checklistId = document.agent_checklist_id ?? identifyChecklist(document.text, checklists);
   const checklist = checklistId ? checklists[checklistId] : undefined;
   const lines = documentLines(document.text);
   const crossChecks = checklist

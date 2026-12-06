@@ -39,3 +39,8 @@ export const ITEM_RESULT_PRECEDENCE: ItemResult[] = [
 ];
 
 export const FOUND_VALUES_SEPARATOR = '; ';
+
+export const IDENTIFIED_BY = {
+  text: 'text',
+  agent: 'agent',
+} as const;

@@ -15,7 +15,9 @@ import {
 import type { CaseDocumentsRepository } from '../../repositories/case-documents-repository';
 import type { DocumentObjectStore } from '../../repositories/document-object-store';
 import { documentSlug, documentTitle } from '../document-uploads/document-identity';
-import { buildDocumentReview } from './build-document-review';
+import type { DocumentClassifier } from '../../integrations/anthropic/document-classifier';
+import { VERDICTS } from '../../constants/document-review';
+import { buildDocumentReview, type AgentIdentification } from './build-document-review';
 import type { CaseLandLoader } from './case-land';
 import { DocumentExtractionError, extractDocument } from './extract-document';
 
@@ -23,6 +25,7 @@ export interface ProcessDocumentDeps {
   documents: CaseDocumentsRepository;
   objects: DocumentObjectStore;
   readScannedPdf: (bytes: Uint8Array) => Promise<string>;
+  classifyDocument: DocumentClassifier;
   checklists: DocumentChecklists;
   loadLand: CaseLandLoader;
   documentsPrefix: string;
@@ -41,30 +44,81 @@ export type ProcessDocumentOutcome = 'ready' | 'failed' | 'skipped' | 'missing';
 
 const FINISHED_STATUSES: string[] = [DOCUMENT_STATUS.ready, DOCUMENT_STATUS.failed];
 
+type ReviewInput = Omit<Parameters<typeof buildDocumentReview>[0], 'agentIdentification'>;
+
+const reviewInput = async (
+  document: CaseDocument,
+  text: string,
+  deps: ProcessDocumentDeps,
+): Promise<ReviewInput> => {
+  const location = { settlementId: document.settlement_id, documentId: document.document_id };
+  const reviewedAt = deps.now().toISOString();
+  return {
+    document: {
+      slug: documentSlug(location),
+      source_id: document.source_id,
+      title: documentTitle(document),
+      text,
+      retrieved_at: reviewedAt,
+    },
+    checklists: deps.checklists,
+    land: await deps.loadLand(document.settlement_id),
+    reviewedAt,
+  };
+};
+
+const logFields = (document: CaseDocument) => ({
+  settlement_id: document.settlement_id,
+  document_id: document.document_id,
+});
+
+const classifyOrSkip = async (
+  document: CaseDocument,
+  text: string,
+  deps: ProcessDocumentDeps,
+): Promise<AgentIdentification | null> => {
+  try {
+    const classification = await deps.classifyDocument(text);
+    deps.logger.info('document_classified_by_agent', {
+      ...logFields(document),
+      checklist_id: classification?.checklistId ?? null,
+      discarded: classification === null,
+    });
+    return (
+      classification && { checklistId: classification.checklistId, note: classification.reason }
+    );
+  } catch (error) {
+    deps.logger.error('document_classification_failed', {
+      ...logFields(document),
+      error: error instanceof Error ? error.name : 'unknown',
+    });
+    return null;
+  }
+};
+
+const reviewWithFallback = async (
+  document: CaseDocument,
+  input: ReviewInput,
+  deps: ProcessDocumentDeps,
+): Promise<DocumentReview> => {
+  const byText = buildDocumentReview(input);
+  if (byText.verdict !== VERDICTS.unidentified) {
+    return byText;
+  }
+  const agentIdentification = await classifyOrSkip(document, input.document.text, deps);
+  return agentIdentification ? buildDocumentReview({ ...input, agentIdentification }) : byText;
+};
+
 const reviewOrSkip = async (
   document: CaseDocument,
   text: string,
   deps: ProcessDocumentDeps,
 ): Promise<DocumentReview | undefined> => {
-  const location = { settlementId: document.settlement_id, documentId: document.document_id };
-  const reviewedAt = deps.now().toISOString();
   try {
-    return buildDocumentReview({
-      document: {
-        slug: documentSlug(location),
-        source_id: document.source_id,
-        title: documentTitle(document),
-        text,
-        retrieved_at: reviewedAt,
-      },
-      checklists: deps.checklists,
-      land: await deps.loadLand(document.settlement_id),
-      reviewedAt,
-    });
+    return await reviewWithFallback(document, await reviewInput(document, text, deps), deps);
   } catch (error) {
     deps.logger.error('document_review_failed', {
-      settlement_id: document.settlement_id,
-      document_id: document.document_id,
+      ...logFields(document),
       error: error instanceof Error ? error.name : 'unknown',
     });
     return undefined;

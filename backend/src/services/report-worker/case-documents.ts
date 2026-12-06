@@ -1,4 +1,5 @@
 import type { CaseDocument } from '@hif/contracts';
+import { IDENTIFIED_BY } from '../../constants/document-review';
 import { DOCUMENT_STATUS } from '../../constants/document-uploads';
 import { cleanTextObjectKey } from '../../repositories/case-document-keys';
 import type { CaseDocumentsRepository } from '../../repositories/case-documents-repository';
@@ -30,6 +31,9 @@ export const listReadyCaseDocuments = async (
     title: documentTitle(document),
   }));
 
+const agentChecklistId = (document: CaseDocument): string | null =>
+  document.review?.identified_by === IDENTIFIED_BY.agent ? document.review.checklist_id : null;
+
 const documentText = async (
   document: CaseDocument,
   settlementId: string,
@@ -46,6 +50,7 @@ const documentText = async (
           title: documentTitle(document),
           text,
           retrieved_at: document.updated_at,
+          agent_checklist_id: agentChecklistId(document),
         },
       ]
     : [];

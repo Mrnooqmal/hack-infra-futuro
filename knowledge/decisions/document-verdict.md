@@ -40,6 +40,14 @@ generated:
 
 - Extiende [decisions/case-document-extractor](case-document-extractor.md) y [decisions/case-documents-api](case-documents-api.md).
 
+## Segundo intento con el modelo (G5, #142)
+
+- Si el texto no calza con ninguna checklist, el extractor envía al modelo de extracción (Haiku, `ANTHROPIC_MODEL_EXTRACT`) los primeros caracteres del texto limpio (`DOCUMENT_CLASSIFICATION.excerptChars`) y el catálogo de checklists (id, título, emisor y frases de identificación). La salida es una herramienta forzada con `checklist_id` del catálogo o `none` y una razón breve, validada con zod; un id fuera del catálogo se descarta.
+- Si elige una checklist, el código revisa el documento con ella como si la hubiera reconocido: los cruces, los pasos y el veredicto siguen siendo del código. `review.identified_by` queda `agent` e `identification_note` guarda la razón. Si responde `none`, el documento queda `unidentified` con la razón.
+- El worker reutiliza la checklist que eligió el modelo al armar la entrada del agente de expediente, en vez de volver a identificar por texto.
+- Costo y fallos: una llamada por documento no identificado, nunca para los identificados. Si la llamada falla o la respuesta se descarta, el documento queda `ready` y `unidentified`. Los logs no llevan el texto ni la razón.
+- Prompt versionado en `backend/prompts/case-documents/classify-document.json`. Cambio de contrato (`identified_by`, `identification_note`) pendiente del visto bueno del orquestador.
+
 ## Pasos que respalda cada documento
 
 - Cada checklist de `config/document-checklists.json` declara `step_ids`, los pasos de la ruta que respalda el tipo de documento. El veredicto los copia a `review.step_ids`; si el documento no se identifica, queda vacío.

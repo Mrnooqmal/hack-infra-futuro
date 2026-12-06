@@ -3,6 +3,7 @@ import type { DocumentChecklist, DocumentChecklists } from '../../config/documen
 import {
   FACT_TO_ITEM_RESULT,
   FOUND_VALUES_SEPARATOR,
+  IDENTIFIED_BY,
   ITEM_RESULT_PRECEDENCE,
   ITEM_CHECKS,
   ITEM_RESULTS,
@@ -20,6 +21,12 @@ export interface BuildDocumentReviewInput {
   checklists: DocumentChecklists;
   land: Land | null;
   reviewedAt: string;
+  agentIdentification?: AgentIdentification;
+}
+
+export interface AgentIdentification {
+  checklistId: string | null;
+  note: string | null;
 }
 
 type ChecklistItem = DocumentChecklist['items'][number];
@@ -77,8 +84,16 @@ export const buildDocumentReview = ({
   checklists,
   land,
   reviewedAt,
+  agentIdentification,
 }: BuildDocumentReviewInput): DocumentReview => {
-  const reviewed = reviewCaseDocuments([document], checklists, land)?.documents[0];
+  const identification = agentIdentification
+    ? { identified_by: IDENTIFIED_BY.agent, identification_note: agentIdentification.note }
+    : { identified_by: IDENTIFIED_BY.text, identification_note: null };
+  const reviewed = reviewCaseDocuments(
+    [{ ...document, agent_checklist_id: agentIdentification?.checklistId ?? null }],
+    checklists,
+    land,
+  )?.documents[0];
   const checklistId = reviewed?.checklist_id ?? null;
   const checklist = checklistId ? checklists[checklistId] : undefined;
   if (!reviewed || !checklist) {
@@ -89,6 +104,7 @@ export const buildDocumentReview = ({
       verdict: VERDICTS.unidentified,
       items: [],
       reviewed_at: reviewedAt,
+      ...identification,
     };
   }
   const items = checklist.items.map((item) => toItem(item, reviewed.cross_checks));
@@ -99,5 +115,6 @@ export const buildDocumentReview = ({
     verdict: verdictOf(items),
     items,
     reviewed_at: reviewedAt,
+    ...identification,
   };
 };

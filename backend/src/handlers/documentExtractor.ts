@@ -7,6 +7,7 @@ import { loadDocumentChecklists } from '../config/document-checklists';
 import { loadDocumentExtractorConfig } from '../config/document-extractor';
 import { LOG_COMPONENTS } from '../constants/logging';
 import { createAnthropicClient } from '../integrations/anthropic/client';
+import { createDocumentClassifier } from '../integrations/anthropic/document-classifier';
 import { createScannedPdfReader } from '../integrations/anthropic/scanned-pdf-reader';
 import { createLogger } from '../logging/logger';
 import { createCaseDocumentsRepository } from '../repositories/case-documents-repository';
@@ -30,13 +31,21 @@ const published = createPublishedData({
   prefix: settings.publishedDataPrefix,
 });
 
+const checklists = loadDocumentChecklists();
+const anthropic = lazy(() =>
+  createAnthropicClient({
+    apiKeyParameterName: settings.anthropicKeyParameterName,
+    baseUrl: settings.anthropicBaseUrl,
+  }),
+);
 const scannedPdfReader = lazy(async () =>
-  createScannedPdfReader({
-    client: await createAnthropicClient({
-      apiKeyParameterName: settings.anthropicKeyParameterName,
-      baseUrl: settings.anthropicBaseUrl,
-    }),
+  createScannedPdfReader({ client: await anthropic(), model: settings.extractionModel }),
+);
+const documentClassifier = lazy(async () =>
+  createDocumentClassifier({
+    client: await anthropic(),
     model: settings.extractionModel,
+    checklists,
   }),
 );
 
@@ -45,7 +54,7 @@ export const handler: (event: SQSEvent) => Promise<SQSBatchResponse> =
     {
       documents,
       objects: createS3DocumentObjectStore({ client: s3, bucket: settings.artifactsBucketName }),
-      checklists: loadDocumentChecklists(),
+      checklists,
       loadLand: createCaseLandLoader({ published, landIds: loadDemoLandIds() }),
       updateReport: (settlementId) =>
         updateReportFromDocuments(settlementId, {
@@ -63,6 +72,7 @@ export const handler: (event: SQSEvent) => Promise<SQSBatchResponse> =
           logger,
         }),
       readScannedPdf: async (bytes) => (await scannedPdfReader())(bytes),
+      classifyDocument: async (text) => (await documentClassifier())(text),
       documentsPrefix: settings.documentsPrefix,
       maxBytes: settings.maxBytes,
       maxReceives: settings.maxReceives,
