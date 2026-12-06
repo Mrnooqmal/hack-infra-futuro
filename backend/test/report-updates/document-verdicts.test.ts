@@ -52,6 +52,16 @@ describe('document verdicts on the route', () => {
     expect(stepById(report, OWNERSHIP_STEP).status).toBe('met');
   });
 
+  it('keeps a met step met when a document has observations, and records them', () => {
+    expect(stepById(baseReport(), OWNERSHIP_STEP).status).toBe('met');
+    const { report } = refresh([reviewed('dominio', 'meets_with_observations', [OWNERSHIP_STEP])]);
+    const step = stepById(report, OWNERSHIP_STEP);
+    expect(step.status).toBe('met');
+    expect(step.status_note?.document_id).toBe('dominio');
+    expect(step.status_note?.text).toContain('Áreas de riesgo del plan regulador');
+    expect(step.status_note?.text).toContain('sigue cumplido');
+  });
+
   it('keeps a step fixed by the risk rule at risk even when the document meets', () => {
     expect(stepById(baseReport(), PERMIT_STEP).status_note?.origin).toBe('risk_rule');
     const { report } = refresh([reviewed('permiso', 'meets', [PERMIT_STEP])]);

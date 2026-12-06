@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- Corrección en [decisions/report-step-updates](decisions/report-step-updates.md), detectada por Alonso: un documento con observaciones ya no baja a `at_risk` un paso `met`. El paso se mantiene y la nota registra la observación.
 - `step_ids` de las checklists ajustados (aprobado por el usuario): Bienes Nacionales respalda `confirm_fiscal_ownership` y no `request_serviu_transfer`; dominio vigente suma `title_study`. Ver [decisions/document-verdict](decisions/document-verdict.md).
 - Se registra [decisions/report-step-updates](decisions/report-step-updates.md) (G1 #121, G2 #122): `briefing`, `step_id`, `status_note`, `revision` y `updated_at` en la ficha. El veredicto del documento actualiza el paso con escritura condicional en S3, sin volver a correr el agente. Las fichas de `data/processed/` y `data/demo/cip-after/` se regeneran sin costo.
 - Se registra la decisión [decisions/document-verdict](decisions/document-verdict.md) (B1): la Lambda de extracción calcula el veredicto del documento por código y lo guarda como `review`; un fallo del veredicto no deja el documento en `failed`. Queda en `draft`.
