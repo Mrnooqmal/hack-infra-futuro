@@ -1,5 +1,5 @@
 import type { CaseDocument, Report, VoiceQueryResponse } from '@hif/contracts';
-import { CASE_ASSISTANT_LIMITS, CASE_ASSISTANT_TEXTS } from '../../constants/case-assistant';
+import { CASE_ASSISTANT_TEXTS } from '../../constants/case-assistant';
 import { JOB_STATUS } from '../../constants/reports';
 import type { CaseAssistantModel } from '../../integrations/anthropic/case-assistant';
 import type { Logger } from '../../logging/logger';
@@ -7,6 +7,7 @@ import type { CaseDocumentsRepository } from '../../repositories/case-documents-
 import type { ReportArtifactsRepository } from '../../repositories/report-artifacts-repository';
 import type { ReportJobsQuery } from '../../repositories/report-jobs-repository';
 import { caseContext } from './case-context';
+import { citedSources } from './cited-sources';
 
 export interface AnswerQuestionDeps {
   query: ReportJobsQuery;
@@ -24,13 +25,6 @@ const currentReport = async (
 ): Promise<Report | null> => {
   const job = await deps.query.latestForSettlement(settlementId);
   return job && job.status === JOB_STATUS.done ? deps.artifacts.getReport(job.report_id) : null;
-};
-
-const citedSources = (sourceIds: string[], report: Report): string[] => {
-  const known = new Set(report.sources.map((source) => source.id));
-  return [...new Set(sourceIds)]
-    .filter((id) => known.has(id))
-    .slice(0, CASE_ASSISTANT_LIMITS.sourcesPerAnswer);
 };
 
 const logOutcome = (
@@ -54,7 +48,8 @@ const modelAnswer = async (
     return fixed(CASE_ASSISTANT_TEXTS.outOfScope);
   }
   const sourceIds = citedSources(answer.sourceIds, report);
-  const dropped = new Set(answer.sourceIds).size - sourceIds.length;
+  const known = new Set(report.sources.map((source) => source.id));
+  const dropped = [...new Set(answer.sourceIds)].filter((id) => !known.has(id)).length;
   if (sourceIds.length === 0 || answer.answer.trim().length === 0) {
     logOutcome(deps, settlementId, 'unsupported', { dropped_sources: dropped });
     return fixed(CASE_ASSISTANT_TEXTS.unsupported);
