@@ -119,6 +119,13 @@ El rol de una causa se repite entre tribunales; por eso el tribunal va en el id.
 - `verdict`: `meets` si todos los puntos están `ok`; `meets_with_observations` si no hay `mismatch` pero hay puntos `missing` o `not_checked`; `does_not_meet` si hay al menos un `mismatch` (por ejemplo, el rol del documento no es el del terreno); `unidentified` si el documento no corresponde a ninguna checklist.
 - El agente usa el veredicto para fijar el estado del paso (G2) y lo cita con el `source_id` del documento. El veredicto no reemplaza la revisión de una persona.
 
+### Vista previa y actualización de pasos
+
+- `briefing` es la vista previa del expediente: `progress` cuenta los pasos por estado y `lines` trae de tres a cinco líneas en lenguaje simple (cobertura, cumplidos, observaciones, pendientes y siguiente acción), cada una con sus fuentes y los `step_orders` a los que se refiere. La arma el código con plantillas desde la ruta, la cobertura del motor y los documentos; no la redacta el modelo y se recalcula en cada cambio de la ficha.
+- `step_id` es la clave del paso en `config/procedure-templates.json` y une el paso con `review.step_ids` de un documento.
+- Un veredicto actualiza el paso sin regenerar la ficha: `meets` lo deja `met`; `meets_with_observations` lo deja `at_risk`; `does_not_meet` no baja un paso `met` y deja `missing` uno sin evidencia; `unidentified` no cambia nada. Un paso fijado por la regla de riesgo no sube de `at_risk`. El documento entra a `evidence_source_ids` y a `sources`, y `status_note` explica el cambio con `origin` `document_review`.
+- La actualización es idempotente y no depende del orden: el estado de cada paso se calcula con todos los veredictos del campamento. Cada actualización sube `revision`, fija `updated_at` y se escribe con control de concurrencia optimista sobre el objeto en S3 (versionado), de modo que una ficha nueva del agente y un veredicto que llegan juntos no se pisan. Al terminar una ficha nueva, el worker aplica los veredictos existentes antes de guardarla.
+
 ## Acta de decisión y hash
 
 - El frontend envía `decision-request`. El servidor asigna `id`, calcula `content_hash` y guarda `decision`.
