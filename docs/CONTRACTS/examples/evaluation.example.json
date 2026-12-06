@@ -113,5 +113,12 @@
     }
   ],
   "rules_version": "0.1.0",
-  "generated_at": "2026-12-05T21:00:00-03:00"
+  "generated_at": "2026-12-05T21:00:00-03:00",
+  "coverage": {
+    "households": 120,
+    "covered_households": 85,
+    "gap_households": 35,
+    "candidates_without_capacity": 0,
+    "status": "partial"
+  }
 }

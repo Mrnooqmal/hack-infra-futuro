@@ -2,6 +2,8 @@
 
 ## 2026-12-05
 
+- Se registran las decisiones [decisions/coverage-gap](decisions/coverage-gap.md) y [decisions/case-file-agent](decisions/case-file-agent.md). Los contratos agregan cobertura, resumen por comuna, revisión de cada paso de la ruta, borradores y registro del agente.
+- Resuelto el pendiente sobre el mensaje del producto: pasa a "si hay suelo, cuánto cubre y cuánto falta".
 - [decisions/contract-conventions](decisions/contract-conventions.md) pasa a `stable`: P1 confirma los ids de campamentos y terrenos, y personas por hogar = 2,8 (Censo 2024).
 - Pendiente: los 15 terrenos eriazos cercanos suman capacidad para unas 370 viviendas frente a 8.070 hogares en campamentos de Viña (cálculo de P1). Hay que decidir si el mensaje del producto pasa a "si hay suelo y cuánto falta".
 - Se registra la decisión [decisions/contract-conventions](decisions/contract-conventions.md): convenciones de los contratos de T01, en `draft` hasta que confirmen los cuatro roles.

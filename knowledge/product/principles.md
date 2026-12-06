@@ -14,6 +14,7 @@ generated:
 - El sistema apoya una decisión que toma una persona responsable. No asigna terrenos ni promete nada a las familias.
 - Las cuentas (distancias, superficies, intersecciones, puntajes) las hace código determinista. La IA interpreta textos legales, redacta y cita, nunca inventa datos.
 - Todo dato mostrado tiene fuente y fecha de consulta.
+- El agente prepara, la persona firma: los borradores y la revisión de la ruta de trámites nunca se envían ni se dan por buenos sin revisión humana.
 
 ## Relaciones
 

@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-run.schema.json",
+  "title": "AgentRun",
+  "description": "Registro de auditoría de una ejecución del agente de expediente: qué vio, qué decidió, qué ejecutó, cuándo y con qué resultado. Sin datos personales",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "report_id",
+    "settlement_id",
+    "land_id",
+    "model",
+    "status",
+    "limits",
+    "usage",
+    "steps",
+    "started_at",
+    "finished_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "report_id": {
+      "type": "string"
+    },
+    "settlement_id": {
+      "type": "string"
+    },
+    "land_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model": {
+      "type": "string",
+      "description": "Modelo usado, tomado de la configuración"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "running",
+        "completed",
+        "stopped_by_limit",
+        "failed"
+      ]
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_tool_calls",
+        "max_cost_usd"
+      ],
+      "properties": {
+        "max_tool_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_cost_usd": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool_calls",
+        "input_tokens",
+        "output_tokens",
+        "cost_usd"
+      ],
+      "properties": {
+        "tool_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cost_usd": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order",
+          "at",
+          "kind",
+          "summary",
+          "tool",
+          "source_ids",
+          "result"
+        ],
+        "properties": {
+          "order": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "plan",
+              "tool_call",
+              "read_document",
+              "check_requirement",
+              "draft",
+              "validation"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "description": "Qué vio o decidió el agente en este paso, en español, para mostrar al usuario"
+          },
+          "tool": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Nombre de la herramienta tipada, si el paso la usó"
+          },
+          "input": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Entrada de la herramienta, solo con ids internos"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "rejected",
+              "error"
+            ],
+            "description": "rejected: el servicio determinista rechazó la salida del agente"
+          }
+        }
+      }
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  }
+}

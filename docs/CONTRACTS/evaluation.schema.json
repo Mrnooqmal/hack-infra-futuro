@@ -10,7 +10,8 @@
     "criteria",
     "candidates",
     "rules_version",
-    "generated_at"
+    "generated_at",
+    "coverage"
   ],
   "additionalProperties": false,
   "properties": {
@@ -151,6 +152,53 @@
     "generated_at": {
       "type": "string",
       "format": "date-time"
+    },
+    "coverage": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "description": "Cuánto de la demanda del campamento cubren los candidatos elegibles. null cuando recommendation es stay",
+      "required": [
+        "households",
+        "covered_households",
+        "gap_households",
+        "candidates_without_capacity",
+        "status"
+      ],
+      "properties": {
+        "households": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Hogares del campamento"
+        },
+        "covered_households": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Suma de estimated_capacity_households de los candidatos sin blocking_issues, en orden de ranking, con tope en households"
+        },
+        "gap_households": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "households - covered_households"
+        },
+        "candidates_without_capacity": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Candidatos elegibles sin capacidad calculable por falta de densidad máxima"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "covered",
+            "partial",
+            "none",
+            "unknown"
+          ],
+          "description": "covered: gap 0. partial: gap mayor que 0 con al menos un candidato con capacidad. none: sin candidatos elegibles. unknown: hay elegibles, pero ninguno con capacidad"
+        }
+      }
     }
   }
 }

@@ -92,6 +92,13 @@
         "updated_at": {
           "type": "string",
           "format": "date-time"
+        },
+        "agent_run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Permite seguir los pasos del agente mientras status es running"
         }
       }
     },

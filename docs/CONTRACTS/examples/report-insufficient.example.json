@@ -79,5 +79,8 @@
   ],
   "rules_version": "0.1.0",
   "generated_at": "2026-12-05T21:00:00-03:00",
-  "generated_by": "pregenerated"
+  "generated_by": "pregenerated",
+  "coverage": null,
+  "agent_run_id": null,
+  "drafts": []
 }
