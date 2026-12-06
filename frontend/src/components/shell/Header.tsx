@@ -23,6 +23,8 @@ type HeaderProps = {
   crumbs: Crumb[];
   navOpen: boolean;
   onToggleNav: () => void;
+  showNav?: boolean;
+  showDataStamp?: boolean;
 };
 
 const SearchField = ({
@@ -85,6 +87,8 @@ export const Header = ({
   crumbs,
   navOpen,
   onToggleNav,
+  showNav = true,
+  showDataStamp = true,
 }: HeaderProps) => {
   const [openMenu, setOpenMenu] = useState<HeaderMenuId | null>(null);
   const toggle = useCallback(
@@ -104,9 +108,11 @@ export const Header = ({
             {TEXTS.product.name}
           </span>
         </a>
-        <div className={styles.hideBelowSm}>
-          <ModulesMenu groups={modules} onNavigate={onNavigate} {...menu} />
-        </div>
+        {showNav && (
+          <div className={styles.hideBelowSm}>
+            <ModulesMenu groups={modules} onNavigate={onNavigate} {...menu} />
+          </div>
+        )}
         <div className={[styles.search, styles.hideBelowSm].join(' ')}>
           <SearchField value={search} onChange={onSearchChange} size="md" />
         </div>
@@ -132,14 +138,21 @@ export const Header = ({
         </div>
       )}
 
-      <nav aria-label={TEXTS.header.breadcrumbs} className={styles.context}>
-        <IconButton
-          label={navOpen ? TEXTS.header.closeNav : TEXTS.header.openNav}
-          icon={<PanelLeft aria-hidden />}
-          aria-expanded={navOpen}
-          onClick={onToggleNav}
-        />
-        <span aria-hidden className={styles.contextDivider} />
+      <nav
+        aria-label={TEXTS.header.breadcrumbs}
+        className={[styles.context, !showNav && styles.contextPlain].filter(Boolean).join(' ')}
+      >
+        {showNav && (
+          <>
+            <IconButton
+              label={navOpen ? TEXTS.header.closeNav : TEXTS.header.openNav}
+              icon={<PanelLeft aria-hidden />}
+              aria-expanded={navOpen}
+              onClick={onToggleNav}
+            />
+            <span aria-hidden className={styles.contextDivider} />
+          </>
+        )}
         <div className={[styles.crumbs, styles.hideBelowSm].join(' ')}>
           <Breadcrumbs items={crumbs} />
         </div>
@@ -147,9 +160,11 @@ export const Header = ({
           <ParentLink crumbs={crumbs} />
           <CommuneMenu placement="context" {...communeProps} />
         </div>
-        <span className={[styles.dataStamp, styles.hideBelowMd].join(' ')}>
-          {TEXTS.header.dataStamp}
-        </span>
+        {showDataStamp && (
+          <span className={[styles.dataStamp, styles.hideBelowMd].join(' ')}>
+            {TEXTS.header.dataStamp}
+          </span>
+        )}
       </nav>
     </header>
   );

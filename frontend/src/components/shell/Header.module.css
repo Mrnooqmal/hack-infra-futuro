@@ -134,6 +134,10 @@
   font-size: var(--font-size-md);
 }
 
+.contextPlain {
+  padding-left: var(--space-3);
+}
+
 .contextDivider {
   align-self: stretch;
   width: 1px;
@@ -200,6 +204,10 @@
 }
 
 @media (min-width: 640px) {
+  .contextPlain {
+    padding-left: var(--space-5);
+  }
+
   .hideBelowSm {
     display: flex;
   }

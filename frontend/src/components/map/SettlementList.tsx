@@ -1,5 +1,6 @@
 import { Search } from 'lucide-react';
 import { useEffect, useRef } from 'react';
+import { isFocusLayout } from '../../config';
 import { Card, EmptyState, Input, Select, StatusPill, type SelectOption } from '../ui';
 import { TEXTS } from '../../constants/texts';
 import { fillTemplate } from './format';
@@ -96,14 +97,16 @@ export const SettlementList = ({
           {fillTemplate(TEXTS.map.showing, { n: rows.length, total })}
         </span>
       </div>
-      <Input
-        type="search"
-        label={TEXTS.map.searchLabel}
-        placeholder={TEXTS.map.searchPlaceholder}
-        value={query}
-        onChange={onQueryChange}
-        icon={<Search aria-hidden className={styles.icon} />}
-      />
+      {!isFocusLayout && (
+        <Input
+          type="search"
+          label={TEXTS.map.searchLabel}
+          placeholder={TEXTS.map.searchPlaceholder}
+          value={query}
+          onChange={onQueryChange}
+          icon={<Search aria-hidden className={styles.icon} />}
+        />
+      )}
       <Select
         label={TEXTS.map.filterLabel}
         options={filterOptions}
