@@ -110,7 +110,9 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
           )}
           <IconButton label={TEXTS.caseFile.close} icon={<X aria-hidden />} onClick={onClose} />
         </header>
-        {isMockApi && <p className={styles.notice}>{TEXTS.caseFile.mockNotice}</p>}
+        {isMockApi && report?.generated_by !== 'pregenerated' && (
+          <p className={styles.notice}>{TEXTS.caseFile.mockNotice}</p>
+        )}
         <Tabs
           label={TEXTS.caseFile.tabsLabel}
           className={styles.tabs}
@@ -133,6 +135,7 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
               state={caseFile.state}
               messages={chat.messages}
               starting={caseFile.starting}
+              startFailed={caseFile.startFailed}
               onGenerate={generate}
               onRetry={caseFile.reload}
             />

@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- T10: la vista de ficha se conecta a la API de T09 (`VITE_CASE_FILE_MODE=api`) y, si la API no responde, muestra las fichas pregeneradas de T11. Ver [decisions/frontend-foundation](decisions/frontend-foundation.md).
 - T22: indicador de robustez del primer lugar en la lista de candidatos, con 500 escenarios de pesos variados hasta 15 % y semilla fija. Con datos reales, 29 campamentos tienen dos o más terrenos elegibles; Nueva Constitución queda en 80 % con el perfil base y pasa a frágil (63 %) al subir un paso la cercanía. Ver [decisions/frontend-foundation](decisions/frontend-foundation.md).
 - T21: deslizadores y selector de perfil en el detalle del campamento; el ranking se recalcula en el navegador con la misma fórmula y orden del motor (verificado contra los 94 candidatos elegibles de `evaluations.json`). Ver [decisions/frontend-foundation](decisions/frontend-foundation.md).
 - T11 (PR #77): Manuel Bustos vuelve a correr con `stay_fiscal` tras el catastro 2026. El agente no toma el catastro como prueba de dominio y pide la inscripción del Conservador. Gasto del agente acumulado: unos USD 2,0 de USD 3 aprobados.

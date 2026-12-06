@@ -1,4 +1,11 @@
-import type { CommuneSummary, Evaluation, Land, Settlement } from '@hif/contracts';
+import type {
+  AgentRun,
+  CommuneSummary,
+  Evaluation,
+  Land,
+  Report,
+  Settlement,
+} from '@hif/contracts';
 import type { FeatureCollection, MultiPolygon, Polygon } from 'geojson';
 import { config } from '../../config';
 import { DATA_FILES } from '../../constants/map';
@@ -16,7 +23,7 @@ export class DataRequestError extends Error {
   }
 }
 
-const HTTP_NOT_FOUND = 404;
+const MISSING_FILE_STATUSES = [403, 404];
 
 const fetchJson = async <T>(path: string): Promise<T> => {
   const response = await fetch(`${config.dataBaseUrl}/${path}`, {
@@ -30,7 +37,9 @@ const fetchOptionalJson = async <T>(path: string): Promise<T | null> => {
   try {
     return await fetchJson<T>(path);
   } catch (error) {
-    if (error instanceof DataRequestError && error.status === HTTP_NOT_FOUND) return null;
+    if (error instanceof DataRequestError && MISSING_FILE_STATUSES.includes(error.status)) {
+      return null;
+    }
     throw error;
   }
 };
@@ -43,3 +52,9 @@ export const getEvaluations = () => fetchOptionalJson<Evaluation[]>(DATA_FILES.e
 
 export const getCommuneSummaries = () =>
   fetchOptionalJson<CommuneSummary[]>(DATA_FILES.communeSummary);
+
+export const getPregeneratedReport = (settlementId: string) =>
+  fetchOptionalJson<Report>(DATA_FILES.report(settlementId));
+
+export const getPregeneratedAgentRun = (runId: string) =>
+  fetchOptionalJson<AgentRun>(DATA_FILES.agentRun(runId));

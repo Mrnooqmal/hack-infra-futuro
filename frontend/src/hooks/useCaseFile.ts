@@ -1,12 +1,14 @@
 import type { AgentRun, ReportJob } from '@hif/contracts';
 import { useCallback, useEffect, useState } from 'react';
 import { REPORT_POLL_INTERVAL_MS } from '../constants/caseFile';
-import { caseFileApi } from '../services/api/caseFile';
+import { ApiRequestError, caseFileApi } from '../services/api/caseFile';
+
+const HTTP_SERVICE_UNAVAILABLE = 503;
 
 export type CaseFileState =
   | { status: 'loading' }
   | { status: 'empty' }
-  | { status: 'error' }
+  | { status: 'error'; unavailable: boolean }
   | { status: 'job'; job: ReportJob; run: AgentRun | null };
 
 const isActive = (job: ReportJob) => job.status === 'pending' || job.status === 'running';
@@ -22,6 +24,7 @@ export const useCaseFile = (settlementId: string) => {
   const [state, setState] = useState<CaseFileState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
   const [starting, setStarting] = useState(false);
+  const [startFailed, setStartFailed] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -34,8 +37,10 @@ export const useCaseFile = (settlementId: string) => {
         if (next.status === 'job' && isActive(next.job)) {
           timer = setTimeout(poll, REPORT_POLL_INTERVAL_MS);
         }
-      } catch {
-        if (active) setState({ status: 'error' });
+      } catch (error) {
+        const unavailable =
+          error instanceof ApiRequestError && error.status === HTTP_SERVICE_UNAVAILABLE;
+        if (active) setState({ status: 'error', unavailable });
       }
     };
     poll();
@@ -53,11 +58,12 @@ export const useCaseFile = (settlementId: string) => {
   const generate = useCallback(
     async (landId: string | null) => {
       setStarting(true);
+      setStartFailed(false);
       try {
         await caseFileApi.createReport({ settlement_id: settlementId, land_id: landId });
         setAttempt((value) => value + 1);
       } catch {
-        setState({ status: 'error' });
+        setStartFailed(true);
       } finally {
         setStarting(false);
       }
@@ -65,5 +71,5 @@ export const useCaseFile = (settlementId: string) => {
     [settlementId],
   );
 
-  return { state, reload, generate, starting };
+  return { state, reload, generate, starting, startFailed };
 };

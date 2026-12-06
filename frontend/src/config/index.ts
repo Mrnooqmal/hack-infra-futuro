@@ -17,10 +17,25 @@ const readEnv = (): Record<RequiredKey, string> => {
 const env = readEnv();
 
 const readOptional = (key: string) =>
-  ((import.meta.env as Record<string, string | undefined>)[key] ?? '').replace(/\/$/, '');
+  (import.meta.env as Record<string, string | undefined>)[key] ?? '';
+
+const CASE_FILE_MODES = ['api', 'mock'] as const;
+
+type CaseFileMode = (typeof CASE_FILE_MODES)[number];
+
+const readCaseFileMode = (): CaseFileMode => {
+  const value = readOptional('VITE_CASE_FILE_MODE') || 'mock';
+  if (!CASE_FILE_MODES.includes(value as CaseFileMode)) {
+    throw new Error(
+      `Invalid VITE_CASE_FILE_MODE: ${value}. Use one of ${CASE_FILE_MODES.join(', ')}`,
+    );
+  }
+  return value as CaseFileMode;
+};
 
 export const config = {
   dataBaseUrl: env.VITE_DATA_BASE_URL.replace(/\/$/, ''),
   mapStyleUrl: env.VITE_MAP_STYLE_URL,
-  apiBaseUrl: readOptional('VITE_API_BASE_URL'),
+  apiBaseUrl: readOptional('VITE_API_BASE_URL').replace(/\/$/, ''),
+  caseFileMode: readCaseFileMode(),
 } as const;

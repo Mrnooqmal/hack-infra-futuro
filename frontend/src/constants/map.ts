@@ -5,6 +5,8 @@ export const DATA_FILES = {
   lands: 'processed/lands.geojson',
   evaluations: 'processed/evaluations.json',
   communeSummary: 'processed/commune_summary.json',
+  report: (settlementId: string) => `processed/reports/${encodeURIComponent(settlementId)}.json`,
+  agentRun: (runId: string) => `processed/agent-runs/${encodeURIComponent(runId)}.json`,
 } as const;
 
 export const MAP_VIEW = {

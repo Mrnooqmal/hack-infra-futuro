@@ -60,6 +60,9 @@ export const TEXTS = {
     loading: 'Cargando expediente',
     errorTitle: 'No se pudo cargar el expediente',
     errorBody: 'Revisa la conexión e intenta de nuevo.',
+    unavailableTitle: 'El servicio de fichas aún no está disponible',
+    unavailableBody:
+      'Por ahora solo hay fichas pregeneradas para los campamentos de la demo. Intenta de nuevo más tarde.',
     retry: 'Reintentar',
     emptyTitle: 'Este campamento aún no tiene ficha',
     emptyBody:
@@ -79,6 +82,10 @@ export const TEXTS = {
       failed: 'Falló',
     },
     jobFailed: 'La ejecución falló. Revisa los pasos y vuelve a ejecutar.',
+    startFailed:
+      'No se pudo iniciar el agente: el servicio de fichas no está disponible. Intenta de nuevo en unos minutos.',
+    pregenerated:
+      'Ficha pregenerada el {date}; se muestran los pasos que siguió el agente al prepararla.',
     stoppedByLimit:
       'El agente se detuvo al alcanzar el límite de llamadas o de gasto. La ficha puede estar incompleta.',
     activityTitle: 'Pasos del agente',
@@ -147,7 +154,7 @@ export const TEXTS = {
       pregenerated: 'Ficha pregenerada',
       live: 'Ficha generada por el agente',
     },
-    generatedAt: 'Generada el {date}. Reglas v{version}.',
+    generatedAt: 'Generada el {date}; reglas v{version}.',
     routeTitle: 'Ruta de trámites',
     routeEmpty: 'Sin ruta: falta información para decidir. Revisa los datos faltantes en la ficha.',
     routeHint: 'Estado propuesto por el agente según la evidencia. Lo confirma una persona.',
