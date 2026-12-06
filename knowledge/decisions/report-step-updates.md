@@ -16,6 +16,7 @@ generated:
 - Se recalcula sobre todos los veredictos del caso, así que repetir un evento o recibirlos en otro orden da la misma ficha. Si nada cambia, no se escribe.
 - La escritura en S3 es condicional (`If-Match` con el ETag leído). Si otro proceso cambió la ficha en medio, se vuelve a leer y se reintenta hasta `STEP_UPDATE_MAX_ATTEMPTS`; nunca se sobrescribe a ciegas. Cada cambio deja el evento `report_step_updated` en los logs.
 - El worker aplica los veredictos existentes antes de guardar una ficha nueva y, tras marcar el trabajo `done`, aplica los que llegaron mientras corría el agente.
+- G6 (#143): la línea de pendientes nombra, por paso, el documento que lo respalda según `expected_documents`, y la siguiente acción dice qué subir. Si el paso no tiene documento esperado (por ejemplo, la transferencia al SERVIU), la siguiente acción pide lo que indica `missing_data` para ese paso. El frontend puede armar la lista estructurada con `step_orders` y `expected_documents`, sin cambio de contrato.
 - Punto de entrada para el disparo de B2: `updateReportFromDocuments(settlementId, deps)` en `backend/src/services/report-updates/`.
 - Motivo: el usuario pidió que el paso se actualice sin rehacer la ficha y que la primera pestaña muestre lo más importante resumido. Hacerlo por código evita gastar en el modelo, da el mismo resultado en el pipeline y en el worker, y cada línea queda citada.
 - Fecha: 2026-12-06. Cambio de contrato pendiente de revisión del orquestador de la etapa.

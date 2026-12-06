@@ -11,6 +11,9 @@ const joinTitles = (titles: string[]): string => {
 
 const lowerFirst = (text: string): string => text.charAt(0).toLowerCase() + text.slice(1);
 
+const joinAlternatives = (documents: string[]): string =>
+  documents.map((document) => `«${document}»`).join(' o ');
+
 export const BRIEFING_TEXTS = {
   coverage: (covered: number, households: number, gap: number): string =>
     gap > 0
@@ -26,6 +29,10 @@ export const BRIEFING_TEXTS = {
     `Ahora: resolver la observación de «${title}». ${note}`,
   nextStep: (title: string, responsible: string): string =>
     `Ahora: ${lowerFirst(title)} (${responsible}).`,
+  pendingItem: (title: string, documents: string[]): string =>
+    documents.length > 0 ? `${title} (subir ${joinAlternatives(documents)})` : title,
+  nextStepWithDocuments: (title: string, responsible: string, documents: string[]): string =>
+    `Ahora: ${lowerFirst(title)} (${responsible}). Sube ${joinAlternatives(documents)}.`,
   nextStepWithRequest: (title: string, responsible: string, request: string): string =>
     `Ahora: ${lowerFirst(title)} (${responsible}). Pedir: ${lowerFirst(request)}`,
 } as const;

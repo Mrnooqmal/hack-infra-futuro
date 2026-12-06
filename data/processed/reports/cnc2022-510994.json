@@ -239,7 +239,7 @@
           ],
           "origin": "risk_rule",
           "document_id": null,
-          "updated_at": "2026-12-06T12:45:10.964Z"
+          "updated_at": "2026-12-06T12:58:49.448Z"
         }
       }
     ]
@@ -254,7 +254,7 @@
     "Solución para los 20 hogares que no cubre este terreno: hace falta otro terreno candidato evaluado por SERVIU Valparaíso."
   ],
   "rules_version": "0.2.0",
-  "generated_at": "2026-12-06T12:45:10.964Z",
+  "generated_at": "2026-12-06T12:58:49.448Z",
   "generated_by": "pregenerated",
   "coverage": {
     "households": 88,
@@ -520,7 +520,7 @@
     }
   ],
   "revision": 1,
-  "updated_at": "2026-12-06T12:45:10.964Z",
+  "updated_at": "2026-12-06T12:58:49.448Z",
   "briefing": {
     "progress": {
       "met": 1,
@@ -563,7 +563,7 @@
       },
       {
         "kind": "pending",
-        "text": "Faltan 3 trámites: Solicitar la transferencia del terreno fiscal al SERVIU; Obtener el certificado de informaciones previas con uso residencial; Obtener la factibilidad de agua potable y alcantarillado.",
+        "text": "Faltan 3 trámites: Solicitar la transferencia del terreno fiscal al SERVIU; Obtener el certificado de informaciones previas con uso residencial (subir «Certificado de informaciones previas»); Obtener la factibilidad de agua potable y alcantarillado (subir «Certificado de factibilidad de dación de servicios de agua potable y alcantarillado»).",
         "source_ids": [
           "ley_chile:1176603:artcuarto",
           "ley_chile:1176603:art14",

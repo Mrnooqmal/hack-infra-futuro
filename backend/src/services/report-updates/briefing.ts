@@ -58,6 +58,12 @@ const evidenceOf = (steps: Step[]): string[] =>
 
 const titles = (steps: Step[]): string[] => steps.map((step) => step.title);
 
+const documentTitles = (step: Step): string[] =>
+  (step.expected_documents ?? []).map((document) => document.title);
+
+const pendingItems = (steps: Step[]): string[] =>
+  steps.map((step) => BRIEFING_TEXTS.pendingItem(step.title, documentTitles(step)));
+
 const observationText = (observed: Step[]): string => {
   const [only] = observed;
   return observed.length === 1 && only?.status_note
@@ -83,7 +89,7 @@ const stateLines = (steps: Step[]): Line[] => {
       ? [
           line(
             'pending',
-            BRIEFING_TEXTS.pending(pending.length, titles(pending)),
+            BRIEFING_TEXTS.pending(pending.length, pendingItems(pending)),
             pending.flatMap((step) => step.legal_basis_source_ids),
             pending,
           ),
@@ -94,6 +100,17 @@ const stateLines = (steps: Step[]): Line[] => {
 
 const requestFor = (step: Step, missingData: string[]): string | null =>
   missingData.find((item) => STEP_REFERENCE(step.order).test(item)) ?? null;
+
+const nextStepText = (next: Step, missingData: string[]): string => {
+  const documents = documentTitles(next);
+  if (documents.length > 0) {
+    return BRIEFING_TEXTS.nextStepWithDocuments(next.title, next.responsible, documents);
+  }
+  const request = requestFor(next, missingData);
+  return request
+    ? BRIEFING_TEXTS.nextStepWithRequest(next.title, next.responsible, request)
+    : BRIEFING_TEXTS.nextStep(next.title, next.responsible);
+};
 
 const nextActionLine = (steps: Step[], missingData: string[]): Line[] => {
   const next = [...steps].sort((a, b) => a.order - b.order).find((step) => step.status !== 'met');
@@ -110,11 +127,9 @@ const nextActionLine = (steps: Step[], missingData: string[]): Line[] => {
       ),
     ];
   }
-  const request = requestFor(next, missingData);
-  const text = request
-    ? BRIEFING_TEXTS.nextStepWithRequest(next.title, next.responsible, request)
-    : BRIEFING_TEXTS.nextStep(next.title, next.responsible);
-  return [line('next_action', text, next.legal_basis_source_ids, [next])];
+  return [
+    line('next_action', nextStepText(next, missingData), next.legal_basis_source_ids, [next]),
+  ];
 };
 
 export const buildBriefing = (input: BriefingInput): Briefing | null => {
