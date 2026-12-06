@@ -2,7 +2,7 @@
 
 ## Última actualización
 
-2026-12-06 (activación de T09 en dev)
+2026-12-06 (T23, acta de decisión en el frontend)
 
 ## Herramienta y cuenta en uso
 
@@ -103,6 +103,13 @@ Las pruebas están en `backend/test/reports/` (69): idempotencia, transiciones, 
 - Falta: el contenido del panel del agente. Hoy muestra un aviso de que no está conectado; el contenido real depende de T09 (API y `agent-run`) y T10 (vista de ficha). No se inventó ningún endpoint.
 - Falta: mapa base con color. Hoy es el estilo `positron` (grises) de OpenFreeMap; para tener áreas verdes y agua hay que cambiar `VITE_MAP_STYLE_URL` (por ejemplo al estilo `bright`) y actualizar `knowledge/decisions/frontend-foundation.md`.
 - Falta: el ancho del panel lateral no se guarda al recargar; se probó un tirador para ajustarlo y se descartó.
+
+## T23, acta de decisión en el frontend (rama feat/frontend-t23-decision-record)
+- `components/decision/`: `DecisionSection` (formulario plegable en el detalle del campamento), `decisionModel.ts` (arma el `DecisionRequest`), `contentHash.ts` (JSON canónico y SHA-256 con `crypto.subtle`), `exportActa.ts` (JSON y PDF por impresión) y `DecisionResult.tsx`.
+- `services/api/decisions.ts`: en modo `api` llama `POST /api/decisions` con `Idempotency-Key`; en `mock` registra en el navegador. `http.ts` queda como cliente común de `caseFile.ts` y `decisions.ts`.
+- Falta el backend (P3): `POST/GET /api/decisions` hoy responde 503. El frontend lo muestra y deja descargar la solicitud sin registrar. El hash del servidor debe calcularse igual que `contentHash.ts` (claves ordenadas, sin espacios, sin `id` ni `content_hash`), o el frontend avisará que no coincide.
+- Probado en modo `mock` en 360 y 1280 px con Miraflores Granadillas: valida el rol vacío, registra, verifica el hash y descarga el JSON.
+- Probar: `npm test` en `frontend/` (20 pruebas).
 
 ## T10, ficha conectada a la API (rama feat/frontend-t10-connect-api)
 - `VITE_CASE_FILE_MODE`: `api` usa las rutas de T09; `mock` (por defecto) simula con datos ficticios. `VITE_API_BASE_URL` es opcional: vacía significa el mismo origen, que es el caso de CloudFront (`/api/*`). Hay que agregar ambas claves a `frontend/.env.example`; no lo hice porque las reglas no me dejan leer ese archivo.

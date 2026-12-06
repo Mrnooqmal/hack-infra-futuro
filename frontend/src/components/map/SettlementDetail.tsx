@@ -1,3 +1,4 @@
+import { DecisionSection } from '../decision/DecisionSection';
 import { Button } from '../ui';
 import { TEXTS } from '../../constants/texts';
 import { CandidateList } from './CandidateList';
@@ -47,6 +48,7 @@ export const SettlementDetail = ({ view, onOpen }: SettlementDetailProps) => (
         {view.candidates.length > 0 && <CandidateList candidates={view.candidates} />}
       </div>
     </section>
+    <DecisionSection view={view} />
     {onOpen && (
       <div>
         <Button variant="primary" onClick={() => onOpen(view.id)}>

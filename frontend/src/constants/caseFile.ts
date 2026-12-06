@@ -18,6 +18,8 @@ export const API_PATHS = {
   report: (settlementId: string) => `/api/reports/${encodeURIComponent(settlementId)}`,
   agentRun: (runId: string) => `/api/agent-runs/${encodeURIComponent(runId)}`,
   voiceQuery: '/api/voice/query',
+  decisions: '/api/decisions',
+  decision: (id: string) => `/api/decisions/${encodeURIComponent(id)}`,
   documents: (settlementId: string) =>
     `/api/case-files/${encodeURIComponent(settlementId)}/documents`,
 } as const;
