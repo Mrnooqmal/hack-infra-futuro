@@ -1,0 +1,74 @@
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: 0 var(--space-3);
+  border: 1px solid;
+  border-radius: var(--radius-md);
+}
+
+.md {
+  min-height: var(--size-touch);
+}
+
+.lg {
+  min-height: var(--size-touch);
+  font-size: var(--font-size-lg);
+}
+
+.light {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.light:hover {
+  border-color: var(--color-text-muted);
+}
+
+.light:focus-within {
+  border-color: var(--color-focus-on-light);
+  outline: 1px solid var(--color-focus-on-light);
+}
+
+.light .icon,
+.light .input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.onDark {
+  border-color: var(--color-bar-border);
+  background: var(--color-bar-field);
+  color: var(--color-bar-fg);
+}
+
+.onDark:hover {
+  border-color: var(--color-bar-muted);
+}
+
+.onDark:focus-within {
+  border-color: var(--color-focus);
+  outline: 1px solid var(--color-focus);
+}
+
+.onDark .icon,
+.onDark .input::placeholder {
+  color: var(--color-bar-muted);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}

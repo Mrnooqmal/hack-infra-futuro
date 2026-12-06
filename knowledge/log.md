@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- Se registra la decisión [decisions/frontend-foundation](decisions/frontend-foundation.md) en T06: el frontend toma los tokens y componentes del boceto de diseño, usa lucide-react, Source Sans 3 empaquetada y MapLibre con teselas de OpenFreeMap. En `draft` hasta el visto bueno del orquestador.
 - [decisions/contract-conventions](decisions/contract-conventions.md): los pasos de la ruta llevan `requirement`; los registros del agente de las fichas pre-generadas van en `data/processed/agent-runs/<id>.json`; la caché de Croma de Contraloría y del Poder Judicial queda fuera del repo y solo se guardan extractos sin nombres.
 - El orquestador confirma la fórmula de capacidad de T12 (viviendas por hectárea de la ordenanza). Queda alineada en el README de contratos y en [decisions/contract-conventions](decisions/contract-conventions.md).
 - V05: capas de incendio (SERVIU Valparaíso) y remoción en masa (SERNAGEOMIN 2005) integradas al pipeline; reglas en [decisions/settlement-layer-rules](decisions/settlement-layer-rules.md). Queda abierta la decisión de si el incendio alto bloquea la radicación.

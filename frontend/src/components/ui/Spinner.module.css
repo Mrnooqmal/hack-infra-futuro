@@ -1,0 +1,24 @@
+.spinner {
+  display: inline-block;
+  flex: none;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-full);
+  animation: spin var(--duration-spin) linear infinite;
+}
+
+.sm {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+.md {
+  width: var(--size-spinner);
+  height: var(--size-spinner);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
