@@ -3,6 +3,7 @@
 ## 2026-12-06
 
 - T09: el worker de la ficha en vivo lee los documentos legales desde S3 y se los ofrece al agente, igual que en local. Ver [decisions/live-report-worker](decisions/live-report-worker.md).
+- T23 (frontend): acta de decisión en el detalle del campamento. Envía `DecisionRequest` con el ranking, los pesos y la robustez del momento, verifica el `content_hash` que devuelve el servidor (SHA-256 del JSON canónico) y descarga el acta en JSON o PDF. Ver [decisions/frontend-foundation](decisions/frontend-foundation.md). Falta el backend de P3.
 - T10: la vista de ficha se conecta a la API de T09 (`VITE_CASE_FILE_MODE=api`) y, si la API no responde, muestra las fichas pregeneradas de T11. Ver [decisions/frontend-foundation](decisions/frontend-foundation.md).
 - T22: indicador de robustez del primer lugar en la lista de candidatos, con 500 escenarios de pesos variados hasta 15 % y semilla fija. Con datos reales, 29 campamentos tienen dos o más terrenos elegibles; Nueva Constitución queda en 80 % con el perfil base y pasa a frágil (63 %) al subir un paso la cercanía. Ver [decisions/frontend-foundation](decisions/frontend-foundation.md).
 - T21: deslizadores y selector de perfil en el detalle del campamento; el ranking se recalcula en el navegador con la misma fórmula y orden del motor (verificado contra los 94 candidatos elegibles de `evaluations.json`). Ver [decisions/frontend-foundation](decisions/frontend-foundation.md).

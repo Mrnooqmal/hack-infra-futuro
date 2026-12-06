@@ -17,6 +17,7 @@ export type Robustness = {
   simulations: number;
   stable: boolean;
   challenger: { landId: string; share: number } | null;
+  shares: Record<string, number>;
 };
 
 const UINT32 = 2 ** 32;
@@ -66,5 +67,11 @@ export const simulateRobustness = (
     simulations: options.simulations,
     stable: topCandidateShare >= options.stableThreshold,
     challenger: mostFrequentOther(wins, topLandId, options.simulations),
+    shares: Object.fromEntries(
+      eligible.map((candidate) => [
+        candidate.landId,
+        (wins.get(candidate.landId) ?? 0) / options.simulations,
+      ]),
+    ),
   };
 };
