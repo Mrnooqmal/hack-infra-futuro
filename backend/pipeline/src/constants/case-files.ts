@@ -9,3 +9,7 @@ export const CASE_FILE_SYSTEM_PROMPT = [
 ] as const;
 export const AGENT_RUN_ID_PREFIX = 'agent-run';
 export const REPORT_ID_PREFIX = 'report';
+export const REPORTS_DIR = ['processed', 'reports'] as const;
+export const REPORT_SCHEMA = 'report.schema.json';
+export const PREGENERATED = 'pregenerated';
+export const STAY_TEMPLATE_PREFIX = 'stay_';
