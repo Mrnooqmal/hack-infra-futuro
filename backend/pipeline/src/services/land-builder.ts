@@ -64,7 +64,7 @@ export const buildLand = (group: FiscalLandFeature[], layers: LandLayers): Built
   const geometry = unionGeometries(group.map((f) => f.geometry));
   const area = areaM2(geometry) ?? 0;
   const sii = layers.siiResults.get(siiKey(first.communeBn, first.rol)) ?? null;
-  const zone = dominantZone(geometry, layers.prcZones);
+  const zone = dominantZone(geometry, layers.prcZones, communeCode);
   const prcRef = prcZoneRef(zone, communeCode);
   const vacant = vacantOf(first.landId, sii);
   const risks = risksOf(geometry, layers.hazards);

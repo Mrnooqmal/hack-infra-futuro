@@ -13,6 +13,7 @@ import {
   LAYER_GROUPS,
   LAYER_IDS,
   SOURCE_IDS,
+  candidateFilter,
   landLayers,
   settlementLayers,
   toSettlementPoints,
@@ -163,29 +164,65 @@ const createLabel = (text: string) => {
   return element;
 };
 
+const landPositions = (lands: LandCollection, landIds: string[]) =>
+  lands.features
+    .filter((feature) => landIds.includes(feature.properties.id))
+    .flatMap((feature) =>
+      feature.geometry.type === 'Polygon'
+        ? feature.geometry.coordinates.flat()
+        : feature.geometry.coordinates.flat(2),
+    );
+
+const focusSelection = (map: MapLibreMap, selected: SettlementView, lands: LandCollection) => {
+  const positions = landPositions(
+    lands,
+    selected.candidates.map((candidate) => candidate.landId),
+  );
+  if (positions.length === 0) {
+    map.flyTo({
+      center: selected.center,
+      zoom: Math.max(map.getZoom(), MAP_VIEW.selectZoom),
+      duration: MAP_VIEW.flyDurationMs,
+    });
+    return;
+  }
+  const bounds = positions.reduce(
+    (box, position) => box.extend([position[0] ?? 0, position[1] ?? 0]),
+    new maplibregl.LngLatBounds(selected.center, selected.center),
+  );
+  map.fitBounds(bounds, {
+    padding: MAP_VIEW.fitPaddingPx,
+    maxZoom: MAP_VIEW.selectZoom,
+    duration: MAP_VIEW.flyDurationMs,
+  });
+};
+
 const useSelection = (
   map: MapLibreMap | null,
   settlements: SettlementView[],
   selectedId: string | null,
+  lands: LandCollection,
 ) => {
   const selected = settlements.find((view) => view.id === selectedId) ?? null;
 
   useEffect(() => {
     if (!map || !map.getLayer(LAYER_IDS.selected)) return;
     map.setFilter(LAYER_IDS.selected, ['==', ['get', 'id'], selected?.id ?? '']);
+    if (map.getLayer(LAYER_IDS.landCandidates)) {
+      map.setFilter(
+        LAYER_IDS.landCandidates,
+        candidateFilter(selected?.candidates.map((candidate) => candidate.landId) ?? []),
+      );
+    }
     if (!selected) return;
     const marker = new maplibregl.Marker({ element: createLabel(selected.name), anchor: 'left' })
       .setLngLat(selected.center)
       .addTo(map);
-    map.flyTo({
-      center: selected.center,
-      zoom: Math.max(map.getZoom(), MAP_VIEW.selectZoom),
-      duration: MAP_VIEW.flyDurationMs,
-    });
+    focusSelection(map, selected, lands);
     return () => {
       marker.remove();
     };
-  }, [map, selected]);
+  }, [map, selected, lands]);
 };
 
 export const MapCanvas = ({
@@ -201,7 +238,7 @@ export const MapCanvas = ({
   useDataLayers(map, settlements, visibleIds, lands);
   useLayerVisibility(map, layers);
   useSettlementClick(map, onSelect);
-  useSelection(map, settlements, selectedId);
+  useSelection(map, settlements, selectedId, lands);
 
   return (
     <>

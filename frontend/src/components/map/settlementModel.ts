@@ -1,5 +1,6 @@
-import type { Evaluation, Settlement } from '@hif/contracts';
+import type { Evaluation, Land, Settlement } from '@hif/contracts';
 import type { Position } from 'geojson';
+import rules from '../../../../config/rules.json';
 import type { StatusTone } from '../ui';
 import { TEXTS } from '../../constants/texts';
 import type { SettlementCollection } from '../../services/api/staticData';
@@ -27,8 +28,28 @@ export type SettlementView = {
   landChecks: SettlementCheck[];
   riskChecks: SettlementCheck[];
   nearbyText: string;
-  coveredRatio: number | null;
+  coverage: CoverageView | null;
+  candidates: CandidateView[];
 };
+
+export type CoverageView = {
+  text: string;
+  ariaLabel: string;
+  ratio: number;
+  note: string | null;
+};
+
+export type CandidateView = {
+  landId: string;
+  title: string;
+  address: string | null;
+  distanceText: string;
+  capacityText: string;
+  eligible: boolean;
+  statusText: string;
+};
+
+type Candidate = Evaluation['candidates'][number];
 
 export const RECOMMENDATIONS: Recommendation[] = [
   'stay',
@@ -116,27 +137,79 @@ const evictionsCheck = (settlement: Settlement): SettlementCheck => {
   return { label, value: CHECK_TEXT.evictionsNone, kind: 'ok' };
 };
 
-const nearbyText = (evaluation: Evaluation | undefined, households: number) => {
-  if (!evaluation) return TEXTS.map.nearbyPending;
-  if (evaluation.recommendation === 'stay') return TEXTS.map.nearbyStay;
-  if (evaluation.recommendation === 'insufficient_information') return TEXTS.map.nearbyMissing;
-  const eligible = evaluation.candidates.filter((c) => !c.blocking_issues?.length).length;
-  return fillTemplate(TEXTS.map.nearbyCoverage, {
-    lands: eligible,
-    covered: formatNumber(evaluation.coverage?.covered_households ?? 0),
-    total: formatNumber(households),
-  });
+const MAX_DISTANCE_TEXT = formatNumber(rules.candidate_filters.max_distance_m);
+
+const isEligible = (candidate: Candidate) => (candidate.blocking_issues ?? []).length === 0;
+
+const candidateStatus = (candidate: Candidate) => {
+  const issues = candidate.blocking_issues ?? [];
+  if (issues.length === 0) {
+    return fillTemplate(TEXTS.map.candidateScore, { score: Math.round(candidate.score) });
+  }
+  return issues.map((issue) => TEXTS.map.blockingIssues[issue]).join(' · ');
 };
 
-const coveredRatio = (evaluation: Evaluation | undefined) => {
-  const coverage = evaluation?.recommendation === 'relocate' ? evaluation.coverage : null;
-  if (!coverage || coverage.households === 0) return null;
-  return coverage.covered_households / coverage.households;
+const toCandidateView = (candidate: Candidate, land: Land | undefined): CandidateView => {
+  const capacity = land?.estimated_capacity_households ?? null;
+  return {
+    landId: candidate.land_id,
+    title: fillTemplate(TEXTS.map.candidateRol, { rol: land?.rol ?? candidate.land_id }),
+    address: land?.address ?? null,
+    distanceText: fillTemplate(TEXTS.map.candidateDistance, {
+      distance: formatNumber(Math.round(candidate.distance_m)),
+    }),
+    capacityText:
+      capacity === null
+        ? TEXTS.map.candidateNoCapacity
+        : fillTemplate(TEXTS.map.candidateCapacity, { n: formatNumber(capacity) }),
+    eligible: isEligible(candidate),
+    statusText: candidateStatus(candidate),
+  };
+};
+
+const nearbyText = (evaluation: Evaluation | undefined) => {
+  if (!evaluation) return TEXTS.map.nearbyPending;
+  if (evaluation.recommendation === 'stay') return TEXTS.map.nearbyStay;
+  const total = evaluation.candidates.length;
+  const lead =
+    evaluation.recommendation === 'insufficient_information' ? `${TEXTS.map.nearbyMissing} ` : '';
+  if (total === 0)
+    return lead + fillTemplate(TEXTS.map.nearbyNone, { distance: MAX_DISTANCE_TEXT });
+  return (
+    lead +
+    fillTemplate(TEXTS.map.nearbyEligible, {
+      eligible: evaluation.candidates.filter(isEligible).length,
+      candidates: total,
+      distance: MAX_DISTANCE_TEXT,
+    })
+  );
+};
+
+const coverageView = (evaluation: Evaluation | undefined): CoverageView | null => {
+  const coverage = evaluation?.recommendation === 'stay' ? null : evaluation?.coverage;
+  if (!coverage || coverage.households === 0 || evaluation?.candidates.length === 0) {
+    return null;
+  }
+  const values = {
+    covered: formatNumber(coverage.covered_households),
+    total: formatNumber(coverage.households),
+    gap: formatNumber(coverage.gap_households),
+  };
+  return {
+    text: fillTemplate(
+      coverage.gap_households === 0 ? TEXTS.map.coverageFull : TEXTS.map.coverageCovers,
+      values,
+    ),
+    ariaLabel: fillTemplate(TEXTS.map.coverageAria, values),
+    ratio: coverage.covered_households / coverage.households,
+    note: coverage.candidates_without_capacity > 0 ? TEXTS.map.coverageNoCapacity : null,
+  };
 };
 
 export const buildSettlementViews = (
   collection: SettlementCollection,
   evaluations: Evaluation[] | null,
+  lands: Map<string, Land>,
   commune: string,
 ): SettlementView[] => {
   const byId = new Map(
@@ -159,8 +232,11 @@ export const buildSettlementViews = (
         center: boundsCenter(collectPositions(feature.geometry)),
         landChecks: [zoneCheck(settlement), ownershipCheck(settlement), evictionsCheck(settlement)],
         riskChecks: riskChecks(settlement),
-        nearbyText: nearbyText(evaluation, settlement.households),
-        coveredRatio: coveredRatio(evaluation),
+        nearbyText: nearbyText(evaluation),
+        coverage: coverageView(evaluation),
+        candidates: (evaluation?.candidates ?? []).map((candidate) =>
+          toCandidateView(candidate, lands.get(candidate.land_id)),
+        ),
       };
     })
     .sort((a, b) => b.households - a.households);

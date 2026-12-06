@@ -37,3 +37,8 @@
   border: 1px dashed var(--color-land-discarded);
   background: var(--color-surface);
 }
+
+.landCandidate {
+  border: 2px solid var(--color-covered);
+  background: var(--color-surface);
+}

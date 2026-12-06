@@ -50,7 +50,7 @@ En `examples/` hay un ejemplo ficticio y válido por esquema. P3 y P4 los usan c
 | `minvu_catastro` | `minvu_catastro:cnc<año>-<folio>` | `minvu_catastro:cnc2022-5109001`, `minvu_catastro:cnc2026-<folio>` |
 | `bienes_nacionales` | `bienes_nacionales:<código comuna>-<rol>` | `bienes_nacionales:05109-1502-593` |
 | `sii_mapas` | `sii_mapas:<código comuna>-<rol>` | `sii_mapas:05109-1502-593` |
-| `prc` | `prc:<código comuna>:<código de zona>`; si el código se repite en sectores distintos, `prc:<código comuna>:<código de zona>.<sector>` | `prc:05109:V7`, `prc:05109:RE.vistas-de-agua-santa` |
+| `prc` | `prc:<código comuna>:<código de zona>`; si el código se repite en sectores con usos distintos, `prc:<código comuna>:<código de zona>.<sector>` | `prc:05109:V7`, `prc:05109:RE.vistas-de-agua-santa` |
 | `senapred` | `senapred:<capa>` | `senapred:tsunami` |
 | `contraloria_dictamen` | `contraloria_dictamen:<número>` | `contraloria_dictamen:<número>` |
 | `court_ruling` | `court_ruling:<tribunal>:<rol>` | `court_ruling:<tribunal>:1234-2024` |

@@ -6,6 +6,7 @@ import type {
 } from 'maplibre-gl';
 import type { Feature, FeatureCollection, Point } from 'geojson';
 import {
+  CANDIDATE_OUTLINE_PX,
   LAND_DISCARDED_DASH,
   LAND_FILL_OPACITY,
   LAND_OUTLINE_PX,
@@ -22,13 +23,19 @@ export const LAYER_IDS = {
   landFill: 'lands-fill',
   landEligible: 'lands-eligible',
   landDiscarded: 'lands-discarded',
+  landCandidates: 'lands-candidates',
   settlements: 'settlements-circle',
   selected: 'settlements-selected',
 } as const;
 
 export const LAYER_GROUPS = {
   settlements: [LAYER_IDS.settlements, LAYER_IDS.selected],
-  lands: [LAYER_IDS.landFill, LAYER_IDS.landEligible, LAYER_IDS.landDiscarded],
+  lands: [
+    LAYER_IDS.landFill,
+    LAYER_IDS.landEligible,
+    LAYER_IDS.landDiscarded,
+    LAYER_IDS.landCandidates,
+  ],
 } as const;
 
 export type LayerKey = keyof typeof LAYER_GROUPS;
@@ -118,8 +125,15 @@ export const settlementLayers = (
   ];
 };
 
+export const candidateFilter = (landIds: string[]): ExpressionSpecification => [
+  'in',
+  ['get', 'id'],
+  ['literal', landIds],
+];
+
 export const landLayers = (): [
   FillLayerSpecification,
+  LineLayerSpecification,
   LineLayerSpecification,
   LineLayerSpecification,
 ] => [
@@ -154,5 +168,12 @@ export const landLayers = (): [
       'line-width': LAND_OUTLINE_PX,
       'line-dasharray': [...LAND_DISCARDED_DASH],
     },
+  },
+  {
+    id: LAYER_IDS.landCandidates,
+    type: 'line',
+    source: SOURCE_IDS.lands,
+    filter: candidateFilter([]),
+    paint: { 'line-color': readToken('--color-covered'), 'line-width': CANDIDATE_OUTLINE_PX },
   },
 ];
