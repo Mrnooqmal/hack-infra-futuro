@@ -54,11 +54,34 @@ export interface FiscalParcel {
   landId: string | null;
 }
 
+export interface FiscalLandFeature {
+  landId: string;
+  rol: string;
+  communeBn: string;
+  geometry: Geometry;
+}
+
+const normalizedRol = (rol: string | null): string | null => {
+  const match = ROL_PATTERN.exec(rol ?? '');
+  return match ? `${Number(match[1])}-${Number(match[2])}` : null;
+};
+
 const landIdOf = (p: FiscalLandProperties): string | null => {
   const commune = LAND_COMMUNES[p.comuna];
-  const match = ROL_PATTERN.exec(p.rol ?? '');
-  return commune && match ? `${commune.communeCode}-${Number(match[1])}-${Number(match[2])}` : null;
+  const rol = normalizedRol(p.rol);
+  return commune && rol ? `${commune.communeCode}-${rol}` : null;
 };
+
+export const loadFiscalLandFeatures = (): FiscalLandFeature[] =>
+  readRawGeoJson<FiscalLandProperties>(FISCAL_LANDS_SOURCE)
+    .features.filter((f) => f.geometry && isCandidate(f.properties))
+    .map((f) => ({
+      landId: landIdOf(f.properties),
+      rol: f.properties.rol ?? '',
+      communeBn: f.properties.comuna,
+      geometry: f.geometry as Geometry,
+    }))
+    .filter((f): f is FiscalLandFeature => f.landId !== null);
 
 export const loadFiscalParcels = (): IndexedGeometry<FiscalParcel>[] =>
   indexGeometries(

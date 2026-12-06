@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-2019-5",
+   "checked_at": "2026-12-06T01:57:49.087Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-2019-5",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 2019,
+    "lot": 5,
+    "address": "S SEVERIN 10",
+    "zone": "URBANA",
+    "land_use": "ADM. PUBLICA Y DEFENSA",
+    "appraisal_total": 493009974,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 493009974,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.036293,
+    "longitude": -71.633016,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HBM028",
+     "area_range": "50 - 1.000",
+     "unit_value": 51079,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-06T01:57:49.087Z"
+   }
+  }
+ },
+ "restantes": "19839",
+ "cache": "MISS"
+}

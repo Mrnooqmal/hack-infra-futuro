@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-3063-2",
+   "checked_at": "2026-12-06T01:57:39.724Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-3063-2",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 3063,
+    "lot": 2,
+    "address": "CARCEL 491 C CARCEL",
+    "zone": "URBANA",
+    "land_use": "OTROS NO CONSIDERADOS",
+    "appraisal_total": 2491832520,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 2491832520,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.045848,
+    "longitude": -71.627056,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "EAB590",
+     "area_range": "1.500 - 15.000",
+     "unit_value": 174133,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-06T01:57:39.724Z"
+   }
+  }
+ },
+ "restantes": "19959",
+ "cache": "MISS"
+}

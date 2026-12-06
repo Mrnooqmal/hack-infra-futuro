@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-1018-8",
+   "checked_at": "2026-12-06T01:57:51.031Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-1018-8",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 1018,
+    "lot": 8,
+    "address": "WADDINGTON 712 PYA ANCHA",
+    "zone": "URBANA",
+    "land_use": "OTROS NO CONSIDERADOS",
+    "appraisal_total": 23623139,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 23623139,
+    "land_area": null,
+    "land_area_unit": "m²",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.023753,
+    "longitude": -71.63348,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV NO AGRICOLA 2022",
+    "valuation_year": 2022,
+    "homogeneous_area": {
+     "code": "HMB026",
+     "area_range": "50 - 450",
+     "unit_value": 146629,
+     "median": null,
+     "samples": 0,
+     "coefficient_of_variation": null
+    },
+    "checked_at": "2026-12-06T01:57:51.031Z"
+   }
+  }
+ },
+ "restantes": "19809",
+ "cache": "MISS"
+}

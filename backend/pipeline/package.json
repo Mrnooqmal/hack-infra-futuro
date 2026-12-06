@@ -8,6 +8,7 @@
     "fetch-raw": "tsx src/commands/fetch-raw.ts",
     "sii-lands": "tsx src/commands/sii-lands.ts",
     "settlements": "tsx src/commands/settlements.ts",
+    "lands": "tsx src/commands/lands.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",

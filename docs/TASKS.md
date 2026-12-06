@@ -33,7 +33,7 @@ Dependencias: P3 y P4 necesitan T03 y T04 de P1. Mientras tanto usan datos de ej
 | T00 | Monorepo con npm workspaces: `frontend`, `backend` (api y report-worker), `backend/pipeline` y `shared/contracts` (tipos generados) | P3 + P4 | en revisión | `npm run build` compila todo con los tipos compartidos |
 | T02 | Port a TypeScript de `croma.py` y `sii_terrenos.py` (originales en `legacy/python/`), con caché compatible | P1 | en revisión | Regenera `terrenos_sii.json` con los mismos resultados y cero consultas nuevas |
 | T03 | Pipeline: `settlements.geojson` de Viña y Valparaíso con hogares, área, propiedad fiscal por cruce de polígonos y riesgo tsunami | P1 | en revisión | Valida contra `settlement.schema.json` |
-| T04 | Pipeline: `lands.geojson` deduplicado por rol, con área desde polígono, resultado SII, zona PRC y riesgos | P1 | pendiente | Sin roles repetidos, valida contra `land.schema.json` |
+| T04 | Pipeline: `lands.geojson` deduplicado por rol, con área desde polígono, resultado SII, zona PRC y riesgos | P1 | en revisión | Sin roles repetidos, valida contra `land.schema.json` |
 | T05 | Motor de reglas en `backend/pipeline`: evaluación de radicación, ranking según `config/rules.json` con `normalized` por criterio, `coverage` por campamento y `commune_summary.json` | P3 | pendiente | `evaluations.json` y `commune_summary.json` validan, y cada puntaje muestra su desglose |
 | T06 | Frontend: mapa con capas estáticas, selección de campamento, lista de candidatos y cobertura (cuántos hogares cubre y cuántos faltan) | P4 | pendiente | Funciona en 360 px y 1280 px con datos reales |
 | T07 | Agente de expediente: herramientas tipadas sobre Croma (dictámenes, fallos, Ley Chile) y lectura de documentos cargados, prompts versionados; planifica, busca según lo que encuentra y revisa cada paso de la ruta contra la evidencia. Caché de Croma | P2 | pendiente | Para los campamentos de la demo: `sources.json` con extractos y un `agent-run` válido con cada paso |
@@ -61,7 +61,7 @@ Si el domingo a las 08:00 la arquitectura completa no funciona de punta a punta,
 |---|---|---|---|---|
 | T26 | Agente: borrador de solicitud de destinación a Bienes Nacionales para el terreno elegido (opcional) | P2 | pendiente | El borrador aparece en la ficha con `status: draft` y cada afirmación con fuente |
 | T15 | Canal de voz con ElevenLabs que consulta el endpoint (opcional) | P4 | pendiente | Un dirigente pregunta y recibe respuesta simple sin promesas |
-| T16 | Completar las 20 consultas SII pendientes de Valparaíso con el script en TypeScript (domingo temprano) | P1 | pendiente | `terrenos_sii.json` con 96 de 96 |
+| T16 | Completar las 20 consultas SII pendientes de Valparaíso con el script en TypeScript (domingo temprano) | P1 | en revisión | `terrenos_sii.json` con 96 de 96 |
 | T17 | Video de respaldo de la demo | P4 | pendiente | Grabado antes de las 12:00 |
 | T18 | Publicación en redes (requisito de entrega) | Orq. | pendiente | Publicado antes de las 13:00 |
 | T19 | Pitch y respuestas a preguntas difíciles | Orq. | pendiente | Ensayado dos veces |
@@ -82,7 +82,7 @@ Si el domingo a las 08:00 la arquitectura completa no funciona de punta a punta,
 |---|---|---|---|
 | V01 | Preguntar a mentores de la CChC: ¿el cuello es encontrar el suelo o tramitarlo? | Orq. | pendiente |
 | V02 | Confirmar si Manuel Bustos está en entrega de títulos de dominio (caso "radicar") | Orq. | pendiente |
-| V03 | Revisar en el PRC si el rol 2184-21 (dirección "EQUIP DEPORTIVO") permite vivienda | P1 | pendiente |
+| V03 | Revisar en el PRC si el rol 2184-21 (dirección "EQUIP DEPORTIVO") permite vivienda | P1 | terminado: según la capa del PRC, el rol 2184-21 cae en zona V7, que permite vivienda. Falta confirmarlo en la ordenanza |
 | V04 | Verificar el 41,7% en el PDF de TECHO | Orq. | pendiente |
 | V05 | Buscar capas de riesgo de incendio y remoción en masa | P1 | pendiente |
 | V06 | Revisar el estado real de los campamentos elegidos para la demo | Orq. | pendiente |

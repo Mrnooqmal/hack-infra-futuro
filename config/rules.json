@@ -18,6 +18,16 @@
       "high"
     ]
   },
+  "capacity": {
+    "persons_per_household": 2.8,
+    "persons_per_household_source": {
+      "title": "Censo 2024, INE: promedio nacional de personas por hogar",
+      "url": "https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2025/11/24/ine-expone-en-seminario-minvu-sobre-censo-2024-tendencias-hist%C3%B3ricas-y-desaf%C3%ADos-futuros-del-d%C3%A9ficit-habitacional",
+      "data_date": "2024",
+      "retrieved_at": "2026-12-05T21:30:00-03:00",
+      "notes": "Promedio nacional. Los hogares de campamentos pueden ser más grandes; no hay cifra oficial."
+    }
+  },
   "weights": {
     "distance": 0.3,
     "capacity_fit": 0.25,

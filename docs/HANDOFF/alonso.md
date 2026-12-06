@@ -1,7 +1,7 @@
 # Handoff: alonso
 
 ## Última actualización
-2026-12-05 23:15
+2026-12-06 00:15
 
 ## Herramienta y cuenta en uso
 Claude Code, cuenta de Alonso
@@ -14,11 +14,14 @@ Claude Code, cuenta de Alonso
 - T03: `npm run settlements` genera `data/processed/settlements.geojson` (171 campamentos de Viña del Mar y Valparaíso, validados contra `settlement.schema.json`) y agrega sus fuentes a `data/processed/sources.json` sin borrar las de otros.
 - Capa de tsunami de SENAPRED agregada a `config/data-sources.json`.
 - Reglas de cruce registradas en `knowledge/decisions/settlement-layer-rules.md`.
+- T04: `npm run lands` genera `data/processed/lands.geojson` (94 terrenos únicos, validados contra `land.schema.json`). Reglas en `knowledge/decisions/land-layer-rules.md`.
+- T16: las 20 consultas SII pendientes hechas con la llave nueva. 96 de 96 consultados; ninguno nuevo es eriazo. La caché tiene 101 archivos.
+- Personas por hogar (2,8) en `config/rules.json` con su fuente. Densidad por zona en `config/prc-density.json`, vacía hasta T12.
 
 ## Qué falta
-- T04 `lands.geojson`.
+- T12: completar `config/prc-density.json` con la densidad máxima de las zonas donde caen los candidatos (V7, REP-2 y otras). Con eso `estimated_capacity_households` deja de ser `null`.
+- V05: capas de incendio y remoción.
 - `policy_status` va en `unknown` y `eviction_rulings` vacío: dependen de V02, V06 y T13.
-- T16: las 20 consultas SII pendientes de Valparaíso (`npm run sii-lands -- --max 20`).
 - Borrar `legacy/python/` cuando se mergeen este PR y el #35.
 
 ## Qué está roto o a medias
@@ -32,6 +35,7 @@ npm run fetch-raw
 npm test
 npm run sii-lands -- --max 0
 npm run settlements
+npm run lands
 ```
 Con `--max 0` no hace consultas nuevas: todo sale de `data/cache/` (81 archivos antes y después).
 
@@ -44,3 +48,4 @@ feat/data-port-scripts / ver git log
 - Las URLs de descarga viven en `config/data-sources.json`, no en el código.
 - Ningún campamento de Viña cruza un inmueble de Bienes Nacionales: casi todos quedan con `land_ownership: unknown`. En Valparaíso, 3 son fiscales.
 - Viña: 70 campamentos en zona que permite vivienda, 25 en zona que no, 2 sin zona. Es una lectura del texto de usos de la capa del PRC, no de la ordenanza.
+- Terrenos: 15 eriazos (3,7 ha), 79 con otro destino. El 05101-206-42 (Av. Francia, Valparaíso) está en zona de tsunami. El 05109-2184-21 tiene nota por la dirección "EQUIP DEPORTIVO", aunque su zona (V7) permite vivienda.

@@ -1,0 +1,38 @@
+{
+ "status": 200,
+ "cuerpo": {
+  "data": {
+   "found": true,
+   "rol": "5301-9318-3",
+   "checked_at": "2026-12-06T01:57:52.687Z",
+   "served_from": "upstream",
+   "property": {
+    "rol": "5301-9318-3",
+    "comuna_code": "5301",
+    "comuna": "VALPARAISO",
+    "region": "REGIÓN DE VALPARAÍSO",
+    "block": 9318,
+    "lot": 3,
+    "address": "RN LAGO PENUELAS",
+    "zone": "RURAL",
+    "land_use": "AGRICOLA",
+    "appraisal_total": 7321985201,
+    "appraisal_taxable": 0,
+    "appraisal_exempt": 7321985201,
+    "land_area": null,
+    "land_area_unit": "Ha",
+    "built_area_m2": 0,
+    "built_volume_m3": 0,
+    "latitude": -33.159058,
+    "longitude": -71.519989,
+    "valuation_period": "SEGUNDO SEMESTRE DE 2026",
+    "valuation_process": "RAV AGRICOLA 2024",
+    "valuation_year": 2024,
+    "homogeneous_area": null,
+    "checked_at": "2026-12-06T01:57:52.687Z"
+   }
+  }
+ },
+ "restantes": "19799",
+ "cache": "MISS"
+}
