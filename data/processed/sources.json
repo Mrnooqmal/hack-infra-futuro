@@ -990,6 +990,16 @@
     "retrieved_at": "2026-12-06T04:19:07.090Z"
   },
   {
+    "id": "contraloria_dictamen:022913N13",
+    "type": "contraloria_dictamen",
+    "title": "Dictamen 22913/2013 de la Contraloría",
+    "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/022913N13/html",
+    "reference": "22913/2013",
+    "excerpt": "Sobre enajenación de parte de inmueble traspasado por el Ministerio de Educación; legalidad de acuerdo del concejo municipal adoptado en una sesión extraordinaria y licitación pública que indica.",
+    "data_date": "2013-04-16",
+    "retrieved_at": "2026-12-06T06:31:26.018Z"
+  },
+  {
     "id": "contraloria_dictamen:031416N09",
     "type": "contraloria_dictamen",
     "title": "Dictamen 31416/2009 de la Contraloría",
@@ -998,6 +1008,16 @@
     "excerpt": "Se refiere a resolución del [destinatario], por la que se promulga el Plan Regulador Comunal de Loncoche, correspondiente a los centros urbanos de Loncoche, La Paz y Huiscapi.",
     "data_date": "2009-06-16",
     "retrieved_at": "2026-12-06T04:19:11.238Z"
+  },
+  {
+    "id": "contraloria_dictamen:032846N19",
+    "type": "contraloria_dictamen",
+    "title": "Dictamen 32846/2019 de la Contraloría",
+    "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/032846N19/html",
+    "reference": "32846/2019",
+    "excerpt": "Se pronuncia sobre juridicidad de los permisos de edificación que detalla, emitidos por la [destinatario].",
+    "data_date": "2019-12-23",
+    "retrieved_at": "2026-12-06T06:31:26.018Z"
   },
   {
     "id": "contraloria_dictamen:059370N14",
@@ -1100,6 +1120,26 @@
     "retrieved_at": "2026-12-06T04:18:28.570Z"
   },
   {
+    "id": "contraloria_dictamen:E129442N21",
+    "type": "contraloria_dictamen",
+    "title": "Dictamen E129442/2021 de la Contraloría",
+    "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/E129442N21/html",
+    "reference": "E129442/2021",
+    "excerpt": "Oficio circular que se indica del [destinatario] debe ajustarse a los términos del decreto ley N° 2.695, de 1979, y a la jurisprudencia administrativa aplicable en la materia.",
+    "data_date": "2021-08-13",
+    "retrieved_at": "2026-12-06T06:31:26.018Z"
+  },
+  {
+    "id": "contraloria_dictamen:E258993N22",
+    "type": "contraloria_dictamen",
+    "title": "Dictamen E258993/2022 de la Contraloría",
+    "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/E258993N22/html",
+    "reference": "E258993/2022",
+    "excerpt": "No se ajusta a derecho en el aspecto que se indica, la Resolución Exenta N° 3.904, de 2019, del [destinatario], que determina forma de expedir certificados de subdivisión de predios rústicos y deroga resolución exenta Nº 169, de 1994.",
+    "data_date": "2022-09-22",
+    "retrieved_at": "2026-12-06T06:31:26.017Z"
+  },
+  {
     "id": "contraloria_dictamen:E280428N22",
     "type": "contraloria_dictamen",
     "title": "Dictamen E280428/2022 de la Contraloría",
@@ -1130,6 +1170,16 @@
     "retrieved_at": "2026-12-06T04:18:28.520Z"
   },
   {
+    "id": "contraloria_dictamen:E72670N25",
+    "type": "contraloria_dictamen",
+    "title": "Dictamen E72670/2025 de la Contraloría",
+    "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/E72670N25/html",
+    "reference": "E72670/2025",
+    "excerpt": "Atiende oficio Nº 242/INC/2024, del [destinatario], sobre solicitud realizada por la H. Senadora señora [persona], sobre la regularización de pequeña propiedad raíz que se indica por parte del club de huasos y domadores que se individualiza.",
+    "data_date": "2025-05-05",
+    "retrieved_at": "2026-12-06T06:31:26.017Z"
+  },
+  {
     "id": "court_ruling:c-a-de-valparaiso:1290-2025",
     "type": "court_ruling",
     "title": "Fallo de C.A. de Valparaiso, rol 1290-2025",
@@ -1148,6 +1198,16 @@
     "excerpt": "Recurso: Protección-Protección. Resultado: RECHAZADA.",
     "data_date": "2019-05-15",
     "retrieved_at": "2026-12-06T04:18:28.551Z"
+  },
+  {
+    "id": "court_ruling:c-a-de-valparaiso:21099-2023",
+    "type": "court_ruling",
+    "title": "Fallo de C.A. de Valparaiso, rol 21099-2023",
+    "url": null,
+    "reference": "C.A. de Valparaiso rol 21099-2023",
+    "excerpt": "Recurso: Protección-Protección. Resultado: RECHAZADA.",
+    "data_date": "2024-01-26",
+    "retrieved_at": "2026-12-06T06:30:05.571Z"
   },
   {
     "id": "court_ruling:c-a-de-valparaiso:5091-2023",
@@ -4258,6 +4318,16 @@
     "excerpt": "Artículo 65°.- El proceso de subdivisión y urbanización del suelo comprende cuatro casos: a) Subdivisión de terrenos, sin que se requiera la ejecución de obras de urbanización, por ser suficientes las existentes; b) Loteos de terrenos, condicionados a la ejecución de obras de urbanización, incluyendo como tales la apertura de calles y formación de nuevos barrios o poblaciones; c) Urbanización de loteos existentes, cuyas obras de infraestructura sanitaria y energética y de pavimentación no fueron realizadas oportunamente. El proceso de transferencia de los terrenos estará sujeto a que el propietario de los mismos cumpla con los requisitos que se determinan en el Párrafo 4°, Capítulo II, del Título III de esta ley, y en su Ordenanza General. d) Urbani zaciones voluntarias ejecutadas en el espacio público o al interior de un predio por parte de su propietario, desvinculadas del proceso de división del suelo, sujetas siempre a aprobación previa de la municipalidad respectiva.",
     "data_date": "2026-02-11",
     "retrieved_at": "2026-12-06T03:05:00-03:00"
+  },
+  {
+    "id": "uploaded_document:oguc",
+    "type": "uploaded_document",
+    "title": "Ordenanza General de Urbanismo y Construcciones, Decreto 47 de 1992 (MINVU), versión limpia",
+    "url": null,
+    "reference": "Zona CLIMATICO HAMBIENTAL HUMEDAD PERMITIDA",
+    "excerpt": "[Zona CLIMATICO HAMBIENTAL HUMEDAD PERMITIDA] La mantención de las instalaciones comprenderá el ejecutar las tareas definidas en el plan anual de mantención especificado por el fabricante de la instalación y las acciones preventivas y/o correctivas que procedan, de modo que garanticen el buen estado de la instalación y el funcionamiento sin riesgos para las personas, sean estos los usuarios de las instalaciones o el personal técnico que las mantiene.\n\n El mantenedor deberá entregar al propietario o al administrador, según corresponda, en cada mantención que realice, un informe en que conste el seguimiento del plan anual de mantención especificado por el fabricante y el detalle de las acciones preventivas y/o correctivas efectuadas a cada instalación. Asimismo, y cuando corresponda, en el mismo informe se comunicará qué componentes deben reemplazarse por desperfecto, desgaste, defecto de funcionamiento u otra circunstancia semejante, señalando igualmente el plazo en el cual debe estar ejecutado el respectivo remplazo.\n\n En caso que el funcionamiento de estas instalaciones presente riesgo inminente para las personas, el mantenedor deberá señalar dicha situación en el informe de mantención, detallando las fallas o defectos, a fin de que el propietario o el administrador, según corresponda, adopte las respectivas acciones, obras o reparaciones determinadas por el mantenedor.\n\n En estos casos, las instalaciones deberán ser dejadas sin servicio por el propietario o el administrador, según corresponda, y no podrán ser utilizadas hasta que se realicen las acciones, obras o reparaciones determinadas en dicho informe.\n\n En esta circunstancia, el propietario o el administrador, según corresponda, instalará un aviso en un lugar visible y próximo a dicha instalación, informando que las instalaciones han sido dejadas sin servicio. Una vez finalizadas las acciones, obras o reparaciones determinadas, el mantenedor dará su conformidad para que la instalación sea puesta en servicio. Entretanto, las instalaciones no podrán ser utilizadas.\n\n En este último caso, el aviso debe contener la siguiente información:\n\n - Título: \"INSTALACIÓN NO OPERATIVA\".\n\n - Motivo: presenta riesgo para las personas.\n\n - Nº Identificación de la instalación.\n\n - Tipo de instalación, sea que se trate de un ascensor vertical, ascensor inclinado o funicular, montacarga, escalera o rampa mecánica.\n\n - Fecha de la inspección.\n\n - Nombre del mantenedor.\n\n - Nº inscripción del mantenedor en el Registro de la Ley Nº 20.296.\n\n4. Certificación de ascensores, montacargas y escaleras o rampas mecánicas.\n\n Los propietarios o el administrador, tratándose de edificios acogidos al régimen de copropiedad inmobiliaria, deberán acreditar mediante un certificado emitido por una persona natural o jurídica inscrita en la especialidad Certificadores del Registro de la Ley Nº 20.296, que las instalaciones de que trata este artículo han sido adecuadamente mantenidas y que se encuentran en condiciones de seguir funcionando.\n\n Las certificaciones se realizarán conforme al destino de las edificaciones y en función de la capacidad de transporte de la instalación, según se indica en la siguiente tabla:\n\n de Transporte Certificación\n\nVivienda. Cualquiera Cada 2 años\n\nDestinos del uso de Cualquiera Cada 1 año\n\nsuelo Equipamiento.\n\nDestinos del uso de hasta 8% Cada 2 años\n\nsuelo: Residencial sobre 8% Cada 1 año\n\nexcepto vivienda; \n\nProductivas; \n\nInfraestructura.\n\n Las edificaciones que consideren más de un destino deberán aplicar las exigencias de la tabla anterior conforme al destino predominante de la referida edificación. En caso de haber igual proporción de destinos, se aplicará la exigencia mayor.\n\n[Zona CLIMATICO HAMBIENTAL HUMEDAD PERMITIDA] 7. Áreas de Riesgo: Los condominios de densificación predial podrán emplazarse en las áreas de riesgo definidas por el Instrumento de Planificación Territorial respectivo, siempre y cuando se dé cumplimiento a lo dispuesto en el artículo 2.1.17. de esta Or",
+    "data_date": null,
+    "retrieved_at": "2026-12-06T06:37:32.539Z"
   },
   {
     "id": "uploaded_document:oguc-art1.4.4",
