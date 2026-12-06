@@ -1,17 +1,17 @@
 {
-  "report_id": "report-ejemplo-001",
-  "settlement_id": "ejemplo-001",
-  "land_id": "9999-1",
+  "report_id": "report-cnc2022-0000001",
+  "settlement_id": "cnc2022-0000001",
+  "land_id": "05109-9999-1",
   "status": "done",
   "report": {
-    "id": "report-ejemplo-001",
-    "settlement_id": "ejemplo-001",
-    "land_id": "9999-1",
+    "id": "report-cnc2022-0000001",
+    "settlement_id": "cnc2022-0000001",
+    "land_id": "05109-9999-1",
     "recommendation": "relocate",
     "summary": {
-      "text": "Texto de ejemplo: el terreno 9999-1 es eriazo y está a 520 m.",
+      "text": "Texto de ejemplo: el terreno 05109-9999-1 es eriazo y está a 520 m.",
       "source_ids": [
-        "sii_mapas:9999-1"
+        "sii_mapas:05109-9999-1"
       ]
     },
     "criteria": [
@@ -21,7 +21,7 @@
         "value": null,
         "passes": null,
         "source_ids": [
-          "prc:vina-del-mar:ZONA-EJEMPLO"
+          "prc:05109:ZONA-EJEMPLO"
         ]
       }
     ],
@@ -44,6 +44,10 @@
           "legal_term_days": null,
           "legal_basis_source_ids": [
             "ley_chile:0000:art1"
+          ],
+          "status": "met",
+          "evidence_source_ids": [
+            "sii_mapas:05109-9999-1"
           ]
         }
       ]
@@ -53,17 +57,17 @@
     ],
     "sources": [
       {
-        "id": "minvu_catastro:ejemplo-001",
+        "id": "minvu_catastro:cnc2022-0000001",
         "type": "minvu_catastro",
         "title": "Catastro de campamentos 2022 (ejemplo ficticio)",
         "url": null,
-        "reference": "ejemplo-001",
+        "reference": "cnc2022-0000001",
         "excerpt": null,
         "data_date": "2022",
         "retrieved_at": "2026-12-05T21:00:00-03:00"
       },
       {
-        "id": "sii_mapas:9999-1",
+        "id": "sii_mapas:05109-9999-1",
         "type": "sii_mapas",
         "title": "SII Mapas, rol 9999-1 (ejemplo ficticio)",
         "url": null,
@@ -73,7 +77,7 @@
         "retrieved_at": "2026-12-05T21:00:00-03:00"
       },
       {
-        "id": "prc:vina-del-mar:ZONA-EJEMPLO",
+        "id": "prc:05109:ZONA-EJEMPLO",
         "type": "prc",
         "title": "Plan regulador de Viña del Mar, zona de ejemplo (ficticia)",
         "url": null,
@@ -101,12 +105,44 @@
         "excerpt": null,
         "data_date": null,
         "retrieved_at": "2026-12-05T21:00:00-03:00"
+      },
+      {
+        "id": "uploaded_document:ordenanza-ejemplo",
+        "type": "uploaded_document",
+        "title": "Ordenanza del plan regulador (documento de ejemplo ficticio)",
+        "url": null,
+        "reference": "art. de ejemplo",
+        "excerpt": "Densidad máxima de ejemplo: 100 hab/ha.",
+        "data_date": null,
+        "retrieved_at": "2026-12-05T21:00:00-03:00"
       }
     ],
     "rules_version": "0.1.0",
     "generated_at": "2026-12-05T21:00:00-03:00",
-    "generated_by": "pregenerated"
+    "generated_by": "pregenerated",
+    "coverage": {
+      "households": 120,
+      "covered_households": 85,
+      "gap_households": 35,
+      "candidates_without_capacity": 0,
+      "status": "partial"
+    },
+    "agent_run_id": "run-ejemplo-001",
+    "drafts": [
+      {
+        "id": "draft-ejemplo-001",
+        "kind": "bbnn_destination_request",
+        "title": "Borrador de solicitud de destinación (ejemplo)",
+        "body": "Texto de ejemplo del borrador.",
+        "source_ids": [
+          "ley_chile:0000:art1",
+          "sii_mapas:05109-9999-1"
+        ],
+        "status": "draft"
+      }
+    ]
   },
   "created_at": "2026-12-05T21:00:00-03:00",
-  "updated_at": "2026-12-05T21:00:00-03:00"
+  "updated_at": "2026-12-05T21:00:00-03:00",
+  "agent_run_id": "run-ejemplo-001"
 }

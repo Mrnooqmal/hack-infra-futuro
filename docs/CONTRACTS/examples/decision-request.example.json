@@ -1,8 +1,8 @@
 {
-  "settlement_id": "ejemplo-001",
+  "settlement_id": "cnc2022-0000001",
   "decision": {
     "type": "relocate",
-    "land_id": "9999-1",
+    "land_id": "05109-9999-1",
     "justification": null
   },
   "profile": "default",
@@ -16,12 +16,12 @@
   "weights_deviate_from_default": false,
   "ranking_snapshot": [
     {
-      "land_id": "9999-1",
+      "land_id": "05109-9999-1",
       "score": 75.5,
       "rank": 1
     },
     {
-      "land_id": "9999-2",
+      "land_id": "05109-9999-2",
       "score": 0,
       "rank": 2
     }
@@ -31,7 +31,7 @@
     "simulations": 500
   },
   "source_ids": [
-    "sii_mapas:9999-1"
+    "sii_mapas:05109-9999-1"
   ],
   "rules_version": "0.1.0",
   "decided_by_role": "Encargado de suelo (ejemplo)",

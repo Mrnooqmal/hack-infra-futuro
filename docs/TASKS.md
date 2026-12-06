@@ -18,10 +18,10 @@ Cada tarea va en su propia rama `feat/<area>-<tarea>`. Al terminar, nota en `doc
 En orden de ejecución.
 
 - Orquestador (Adrean): T01 cerrar contratos, V01 encontrar o tramitar, V02 Manuel Bustos y títulos, V06 estado real de los campamentos, V04 verificar el 41,7%, V07 nombre del producto (todos), T19 pitch, T18 publicación en redes.
-- P1 (Alonso): T02 port de scripts Python, T03 settlements.geojson, T04 lands.geojson, V03 rol 2184-21 en el PRC, V05 capas de incendio y remoción, T12 densidad de zonas PRC, T16 consultas SII pendientes.
-- P2 (Adrean): T07 capa legal en Croma, T08 plantillas de ruta de trámites, T13 confirmar fallos de desalojo, T09 ficha en vivo (con P3), T11 fichas pre-generadas.
-- P3 (Benja S): T00 monorepo (con P4), T24 infraestructura base, T05 motor de reglas, T14 infraestructura completa, T09 ficha en vivo (con P2), T20 normalized y perfiles, T23 acta de decisión (con P4), T25 endpoint de voz.
-- P4 (Benja P): T00 monorepo (con P3), T06 mapa y candidatos, T10 vista de ficha, T21 deslizadores y ranking, T22 indicador de robustez, T23 acta de decisión (con P3), T15 canal de voz, T17 video de respaldo.
+- P1 (Alonso): T02 port de scripts Python, T03 settlements.geojson, T04 lands.geojson, V03 rol 2184-21 en el PRC, V05 capas de incendio y remoción, T12 densidad de zonas PRC (con P2), T16 consultas SII pendientes.
+- P2 (Adrean): T07 agente de expediente, T08 plantillas de ruta de trámites, T12 densidad desde la ordenanza (con P1), T13 confirmar fallos de desalojo, T09 ficha en vivo (con P3), T11 fichas pre-generadas, T26 borrador de solicitud a Bienes Nacionales.
+- P3 (Benja S): T00 monorepo (con P4), T24 infraestructura base, T05 motor de reglas y cobertura, T14 infraestructura completa, T09 ficha en vivo (con P2), T20 normalized y perfiles, T23 acta de decisión (con P4), T25 endpoint de voz.
+- P4 (Benja P): T00 monorepo (con P3), T06 mapa, candidatos y cobertura, T10 vista de ficha con pasos del agente, T21 deslizadores y ranking, T22 indicador de robustez, T23 acta de decisión (con P3), T15 canal de voz, T17 video de respaldo.
 
 Dependencias: P3 y P4 necesitan T03 y T04 de P1. Mientras tanto usan datos de ejemplo que respeten los contratos de docs/CONTRACTS/.
 
@@ -29,24 +29,24 @@ Dependencias: P3 y P4 necesitan T03 y T04 de P1. Mientras tanto usan datos de ej
 
 | ID | Tarea | Resp. | Estado | Terminado cuando |
 |---|---|---|---|---|
-| T01 | Cerrar contratos de `docs/CONTRACTS/` con todo el equipo | Orq. | pendiente | Los cuatro confirman que pueden producir o consumir su parte |
+| T01 | Cerrar contratos de `docs/CONTRACTS/` con todo el equipo | Orq. | terminado | Los cuatro confirman que pueden producir o consumir su parte |
 | T00 | Monorepo con npm workspaces: `frontend`, `backend` (api y report-worker), `backend/pipeline` y `shared/contracts` (tipos generados) | P3 + P4 | pendiente | `npm run build` compila todo con los tipos compartidos |
 | T02 | Port a TypeScript de `croma.py` y `sii_terrenos.py` (originales en `legacy/python/`), con caché compatible | P1 | en revisión | Regenera `terrenos_sii.json` con los mismos resultados y cero consultas nuevas |
 | T03 | Pipeline: `settlements.geojson` de Viña y Valparaíso con hogares, área, propiedad fiscal por cruce de polígonos y riesgo tsunami | P1 | pendiente | Valida contra `settlement.schema.json` |
 | T04 | Pipeline: `lands.geojson` deduplicado por rol, con área desde polígono, resultado SII, zona PRC y riesgos | P1 | pendiente | Sin roles repetidos, valida contra `land.schema.json` |
-| T05 | Motor de reglas en `backend/pipeline`: evaluación de radicación y ranking según `config/rules.json`, con `normalized` por criterio | P3 | pendiente | `evaluations.json` valida y cada puntaje muestra su desglose |
-| T06 | Frontend: mapa con capas estáticas, selección de campamento y lista de candidatos | P4 | pendiente | Funciona en 360 px y 1280 px con datos reales |
-| T07 | Capa legal: consultas a Croma (dictámenes, fallos, Ley Chile) para los terrenos y campamentos de la demo, en caché | P2 | pendiente | `sources.json` con extractos y fechas |
+| T05 | Motor de reglas en `backend/pipeline`: evaluación de radicación, ranking según `config/rules.json` con `normalized` por criterio, `coverage` por campamento y `commune_summary.json` | P3 | pendiente | `evaluations.json` y `commune_summary.json` validan, y cada puntaje muestra su desglose |
+| T06 | Frontend: mapa con capas estáticas, selección de campamento, lista de candidatos y cobertura (cuántos hogares cubre y cuántos faltan) | P4 | pendiente | Funciona en 360 px y 1280 px con datos reales |
+| T07 | Agente de expediente: herramientas tipadas sobre Croma (dictámenes, fallos, Ley Chile) y lectura de documentos cargados, prompts versionados; planifica, busca según lo que encuentra y revisa cada paso de la ruta contra la evidencia. Caché de Croma | P2 | pendiente | Para los campamentos de la demo: `sources.json` con extractos y un `agent-run` válido con cada paso |
 | T08 | Plantillas de ruta de trámites para los cuatro casos, con artículos desde Ley Chile | P2 | pendiente | Cada paso tiene `legal_basis_source_ids` |
 
 ## Hito 2: ficha y demo (meta: domingo 08:00)
 
 | ID | Tarea | Resp. | Estado | Terminado cuando |
 |---|---|---|---|---|
-| T09 | API (`POST/GET /api/reports`) + SQS + `report-worker`: arma evidencias, llama al LLM, valida con Ajv y guarda en S3 y DynamoDB | P3 + P2 | pendiente | Una ficha en vivo en menos de 45 s, con estado consultable y sin afirmaciones sin fuente |
-| T10 | Vista de ficha en el frontend | P4 | pendiente | Muestra criterios, capa legal, ruta y datos faltantes con fuentes |
+| T09 | API (`POST/GET /api/reports`, `GET /api/agent-runs/{id}`) + SQS + `report-worker` que ejecuta el agente con límite de llamadas y gasto, valida cada salida con Ajv y guarda ficha y `agent-run` en S3 y DynamoDB | P3 + P2 | pendiente | El primer paso del agente se ve en menos de 5 s y cada paso nuevo aparece mientras trabaja; la ficha termina dentro de los límites de llamadas y gasto, sin afirmaciones sin fuente |
+| T10 | Vista de ficha en el frontend | P4 | pendiente | Mientras la ficha se genera, muestra los pasos del agente a medida que ocurren; al terminar, muestra cobertura, criterios, capa legal, ruta con estado por paso, borradores y datos faltantes con fuentes |
 | T11 | Fichas pre-generadas de los campamentos de la demo | P2 | pendiente | Guardadas en `data/processed/reports/` |
-| T12 | Densidad máxima de las zonas PRC donde caen los candidatos, desde la ordenanza en PDF | P1 | pendiente | `max_density_hab_ha` y `estimated_capacity_households` llenos para los candidatos |
+| T12 | Densidad máxima de las zonas PRC donde caen los candidatos: el agente lee la ordenanza cargada y la extrae con cita; P1 la revisa | P1 + P2 | pendiente | `max_density_hab_ha` y `estimated_capacity_households` llenos para los candidatos, cada uno con fuente `uploaded_document` y revisión humana |
 | T13 | Confirmar a mano los fallos de desalojo vinculados a campamentos de la demo | P2 | pendiente | `confirmed_by_human` en true solo con revisión |
 | T24 | Infraestructura base temprana: primer `terraform apply` en `infra/` y `npm run deploy` en `backend/`, con bucket, CloudFront y una ruta de salud de la API | P3 | pendiente | URL pública respondiendo antes de las 23:00 del sábado |
 | T14 | Infraestructura con Terraform en `infra/` y backend con Serverless en `backend/`: buckets, CloudFront con dos orígenes, API Gateway, Lambdas, SQS con DLQ, DynamoDB, parámetros, alarmas y presupuesto | P3 | pendiente | `terraform apply` y `npm run deploy` levantan todo y el jurado lo abre desde su teléfono |
@@ -59,6 +59,7 @@ Si el domingo a las 08:00 la arquitectura completa no funciona de punta a punta,
 
 | ID | Tarea | Resp. | Estado | Terminado cuando |
 |---|---|---|---|---|
+| T26 | Agente: borrador de solicitud de destinación a Bienes Nacionales para el terreno elegido (opcional) | P2 | pendiente | El borrador aparece en la ficha con `status: draft` y cada afirmación con fuente |
 | T15 | Canal de voz con ElevenLabs que consulta el endpoint (opcional) | P4 | pendiente | Un dirigente pregunta y recibe respuesta simple sin promesas |
 | T16 | Completar las 20 consultas SII pendientes de Valparaíso con el script en TypeScript (domingo temprano) | P1 | pendiente | `terrenos_sii.json` con 96 de 96 |
 | T17 | Video de respaldo de la demo | P4 | pendiente | Grabado antes de las 12:00 |
@@ -90,3 +91,5 @@ Si el domingo a las 08:00 la arquitectura completa no funciona de punta a punta,
 ## Hallazgos y errores fuera de alcance
 
 Anotar aquí lo que se encuentre y no corresponda a la tarea en curso.
+
+- 2026-12-05, P1: los 15 terrenos eriazos cercanos a campamentos son chicos. El mayor de Viña mide 0,85 ha (unas 85 viviendas) y entre todos caben unas 370, frente a 8.070 hogares en campamentos de Viña. Resuelto: ver knowledge/decisions/coverage-gap.md.

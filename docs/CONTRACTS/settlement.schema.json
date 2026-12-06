@@ -18,7 +18,9 @@
   "additionalProperties": false,
   "properties": {
     "id": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^cnc2022-[0-9]+$",
+      "description": "cnc2022-<folio> del catastro MINVU 2022"
     },
     "name": {
       "type": "string"

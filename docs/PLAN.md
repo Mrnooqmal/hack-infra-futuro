@@ -7,7 +7,7 @@ Entrega: domingo 6, 13:00. Evaluación: impacto 35%, creatividad 25%, funcionali
 
 ## 1. En una frase
 
-El producto le dice al encargado de suelo del SERVIU o del municipio, campamento por campamento, si las familias pueden quedarse donde están o qué terreno fiscal concreto puede recibirlas, con criterios explícitos, respaldo legal y la ruta de trámites para que ese terreno se convierta en vivienda.
+El producto le dice al encargado de suelo del SERVIU o del municipio, campamento por campamento, si las familias pueden quedarse donde están, qué terreno fiscal concreto puede recibirlas y cuánto falta cuando el suelo no alcanza, con criterios explícitos, respaldo legal y la ruta de trámites que un agente investiga y prepara para que ese terreno se convierta en vivienda. Ver [decisions/coverage-gap](../knowledge/decisions/coverage-gap.md) y [decisions/case-file-agent](../knowledge/decisions/case-file-agent.md).
 
 ## 2. El problema, validado con fuentes
 
@@ -58,8 +58,9 @@ Frase de pitch: "TECHO sabe qué campamentos no pueden quedarse. Déficit Cero s
   1. Mapa de Viña y Valparaíso con campamentos y terrenos fiscales.
   2. El jurado elige un campamento.
   3. El sistema responde si puede quedarse y por qué.
-  4. Si no, muestra los terrenos candidatos rankeados y abre la ficha del mejor, con capa legal y ruta de trámites.
-  5. Opcional: un dirigente pregunta por teléfono o voz "¿qué pasa con nuestro campamento?" y recibe una explicación simple.
+  4. Si no, muestra los terrenos candidatos rankeados y cuántos hogares cubren y cuántos faltan.
+  5. Abre la ficha del mejor: el agente muestra qué buscó y leyó, la capa legal, la ruta de trámites revisada paso a paso y el borrador de solicitud a Bienes Nacionales.
+  6. Opcional: un dirigente pregunta por teléfono o voz "¿qué pasa con nuestro campamento?" y recibe una explicación simple.
 
 ## 7. Datos (validados el 5 de diciembre)
 
@@ -120,7 +121,7 @@ Principios:
 ### 8.4 Flujos
 
 - Consulta: el frontend carga capas y evaluaciones estáticas desde CloudFront. Al abrir un campamento pide la ficha; si existe pre-generada o ya generada, la recibe al instante.
-- Ficha en vivo: `POST /api/reports` crea el registro en DynamoDB (`pending`) y encola el trabajo. El worker lo toma, arma las evidencias desde S3, llama al LLM, valida, guarda la ficha en S3, marca `done` y el frontend la muestra.
+- Ficha en vivo: `POST /api/reports` crea el registro en DynamoDB (`pending`) y encola el trabajo. El worker ejecuta el agente de expediente ([decisions/case-file-agent](../knowledge/decisions/case-file-agent.md)): planifica, busca en Croma, lee los documentos cargados, revisa la ruta y prepara borradores, con límite de llamadas y gasto. Un servicio determinista valida cada salida, guarda la ficha y el registro del agente en S3, marca `done` y el frontend la muestra con los pasos del agente.
 - Decisión: el frontend arma el acta con los pesos y el ranking. La API la valida, calcula el hash y la guarda en DynamoDB y en S3 versionado.
 - Voz: el agente de ElevenLabs llama a `/api/voice/query` como herramienta y lee la respuesta.
 

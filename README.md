@@ -2,7 +2,7 @@
 
 Nombre del producto: por definir durante el proceso.
 
-Apoyo a la decisión para el encargado de suelo del SERVIU o del municipio: para cada campamento, indica si las familias pueden quedarse donde están o qué terreno fiscal concreto puede recibirlas, con criterios explícitos, respaldo legal y la ruta de trámites pendiente.
+Apoyo a la decisión para el encargado de suelo del SERVIU o del municipio: para cada campamento, indica si las familias pueden quedarse donde están, qué terreno fiscal concreto puede recibirlas y cuánto falta cuando el suelo no alcanza. Un agente investiga la capa legal, revisa la ruta de trámites y prepara borradores para que una persona los firme.
 
 Proyecto de The Code Cookers para Hack Infra Futuro 2026, track 01, Sociedad, Ciudades y Territorio.
 
