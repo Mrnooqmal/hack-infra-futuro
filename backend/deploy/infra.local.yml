@@ -1,6 +1,8 @@
 apiRoleArn: arn:aws:iam::000000000000:role/local-api
+documentExtractorRoleArn: arn:aws:iam::000000000000:role/local-document-extractor
 workerRoleArn: arn:aws:iam::000000000000:role/local-report-worker
 apiFunctionName: hif-local-api
+documentExtractorFunctionName: hif-local-document-extractor
 workerFunctionName: hif-local-report-worker
 allowedOrigins: ${env:ALLOWED_ORIGINS}
 reportsTableName: local-reports
@@ -32,3 +34,7 @@ agentEffort: ${env:AGENT_EFFORT, 'medium'}
 agentMaxToolCalls: ${env:AGENT_MAX_TOOL_CALLS, '8'}
 agentMaxCostUsd: ${env:AGENT_MAX_COST_USD, '1.5'}
 agentMaxTokens: ${env:AGENT_MAX_TOKENS, '16000'}
+documentExtractorTimeoutSeconds: ${env:DOCUMENT_EXTRACTOR_TIMEOUT_SECONDS, '300'}
+documentExtractionMaxReceives: ${env:DOCUMENT_EXTRACTION_MAX_RECEIVES, '3'}
+caseDocumentQueueArn: arn:aws:sqs:us-east-1:000000000000:local-case-document-events
+caseDocumentQueueUrl: http://localhost/local-case-document-events

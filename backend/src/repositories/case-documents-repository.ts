@@ -3,14 +3,34 @@ import {
   GetCommand,
   PutCommand,
   QueryCommand,
+  UpdateCommand,
   type DynamoDBDocumentClient,
 } from '@aws-sdk/lib-dynamodb';
-import type { CaseDocument } from '@hif/contracts';
+import type { ApiError, CaseDocument } from '@hif/contracts';
+import { DOCUMENT_STATUS } from '../constants/document-uploads';
+
+export interface DocumentCompletion {
+  extraction: 'text' | 'ocr';
+  pages: number | null;
+  updatedAt: string;
+}
+
+export interface DocumentFailure {
+  error: ApiError;
+  updatedAt: string;
+}
 
 export interface CaseDocumentsRepository {
   create: (document: CaseDocument) => Promise<boolean>;
   get: (settlementId: string, documentId: string) => Promise<CaseDocument | null>;
   listBySettlement: (settlementId: string) => Promise<CaseDocument[]>;
+  markProcessing: (settlementId: string, documentId: string, updatedAt: string) => Promise<boolean>;
+  complete: (
+    settlementId: string,
+    documentId: string,
+    completion: DocumentCompletion,
+  ) => Promise<boolean>;
+  fail: (settlementId: string, documentId: string, failure: DocumentFailure) => Promise<boolean>;
 }
 
 export interface CaseDocumentsRepositoryOptions {
@@ -18,53 +38,128 @@ export interface CaseDocumentsRepositoryOptions {
   tableName: string;
 }
 
+const STATUS_NAME = { '#status': 'status' };
+
+const ERROR_NAME = { '#error': 'error' };
+
+const isConditionFailure = (error: unknown): boolean =>
+  error instanceof ConditionalCheckFailedException;
+
 export const createCaseDocumentsRepository = ({
   client,
   tableName,
-}: CaseDocumentsRepositoryOptions): CaseDocumentsRepository => ({
-  create: async (document) => {
+}: CaseDocumentsRepositoryOptions): CaseDocumentsRepository => {
+  const update = async (
+    settlementId: string,
+    documentId: string,
+    command: Pick<
+      UpdateCommand['input'],
+      | 'UpdateExpression'
+      | 'ConditionExpression'
+      | 'ExpressionAttributeNames'
+      | 'ExpressionAttributeValues'
+    >,
+  ): Promise<boolean> => {
     try {
       await client.send(
-        new PutCommand({
+        new UpdateCommand({
           TableName: tableName,
-          Item: document,
-          ConditionExpression: 'attribute_not_exists(document_id)',
+          Key: { settlement_id: settlementId, document_id: documentId },
+          ...command,
         }),
       );
       return true;
     } catch (error) {
-      if (error instanceof ConditionalCheckFailedException) {
+      if (isConditionFailure(error)) {
         return false;
       }
       throw error;
     }
-  },
-  get: async (settlementId, documentId) => {
-    const { Item } = await client.send(
-      new GetCommand({
-        TableName: tableName,
-        Key: { settlement_id: settlementId, document_id: documentId },
-        ConsistentRead: true,
-      }),
-    );
-    return (Item as CaseDocument | undefined) ?? null;
-  },
-  listBySettlement: async (settlementId) => {
-    const documents: CaseDocument[] = [];
-    let startKey: Record<string, unknown> | undefined;
-    do {
-      const page = await client.send(
-        new QueryCommand({
+  };
+
+  return {
+    create: async (document) => {
+      try {
+        await client.send(
+          new PutCommand({
+            TableName: tableName,
+            Item: document,
+            ConditionExpression: 'attribute_not_exists(document_id)',
+          }),
+        );
+        return true;
+      } catch (error) {
+        if (isConditionFailure(error)) {
+          return false;
+        }
+        throw error;
+      }
+    },
+    get: async (settlementId, documentId) => {
+      const { Item } = await client.send(
+        new GetCommand({
           TableName: tableName,
-          KeyConditionExpression: 'settlement_id = :settlement',
-          ExpressionAttributeValues: { ':settlement': settlementId },
+          Key: { settlement_id: settlementId, document_id: documentId },
           ConsistentRead: true,
-          ExclusiveStartKey: startKey,
         }),
       );
-      documents.push(...((page.Items as CaseDocument[] | undefined) ?? []));
-      startKey = page.LastEvaluatedKey;
-    } while (startKey);
-    return documents;
-  },
-});
+      return (Item as CaseDocument | undefined) ?? null;
+    },
+    listBySettlement: async (settlementId) => {
+      const documents: CaseDocument[] = [];
+      let startKey: Record<string, unknown> | undefined;
+      do {
+        const page = await client.send(
+          new QueryCommand({
+            TableName: tableName,
+            KeyConditionExpression: 'settlement_id = :settlement',
+            ExpressionAttributeValues: { ':settlement': settlementId },
+            ConsistentRead: true,
+            ExclusiveStartKey: startKey,
+          }),
+        );
+        documents.push(...((page.Items as CaseDocument[] | undefined) ?? []));
+        startKey = page.LastEvaluatedKey;
+      } while (startKey);
+      return documents;
+    },
+    markProcessing: (settlementId, documentId, updatedAt) =>
+      update(settlementId, documentId, {
+        UpdateExpression: 'SET #status = :processing, updated_at = :updatedAt',
+        ConditionExpression: '#status IN (:pendingUpload, :processing)',
+        ExpressionAttributeNames: STATUS_NAME,
+        ExpressionAttributeValues: {
+          ':processing': DOCUMENT_STATUS.processing,
+          ':pendingUpload': DOCUMENT_STATUS.pendingUpload,
+          ':updatedAt': updatedAt,
+        },
+      }),
+    complete: (settlementId, documentId, completion) =>
+      update(settlementId, documentId, {
+        UpdateExpression:
+          'SET #status = :ready, extraction = :extraction, pages = :pages, updated_at = :updatedAt REMOVE #error',
+        ConditionExpression: '#status = :processing',
+        ExpressionAttributeNames: { ...STATUS_NAME, ...ERROR_NAME },
+        ExpressionAttributeValues: {
+          ':ready': DOCUMENT_STATUS.ready,
+          ':processing': DOCUMENT_STATUS.processing,
+          ':extraction': completion.extraction,
+          ':pages': completion.pages,
+          ':updatedAt': completion.updatedAt,
+        },
+      }),
+    fail: (settlementId, documentId, failure) =>
+      update(settlementId, documentId, {
+        UpdateExpression: 'SET #status = :failed, #error = :error, updated_at = :updatedAt',
+        ConditionExpression: '#status IN (:pendingUpload, :processing)',
+        ExpressionAttributeNames: { ...STATUS_NAME, ...ERROR_NAME },
+        ExpressionAttributeValues: {
+          ':failed': DOCUMENT_STATUS.failed,
+          ':pendingUpload': DOCUMENT_STATUS.pendingUpload,
+          ':processing': DOCUMENT_STATUS.processing,
+          ':error': failure.error,
+          ':updatedAt': failure.updatedAt,
+        },
+      }),
+  };
+};

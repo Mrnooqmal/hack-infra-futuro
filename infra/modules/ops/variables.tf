@@ -18,6 +18,14 @@ variable "dead_letter_queue_name" {
   type = string
 }
 
+variable "case_document_dead_letter_queue_name" {
+  type = string
+}
+
+variable "document_extractor_function_name" {
+  type = string
+}
+
 variable "api_function_name" {
   type = string
 }

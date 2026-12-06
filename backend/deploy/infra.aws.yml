@@ -1,6 +1,8 @@
 apiRoleArn: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/api-role-arn}
+documentExtractorRoleArn: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/document-extractor-role-arn}
 workerRoleArn: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/worker-role-arn}
 apiFunctionName: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/api-function-name}
+documentExtractorFunctionName: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/document-extractor-function-name}
 workerFunctionName: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/worker-function-name}
 allowedOrigins: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/allowed-origins}
 reportsTableName: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/reports-table-name}
@@ -32,3 +34,7 @@ agentEffort: ${env:AGENT_EFFORT}
 agentMaxToolCalls: ${env:AGENT_MAX_TOOL_CALLS}
 agentMaxCostUsd: ${env:AGENT_MAX_COST_USD}
 agentMaxTokens: ${env:AGENT_MAX_TOKENS}
+documentExtractorTimeoutSeconds: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/document-extractor-timeout-seconds}
+documentExtractionMaxReceives: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/case-document-queue-max-receive-count}
+caseDocumentQueueArn: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/case-document-queue-arn}
+caseDocumentQueueUrl: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/case-document-queue-url}
