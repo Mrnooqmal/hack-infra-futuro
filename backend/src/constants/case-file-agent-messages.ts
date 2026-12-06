@@ -8,6 +8,8 @@ export const RUN_MESSAGES = {
   limitReached:
     'Se alcanzó el límite de llamadas o de gasto. El agente se detuvo antes de terminar.',
   toolLimitReached: 'Se alcanzó el límite de llamadas o de gasto de esta ejecución.',
+  toolLimitForModel:
+    'Se alcanzó el límite de búsquedas. No hagas más búsquedas: entrega la ficha con entregar_ficha usando las fuentes que ya tienes y marca lo que falta en missing_data.',
   refusal: (category: string | null): string =>
     `El modelo rechazó continuar${category ? ` (categoría ${category})` : ''}. La ficha queda sin capa legal del agente.`,
 } as const;

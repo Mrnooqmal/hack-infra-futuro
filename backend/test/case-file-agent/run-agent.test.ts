@@ -178,15 +178,16 @@ describe('case file agent runner', () => {
     expect(agentRun.steps.at(-1)?.summary).toContain('general_harms');
   });
 
-  it('stops by limit before exceeding the tool call budget', async () => {
+  it('refuses research past the budget, asks for delivery and stops by limit', async () => {
     const searchRulings = vi.fn(fakeLegalResearch().searchRulings);
-    const { result } = run(
+    const { model, result } = run(
       [
         {
           content: [toolUse('t1', 'buscar_dictamenes', { consulta: 'x' })],
           stop_reason: 'tool_use',
         },
         { content: [toolUse('t2', 'buscar_fallos', { consulta: 'y' })], stop_reason: 'tool_use' },
+        { content: [{ type: 'text', text: 'Sin entrega.' }], stop_reason: 'end_turn' },
       ],
       {
         config: { ...CONFIG, maxToolCalls: 1 },
@@ -197,6 +198,9 @@ describe('case file agent runner', () => {
     expect(agentRun.status).toBe('stopped_by_limit');
     expect(agentRun.usage.tool_calls).toBe(1);
     expect(searchRulings).not.toHaveBeenCalled();
+    const [refusal] = toolResults(model.requests[2]);
+    expect(refusal?.is_error).toBe(true);
+    expect(resultText(refusal?.content)).toContain('entregar_ficha');
     expect(checkContract('agent-run', agentRun).valid).toBe(true);
   });
 

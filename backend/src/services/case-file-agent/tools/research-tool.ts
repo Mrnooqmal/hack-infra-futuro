@@ -46,7 +46,7 @@ export const researchTool = <Schema extends z.ZodObject>(
       if (context.recorder.limitReached()) {
         const summary = RUN_MESSAGES.toolLimitReached;
         recordStep(context, spec, fields, { summary, source_ids: [], result: 'error' });
-        throw new ToolError(summary);
+        throw new ToolError(RUN_MESSAGES.toolLimitForModel);
       }
       context.recorder.countToolCall();
       try {

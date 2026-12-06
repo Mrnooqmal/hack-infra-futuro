@@ -56,6 +56,11 @@ interface Session {
 
 const NO_DELIVERY: StopOutcome = { status: 'failed', summary: RUN_MESSAGES.noDelivery };
 
+const LIMIT_WITHOUT_DELIVERY: StopOutcome = {
+  status: 'stopped_by_limit',
+  summary: RUN_MESSAGES.limitReached,
+};
+
 const API_FAILURE: StopOutcome = { status: 'failed', summary: RUN_MESSAGES.apiFailure };
 
 const UNEXPECTED_FAILURE: StopOutcome = {
@@ -160,6 +165,9 @@ const toolRunnerParams = (session: Session) => ({
   messages: [{ role: 'user' as const, content: userMessage(session.input) }],
 });
 
+const refusedByLimit = (recorder: Session['recorder']): boolean =>
+  recorder.snapshot().steps.some((step) => step.summary === RUN_MESSAGES.toolLimitReached);
+
 const drive = async (session: Session): Promise<AgentRun> => {
   const runner = session.deps.client.beta.messages.toolRunner(toolRunnerParams(session));
   for await (const message of runner) {
@@ -168,14 +176,18 @@ const drive = async (session: Session): Promise<AgentRun> => {
       return session.recorder.finish('completed');
     }
     recordPlanText(message, session.recorder);
-    const outcome = stopOutcome(message, session.recorder, session.deps.config.maxToolCalls);
+    const outcome = stopOutcome(message, session.recorder);
     if (outcome) {
       return recordOutcome(session.recorder, outcome);
     }
   }
-  return session.delivery
-    ? session.recorder.finish('completed')
-    : recordOutcome(session.recorder, NO_DELIVERY);
+  if (session.delivery) {
+    return session.recorder.finish('completed');
+  }
+  return recordOutcome(
+    session.recorder,
+    refusedByLimit(session.recorder) ? LIMIT_WITHOUT_DELIVERY : NO_DELIVERY,
+  );
 };
 
 const startSession = (input: CaseFileInput, deps: CaseFileDeps): Session => {
