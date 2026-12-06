@@ -224,3 +224,25 @@ describe('GET /documents with the verdict', () => {
     expect(JSON.stringify(body)).toContain('"verdict":"meets"');
   });
 });
+
+describe('review items without a norm', () => {
+  it('store null instead of undefined so DynamoDB accepts them', async () => {
+    const { buildDocumentReview } =
+      await import('../../src/services/case-documents/build-document-review');
+    const { loadDocumentChecklists } = await import('../../src/config/document-checklists');
+    const review = buildDocumentReview({
+      document: {
+        slug: 'dominio',
+        source_id: 'uploaded_document:dominio',
+        title: 'dominio',
+        text: 'CERTIFICADO DE DOMINIO VIGENTE',
+        retrieved_at: '2026-12-06T12:00:00.000Z',
+      },
+      checklists: loadDocumentChecklists(),
+      land: null,
+      reviewedAt: '2026-12-06T12:00:00.000Z',
+    });
+    expect(review.checklist_id).toBe('dominio_vigente');
+    expect(review.items.every((item) => item.source_id !== undefined)).toBe(true);
+  });
+});
