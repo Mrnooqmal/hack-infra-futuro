@@ -4,18 +4,49 @@
     "05109:tabla_2": {
       "source_id": "ley_chile:208029:art6",
       "rows": [
-        { "up_to_m2": 500, "max_density_hab_ha": 955, "max_density_viv_ha": 239 },
-        { "up_to_m2": 600, "max_density_hab_ha": 1085, "max_density_viv_ha": 271 },
-        { "up_to_m2": 700, "max_density_hab_ha": 1215, "max_density_viv_ha": 304 },
-        { "up_to_m2": 800, "max_density_hab_ha": 1345, "max_density_viv_ha": 336 },
-        { "up_to_m2": 900, "max_density_hab_ha": 1475, "max_density_viv_ha": 369 },
-        { "up_to_m2": 1000, "max_density_hab_ha": 1604, "max_density_viv_ha": 401 },
-        { "up_to_m2": null, "max_density_hab_ha": 1734, "max_density_viv_ha": 434 }
+        {
+          "up_to_m2": 500,
+          "max_density_hab_ha": 955,
+          "max_density_viv_ha": 239
+        },
+        {
+          "up_to_m2": 600,
+          "max_density_hab_ha": 1085,
+          "max_density_viv_ha": 271
+        },
+        {
+          "up_to_m2": 700,
+          "max_density_hab_ha": 1215,
+          "max_density_viv_ha": 304
+        },
+        {
+          "up_to_m2": 800,
+          "max_density_hab_ha": 1345,
+          "max_density_viv_ha": 336
+        },
+        {
+          "up_to_m2": 900,
+          "max_density_hab_ha": 1475,
+          "max_density_viv_ha": 369
+        },
+        {
+          "up_to_m2": 1000,
+          "max_density_hab_ha": 1604,
+          "max_density_viv_ha": 401
+        },
+        {
+          "up_to_m2": null,
+          "max_density_hab_ha": 1734,
+          "max_density_viv_ha": 434
+        }
       ]
     }
   },
   "zones": {
-    "05109:V7": { "table": "05109:tabla_2", "source_id": "ley_chile:208029:art17" }
+    "05109:V7": {
+      "table": "05109:tabla_2",
+      "source_id": "ley_chile:208029:art17"
+    }
   },
   "sources": [
     {
@@ -37,6 +68,19 @@
       "excerpt": "Zona V 7. [...] 2.9. Densidad neta máxima: se determinará de acuerdo a la Tabla 2 incluida en el Artículo 6 de la presente Ordenanza.",
       "data_date": "2002-12-13",
       "retrieved_at": "2026-12-06T00:05:00-03:00"
+    },
+    {
+      "id": "uploaded_document:ordenanza-prc-vina",
+      "type": "uploaded_document",
+      "title": "Ordenanza del Plan Regulador Comunal de Viña del Mar, D.A. 10.949 de 2002, versión limpia (data/documents/ordenanza-prc-vina.md)",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=208029",
+      "reference": "D.A. 10.949/2002",
+      "excerpt": "Zona V 7. [...] 2.9. Densidad neta máxima: se determinará de acuerdo a la Tabla 2 incluida en el Artículo 6 de la presente Ordenanza. [...] TABLA 2 [...] Sobre 1.000 | 2,00 | 1.734 | 434. (**) Se aplica sobre Zonas V7, E3, E5, E5E.",
+      "data_date": "2002-12-13",
+      "retrieved_at": "2026-12-06T01:50:00-03:00"
     }
-  ]
+  ],
+  "missing_zones": {
+    "05109:REP-2": "Plan Seccional Vistas de Agua Santa, aprobado por Resolución 31-4-075 del 14 de mayo de 1999 del Gobierno Regional (citado en el art. 17 del D.A. 10.949/2002). No está en Ley Chile ni en Croma; sin densidad hasta conseguir el texto."
+  }
 }
