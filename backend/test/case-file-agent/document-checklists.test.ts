@@ -122,7 +122,52 @@ describe('document checklists for the case file agent', () => {
 
   it('leaves the other items to the agent', () => {
     const ids = review()?.documents[0]?.cross_checks.map((check) => check.item_id);
-    expect(ids).toEqual(['rol', 'zona_prc', 'riesgo']);
+    expect(ids).toEqual([
+      'emisor_fecha_numero',
+      'emisor_fecha_numero',
+      'emisor_fecha_numero',
+      'rol',
+      'zona_prc',
+      'riesgo',
+    ]);
+  });
+
+  it('finds the issuer, date and number of the real fictional CIP, citing the document', () => {
+    const identity = review()?.documents[0]?.cross_checks.filter(
+      (check) => check.item_id === 'emisor_fecha_numero',
+    );
+    expect(identity).toEqual([
+      expect.objectContaining({
+        field: 'document.issuer',
+        result: 'present',
+        declared: 'Dirección de Obras Municipales',
+        source_ids: [DOCUMENT_SOURCE_ID],
+      }),
+      expect.objectContaining({
+        field: 'document.date',
+        result: 'present',
+        declared: '6 de diciembre de 2026',
+        source_ids: [DOCUMENT_SOURCE_ID],
+      }),
+      expect.objectContaining({
+        field: 'document.number',
+        result: 'present',
+        declared: '0000/2026',
+        source_ids: [DOCUMENT_SOURCE_ID],
+      }),
+    ]);
+  });
+
+  it('reports not_declared when the certificate has no issuer, date or number', () => {
+    const bare = cipDocument('Certificado de informaciones previas\nRol de avalúo: 2223-21.');
+    const identity = review(LAND, bare)?.documents[0]?.cross_checks.filter(
+      (check) => check.item_id === 'emisor_fecha_numero',
+    );
+    expect(identity?.map((check) => [check.result, check.declared, check.source_ids])).toEqual([
+      ['not_declared', null, []],
+      ['not_declared', null, []],
+      ['not_declared', null, []],
+    ]);
   });
 
   it('cites the document with the lines it compared, as a valid source', () => {
@@ -131,6 +176,8 @@ describe('document checklists for the case file agent', () => {
     expect(source?.excerpt).toContain('Rol de avalúo: 2223-21.');
     expect(source?.excerpt).toContain('Zona o subzona del Plan Regulador Comunal: Zona V 7.');
     expect(source?.excerpt).toContain('DOCUMENTO FICTICIO PARA DEMOSTRACIÓN');
+    expect(source?.excerpt).toContain('Fecha de emisión: 6 de diciembre de 2026');
+    expect(source?.excerpt).toContain('N° 0000/2026');
   });
 
   it('does not identify a document that matches no checklist', () => {
@@ -142,8 +189,13 @@ describe('document checklists for the case file agent', () => {
     });
   });
 
-  it('skips the cross checks when the case has no land', () => {
-    expect(review(null)?.documents[0]).toMatchObject({ checklist_id: 'cip', cross_checks: [] });
+  it('keeps only the document identity checks when the case has no land', () => {
+    const checks = review(null)?.documents[0]?.cross_checks ?? [];
+    expect(checks.map((check) => check.field)).toEqual([
+      'document.issuer',
+      'document.date',
+      'document.number',
+    ]);
   });
 });
 
@@ -261,5 +313,6 @@ describe('case input with an uploaded CIP', () => {
     expect(run.status).toBe('completed');
     expect(delivery?.procedure_route?.steps[0]).toMatchObject({ status: 'at_risk' });
     expect(JSON.stringify(model.requests[0]?.messages)).toContain('reference_only');
+    expect(JSON.stringify(model.requests[0]?.messages)).toContain('0000/2026');
   });
 });

@@ -1,5 +1,5 @@
 {
-  "id": "agent-run-cnc2022-510994-20261206T101331987Z",
+  "id": "agent-run-cnc2022-510994-20261206T102303086Z",
   "report_id": "report-cnc2022-510994",
   "settlement_id": "cnc2022-510994",
   "land_id": "05109-2223-21",
@@ -10,51 +10,36 @@
   },
   "status": "completed",
   "usage": {
-    "tool_calls": 7,
-    "input_tokens": 92974,
-    "output_tokens": 5206,
-    "cost_usd": 0.2498232
+    "tool_calls": 6,
+    "input_tokens": 66970,
+    "output_tokens": 4121,
+    "cost_usd": 0.21673240000000002
   },
   "steps": [
     {
       "kind": "plan",
-      "summary": "Voy a revisar primero el certificado de informaciones previas ficticio del caso, ítem por ítem según la checklist, y a confirmar la densidad de la zona V7 en la ordenanza del PRC. Después busco dictámenes sobre la transferencia de terrenos fiscales al SERVIU (Ley 21.450, art. 14) y sobre la calificación de aptitud por Bienes Nacionales. Al final, si queda presupuesto, reviso riesgos y factibilidad sanitaria.",
+      "summary": "Voy a revisar el certificado de informaciones previas ficticio del caso contra su checklist. También voy a confirmar en la ordenanza del PRC la densidad de la zona V7 del terreno y buscar dictámenes y fallos que afecten la transferencia del terreno fiscal al SERVIU, el desalojo o el riesgo. Con eso reviso los cinco pasos de la ruta y anoto lo que falta.",
       "tool": null,
       "input": null,
       "source_ids": [],
       "result": "ok",
       "order": 0,
-      "at": "2026-12-06T10:13:40.427Z"
+      "at": "2026-12-06T10:23:10.673Z"
     },
     {
       "kind": "read_document",
       "tool": "leer_documento",
       "input": {
         "slug": "cnc2022-510994-cip-ficticio",
-        "consulta": "usos de suelo residencial densidad subdivisión predial mínima"
+        "consulta": "usos de suelo residencial densidad subdivisión mínima áreas de riesgo utilidad pública urbanización límite urbano"
       },
-      "summary": "Leyó el documento cnc2022-510994-cip-ficticio buscando \"usos de suelo residencial densidad subdivisión predial mínima\" y encontró pasajes.",
+      "summary": "Leyó el documento cnc2022-510994-cip-ficticio buscando \"usos de suelo residencial densidad subdivisión mínima áreas de riesgo utilidad pública urbanización límite urbano\" y encontró pasajes.",
       "source_ids": [
         "uploaded_document:cnc2022-510994-cip-ficticio"
       ],
       "result": "ok",
       "order": 1,
-      "at": "2026-12-06T10:13:40.438Z"
-    },
-    {
-      "kind": "read_document",
-      "tool": "leer_documento",
-      "input": {
-        "slug": "cnc2022-510994-cip-ficticio",
-        "consulta": "áreas de riesgo utilidad pública urbanización límite urbano número fecha Dirección de Obras"
-      },
-      "summary": "Leyó el documento cnc2022-510994-cip-ficticio buscando \"áreas de riesgo utilidad pública urbanización límite urbano número fecha Dirección de Obras\" y encontró pasajes.",
-      "source_ids": [
-        "uploaded_document:cnc2022-510994-cip-ficticio"
-      ],
-      "result": "ok",
-      "order": 2,
-      "at": "2026-12-06T10:13:40.438Z"
+      "at": "2026-12-06T10:23:10.688Z"
     },
     {
       "kind": "read_document",
@@ -68,67 +53,67 @@
         "uploaded_document:ordenanza-prc-vina"
       ],
       "result": "ok",
-      "order": 3,
-      "at": "2026-12-06T10:13:40.450Z"
+      "order": 2,
+      "at": "2026-12-06T10:23:10.700Z"
     },
     {
       "kind": "tool_call",
       "tool": "buscar_dictamenes",
       "input": {
-        "consulta": "transferencia terrenos fiscales SERVIU Plan de Emergencia Habitacional Bienes Nacionales"
+        "consulta": "transferencia terrenos fiscales SERVIU vivienda social Plan de Emergencia Habitacional"
       },
-      "summary": "Buscó dictámenes sobre \"transferencia terrenos fiscales SERVIU Plan de Emergencia Habitacional Bienes Nacionales\": 1 resultados.",
+      "summary": "Buscó dictámenes sobre \"transferencia terrenos fiscales SERVIU vivienda social Plan de Emergencia Habitacional\": 1 resultados.",
       "source_ids": [
         "contraloria_dictamen:E506992N24"
       ],
       "result": "ok",
-      "order": 4,
-      "at": "2026-12-06T10:13:41.495Z"
-    },
-    {
-      "kind": "tool_call",
-      "tool": "buscar_dictamenes",
-      "input": {
-        "consulta": "ley 21.450 artículo 14 terrenos fiscales aptos vivienda social calificación Ministerio de Bienes Nacionales"
-      },
-      "summary": "Buscó dictámenes sobre \"ley 21.450 artículo 14 terrenos fiscales aptos vivienda social calificación Ministerio de Bienes Nacionales\": 0 resultados.",
-      "source_ids": [],
-      "result": "ok",
-      "order": 5,
-      "at": "2026-12-06T10:13:45.606Z"
+      "order": 3,
+      "at": "2026-12-06T10:23:11.586Z"
     },
     {
       "kind": "tool_call",
       "tool": "buscar_fallos",
       "input": {
-        "consulta": "desalojo terreno fiscal Viña del Mar campamento Bienes Nacionales"
+        "consulta": "desalojo campamento terreno fiscal Viña del Mar"
       },
-      "summary": "Buscó fallos sobre \"desalojo terreno fiscal Viña del Mar campamento Bienes Nacionales\": 5 resultados.",
+      "summary": "Buscó fallos sobre \"desalojo campamento terreno fiscal Viña del Mar\": 5 resultados.",
       "source_ids": [
+        "court_ruling:c-a-de-valparaiso:6411-2025",
         "court_ruling:c-a-de-valparaiso:1290-2025",
         "court_ruling:c-a-de-valparaiso:5091-2023",
         "court_ruling:c-a-de-valparaiso:1634-2019",
-        "court_ruling:c-a-de-valparaiso:6439-2016",
-        "court_ruling:c-a-de-valparaiso:2463-2015"
+        "court_ruling:c-a-de-valparaiso:6439-2016"
       ],
       "result": "ok",
-      "order": 6,
-      "at": "2026-12-06T10:13:46.162Z"
+      "order": 4,
+      "at": "2026-12-06T10:23:12.636Z"
     },
     {
       "kind": "read_document",
       "tool": "leer_documento",
       "input": {
-        "slug": "oguc",
-        "consulta": "artículo 2.1.17 áreas de riesgo estudio fundado permiso de edificación"
+        "slug": "cnc2022-510994-cip-ficticio",
+        "consulta": "declaratoria de utilidad pública vías afectación; obras de urbanización exigidas artículo 65"
       },
-      "summary": "Leyó el documento oguc buscando \"artículo 2.1.17 áreas de riesgo estudio fundado permiso de edificación\" y encontró pasajes.",
+      "summary": "Leyó el documento cnc2022-510994-cip-ficticio buscando \"declaratoria de utilidad pública vías afectación; obras de urbanización exigidas artículo 65\" y encontró pasajes.",
       "source_ids": [
-        "uploaded_document:oguc"
+        "uploaded_document:cnc2022-510994-cip-ficticio"
       ],
       "result": "ok",
-      "order": 7,
-      "at": "2026-12-06T10:13:49.808Z"
+      "order": 5,
+      "at": "2026-12-06T10:23:17.422Z"
+    },
+    {
+      "kind": "tool_call",
+      "tool": "buscar_dictamenes",
+      "input": {
+        "consulta": "Bienes Nacionales calificación terreno apto vivienda social transferencia Ministerio de Vivienda ley 21.450"
+      },
+      "summary": "Buscó dictámenes sobre \"Bienes Nacionales calificación terreno apto vivienda social transferencia Ministerio de Vivienda ley 21.450\": 0 resultados.",
+      "source_ids": [],
+      "result": "ok",
+      "order": 6,
+      "at": "2026-12-06T10:23:18.050Z"
     },
     {
       "kind": "check_requirement",
@@ -142,8 +127,8 @@
         "sii_mapas:05109-2223-21"
       ],
       "result": "ok",
-      "order": 8,
-      "at": "2026-12-06T10:14:21.154Z"
+      "order": 7,
+      "at": "2026-12-06T10:23:41.162Z"
     },
     {
       "kind": "check_requirement",
@@ -156,8 +141,8 @@
         "ley_chile:1176603:art14"
       ],
       "result": "ok",
-      "order": 9,
-      "at": "2026-12-06T10:14:21.159Z"
+      "order": 8,
+      "at": "2026-12-06T10:23:41.162Z"
     },
     {
       "kind": "check_requirement",
@@ -169,13 +154,12 @@
       "source_ids": [
         "uploaded_document:cnc2022-510994-cip-ficticio",
         "uploaded_document:oguc-art1.4.4",
-        "uploaded_document:ordenanza-prc-vina",
         "prc:05109:V7",
-        "sii_mapas:05109-2223-21"
+        "uploaded_document:ordenanza-prc-vina"
       ],
       "result": "ok",
-      "order": 10,
-      "at": "2026-12-06T10:14:21.159Z"
+      "order": 9,
+      "at": "2026-12-06T10:23:41.167Z"
     },
     {
       "kind": "check_requirement",
@@ -186,8 +170,8 @@
       },
       "source_ids": [],
       "result": "ok",
-      "order": 11,
-      "at": "2026-12-06T10:14:21.159Z"
+      "order": 10,
+      "at": "2026-12-06T10:23:41.168Z"
     },
     {
       "kind": "check_requirement",
@@ -198,12 +182,11 @@
       },
       "source_ids": [
         "web:serviu-riesgo-incendios-amv",
-        "web:sernageomin-remociones-2005",
-        "uploaded_document:lguc-art116"
+        "web:sernageomin-remociones-2005"
       ],
       "result": "ok",
-      "order": 12,
-      "at": "2026-12-06T10:14:21.160Z"
+      "order": 11,
+      "at": "2026-12-06T10:23:41.168Z"
     },
     {
       "kind": "draft",
@@ -220,27 +203,25 @@
         "prc:05109:V7",
         "minvu_catastro:cnc2022-510994",
         "rules_engine:0.2.0:cnc2022-510994",
-        "uploaded_document:dl-1939-art1",
         "uploaded_document:ordenanza-prc-vina",
-        "prc:05109:EE-2",
         "web:serviu-riesgo-incendios-amv",
         "web:sernageomin-remociones-2005"
       ],
       "result": "ok",
-      "order": 13,
-      "at": "2026-12-06T10:14:21.160Z"
+      "order": 12,
+      "at": "2026-12-06T10:23:41.168Z"
     },
     {
       "kind": "validation",
-      "summary": "Validó la ficha: 6 afirmaciones legales y 5 pasos revisados, todos con fuentes capturadas.",
+      "summary": "Validó la ficha: 5 afirmaciones legales y 5 pasos revisados, todos con fuentes capturadas.",
       "tool": "entregar_ficha",
       "input": null,
       "source_ids": [
-        "rules_engine:0.2.0:cnc2022-510994",
         "minvu_catastro:cnc2022-510994",
-        "prc:05109:EE-2",
+        "rules_engine:0.2.0:cnc2022-510994",
         "bienes_nacionales:05109-2223-21",
         "prc:05109:V7",
+        "uploaded_document:ordenanza-prc-vina",
         "uploaded_document:cnc2022-510994-cip-ficticio",
         "web:serviu-riesgo-incendios-amv",
         "web:sernageomin-remociones-2005",
@@ -248,21 +229,19 @@
         "sii_mapas:05109-2223-21",
         "ley_chile:1176603:art14",
         "ley_chile:1176603:artcuarto",
-        "uploaded_document:ordenanza-prc-vina",
         "ley_chile:208029:art17",
         "ley_chile:208029:art6",
         "uploaded_document:oguc-art1.4.4",
         "uploaded_document:oguc-art1.4.5",
         "uploaded_document:oguc-art5.1.6",
         "uploaded_document:lguc-art116",
-        "uploaded_document:lguc-art118",
-        "minvu_catastro:cnc2026-510994"
+        "uploaded_document:lguc-art118"
       ],
       "result": "ok",
-      "order": 14,
-      "at": "2026-12-06T10:14:21.160Z"
+      "order": 13,
+      "at": "2026-12-06T10:23:41.168Z"
     }
   ],
-  "started_at": "2026-12-06T10:13:31.989Z",
-  "finished_at": "2026-12-06T10:14:21.160Z"
+  "started_at": "2026-12-06T10:23:03.089Z",
+  "finished_at": "2026-12-06T10:23:41.169Z"
 }

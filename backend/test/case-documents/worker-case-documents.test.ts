@@ -213,7 +213,15 @@ describe('available documents of the case', () => {
     };
     expect(Object.keys(context.case_documents?.checklists ?? {})).toContain('cip');
     expect(context.case_documents?.documents).toEqual([
-      expect.objectContaining({ slug: readySlug, checklist_id: 'cip', cross_checks: [] }),
+      expect.objectContaining({
+        slug: readySlug,
+        checklist_id: 'cip',
+        cross_checks: [
+          expect.objectContaining({ field: 'document.issuer', result: 'not_declared' }),
+          expect.objectContaining({ field: 'document.date', result: 'not_declared' }),
+          expect.objectContaining({ field: 'document.number', result: 'not_declared' }),
+        ],
+      }),
     ]);
   });
 });

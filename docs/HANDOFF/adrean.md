@@ -6,6 +6,17 @@
 ## Herramienta y cuenta en uso
 Claude Code, cuenta de Adrean
 
+## Emisor, fecha y número del documento por código
+
+Qué se hizo:
+- `document-review.ts`: para el item `emisor_fecha_numero` el código busca el emisor (DOM o SEREMI), la fecha de emisión y el número, y los entrega como `cross_checks` `present` (con el valor encontrado) o `not_declared`, citando el documento. Se calculan aunque el caso no tenga terreno. Esas líneas entran al extracto de la fuente del documento.
+- Prompt: `present` y `match` cuentan como informados; el modelo no puede decir que falta un dato que el código encontró.
+- Corrida real de Miraflores con el CIP (aprobada, tope USD 0,3): USD 0,2167, 6 llamadas, `completed`. El resumen ya no dice que falten la fecha y el número. El paso 3 sigue `at_risk` porque el CIP no informa las áreas de riesgo del PRC (punto k). Resultado en `data/demo/cip-after/`; `data/processed/` sin cambios.
+
+Cómo probarlo: `npm test -- document-checklists worker-case-documents prompt-rules` en backend.
+
+Rama: fix/agent-document-identity
+
 ## Checklists de documentos en el agente de expediente
 
 Qué se hizo:

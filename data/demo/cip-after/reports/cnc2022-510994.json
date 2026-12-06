@@ -4,13 +4,13 @@
   "land_id": "05109-2223-21",
   "recommendation": "relocate",
   "summary": {
-    "text": "El motor recomienda trasladar el campamento: el único terreno elegible (rol 2223-21, fiscal, zona V7 con uso residencial) cubre 68 de 88 hogares y quedan 20 sin solución. El campamento está en la zona EE-2, donde la vivienda está prohibida. El certificado de informaciones previas cargado es un DOCUMENTO FICTICIO DE DEMOSTRACIÓN, así que no acredita el paso 3. Además, no informa las áreas de riesgo del PRC ni trae fecha ni número. Tampoco hay evidencia de que Bienes Nacionales haya calificado el terreno como apto para vivienda social, y el terreno tiene riesgo medio de incendio y de remoción en masa.",
+    "text": "El campamento tiene 88 hogares. El motor recomienda trasladarlo: los terrenos elegibles cubren 68 de 88 hogares y quedan 20 sin solución, con cobertura parcial. El terreno de rol 2223-21 es fiscal, está administrado por Bienes Nacionales y está en la zona V7, que permite uso residencial con una densidad de 1.734 hab/há, confirmada en la ordenanza. El certificado de informaciones previas cargado es un DOCUMENTO FICTICIO DE DEMOSTRACIÓN, no acredita el paso 3 y no informa las áreas de riesgo del PRC. Además, el terreno tiene riesgo medio de incendio y de remoción en masa.",
     "source_ids": [
-      "rules_engine:0.2.0:cnc2022-510994",
       "minvu_catastro:cnc2022-510994",
-      "prc:05109:EE-2",
+      "rules_engine:0.2.0:cnc2022-510994",
       "bienes_nacionales:05109-2223-21",
       "prc:05109:V7",
+      "uploaded_document:ordenanza-prc-vina",
       "uploaded_document:cnc2022-510994-cip-ficticio",
       "web:serviu-riesgo-incendios-amv",
       "web:sernageomin-remociones-2005"
@@ -80,7 +80,7 @@
   "legal_layer": [
     {
       "kind": "norm",
-      "statement": "Paso 1: según el D.L. 1.939, el Ministerio de Bienes Nacionales administra y dispone de los bienes fiscales. El rol 2223-21 figura como inmueble fiscal urbano administrado por Bienes Nacionales y en el SII aparece como sitio eriazo.",
+      "statement": "Paso 1: Bienes Nacionales administra los bienes fiscales. El rol 2223-21 figura como inmueble fiscal urbano administrado por Bienes Nacionales y en SII Mapas tiene destino sitio eriazo.",
       "source_ids": [
         "uploaded_document:dl-1939-art1",
         "bienes_nacionales:05109-2223-21",
@@ -89,7 +89,7 @@
     },
     {
       "kind": "norm",
-      "statement": "Paso 2: el artículo 14 de la Ley sobre Gestión de Suelo (Ley 21.450, artículo cuarto, vigente hasta el 31 de diciembre de 2029) permite al MINVU pedir la transferencia de terrenos fiscales, pero solo si Bienes Nacionales ya los calificó como aptos para vivienda social y para proyectos del Plan de Emergencia Habitacional.",
+      "statement": "Paso 2: el MINVU puede solicitar la transferencia de terrenos fiscales que Bienes Nacionales haya calificado como aptos para vivienda social, para proyectos del Plan de Emergencia Habitacional. La ley que lo permite rige hasta el 31 de diciembre de 2029.",
       "source_ids": [
         "ley_chile:1176603:art14",
         "ley_chile:1176603:artcuarto"
@@ -97,37 +97,29 @@
     },
     {
       "kind": "norm",
-      "statement": "Paso 3: la zona V7 permite el uso residencial. Su densidad neta máxima se fija con la Tabla 2 del artículo 6 de la Ordenanza del PRC de Viña del Mar: para predios de más de 1.000 m2 es 1.734 hab/há (434 viv/há). Esto coincide con el valor del caso (1.734 hab/há).",
+      "statement": "Paso 3: la zona V7 permite uso residencial. Su densidad neta máxima se fija con la Tabla 2 del artículo 6 de la ordenanza, que para predios de más de 1.000 m2 da 1.734 hab/há. El dato coincide con el del caso.",
       "source_ids": [
         "prc:05109:V7",
-        "uploaded_document:ordenanza-prc-vina",
         "ley_chile:208029:art17",
-        "ley_chile:208029:art6"
+        "ley_chile:208029:art6",
+        "uploaded_document:ordenanza-prc-vina"
       ]
     },
     {
       "kind": "norm",
-      "statement": "Paso 3: el artículo 1.4.4 de la OGUC dice que la DOM emite el certificado de informaciones previas con las normas urbanísticas del predio, y que el certificado vale mientras no se modifique el instrumento de planificación o la norma aplicable.",
+      "statement": "Paso 3: el certificado de informaciones previas debe informar las normas urbanísticas del instrumento de planificación aplicables al predio. Mantiene su validez mientras no se modifique ese instrumento o las normas pertinentes.",
       "source_ids": [
         "uploaded_document:oguc-art1.4.4"
       ]
     },
     {
       "kind": "norm",
-      "statement": "Pasos 4 y 5: el permiso de edificación de la DOM exige el certificado de factibilidad de agua potable y alcantarillado de la empresa sanitaria. El artículo 116 de la LGUC obliga también a las construcciones fiscales a obtener el permiso.",
+      "statement": "Pasos 4 y 5: para el permiso de edificación se debe presentar el certificado de factibilidad de agua potable y alcantarillado de la empresa sanitaria, y el permiso lo otorga la DOM.",
       "source_ids": [
         "uploaded_document:oguc-art1.4.5",
         "uploaded_document:oguc-art5.1.6",
         "uploaded_document:lguc-art116",
         "uploaded_document:lguc-art118"
-      ]
-    },
-    {
-      "kind": "norm",
-      "statement": "Requisito del traslado: en la zona EE-2, donde está el campamento, la vivienda está expresamente prohibida. El Catastro 2026 registra para el campamento la estrategia de relocalización.",
-      "source_ids": [
-        "prc:05109:EE-2",
-        "minvu_catastro:cnc2026-510994"
       ]
     }
   ],
@@ -177,9 +169,8 @@
         "evidence_source_ids": [
           "uploaded_document:cnc2022-510994-cip-ficticio",
           "uploaded_document:oguc-art1.4.4",
-          "uploaded_document:ordenanza-prc-vina",
           "prc:05109:V7",
-          "sii_mapas:05109-2223-21"
+          "uploaded_document:ordenanza-prc-vina"
         ]
       },
       {
@@ -208,25 +199,23 @@
         "status": "at_risk",
         "evidence_source_ids": [
           "web:serviu-riesgo-incendios-amv",
-          "web:sernageomin-remociones-2005",
-          "uploaded_document:lguc-art116"
+          "web:sernageomin-remociones-2005"
         ]
       }
     ]
   },
   "missing_data": [
-    "Certificado de informaciones previas real del rol 2223-21, emitido por la DOM de Viña del Mar, para el paso 3. El documento cargado es ficticio y de demostración.",
-    "Fecha y número correlativo del certificado de informaciones previas, emitido por la DOM de Viña del Mar, para el paso 3. El documento cargado no los trae (artículo 1.4.4 de la OGUC).",
-    "Áreas de riesgo o de protección del PRC que afectan al rol 2223-21, con sus condiciones, informadas por la DOM de Viña del Mar en el certificado de informaciones previas, para el paso 3. El documento cargado dice que no las informa. Las capas de SERVIU, Sernageomin y SENAPRED sirven solo como referencia.",
-    "Acto de Bienes Nacionales (SEREMI de Valparaíso) que califica el rol 2223-21 como apto para vivienda social, para el paso 2 (artículo 14 de la Ley 21.450).",
-    "Oficio del MINVU que solicita la transferencia del rol 2223-21 al SERVIU Valparaíso para un proyecto del Plan de Emergencia Habitacional, para el paso 2.",
-    "Certificado de factibilidad de agua potable y alcantarillado para el rol 2223-21, emitido por la empresa sanitaria de la zona, para los pasos 4 y 5.",
-    "Estudio de riesgo de incendio forestal y de remoción en masa del terreno, encargado por el SERVIU o el MINVU, para el paso 5. El terreno tiene riesgo medio en ambas capas.",
-    "Antecedente de riesgo de inundación del terreno, de la DOM o de la DGA, para el paso 5. No hay capa pública disponible.",
-    "Solución habitacional para los 20 hogares que el terreno no cubre, a definir por el SERVIU Valparaíso (requisito del traslado)."
+    "Acto de Bienes Nacionales (SEREMI de Valparaíso) que califique el rol 2223-21 como apto para vivienda social, y la solicitud de transferencia del MINVU al SERVIU. Sirve para el paso 2.",
+    "Certificado de informaciones previas real del rol 2223-21, emitido, fechado y numerado por la DOM de Viña del Mar. El cargado es un documento ficticio de demostración. Sirve para el paso 3.",
+    "Áreas de riesgo o de protección del PRC que afectan al predio, con sus condiciones. Deben venir en el certificado de informaciones previas real de la DOM de Viña del Mar, porque el ficticio no las informa. Sirve para el paso 3.",
+    "Declaratoria de utilidad pública que afecte al predio. El certificado ficticio la marca como no informada; el certificado real de la DOM de Viña del Mar debe confirmarla o descartarla. Sirve para el paso 3.",
+    "Certificado de factibilidad de agua potable y alcantarillado de la empresa sanitaria de la zona para el rol 2223-21. Sirve para el paso 4.",
+    "Estudio de riesgo de incendio urbano forestal y de remoción en masa del terreno, con sus medidas de mitigación, para presentar a la DOM de Viña del Mar en el permiso de edificación. Sirve para el paso 5.",
+    "Riesgo de inundación del terreno: no hay una capa pública disponible. Se necesita un informe técnico de la DOM o de la SEREMI MINVU de Valparaíso. Sirve para el paso 5.",
+    "Solución para los 20 hogares que no cubre este terreno: se necesita otro terreno candidato, a definir por el SERVIU de Valparaíso."
   ],
   "rules_version": "0.2.0",
-  "generated_at": "2026-12-06T10:14:31.350Z",
+  "generated_at": "2026-12-06T10:23:41.666Z",
   "generated_by": "pregenerated",
   "coverage": {
     "households": 88,
@@ -240,7 +229,7 @@
       "id": "report-cnc2022-510994:bbnn_destination_request",
       "kind": "bbnn_destination_request",
       "title": "Borrador de solicitud de transferencia del terreno fiscal al SERVIU",
-      "body": "Borrador para revisión. No se envía sin la revisión y firma de la persona responsable.\n\nDe: Ministerio de Vivienda y Urbanismo, por medio de [SEREMI de Vivienda y Urbanismo o SERVIU de la región]\nA: Ministerio de Bienes Nacionales, [SEREMI de Bienes Nacionales de la región]\nMateria: solicita la transferencia de un terreno fiscal al SERVIU para un proyecto del Plan de Emergencia Habitacional.\n\nSe solicita la transferencia al SERVIU del terreno fiscal rol 2223-21, comuna de Viña del Mar, para destinarlo a un proyecto habitacional del Plan de Emergencia Habitacional. [Fuentes: sii_mapas:05109-2223-21, bienes_nacionales:05109-2223-21]\n\nFundamento legal: el Ministerio de Vivienda y Urbanismo puede solicitar la transferencia de terrenos fiscales calificados por el Ministerio de Bienes Nacionales como aptos para la construcción de viviendas sociales, para proyectos del Plan de Emergencia Habitacional. [Fuentes: ley_chile:1176603:art14, ley_chile:1176603:artcuarto]\n\nAntecedentes del terreno:\n- Figura como inmueble fiscal: sí, en el registro de inmuebles fiscales del Ministerio de Bienes Nacionales. [Fuentes: bienes_nacionales:05109-2223-21]\n- Zona del Plan Regulador Comunal: V7. [Fuentes: prc:05109:V7]\n\nNecesidad habitacional que atiende:\n- El campamento a relocalizar, en la comuna de Viña del Mar, tiene 88 hogares según el catastro del MINVU. [Fuentes: minvu_catastro:cnc2022-510994]\n- Según la evaluación del motor de reglas, los terrenos elegibles cubren 68 de 88 hogares; 20 quedan sin solución. [Fuentes: rules_engine:0.2.0:cnc2022-510994]\n\nFundamentos revisados por el agente:\n- El artículo 14 de la Ley sobre Gestión de Suelo (Ley 21.450, artículo cuarto) permite al MINVU pedir la transferencia de terrenos fiscales calificados por Bienes Nacionales como aptos para vivienda social, para destinarlos a proyectos del Plan de Emergencia Habitacional. [Fuentes: ley_chile:1176603:art14, ley_chile:1176603:artcuarto]\n- El rol 2223-21 es un inmueble fiscal urbano administrado por Bienes Nacionales. En el SII figura como sitio eriazo. [Fuentes: bienes_nacionales:05109-2223-21, sii_mapas:05109-2223-21, uploaded_document:dl-1939-art1]\n- El terreno está en la zona V7 del PRC de Viña del Mar, que permite el uso residencial con una densidad neta máxima de 1.734 hab/há para predios de más de 1.000 m2. El campamento está en la zona EE-2, que prohíbe la vivienda. [Fuentes: prc:05109:V7, uploaded_document:ordenanza-prc-vina, prc:05109:EE-2]\n- Riesgos para la solicitud: no hay constancia de que Bienes Nacionales haya calificado el terreno como apto para vivienda social. El terreno tiene riesgo medio de incendio forestal y de remoción en masa. [Fuentes: ley_chile:1176603:art14, web:serviu-riesgo-incendios-amv, web:sernageomin-remociones-2005]\n\nSe solicita, en particular, que el Ministerio de Bienes Nacionales confirme si el terreno está calificado como apto para la construcción de viviendas sociales.\n\n[Nombre, cargo y firma de quien suscribe]",
+      "body": "Borrador para revisión. No se envía sin la revisión y firma de la persona responsable.\n\nDe: Ministerio de Vivienda y Urbanismo, por medio de [SEREMI de Vivienda y Urbanismo o SERVIU de la región]\nA: Ministerio de Bienes Nacionales, [SEREMI de Bienes Nacionales de la región]\nMateria: solicita la transferencia de un terreno fiscal al SERVIU para un proyecto del Plan de Emergencia Habitacional.\n\nSe solicita la transferencia al SERVIU del terreno fiscal rol 2223-21, comuna de Viña del Mar, para destinarlo a un proyecto habitacional del Plan de Emergencia Habitacional. [Fuentes: sii_mapas:05109-2223-21, bienes_nacionales:05109-2223-21]\n\nFundamento legal: el Ministerio de Vivienda y Urbanismo puede solicitar la transferencia de terrenos fiscales calificados por el Ministerio de Bienes Nacionales como aptos para la construcción de viviendas sociales, para proyectos del Plan de Emergencia Habitacional. [Fuentes: ley_chile:1176603:art14, ley_chile:1176603:artcuarto]\n\nAntecedentes del terreno:\n- Figura como inmueble fiscal: sí, en el registro de inmuebles fiscales del Ministerio de Bienes Nacionales. [Fuentes: bienes_nacionales:05109-2223-21]\n- Zona del Plan Regulador Comunal: V7. [Fuentes: prc:05109:V7]\n\nNecesidad habitacional que atiende:\n- El campamento a relocalizar, en la comuna de Viña del Mar, tiene 88 hogares según el catastro del MINVU. [Fuentes: minvu_catastro:cnc2022-510994]\n- Según la evaluación del motor de reglas, los terrenos elegibles cubren 68 de 88 hogares; 20 quedan sin solución. [Fuentes: rules_engine:0.2.0:cnc2022-510994]\n\nFundamentos revisados por el agente:\n- El MINVU puede solicitar la transferencia de terrenos fiscales calificados por Bienes Nacionales como aptos para vivienda social, para proyectos del Plan de Emergencia Habitacional. [Fuentes: ley_chile:1176603:art14, ley_chile:1176603:artcuarto]\n- El rol 2223-21 es un inmueble fiscal urbano administrado por Bienes Nacionales y en SII Mapas tiene destino sitio eriazo. [Fuentes: bienes_nacionales:05109-2223-21, sii_mapas:05109-2223-21]\n- El terreno está en la zona V7 del PRC de Viña del Mar, que permite uso residencial con una densidad neta máxima de 1.734 hab/há para predios de más de 1.000 m2. [Fuentes: prc:05109:V7, uploaded_document:ordenanza-prc-vina]\n- Ponen en riesgo la solicitud: el terreno tiene riesgo medio de incendio urbano forestal y de remoción en masa, y todavía no hay un acto de Bienes Nacionales que lo califique como apto para vivienda social. [Fuentes: web:serviu-riesgo-incendios-amv, web:sernageomin-remociones-2005, ley_chile:1176603:art14]\n\nSe solicita, en particular, que el Ministerio de Bienes Nacionales confirme si el terreno está calificado como apto para la construcción de viviendas sociales.\n\n[Nombre, cargo y firma de quien suscribe]",
       "source_ids": [
         "sii_mapas:05109-2223-21",
         "bienes_nacionales:05109-2223-21",
@@ -249,16 +238,14 @@
         "prc:05109:V7",
         "minvu_catastro:cnc2022-510994",
         "rules_engine:0.2.0:cnc2022-510994",
-        "uploaded_document:dl-1939-art1",
         "uploaded_document:ordenanza-prc-vina",
-        "prc:05109:EE-2",
         "web:serviu-riesgo-incendios-amv",
         "web:sernageomin-remociones-2005"
       ],
       "status": "draft"
     }
   ],
-  "agent_run_id": "agent-run-cnc2022-510994-20261206T101331987Z",
+  "agent_run_id": "agent-run-cnc2022-510994-20261206T102303086Z",
   "sources": [
     {
       "title": "Propiedad Fiscal Administrada, Ministerio de Bienes Nacionales",
@@ -321,16 +308,6 @@
       "type": "minvu_catastro"
     },
     {
-      "title": "Catastro Nacional de Campamentos 2026, MINVU (capa CAMPAMENTOS2026)",
-      "url": "https://sit-campamentos-minvu.hub.arcgis.com/",
-      "reference": "510994",
-      "excerpt": "Catastro Nacional de Campamentos 2026, MINVU: campamento Miraflores Granadillas 6 Y 5, Viña del Mar; estado VIGENTE; estrategia RELOCALIZACIÓN; propiedad del suelo MIXTO; 88 hogares catastrados.",
-      "data_date": "2026",
-      "retrieved_at": "2026-12-06T06:43:56.070Z",
-      "id": "minvu_catastro:cnc2026-510994",
-      "type": "minvu_catastro"
-    },
-    {
       "title": "Plan Regulador Comunal de Viña del Mar, zonificación",
       "url": "https://hub.arcgis.com/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0",
       "reference": "EE-2",
@@ -386,9 +363,9 @@
       "title": "Certificado de informaciones previas del rol 2223-21 (documento ficticio de demostración)",
       "url": null,
       "reference": "Zona o subzona del Plan Regulador Comunal: Zona V 7",
-      "excerpt": "DOCUMENTO FICTICIO PARA DEMOSTRACIÓN\n\nRol de avalúo: 2223-21.\n\nZona o subzona del Plan Regulador Comunal: Zona V 7.\n\n[Zona o subzona del Plan Regulador Comunal: Zona V 7] a) Usos de suelo permitidos: Residencial (vivienda; hoteles, hospederías,\nresidenciales y hosterías); Equipamiento de comercio, culto, cultura, deporte,\neducación, esparcimiento, salud, seguridad, servicios y social; Actividades\nproductivas inofensivas (talleres y establecimientos de impacto similar al\nindustrial); Infraestructura (edificio de estacionamientos); Espacio público y área\nverde. Usos prohibidos: todos los no consignados.\nb) Sistema de agrupamiento para vivienda: aislado y pareado; escalonado para\ntodos los usos.\nDOCUMENTO FICTICIO PARA DEMOSTRACIÓN\n\nDOCUMENTO FICTICIO PARA DEMOSTRACIÓN\nc) Coeficiente máximo de constructibilidad: según Tabla 2 del artículo 6 de la\nOrdenanza Local; para predios de más de 1.000 m2, 2,00.\nd) Coeficiente máximo de ocupación del suelo para vivienda: 0,60.\ne) Altura máxima: para aislado y pareado, según las rasantes de la Ordenanza\nGeneral de Urbanismo y Construcciones; para escalonado, por un plano paralelo a\n12 m medidos verticalmente desde el suelo natural.\nf) Distanciamientos y rasantes: según la Ordenanza General de Urbanismo y\nConstrucciones. Antejardín tipo A de 3 m como mínimo; 7 m en predios que\nenfrenten vías troncales o colectoras.\ng) Superficie de subdivisión predial mínima para vivienda: 240 m2. Frente predial\nmínimo para vivienda: 12 m.\nh) Densidad neta máxima: según Tabla 2 del artículo 6 de la Ordenanza Local; para\npredios de más de 1.000 m2, 1.734 hab/há (434 viv/há).\ni) Alturas y transparencia de cierros: no informadas en este documento ficticio.\nj) Estacionamientos: según el Capítulo V y la Tabla de Dotaciones Mínimas de\nEstacionamiento Vehicular de la Ordenanza Local.\nk) Áreas de riesgo o de protección del Instrumento de Planificación Territorial que\nafectan al predio: no informadas en este documento ficticio.\nl) Zonas o inmuebles de conservación histórica, zonas típicas o monumentos\nnacionales:\n\n[Zona o subzona del Plan Regulador Comunal: Zona V 7] 3. Declaración de utilidad pública\nDeclaratoria de utilidad pública derivada del Instrumento de Planificación\nTerritorial: no informada en este documento ficticio.\n4. Requisitos de urbanización\nSe aplican los requisitos de urbanización del artículo 65 de la Ley General de\nUrbanismo y Construcciones.\n5. Normas urbanísticas aplicables al predio (Zona V 7)\na) Usos de suelo permitidos: Residencial (vivienda; hoteles, hospederías,\nresidenciales y hosterías); Equipamiento de comercio, culto, cultura, deporte,\neducación, esparcimiento, salud, seguridad, servicios y social; Actividades\nproductivas inofensivas (talleres y establecimientos de impacto similar al\nindustrial); Infraestructura (edificio de estacionamientos); Espacio público y área\nverde. Usos prohibidos: todos los no consignados.\nb) Sistema de agrupamiento para vivienda: aislado y pareado; escalonado para\ntodos los usos.\nDOCUMENTO FICTICIO PARA DEMOSTRACIÓN\n\nDOCUMENTO FICTICIO PARA DEMOSTRACIÓN\nc) Coeficiente máximo de constructibilidad: según Tabla 2 del artículo 6 de la\nOrdenanza Local; para predios de más de 1.000 m2, 2,00.\nd) Coeficiente máximo de ocupación del suelo para vivienda: 0,60.\ne) Altura máxima: para aislado y pareado, según las rasantes de la Ordenanza\nGeneral de Urbanismo y Construcciones; para escalonado, por un plano paralelo a\n12 m medidos verticalmente desde el suelo natural.\nf) Distanciamientos y rasantes: según la Ordenanza General de Urbanismo y\nConstrucciones. Antejardín tipo A de 3 m como mínimo; 7 m en predios que\nenfrenten vías troncales o colectoras.\ng) Superficie de subdivisión predial mínima para vivienda: 240 m2. Frente predial\nmínimo para vivienda: 12 m.\nh) Densidad neta máxima: según Tabla 2 del artículo 6 de la Ordenanza Local; para\npredios de más de 1.000 m2, 1.734 hab/há (434 viv/há).\ni) Alturas y transparencia de cierros: no informadas en este documento ficticio.\nj)",
+      "excerpt": "DOCUMENTO FICTICIO PARA DEMOSTRACIÓN\n\nCERTIFICADO DE INFORMACIONES PREVIAS N° 0000/2026\n\nDirección de Obras Municipales\n\nFecha de emisión: 6 de diciembre de 2026\n\nRol de avalúo: 2223-21.\n\nZona o subzona del Plan Regulador Comunal: Zona V 7.\n\n[Zona o subzona del Plan Regulador Comunal: Zona V 7] a) Usos de suelo permitidos: Residencial (vivienda; hoteles, hospederías,\nresidenciales y hosterías); Equipamiento de comercio, culto, cultura, deporte,\neducación, esparcimiento, salud, seguridad, servicios y social; Actividades\nproductivas inofensivas (talleres y establecimientos de impacto similar al\nindustrial); Infraestructura (edificio de estacionamientos); Espacio público y área\nverde. Usos prohibidos: todos los no consignados.\nb) Sistema de agrupamiento para vivienda: aislado y pareado; escalonado para\ntodos los usos.\nDOCUMENTO FICTICIO PARA DEMOSTRACIÓN\n\nDOCUMENTO FICTICIO PARA DEMOSTRACIÓN\nc) Coeficiente máximo de constructibilidad: según Tabla 2 del artículo 6 de la\nOrdenanza Local; para predios de más de 1.000 m2, 2,00.\nd) Coeficiente máximo de ocupación del suelo para vivienda: 0,60.\ne) Altura máxima: para aislado y pareado, según las rasantes de la Ordenanza\nGeneral de Urbanismo y Construcciones; para escalonado, por un plano paralelo a\n12 m medidos verticalmente desde el suelo natural.\nf) Distanciamientos y rasantes: según la Ordenanza General de Urbanismo y\nConstrucciones. Antejardín tipo A de 3 m como mínimo; 7 m en predios que\nenfrenten vías troncales o colectoras.\ng) Superficie de subdivisión predial mínima para vivienda: 240 m2. Frente predial\nmínimo para vivienda: 12 m.\nh) Densidad neta máxima: según Tabla 2 del artículo 6 de la Ordenanza Local; para\npredios de más de 1.000 m2, 1.734 hab/há (434 viv/há).\ni) Alturas y transparencia de cierros: no informadas en este documento ficticio.\nj) Estacionamientos: según el Capítulo V y la Tabla de Dotaciones Mínimas de\nEstacionamiento Vehicular de la Ordenanza Local.\nk) Áreas de riesgo o de protección del Instrumento de Planificación Territorial que\nafectan al predio: no informadas en este documento ficticio.\nl) Zonas o inmuebles de \n\n[Zona o subzona del Plan Regulador Comunal: Zona V 7] Declaratoria de utilidad pública derivada del Instrumento de Planificación\nTerritorial: no informada en este documento ficticio.\n4. Requisitos de urbanización\nSe aplican los requisitos de urbanización del artículo 65 de la Ley General de\nUrbanismo y Construcciones.\n5. Normas urbanísticas aplicables al predio (Zona V 7)\na) Usos de suelo permitidos: Residencial (vivienda; hoteles, hospederías,\nresidenciales y hosterías); Equipamiento de comercio, culto, cultura, deporte,\neducación, esparcimiento, salud, seguridad, servicios y social; Actividades\nproductivas inofensivas (talleres y establecimientos de impacto similar al\nindustrial); Infraestructura (edificio de estacionamientos); Espacio público y área\nverde. Usos prohibidos: todos los no consignados.\nb) Sistema de agrupamiento para vivienda: aislado y pareado; escalonado para\ntodos los usos.\nDOCUMENTO FICTICIO PARA DEMOSTRACIÓN\n\nDOCUMENTO FICTICIO PARA DEMOSTRACIÓN\nc) Coeficiente máximo de constructibilidad: según Tabla 2 del artículo 6 de la\nOrdenanza Local; para predios de más de 1.000 m2, 2,00.\nd) Coeficiente máximo de ocupación del suelo para vivienda: 0,60.\ne) Altura máxima: para aislado y pareado, según las rasantes de la Ordenanza\nGeneral de Urbanismo y Construcciones; para escalonado, por un plano paralelo a\n12 m medidos verticalmente desde el suelo natural.\nf) Distanciamientos y rasantes: según la Ordenanza General de Urbanismo y\nConstrucciones. Antejardín tipo A de 3 m como mínimo; 7 m en predios que\nenfrenten vías troncales o colectoras.\ng) Superficie de subdivisión predial mínima para vivienda: 240 m2. Frente predial\nmínimo para vivienda: 12 m.\nh) Densidad neta máxima: según Tabla 2 del artículo 6 de la Ordenanza Local; para\npredios de más de 1.000 m2, 1.734 hab/há (434 viv/há).\ni) Alturas y transparencia de cierros: no informadas en",
       "data_date": null,
-      "retrieved_at": "2026-12-06T10:13:40.438Z"
+      "retrieved_at": "2026-12-06T10:23:17.422Z"
     },
     {
       "id": "uploaded_document:dl-1939-art1",

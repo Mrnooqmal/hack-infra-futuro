@@ -3,8 +3,13 @@ import type { DocumentChecklist, DocumentChecklists } from '../../config/documen
 import {
   CROSS_CHECK_FIELDS,
   CROSS_CHECK_RESULTS,
+  DECLARED_DATE_PATTERN,
+  DECLARED_ISSUER_PATTERN,
+  DECLARED_NUMBER_PATTERN,
   DECLARED_ROL_PATTERN,
   DECLARED_ZONE_PATTERN,
+  DOCUMENT_IDENTITY_FIELDS,
+  DOCUMENT_IDENTITY_ITEM_ID,
   DOCUMENT_REVIEW_NOTES,
   FICTIONAL_MARKER_PATTERN,
   ZONE_WORD_PATTERN,
@@ -59,9 +64,14 @@ const fold = (value: string): string =>
 
 const findLine = (text: string, pattern: RegExp): FoundLine | null => {
   for (const line of text.split('\n')) {
-    const match = fold(line).match(pattern);
+    const folded = fold(line);
+    const match = folded.match(pattern);
     if (match) {
-      return { line: line.trim(), value: match[1] ?? match[0] };
+      const value = match[1] ?? match[0];
+      const start = folded.indexOf(value, match.index);
+      const original =
+        folded.length === line.length ? line.slice(start, start + value.length) : value;
+      return { line: line.trim(), value: original };
     }
   }
   return null;
@@ -129,16 +139,59 @@ const risksReference = (itemId: string, land: Land): CrossCheckFact => ({
 });
 
 interface DocumentLines {
+  issuer: FoundLine | null;
+  date: FoundLine | null;
+  number: FoundLine | null;
   rol: FoundLine | null;
   zone: FoundLine | null;
   fictional: FoundLine | null;
 }
 
 const documentLines = (text: string): DocumentLines => ({
+  issuer: findLine(text, DECLARED_ISSUER_PATTERN),
+  date: findLine(text, DECLARED_DATE_PATTERN),
+  number: findLine(text, DECLARED_NUMBER_PATTERN),
   rol: findLine(text, DECLARED_ROL_PATTERN),
   zone: findLine(text, DECLARED_ZONE_PATTERN),
   fictional: findLine(text, FICTIONAL_MARKER_PATTERN),
 });
+
+const presence = (
+  itemId: string,
+  field: string,
+  found: FoundLine | null,
+  documentSourceId: string,
+): CrossCheckFact => ({
+  item_id: itemId,
+  field,
+  result: found ? CROSS_CHECK_RESULTS.present : CROSS_CHECK_RESULTS.notDeclared,
+  declared: found ? found.value.trim() : null,
+  case_value: null,
+  source_ids: found ? [documentSourceId] : [],
+});
+
+const identityChecks = (
+  item: DocumentChecklist['items'][number],
+  lines: DocumentLines,
+  documentSourceId: string,
+): CrossCheckFact[] =>
+  item.id === DOCUMENT_IDENTITY_ITEM_ID
+    ? [
+        presence(item.id, DOCUMENT_IDENTITY_FIELDS.issuer, lines.issuer, documentSourceId),
+        presence(item.id, DOCUMENT_IDENTITY_FIELDS.date, lines.date, documentSourceId),
+        presence(item.id, DOCUMENT_IDENTITY_FIELDS.number, lines.number, documentSourceId),
+      ]
+    : [];
+
+const itemChecks = (
+  item: DocumentChecklist['items'][number],
+  lines: DocumentLines,
+  land: Land | null,
+  documentSourceId: string,
+): CrossCheckFact[] => {
+  const landCheck = land ? crossCheck(item, lines, land, documentSourceId) : null;
+  return [...identityChecks(item, lines, documentSourceId), ...(landCheck ? [landCheck] : [])];
+};
 
 const crossCheck = (
   item: DocumentChecklist['items'][number],
@@ -175,7 +228,7 @@ const crossCheck = (
 };
 
 const documentSource = (document: CaseDocumentText, lines: DocumentLines): Source | null => {
-  const excerpt = [lines.fictional, lines.rol, lines.zone]
+  const excerpt = [lines.fictional, lines.number, lines.issuer, lines.date, lines.rol, lines.zone]
     .flatMap((found) => (found ? [found.line] : []))
     .filter((line, index, all) => all.indexOf(line) === index)
     .join(EXCERPT_SEPARATOR);
@@ -201,10 +254,9 @@ const reviewDocument = (
   const checklistId = identifyChecklist(document.text, checklists);
   const checklist = checklistId ? checklists[checklistId] : undefined;
   const lines = documentLines(document.text);
-  const crossChecks =
-    checklist && land
-      ? checklist.items.flatMap((item) => crossCheck(item, lines, land, document.source_id) ?? [])
-      : [];
+  const crossChecks = checklist
+    ? checklist.items.flatMap((item) => itemChecks(item, lines, land, document.source_id))
+    : [];
   return {
     review: {
       slug: document.slug,

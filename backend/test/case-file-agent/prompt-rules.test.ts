@@ -30,5 +30,7 @@ describe('system prompt rules', () => {
     expect(SYSTEM_PROMPT).toContain('queda at_risk si falta un item obligatorio');
     expect(SYSTEM_PROMPT).toContain('reference_only no confirma el item');
     expect(SYSTEM_PROMPT).toContain('Un documento ficticio nunca deja un paso en met');
+    expect(SYSTEM_PROMPT).toContain('Un item con cross_checks present o match está informado');
+    expect(SYSTEM_PROMPT).toContain('solo falta lo que sale not_declared');
   });
 });
