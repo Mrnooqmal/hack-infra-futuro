@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- T12: versión limpia de la ordenanza del PRC de Viña del Mar en `data/documents/ordenanza-prc-vina.md`, con los firmantes reemplazados por su cargo, según la regla de contratos. REP-2 queda sin densidad: su plan seccional no está disponible.
 - Se registra la decisión [decisions/wildfire-warning](decisions/wildfire-warning.md): solo tsunami y remoción alta bloquean; el incendio alto es advertencia.
 - Se registra la decisión [decisions/procedure-templates](decisions/procedure-templates.md) de T08, y se agregan a [decisions/case-file-agent](decisions/case-file-agent.md) las reglas de extractos de T07 (PR #51).
 - [decisions/contract-conventions](decisions/contract-conventions.md): formato de fuentes `web` y regla para textos oficiales completos con nombres de firmantes (consultas de P1 tras V05 y T12).
