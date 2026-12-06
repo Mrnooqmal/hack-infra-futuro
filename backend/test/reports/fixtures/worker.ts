@@ -1,3 +1,4 @@
+import { procedureTemplates } from '../../../pipeline/src/sources/procedure-templates.ts';
 import { loadDocumentChecklists } from '../../../src/config/document-checklists';
 import type { AgentRun } from '@hif/contracts';
 import { JOB_STATUS } from '../../../src/constants/reports';
@@ -78,6 +79,9 @@ export const buildWorker = (overrides: Partial<ProcessJobDeps> = {}) => {
     caseData: fixedCaseData(),
     routes,
     documentChecklists: loadDocumentChecklists(),
+    caseDocumentReviews: async () => [],
+    stepKeysFor: (templateId) => procedureTemplates.templates[templateId],
+    afterReportSaved: async () => undefined,
     runAgent: finishedAgent('completed', null),
     now: () => WORKER_NOW,
     runStaleSeconds: 900,

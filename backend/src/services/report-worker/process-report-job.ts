@@ -13,6 +13,10 @@ import type { CaseFileInput, CaseFileResult } from '../case-file-agent/run-agent
 import type { ProcedureRoute } from '../case-file-agent/tools/deliver-report';
 import { createAgentRunWriter } from './agent-run-writer';
 import type { CaseData, CaseDataSource } from './case-data';
+import type { ReviewedDocument } from '../report-updates/document-verdicts';
+import { rulesEngineSource } from '../case-file-agent/rules-engine-source';
+import { finalizeReport } from '../report-updates/finalize-report';
+import { riskLocksFrom } from '../report-updates/route-annotations';
 import { assembleReport, unresolvedSourceIds } from './report-assembler';
 import { selectTemplate, type TemplateId } from './route-selection';
 
@@ -29,6 +33,9 @@ export interface ProcessJobDeps {
   caseData: CaseDataSource;
   routes: RouteCatalog;
   documentChecklists: DocumentChecklists;
+  caseDocumentReviews: (settlementId: string) => Promise<ReviewedDocument[]>;
+  stepKeysFor: (templateId: TemplateId) => string[];
+  afterReportSaved: (reportId: string, settlementId: string) => Promise<void>;
   runAgent: (input: CaseFileInput, onRunChange: (run: AgentRun) => void) => Promise<CaseFileResult>;
   now: () => Date;
   runStaleSeconds: number;
@@ -88,7 +95,7 @@ const generate = async (job: StoredJob, context: ProcessJobContext, deps: Proces
   try {
     const result = await withDeadline(deps.runAgent(input, writer.onChange), context.deadlineMs);
     await writer.flush();
-    const report = assembleReport({
+    const assembled = assembleReport({
       reportId: job.report_id,
       landId: job.land_id ?? null,
       evaluation: data.evaluation,
@@ -97,6 +104,18 @@ const generate = async (job: StoredJob, context: ProcessJobContext, deps: Proces
       agentStatus: result.run.status,
       agentRunId: result.run.id,
       knownSources: [...input.known_sources, ...data.sources],
+      now: deps.now(),
+    });
+    const knownSources = [...input.known_sources, ...data.sources];
+    const report = finalizeReport({
+      report: assembled,
+      stepKeys: assembled.procedure_route
+        ? deps.stepKeysFor(assembled.procedure_route.template_id)
+        : [],
+      riskLocks: riskLocksFrom(input.route, input.locked_step_orders ?? []),
+      documents: await deps.caseDocumentReviews(job.settlement_id),
+      knownSources,
+      rulesEngineSource: rulesEngineSource(data.evaluation),
       now: deps.now(),
     });
     const check = checkContract('report', report);
@@ -151,6 +170,17 @@ const unclaimedOutcome = async (
   return outcome;
 };
 
+const applyLateVerdicts = async (job: StoredJob, deps: ProcessJobDeps): Promise<void> => {
+  try {
+    await deps.afterReportSaved(job.report_id, job.settlement_id);
+  } catch (error) {
+    deps.logger.error('report_late_verdicts_failed', {
+      report_id: job.report_id,
+      error: error instanceof Error ? error.name : 'unknown',
+    });
+  }
+};
+
 export const processReportJob = async (
   message: ReportMessage,
   context: ProcessJobContext,
@@ -177,6 +207,7 @@ export const processReportJob = async (
       return stateConflict(job.report_id, 'done', deps);
     }
     deps.logger.info('report_job_done', { report_id: job.report_id, agent_status: agentStatus });
+    await applyLateVerdicts(job, deps);
     return 'done';
   } catch (error) {
     const marked = await recordFailure(job, error, context, deps);

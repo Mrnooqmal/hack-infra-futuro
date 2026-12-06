@@ -82,6 +82,21 @@ export interface Report {
     text: string;
     source_ids: string[];
   };
+  briefing?: {
+    progress: {
+      met: number;
+      at_risk: number;
+      missing: number;
+      unknown: number;
+      total: number;
+    };
+    lines: {
+      kind: 'coverage' | 'ready' | 'observation' | 'pending' | 'next_action';
+      text: string;
+      source_ids: string[];
+      step_orders: number[];
+    }[];
+  } | null;
   criteria: {
     key: string;
     label: string;
@@ -99,6 +114,7 @@ export interface Report {
       'fiscal_residential' | 'fiscal_non_residential' | 'stay_fiscal' | 'stay_unknown_ownership';
     steps: {
       order: number;
+      step_id?: string;
       title: string;
       requirement: string;
       responsible: string;
@@ -106,6 +122,13 @@ export interface Report {
       legal_basis_source_ids: string[];
       status: 'met' | 'missing' | 'at_risk' | 'unknown';
       evidence_source_ids: string[];
+      status_note?: {
+        text: string;
+        source_ids: string[];
+        origin: 'agent' | 'risk_rule' | 'document_review';
+        document_id: string | null;
+        updated_at: string;
+      } | null;
     }[];
   } | null;
   missing_data: string[];
@@ -129,6 +152,8 @@ export interface Report {
     status: 'draft';
   }[];
   agent_run_id: string | null;
+  revision?: number;
+  updated_at?: string;
 }
 export interface DecisionCreated {
   id: string;
