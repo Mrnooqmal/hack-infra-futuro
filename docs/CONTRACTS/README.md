@@ -116,13 +116,15 @@ El rol de una causa se repite entre tribunales; por eso el tribunal va en el id.
 ### Veredicto del documento
 
 - `case_document.review` lo calcula el código al terminar la extracción (B1), sin el modelo: identifica el tipo con `config/document-checklists.json`, los pasos de la ruta que respalda (`step_ids`) y revisa cada punto de la checklist (`items`). Para los puntos con `cross_check`, `expected` es el valor del caso y `found` el del documento.
-- `verdict`: `meets` si todos los puntos están `ok`; `meets_with_observations` si no hay `mismatch` pero hay puntos `missing` o `not_checked`; `does_not_meet` si hay al menos un `mismatch` (por ejemplo, el rol del documento no es el del terreno); `unidentified` si el documento no corresponde a ninguna checklist.
+- Cada punto trae `check`: `code` si el código lo revisa (tiene `cross_check` en la checklist o es la identidad del documento: emisor, fecha y número) y `person` si no hay contra qué cruzarlo (por ejemplo inscripción, titular o vigencia). Un punto `person` queda `not_checked` y se muestra como revisión de una persona.
+- `verdict`: `does_not_meet` si hay al menos un `mismatch` (por ejemplo, el rol del documento no es el del terreno); `meets` si todos los puntos `code` están `ok`; `meets_with_observations` si algún punto `code` quedó `missing` o `not_checked` (el documento no trae el dato, el terreno no lo tiene o el cruce aún no está implementado); `unidentified` si el documento no corresponde a ninguna checklist. Los puntos `person` no bajan el veredicto: los confirma una persona al confirmar el paso.
 - El agente usa el veredicto para fijar el estado del paso (G2) y lo cita con el `source_id` del documento. El veredicto no reemplaza la revisión de una persona.
 
 ### Vista previa y actualización de pasos
 
 - `briefing` es la vista previa del expediente: `progress` cuenta los pasos por estado y `lines` trae de tres a cinco líneas en lenguaje simple (cobertura, cumplidos, observaciones, pendientes y siguiente acción), cada una con sus fuentes y los `step_orders` a los que se refiere. La arma el código con plantillas desde la ruta, la cobertura del motor y los documentos; no la redacta el modelo y se recalcula en cada cambio de la ficha.
 - `step_id` es la clave del paso en `config/procedure-templates.json` y une el paso con `review.step_ids` de un documento.
+- `expected_documents` lista, por paso, los tipos de documento que lo respaldan (`checklist_id` y `title`). Lo calcula el código invirtiendo `step_ids` de `config/document-checklists.json`; el frontend lo usa para decir qué documento subir en cada paso pendiente.
 - Un veredicto actualiza el paso sin regenerar la ficha: `meets` lo deja `met`; `meets_with_observations` deja `at_risk` un paso que no estaba `met`; `does_not_meet` deja `missing` uno que no estaba `met`. Un documento nunca baja un paso `met`: queda `met` y `status_note` registra las observaciones o la discrepancia; `unidentified` no cambia nada. Un paso fijado por la regla de riesgo no sube de `at_risk`. El documento entra a `evidence_source_ids` y a `sources`, y `status_note` explica el cambio con `origin` `document_review`.
 - La actualización es idempotente y no depende del orden: el estado de cada paso se calcula con todos los veredictos del campamento. Cada actualización sube `revision`, fija `updated_at` y se escribe con control de concurrencia optimista sobre el objeto en S3 (versionado), de modo que una ficha nueva del agente y un veredicto que llegan juntos no se pisan. Al terminar una ficha nueva, el worker aplica los veredictos existentes antes de guardarla.
 
@@ -133,6 +135,7 @@ El rol de una causa se repite entre tribunales; por eso el tribunal va en el id.
 - `status_note` del paso queda con `origin` `person`, `document_id` null, un texto con la decisión y el rol (sin la nota libre) y `source_ids` con `manual:step-confirmation:<id>`. Esa fuente (`type` `manual`) entra a `sources` con un extracto de la decisión, el rol, la fecha y el hash.
 - Un paso con `origin` `person` no lo cambian veredictos posteriores ni la regla de riesgo: solo otra confirmación. Una ficha nueva del agente reaplica las confirmaciones vigentes, igual que los veredictos.
 - Si `report_revision` no coincide con la ficha vigente, responde 409 `error` con código `report_changed` y el frontend recarga la ficha antes de reintentar. Si la ficha o el paso no existen, 404.
+- Un paso `at_risk` fijado por la regla de riesgo (`status_note.origin` `risk_rule`) no se puede confirmar: `confirm` responde 409 `error` con código `risk_locked`. `reject` sí se permite. El riesgo de tsunami o remoción en masa no lo levanta una confirmación; se resuelve con evidencia nueva sobre el riesgo.
 
 ## Acta de decisión y hash
 
@@ -152,7 +155,7 @@ El rol de una causa se repite entre tribunales; por eso el tribunal va en el id.
 | `POST /api/case-files/{settlementId}/documents` | `document_upload_request` | 201 `document_upload_ticket` |
 | `PUT <upload_url>` (S3, directo desde el navegador) | el archivo, con `upload_headers` | 200 de S3 |
 | `GET /api/case-files/{settlementId}/documents` | | 200 `case_document_list` |
-| `POST /api/reports/{settlementId}/steps/{stepId}/confirmations` | `step_confirmation_request` | 201 `step_confirmation`, 404 o 409 `error` |
+| `POST /api/reports/{settlementId}/steps/{stepId}/confirmations` | `step_confirmation_request` | 201 `step_confirmation`, 404 o 409 `error` (`report_changed`, `risk_locked`) |
 
 - Los nombres sin archivo son `$defs` de `api.schema.json`.
 - Todo error responde con `error`: código estable, mensaje para el usuario y `trace_id`. Nunca trazas internas.

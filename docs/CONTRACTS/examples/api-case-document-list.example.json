@@ -20,7 +20,7 @@
           "confirm_residential_use",
           "confirm_current_land_use"
         ],
-        "verdict": "meets_with_observations",
+        "verdict": "meets",
         "items": [
           {
             "id": "rol",
@@ -28,7 +28,8 @@
             "expected": "9999-1",
             "found": "9999-1",
             "result": "ok",
-            "source_id": "uploaded_document:oguc-art1.4.4"
+            "source_id": "uploaded_document:oguc-art1.4.4",
+            "check": "code"
           },
           {
             "id": "zona_prc",
@@ -36,7 +37,8 @@
             "expected": "V7",
             "found": "V 7",
             "result": "ok",
-            "source_id": "uploaded_document:oguc-art1.4.4"
+            "source_id": "uploaded_document:oguc-art1.4.4",
+            "check": "code"
           },
           {
             "id": "densidad",
@@ -44,15 +46,17 @@
             "expected": 1734,
             "found": 1734,
             "result": "ok",
-            "source_id": "uploaded_document:oguc-art1.4.4"
+            "source_id": "uploaded_document:oguc-art1.4.4",
+            "check": "code"
           },
           {
             "id": "riesgo",
             "requirement": "Áreas de riesgo o de protección del instrumento de planificación territorial que afectan al predio",
             "expected": null,
             "found": null,
-            "result": "missing",
-            "source_id": "uploaded_document:oguc-art1.4.4"
+            "result": "not_checked",
+            "source_id": "uploaded_document:oguc-art1.4.4",
+            "check": "person"
           }
         ],
         "reviewed_at": "2026-12-06T09:00:25-03:00"

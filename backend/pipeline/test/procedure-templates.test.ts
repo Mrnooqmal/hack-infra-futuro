@@ -14,6 +14,7 @@ import {
 import {
   applyRiskRule,
   buildProcedureRoute,
+  expectedDocumentsByStep,
   procedureTemplates,
   type TemplateId,
 } from '../src/sources/procedure-templates.ts';
@@ -105,6 +106,29 @@ describe('procedure templates', () => {
     expect(articleSource(id, ref, norm, procedureTemplates.legal_articles_retrieved_at)).toEqual(
       source,
     );
+  });
+});
+
+describe('expected documents per step', () => {
+  it('inverts the checklist step links', () => {
+    const index = expectedDocumentsByStep({
+      cip: { title: 'CIP', step_ids: ['confirm_residential_use'] },
+      dominio: { title: 'Dominio', step_ids: ['confirm_fiscal_ownership', 'title_study'] },
+      bbnn: { title: 'BBNN', step_ids: ['confirm_fiscal_ownership'] },
+    });
+    expect(index.get('confirm_fiscal_ownership')).toEqual([
+      { checklist_id: 'dominio', title: 'Dominio' },
+      { checklist_id: 'bbnn', title: 'BBNN' },
+    ]);
+    expect(index.get('title_study')).toEqual([{ checklist_id: 'dominio', title: 'Dominio' }]);
+    expect(index.get('building_permit')).toBeUndefined();
+  });
+
+  it('lists the CIP on the residential use step of the relocation route', () => {
+    const step = buildProcedureRoute('fiscal_residential').steps.find(
+      (item) => item.title === procedureTemplates.steps.confirm_residential_use?.title,
+    );
+    expect(step?.expected_documents?.map((doc) => doc.checklist_id)).toContain('cip');
   });
 });
 

@@ -19,15 +19,18 @@ import {
 
 const PDF = 'application/pdf';
 const AUTOMATED_ITEMS = ['emisor_fecha_numero', 'rol', 'zona_prc'];
+const PERSON_ITEMS = ['subdivision_minima', 'utilidad_publica', 'riesgo'];
 
-const automatedChecklists = () => {
+const checklistWith = (ids: string[]) => {
   const cip = checklistsFile.checklists.cip;
   return loadDocumentChecklists({
     checklists: {
-      cip: { ...cip, items: cip.items.filter((item) => AUTOMATED_ITEMS.includes(item.id)) },
+      cip: { ...cip, items: cip.items.filter((item) => ids.includes(item.id)) },
     },
   });
 };
+
+const automatedChecklists = () => checklistWith(AUTOMATED_ITEMS);
 
 const stored = (extractor: ReturnType<typeof buildExtractor>) =>
   extractor.documents.items.get(`${SETTLEMENT_ID}/${DOCUMENT_ID}`);
@@ -62,11 +65,30 @@ describe('document verdict at the end of the extraction', () => {
     });
   });
 
-  it('meets with observations on the full checklist because some items have no automatic check', async () => {
+  it('meets when the items without a cross-check are left for a person', async () => {
+    const extractor = cipExtractor({
+      checklists: checklistWith([...AUTOMATED_ITEMS, ...PERSON_ITEMS]),
+    });
+    await run(extractor);
+    const review = stored(extractor)?.review;
+    expect(review?.verdict).toBe('meets');
+    const person = review?.items.filter((item) => item.check === 'person') ?? [];
+    expect(person.map((item) => item.id).sort()).toEqual([...PERSON_ITEMS].sort());
+    expect(person.every((item) => item.result === 'not_checked')).toBe(true);
+    expect(
+      review?.items.filter((item) => item.check === 'code').map((item) => item.result),
+    ).toEqual(['ok', 'ok', 'ok']);
+  });
+
+  it('meets with observations on the full checklist because some cross-checks are not implemented yet', async () => {
     const extractor = cipExtractor();
     await run(extractor);
     const review = stored(extractor)?.review;
     expect(review?.verdict).toBe('meets_with_observations');
+    expect(review?.items.find((item) => item.id === 'densidad')).toMatchObject({
+      check: 'code',
+      result: 'not_checked',
+    });
     expect(review?.items).toHaveLength(10);
     expect(review?.items.some((item) => item.result === 'mismatch')).toBe(false);
     expect(review?.items.find((item) => item.id === 'subdivision_minima')?.result).toBe(

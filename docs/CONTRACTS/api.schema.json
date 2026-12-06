@@ -383,6 +383,14 @@
             "null"
           ],
           "description": "Norma que exige el punto"
+        },
+        "check": {
+          "type": "string",
+          "enum": [
+            "code",
+            "person"
+          ],
+          "description": "code: el código revisa el punto (tiene cross_check o es emisor, fecha y número). person: no hay contra qué cruzarlo; lo revisa una persona y no baja el veredicto"
         }
       }
     },

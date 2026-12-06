@@ -129,6 +129,10 @@ export interface Report {
         document_id: string | null;
         updated_at: string;
       } | null;
+      expected_documents?: {
+        checklist_id: string;
+        title: string;
+      }[];
     }[];
   } | null;
   missing_data: string[];
@@ -218,6 +222,7 @@ export interface DocumentReviewItem {
   found?: string | number | boolean | null;
   result: 'ok' | 'mismatch' | 'missing' | 'not_checked';
   source_id?: string | null;
+  check?: 'code' | 'person';
 }
 export interface CaseDocumentList {
   settlement_id: string;
