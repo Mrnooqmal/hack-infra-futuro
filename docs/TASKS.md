@@ -96,3 +96,4 @@ Anotar aquí lo que se encuentre y no corresponda a la tarea en curso.
 - 2026-12-05, P1: los 15 terrenos eriazos cercanos a campamentos son chicos. El mayor de Viña mide 0,85 ha (unas 85 viviendas) y entre todos caben unas 370, frente a 8.070 hogares en campamentos de Viña. Resuelto: ver knowledge/decisions/coverage-gap.md.
 - 2026-12-06, orquestador: el dictamen E310/2025 aparece en `sources.json` con dos ids (`contraloria_dictamen:000E310N25` y `contraloria_dictamen:00E310N25`). Hay que normalizar el número del dictamen en el agente (T07).
 - 2026-12-06, T07: todos los pasos de la ruta quedan en `unknown` porque las fuentes de Bienes Nacionales y de riesgos no tienen `excerpt`. P1 debe agregarlo para que el agente pueda citarlas.
+- 2026-12-06, T12: los terrenos V7 de Viña del Mar no citan `uploaded_document:ordenanza-prc-vina` en sus `source_ids`; el agente lee el documento por slug, pero el terreno no lo cita. Pasado al orquestador para que se lo pase a Alonso.

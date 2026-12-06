@@ -8,6 +8,10 @@ export const RUN_MESSAGES = {
     norms.length > 0
       ? `leer_articulo solo tiene estas normas (id_norma: nombre): ${norms.map((norm) => `${norm.norm_id}: ${norm.title}`).join('; ')}. Otras normas no están disponibles; no las pidas.`
       : 'leer_articulo no tiene normas disponibles para este caso; no lo uses.',
+  availableDocuments: (documents: ReadonlyArray<{ slug: string; title: string }>): string =>
+    documents.length > 0
+      ? `leer_documento solo tiene estos documentos (slug: título): ${documents.map((doc) => `${doc.slug}: ${doc.title}`).join('; ')}. Otras rutas no están disponibles; no las pidas.`
+      : 'leer_documento no tiene documentos disponibles para este caso; no lo uses.',
   caseIntro: 'Caso a revisar, solo con identificadores internos y datos públicos:',
   knownSourcesIntro:
     'Fuentes que el caso ya cita, con su extracto. Puedes citarlas por su source_id sin volver a buscarlas:',
