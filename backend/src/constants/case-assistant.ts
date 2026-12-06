@@ -3,7 +3,8 @@ export const CASE_ASSISTANT_LIMITS = {
   timeoutMs: 15_000,
   maxRetries: 0,
   answerMaxChars: 1_200,
-  sourceExcerptChars: 280,
+  sourceExcerptChars: 600,
+  criterionValueChars: 80,
   sourcesPerAnswer: 8,
 } as const;
 
