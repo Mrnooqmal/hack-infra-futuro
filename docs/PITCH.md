@@ -12,14 +12,14 @@ En Viña del Mar hay 8.070 hogares en 97 campamentos. En el suelo fiscal elegibl
 
 El Plan de Emergencia Habitacional cumplió su meta general: 262.390 viviendas sobre 260.000. En campamentos se quedó corto: cerca de un cuarto de lo comprometido. La causa no es solo que falte suelo. El suelo que existe no llega a ser proyecto.
 
-| Qué pasa | Cifra | Fuente |
-|---|---|---|
-| Terrenos comprados por el SERVIU de Valparaíso en 2022 y 2023 con obra iniciada en 2024 | 8 % | DIPRES, indicadores 2026 (oficial) |
-| Superficie que Bienes Nacionales asigna al SERVIU sobre la que este pide | 22 % a 48 % | DIPRES, 2022 a 2024 (oficial) |
-| Terrenos del PEH sin proyecto, en una muestra de 25 | 16 de 25 | Contraloría, Informe 421, vía prensa |
-| Hectáreas compradas donde el plan decía que no hacían falta | 252 ha | Contraloría, Informe 421, vía prensa |
-| Cumplimiento de la meta del PEH para familias en campamentos | 24 % a 27 % | Déficit Cero; TECHO-Chile (estudio) |
-| Años promedio hasta la vivienda definitiva | 12 | TECHO-Chile, citado por Pauta (opinión) |
+| Qué pasa                                                                                | Cifra       | Fuente                                  |
+| --------------------------------------------------------------------------------------- | ----------- | --------------------------------------- |
+| Terrenos comprados por el SERVIU de Valparaíso en 2022 y 2023 con obra iniciada en 2024 | 8 %         | DIPRES, indicadores 2026 (oficial)      |
+| Superficie que Bienes Nacionales asigna al SERVIU sobre la que este pide                | 22 % a 48 % | DIPRES, 2022 a 2024 (oficial)           |
+| Terrenos del PEH sin proyecto, en una muestra de 25                                     | 16 de 25    | Contraloría, Informe 421, vía prensa    |
+| Hectáreas compradas donde el plan decía que no hacían falta                             | 252 ha      | Contraloría, Informe 421, vía prensa    |
+| Cumplimiento de la meta del PEH para familias en campamentos                            | 24 % a 27 % | Déficit Cero; TECHO-Chile (estudio)     |
+| Años promedio hasta la vivienda definitiva                                              | 12          | TECHO-Chile, citado por Pauta (opinión) |
 
 A quién le duele:
 
@@ -42,15 +42,15 @@ Flujo en una línea: campamento, radicar o trasladar (zona, riesgo, propiedad), 
 
 La parte legal no es un cálculo. Hay que decidir qué buscar, leer lo que aparece, juzgar si aplica al terreno y seguir según lo encontrado. Eso no lo resuelve una regla fija, y un modelo suelto inventaría. Por eso la arquitectura separa las dos cosas.
 
-| Lo hace el código | Lo hace el agente |
-|---|---|
-| Distancias, superficies, cruces de polígonos, puntajes, cobertura y faltante | Planifica qué investigar según el caso |
-| Recomendación radicar o trasladar con reglas explícitas | Busca dictámenes de Contraloría, fallos y artículos de ley (vía Croma) |
+| Lo hace el código                                                                 | Lo hace el agente                                                                              |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Distancias, superficies, cruces de polígonos, puntajes, cobertura y faltante      | Planifica qué investigar según el caso                                                         |
+| Recomendación radicar o trasladar con reglas explícitas                           | Busca dictámenes de Contraloría, fallos y artículos de ley (vía Croma)                         |
 | Estado "en riesgo" del paso de riesgo cuando el terreno tiene riesgo medio o alto | Lee la ordenanza del PRC, la LGUC, la OGUC, el DL 1.939 y los documentos que sube el encargado |
-| Datos del caso en los borradores (rol, zona, hogares, cobertura) | Revisa cada paso contra la evidencia: cumplido, falta, en riesgo o sin información |
-| Valida cada cita: rechaza fuentes inexistentes o sin texto | Escribe la lista de documentos faltantes con emisor y paso, y los fundamentos del borrador |
-| Quita nombres y RUT antes de que el modelo vea un texto | |
-| Topes por ejecución (8 llamadas, USD 1,5) y registro de auditoría de cada paso | |
+| Datos del caso en los borradores (rol, zona, hogares, cobertura)                  | Revisa cada paso contra la evidencia: cumplido, falta, en riesgo o sin información             |
+| Valida cada cita: rechaza fuentes inexistentes o sin texto                        | Escribe la lista de documentos faltantes con emisor y paso, y los fundamentos del borrador     |
+| Quita nombres y RUT antes de que el modelo vea un texto                           |                                                                                                |
+| Topes por ejecución (8 llamadas, USD 1,5) y registro de auditoría de cada paso    |                                                                                                |
 
 Lo que se ve en la ficha de Miraflores Granadillas 6 y 5:
 
@@ -73,14 +73,14 @@ La ficha dice qué documento falta. El encargado lo sube. El agente lo lee, lo c
 
 ## 6. Por qué es útil y distinto
 
-| Lo habitual | El producto |
-|---|---|
+| Lo habitual                      | El producto                                                                                                                           |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Buscar un terreno para trasladar | Primero pregunta si la familia puede quedarse. En Viña, 70 de 97 campamentos salen radicar, en línea con la estrategia del MINVU 2026 |
-| Un mapa con terrenos disponibles | Cuántas familias cubre cada terreno y cuántas quedan sin solución, por campamento y por comuna |
-| Criterios implícitos | Reglas escritas, pesos visibles que el usuario mueve, restricciones duras que ningún peso compensa y acta con hash |
-| Un informe legal genérico | Una ruta de trámites revisada paso a paso para este terreno, con la norma de cada paso |
-| Un expediente armado a mano | Lista de documentos faltantes, borrador de solicitud y lectura de lo que se sube |
-| IA que responde con seguridad | IA que cita o calla, y lo que falta queda como tarea concreta |
+| Un mapa con terrenos disponibles | Cuántas familias cubre cada terreno y cuántas quedan sin solución, por campamento y por comuna                                        |
+| Criterios implícitos             | Reglas escritas, pesos visibles que el usuario mueve, restricciones duras que ningún peso compensa y acta con hash                    |
+| Un informe legal genérico        | Una ruta de trámites revisada paso a paso para este terreno, con la norma de cada paso                                                |
+| Un expediente armado a mano      | Lista de documentos faltantes, borrador de solicitud y lectura de lo que se sube                                                      |
+| IA que responde con seguridad    | IA que cita o calla, y lo que falta queda como tarea concreta                                                                         |
 
 Para quién:
 
@@ -102,14 +102,14 @@ Respaldo: si la API no responde, el frontend muestra las fichas pregeneradas de 
 
 ## 8. Cifras del sistema
 
-| Dato | Viña del Mar | Valparaíso |
-|---|---|---|
-| Campamentos | 97 | 74 |
-| Hogares | 8.070 | 2.924 |
-| Terrenos fiscales elegibles | 5 | 9 |
-| Viviendas que caben | 573 | sin densidad del PRC cargada |
-| Recomendación del motor | 70 radicar, 25 trasladar, 2 insuficiente | pendiente del PRC |
-| Catastro MINVU 2026 | 26 fiscales, 48 con radicación en curso | |
+| Dato                        | Viña del Mar                             | Valparaíso                   |
+| --------------------------- | ---------------------------------------- | ---------------------------- |
+| Campamentos                 | 97                                       | 74                           |
+| Hogares                     | 8.070                                    | 2.924                        |
+| Terrenos fiscales elegibles | 5                                        | 9                            |
+| Viviendas que caben         | 573                                      | sin densidad del PRC cargada |
+| Recomendación del motor     | 70 radicar, 25 trasladar, 2 insuficiente | pendiente del PRC            |
+| Catastro MINVU 2026         | 26 fiscales, 48 con radicación en curso  |                              |
 
 ## 9. Preguntas difíciles
 
