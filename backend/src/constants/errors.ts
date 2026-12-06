@@ -113,6 +113,22 @@ export const ERRORS = {
     message: 'Este documento ya fue reemplazado por una versión más reciente.',
     status: HTTP_STATUS.conflict,
   },
+  stepNotFound: {
+    code: 'step_not_found',
+    message: 'La ficha no tiene un paso con este identificador.',
+    status: HTTP_STATUS.notFound,
+  },
+  reportChanged: {
+    code: 'report_changed',
+    message: 'La ficha cambió mientras la revisabas. Recárgala y vuelve a intentar.',
+    status: HTTP_STATUS.conflict,
+  },
+  riskLocked: {
+    code: 'risk_locked',
+    message:
+      'Este paso está fijado por la regla de riesgo y no se puede confirmar. Se resuelve con evidencia nueva sobre el riesgo.',
+    status: HTTP_STATUS.conflict,
+  },
   uploadExpired: {
     code: 'upload_expired',
     message: 'El archivo no llegó a tiempo. Vuelve a subirlo.',

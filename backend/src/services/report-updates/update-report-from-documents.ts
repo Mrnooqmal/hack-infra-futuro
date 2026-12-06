@@ -33,7 +33,7 @@ export type UpdateOutcome =
 
 const DONE = 'done';
 
-const assertPublishable = (report: Report): void => {
+export const assertPublishable = (report: Report): void => {
   const check = checkContract('report', report);
   if (!check.valid) {
     throw new Error(`Report ${report.id} breaks report.schema.json: ${check.errors.join('; ')}`);

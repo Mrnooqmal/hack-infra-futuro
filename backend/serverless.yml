@@ -35,6 +35,7 @@ provider:
     ARTIFACTS_BUCKET_NAME: ${self:custom.infra.artifactsBucketName}
     REPORTS_PREFIX: ${self:custom.infra.reportsPrefix}
     AGENT_RUNS_PREFIX: ${self:custom.infra.reportsPrefix}${self:custom.agentRuns.subPrefix}
+    STEP_CONFIRMATIONS_PREFIX: ${self:custom.infra.reportsPrefix}${self:custom.stepConfirmations.subPrefix}
 
 custom:
   infra: ${file(./deploy/infra.${param:infraSource, 'aws'}.yml)}
@@ -44,6 +45,8 @@ custom:
     logRetentionDays: 14
   agentRuns:
     subPrefix: agent-runs/
+  stepConfirmations:
+    subPrefix: step-confirmations/
   api:
     memorySize: 512
     timeoutSeconds: 25
@@ -84,6 +87,9 @@ custom:
       'POST /api/case-files/{settlementId}/documents':
         ThrottlingRateLimit: 2
         ThrottlingBurstLimit: 5
+      'POST /api/reports/{settlementId}/steps/{stepId}/confirmations':
+        ThrottlingRateLimit: 5
+        ThrottlingBurstLimit: 10
   prune:
     automatic: true
     includeLayers: true
@@ -146,6 +152,7 @@ functions:
       - httpApi: 'GET /api/case-files/{settlementId}/documents'
       - httpApi: 'DELETE /api/case-files/{settlementId}/documents/{documentId}'
       - httpApi: 'GET /api/case-files/{settlementId}/documents/{documentId}/versions'
+      - httpApi: 'POST /api/reports/{settlementId}/steps/{stepId}/confirmations'
   reportWorker:
     name: ${self:custom.infra.workerFunctionName}
     handler: src/handlers/reportWorker.handler
@@ -221,6 +228,7 @@ resources:
         - HttpApiRoutePostApiDecisions
         - HttpApiRoutePostApiVoiceQuery
         - HttpApiRoutePostApiCaseDashfilesSettlementidVarDocuments
+        - HttpApiRoutePostApiReportsSettlementidVarStepsStepidVarConfirmations
       Properties:
         DefaultRouteSettings: ${self:custom.throttling.default}
         RouteSettings: ${self:custom.throttling.routes}

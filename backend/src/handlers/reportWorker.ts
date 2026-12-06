@@ -30,6 +30,7 @@ import { createCaseDocumentsRepository } from '../repositories/case-documents-re
 import { createS3ObjectStore } from '../repositories/object-store';
 import { createPublishedData } from '../repositories/published-data-repository';
 import { createS3TextStore } from '../repositories/text-store';
+import { createStepConfirmationsRepository } from '../repositories/step-confirmations-repository';
 import { createReportArtifactsRepository } from '../repositories/report-artifacts-repository';
 import { createReportJobsRepository } from '../repositories/report-jobs-repository';
 import { createAgentRunner } from '../services/report-worker/agent-runner';
@@ -64,6 +65,12 @@ const published = createPublishedData({
   prefix: settings.publishedDataPrefix,
 });
 
+const stepConfirmations = createStepConfirmationsRepository({
+  client: s3,
+  bucket: settings.artifactsBucketName,
+  prefix: settings.stepConfirmationsPrefix,
+});
+
 const processBatch = createReportWorkerHandler(
   {
     jobs: createReportJobsRepository({
@@ -90,6 +97,7 @@ const processBatch = createReportWorkerHandler(
     documentChecklists: loadDocumentChecklists(),
     caseDocumentReviews: async (settlementId) =>
       reviewedDocuments(await caseDocuments.listBySettlement(settlementId)),
+    stepConfirmations: (settlementId) => stepConfirmations.listBySettlement(settlementId),
     stepKeysFor: (templateId) => procedureTemplates.templates[templateId],
     afterReportSaved: async (reportId, settlementId) => {
       await refreshStoredReport(reportId, settlementId, {

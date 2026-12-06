@@ -2,6 +2,33 @@
 
 ## Última actualización
 
+2026-12-06 (B3, confirmación de pasos; B2, ficha actualizada con el veredicto; D1, checklists de documentos; T29, documentos del caso; T23, actas de decisión)
+
+## B3, confirmación de un paso por una persona (Benja S, rama feat/backend-step-confirmation)
+
+### Qué hice
+
+- `POST /api/reports/{settlementId}/steps/{stepId}/confirmations` (`handlers/step-confirmations-routes.ts`, `services/step-confirmations/confirm-step.ts`). Errores 404 `report_not_found` y `step_not_found`, 409 `report_changed`, `risk_locked` e `idempotency_key_conflict`.
+- Registro en S3 bajo `reports/step-confirmations/<campamento>/<id>.json` (`repositories/step-confirmations-repository.ts`), con escritura solo si no existe. El hash es SHA-256 del JSON canónico del registro sin `id` ni `content_hash`.
+- Lógica pura en `services/report-updates/step-confirmations.ts`: los veredictos y la regla de riesgo no cambian un paso con `origin` `person`, y `finalizeReport` reaplica la última confirmación de cada paso en las fichas nuevas (el worker lee los registros con `stepConfirmations`).
+- Configuración: `STEP_CONFIRMATIONS_PREFIX` en la API y el worker, armada en `serverless.yml` con el prefijo de fichas. Ruta con límite de solicitudes y `DependsOn` en el stage.
+- Terraform: la API gana `s3:PutObject` sobre `reports/` (`aws_iam_role_policy.api`). El plan solo cambia esa política.
+- Pruebas en `backend/test/step-confirmations/` (35). La nota personal no aparece en la ficha ni en los logs.
+- Decisión en `knowledge/decisions/step-confirmation-backend.md`.
+
+### Qué falta
+
+1. Aplicar Terraform (`terraform -chdir=infra plan` y apply) y desplegar con `npm run deploy` desde `backend/`.
+2. Probar en dev con `curl` contra `POST /api/reports/cnc2022-510994/steps/confirm_residential_use/confirmations` con `Idempotency-Key`, y comprobar con `GET /api/reports/{settlementId}` que el paso cambió y que `revision` subió.
+3. Alonso activa el frontend con `CASE_FILE_FEATURES.stepConfirmation` al desplegar.
+4. Límite conocido: si la función cae entre escribir la ficha y guardar el registro, el reintento con la misma llave vuelve a aplicar el paso (ver la decisión).
+
+### Cómo probarlo
+
+```
+npm run typecheck && npm run lint && npm test && npm run format:check
+cd backend && AWS_REGION=us-east-1 ALLOWED_ORIGINS=http://localhost:5173 npx serverless package --param=infraSource=local
+```
 2026-12-06 (B4, retiro y reemplazo de documentos; B2, ficha actualizada con el veredicto; D1, checklists de documentos; T29, documentos del caso; T23, actas de decisión)
 
 ## B4, retiro y reemplazo de documentos con versiones (rama feat/document-removal)

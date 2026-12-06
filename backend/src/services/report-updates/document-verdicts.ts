@@ -2,6 +2,7 @@ import type { CaseDocument, Report, Source } from '@hif/contracts';
 import { DOCUMENT_SOURCE_TEXTS, STEP_NOTE_TEXTS } from '../../constants/report-briefing';
 import { citedSourceIds } from '../report-worker/report-assembler';
 import { isLockedByRiskRule, riskNote } from './route-annotations';
+import { isConfirmedByPerson } from './step-confirmations';
 
 type Route = NonNullable<Report['procedure_route']>;
 type Step = Route['steps'][number];
@@ -205,7 +206,7 @@ interface StepContext {
 }
 
 const recalculatedStep = (step: Step, context: StepContext): Step => {
-  if (step.status_note?.origin === 'person') {
+  if (isConfirmedByPerson(step)) {
     return step;
   }
   const document = step.step_id ? bestFor(step.step_id, context.documents) : null;

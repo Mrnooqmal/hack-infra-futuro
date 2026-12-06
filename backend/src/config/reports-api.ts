@@ -7,6 +7,7 @@ const KEYS = [
   'ARTIFACTS_BUCKET_NAME',
   'REPORTS_PREFIX',
   'AGENT_RUNS_PREFIX',
+  'STEP_CONFIRMATIONS_PREFIX',
   'REPORT_QUEUE_URL',
   'REPORT_RUN_STALE_SECONDS',
   'REPORT_STALE_MARGIN_SECONDS',
@@ -20,6 +21,7 @@ export interface ReportsApiConfig {
   artifactsBucketName: string;
   reportsPrefix: string;
   agentRunsPrefix: string;
+  stepConfirmationsPrefix: string;
   reportQueueUrl: string;
   runStaleSeconds: number;
   staleMarginSeconds: number;
@@ -35,6 +37,7 @@ export const loadReportsApiConfig = (env: NodeJS.ProcessEnv = process.env): Repo
     artifactsBucketName: values.ARTIFACTS_BUCKET_NAME,
     reportsPrefix: values.REPORTS_PREFIX,
     agentRunsPrefix: values.AGENT_RUNS_PREFIX,
+    stepConfirmationsPrefix: values.STEP_CONFIRMATIONS_PREFIX,
     reportQueueUrl: values.REPORT_QUEUE_URL,
     runStaleSeconds: positiveInteger('REPORT_RUN_STALE_SECONDS', values.REPORT_RUN_STALE_SECONDS),
     staleMarginSeconds: positiveInteger(
