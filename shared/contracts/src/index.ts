@@ -13,7 +13,8 @@ export type Source = {
     | 'minsal'
     | 'web'
     | 'manual'
-    | 'uploaded_document';
+    | 'uploaded_document'
+    | 'rules_engine';
   title: string;
   url?: string | null;
   reference?: string | null;
@@ -140,6 +141,45 @@ export interface VoiceQueryRequest {
 export interface VoiceQueryResponse {
   answer: string;
   source_ids: string[];
+}
+export interface DocumentUploadRequest {
+  file_name: string;
+  content_type:
+    | 'application/pdf'
+    | 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    | 'text/plain'
+    | 'text/markdown';
+  size_bytes: number;
+}
+export interface DocumentUploadTicket {
+  document_id: string;
+  upload_url: string;
+  upload_headers: {
+    [k: string]: string;
+  };
+  expires_at: string;
+}
+export interface CaseDocument {
+  document_id: string;
+  settlement_id: string;
+  file_name?: string;
+  content_type:
+    | 'application/pdf'
+    | 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    | 'text/plain'
+    | 'text/markdown';
+  size_bytes: number;
+  status: 'pending_upload' | 'processing' | 'ready' | 'failed';
+  extraction?: 'text' | 'ocr' | null;
+  pages?: number | null;
+  source_id: string;
+  error?: ApiError;
+  created_at: string;
+  updated_at: string;
+}
+export interface CaseDocumentList {
+  settlement_id: string;
+  documents: CaseDocument[];
 }
 export interface CommuneSummary {
   commune: string;

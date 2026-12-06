@@ -31,7 +31,8 @@
         "minsal",
         "web",
         "manual",
-        "uploaded_document"
+        "uploaded_document",
+        "rules_engine"
       ]
     },
     "title": {
@@ -55,7 +56,7 @@
         "string",
         "null"
       ],
-      "description": "Fragmento textual que respalda la afirmación. Obligatorio en dictámenes, fallos, normas y documentos cargados"
+      "description": "Fragmento textual que respalda la afirmación. Obligatorio en dictámenes, fallos, normas, documentos cargados y resultados del motor"
     },
     "data_date": {
       "type": [
@@ -78,7 +79,8 @@
               "contraloria_dictamen",
               "court_ruling",
               "ley_chile",
-              "uploaded_document"
+              "uploaded_document",
+              "rules_engine"
             ]
           }
         },

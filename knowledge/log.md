@@ -2,6 +2,9 @@
 
 ## 2026-12-06
 
+- Se registra la decisión [decisions/case-documents](decisions/case-documents.md): subida de documentos del caso (PDF, Word y texto) con URL firmada, extracción y lectura del agente. Contratos nuevos en `api.schema.json`.
+- [decisions/contract-conventions](decisions/contract-conventions.md): fuente `rules_engine` para las cifras del motor.
+- El usuario sube el tope de gasto del agente a USD 5 en total (llevaba USD 2,69) para probar la subida de documentos.
 - T09: el worker de la ficha en vivo lee los documentos legales desde S3 y se los ofrece al agente, igual que en local. Ver [decisions/live-report-worker](decisions/live-report-worker.md).
 - T23 (frontend): acta de decisión en el detalle del campamento. Envía `DecisionRequest` con el ranking, los pesos y la robustez del momento, verifica el `content_hash` que devuelve el servidor (SHA-256 del JSON canónico) y descarga el acta en JSON o PDF. Ver [decisions/frontend-foundation](decisions/frontend-foundation.md). Falta el backend de P3.
 - T10: la vista de ficha se conecta a la API de T09 (`VITE_CASE_FILE_MODE=api`) y, si la API no responde, muestra las fichas pregeneradas de T11. Ver [decisions/frontend-foundation](decisions/frontend-foundation.md).

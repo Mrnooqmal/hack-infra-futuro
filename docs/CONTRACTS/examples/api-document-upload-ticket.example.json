@@ -1,0 +1,8 @@
+{
+  "document_id": "cip-ejemplo-01",
+  "upload_url": "https://bucket-ficticio.s3.amazonaws.com/evidence/cnc2022-5109001/cip-ejemplo-01?X-Amz-Signature=ficticio",
+  "upload_headers": {
+    "Content-Type": "application/pdf"
+  },
+  "expires_at": "2026-12-06T09:15:00-03:00"
+}

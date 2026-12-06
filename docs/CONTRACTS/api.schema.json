@@ -154,6 +154,173 @@
           }
         }
       }
+    },
+    "document_upload_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file_name",
+        "content_type",
+        "size_bytes"
+      ],
+      "properties": {
+        "file_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Nombre del archivo. Clase personal: puede traer nombres; no se envía al modelo ni a los logs"
+        },
+        "content_type": {
+          "type": "string",
+          "enum": [
+            "application/pdf",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "text/plain",
+            "text/markdown"
+          ]
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Máximo según DOCUMENT_MAX_BYTES de la configuración"
+        }
+      }
+    },
+    "document_upload_ticket": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "upload_url",
+        "upload_headers",
+        "expires_at"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "upload_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL firmada de S3 para un PUT directo del archivo"
+        },
+        "upload_headers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Encabezados que el PUT debe enviar tal cual"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "case_document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "settlement_id",
+        "content_type",
+        "size_bytes",
+        "status",
+        "source_id",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "settlement_id": {
+          "type": "string"
+        },
+        "file_name": {
+          "type": "string",
+          "description": "Clase personal. Solo para mostrarlo a quien lo subió"
+        },
+        "content_type": {
+          "type": "string",
+          "enum": [
+            "application/pdf",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "text/plain",
+            "text/markdown"
+          ]
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending_upload",
+            "processing",
+            "ready",
+            "failed"
+          ]
+        },
+        "extraction": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "text",
+            "ocr",
+            null
+          ],
+          "description": "text: texto extraído del archivo; ocr: leído por el modelo de extracción porque el PDF es una imagen"
+        },
+        "pages": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^uploaded_document:[a-z0-9-]+$",
+          "description": "Fuente con la que el agente cita este documento"
+        },
+        "error": {
+          "$ref": "#/$defs/error",
+          "description": "Solo cuando status es failed"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "case_document_list": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "settlement_id",
+        "documents"
+      ],
+      "properties": {
+        "settlement_id": {
+          "type": "string"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/case_document"
+          }
+        }
+      }
     }
   }
 }
