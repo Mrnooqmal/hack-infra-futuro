@@ -54,6 +54,10 @@ export const SOURCE_TITLES = {
   articleReference: (article: string): string => `art. ${article}`,
   rulingReference: (court: string, rol: string): string => `${court} rol ${rol}`,
   rulingOutcome: (outcome: string): string => `Resultado: ${outcome}.`,
+  rulingAppealType: (appealType: string): string => `Recurso: ${appealType}.`,
+  rulingMatters: (matters: string[]): string => `Materias: ${matters.join('; ')}.`,
+  rulingDescriptors: (descriptors: string[]): string => `Descriptores: ${descriptors.join('; ')}.`,
+  rulingCitedNorms: (norms: string[]): string => `Normas citadas: ${norms.join('; ')}.`,
 } as const;
 
 const STATUS_LABELS: Record<string, string> = {

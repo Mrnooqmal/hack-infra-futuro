@@ -16,7 +16,10 @@ const FICTIONAL_RULING = {
   court: 'C.A. de Valparaíso',
   case_title: 'PERENGANO TAL CON FISCO DE CHILE',
   outcome: 'RECHAZA RECURSO',
+  appeal_type: '(CIVIL) APELACIÓN PROTECCIÓN',
   matters: ['PROTECCION'],
+  descriptors: ['Desalojo', 'Propiedad fiscal'],
+  cited_norms: ['DECRETO LEY 1939 ART. 19'],
   judges: ['Mengana Ficticia Ruiz'],
   signatories: ['Zutano Inventado'],
   drafting_judge: null,
@@ -92,6 +95,28 @@ describe('name redaction', () => {
     ]);
   });
 
+  it('splits real case title formats and skips companies', () => {
+    expect(caseTitleParties('INMOBILIARIA FICTICIA LIMITADA/PERENGANO')).toEqual([
+      { name: 'PERENGANO', role: '[demandado]' },
+    ]);
+    expect(
+      caseTitleParties('SOCIEDAD FICTICIA LIMITADA CONTRA ZUTANEZ TALES FULANA').map(
+        (party) => party.name,
+      ),
+    ).toEqual(['ZUTANEZ TALES FULANA']);
+  });
+
+  it('removes the whole name when the case title only has the surname', () => {
+    const parties = caseTitleParties('INMOBILIARIA FICTICIA LIMITADA/PERENGANO');
+    const text = redactNames(
+      'Recurso en contra de Fulanita Perengano Tales y de doña Menganita de la Fuente Inventada, ocupantes del predio Fundo Ficticio.',
+      parties,
+    );
+    expect(text).not.toMatch(/Fulanita|Perengano|Tales|Menganita|Fuente|Inventada/);
+    expect(text).toContain('en contra de [demandado] y de doña [persona],');
+    expect(text).toContain('Fundo Ficticio');
+  });
+
   it('replaces known names, RUT and names after honorifics', () => {
     const text = redactNames(
       FICTIONAL_RULING.excerpt,
@@ -116,6 +141,14 @@ describe('Croma legal research', () => {
     expect(hit?.text).not.toContain('Sutana');
   });
 
+  it('builds ruling excerpts only from structured fields, never from the ruling text', async () => {
+    const [hit] = await research().searchRulings('desalojo');
+    expect(hit?.text).toBe(
+      'Recurso: (CIVIL) APELACIÓN PROTECCIÓN. Materias: PROTECCION. Descriptores: Desalojo; Propiedad fiscal. Normas citadas: DECRETO LEY 1939 ART. 19. Resultado: RECHAZA RECURSO.',
+    );
+    expect(hit?.text).not.toContain('Recurso deducido');
+  });
+
   it('searches both courts, drops rulings without rol and hides every name', async () => {
     const hits = await research().searchRulings('desalojo');
     expect(hits).toHaveLength(1);
@@ -124,7 +157,6 @@ describe('Croma legal research', () => {
       expect(serialized).not.toContain(name),
     );
     expect(hits[0]?.title).toBe('Fallo de C.A. de Valparaíso, rol 1234-2025');
-    expect(hits[0]?.text).toContain('Resultado: RECHAZA RECURSO.');
   });
 
   it('reads articles only from the Ley Chile cache', async () => {

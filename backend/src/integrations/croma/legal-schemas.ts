@@ -22,12 +22,14 @@ export const rulingResultSchema = z.object({
   court: z.string(),
   case_title: nullableText,
   outcome: nullableText,
+  appeal_type: nullableText,
   matters: textList,
+  descriptors: textList,
+  cited_norms: textList,
   judges: textList,
   signatories: textList,
   drafting_judge: nullableText,
   rapporteur: nullableText,
-  excerpt: nullableText,
 });
 
 export const searchBodySchema = <Item extends z.ZodType>(item: Item) =>

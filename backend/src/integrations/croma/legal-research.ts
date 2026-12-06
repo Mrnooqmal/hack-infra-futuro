@@ -75,11 +75,20 @@ export const toDictamenHit = (result: DictamenResult): DictamenHit => ({
   text: redactedOrNull(result.subject, dictamenNames(result)),
 });
 
+const nonEmptyList = (items: string[] | null | undefined): string[] | null =>
+  items && items.length > 0 ? items : null;
+
+const withValue = <Value>(value: Value | null | undefined, format: (value: Value) => string) =>
+  value ? format(value) : null;
+
 const rulingText = (result: RulingResult): string | null => {
   const parts = [
-    result.excerpt,
-    result.outcome ? SOURCE_TITLES.rulingOutcome(result.outcome) : null,
-  ].filter((part): part is string => Boolean(part?.trim()));
+    withValue(result.appeal_type, SOURCE_TITLES.rulingAppealType),
+    withValue(nonEmptyList(result.matters), SOURCE_TITLES.rulingMatters),
+    withValue(nonEmptyList(result.descriptors), SOURCE_TITLES.rulingDescriptors),
+    withValue(nonEmptyList(result.cited_norms), SOURCE_TITLES.rulingCitedNorms),
+    withValue(result.outcome, SOURCE_TITLES.rulingOutcome),
+  ].filter((part): part is string => part !== null);
   return parts.length > 0 ? parts.join(' ') : null;
 };
 

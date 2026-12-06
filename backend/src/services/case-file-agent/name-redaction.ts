@@ -1,8 +1,11 @@
 import {
+  CAPITALIZED_RUN_PATTERN,
   CASE_TITLE_PARTY_SEPARATOR,
   HONORIFIC_NAME_PATTERN,
   INSTITUTION_MARKERS,
+  MIN_NAME_TOKEN_LENGTH,
   MIN_REDACTED_NAME_LENGTH,
+  NAME_CONNECTORS,
   PARTY_LIST_SEPARATOR,
   PARTY_NOISE,
   REDACTION_ROLES,
@@ -21,13 +24,31 @@ const isInstitution = (party: string): boolean => {
   return INSTITUTION_MARKERS.some((marker) => lower.includes(marker));
 };
 
-const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const foldWord = (word: string): string =>
+  word
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase();
 
-const namePattern = (name: string): RegExp =>
-  new RegExp(
-    `(?<![\\p{L}\\p{N}])${escapeRegExp(name.trim()).replace(/\s+/g, '\\s+')}(?![\\p{L}\\p{N}])`,
-    'giu',
-  );
+const connectors = new Set<string>(NAME_CONNECTORS);
+
+const nameTokens = (name: string): string[] =>
+  name
+    .split(/[\s.]+/)
+    .map(foldWord)
+    .filter((token) => token.length >= MIN_NAME_TOKEN_LENGTH && !connectors.has(token));
+
+const tokenRoles = (knownNames: KnownName[]): Map<string, RedactionRole> =>
+  knownNames.reduce((roles, { name, role }) => {
+    nameTokens(name).forEach((token) => roles.has(token) || roles.set(token, role));
+    return roles;
+  }, new Map<string, RedactionRole>());
+
+const runRole = (run: string, roles: Map<string, RedactionRole>): RedactionRole | undefined =>
+  run
+    .split(/[ \t]+/)
+    .map((word) => roles.get(foldWord(word)))
+    .find((role) => role !== undefined);
 
 const splitParties = (side: string): string[] =>
   side
@@ -56,15 +77,10 @@ export const namesWithRole = (
     .filter((name) => name.length >= MIN_REDACTED_NAME_LENGTH)
     .map((name) => ({ name, role }));
 
-const longestFirst = (names: KnownName[]): KnownName[] =>
-  [...names].sort((a, b) => b.name.length - a.name.length);
-
 export const redactNames = (text: string, knownNames: KnownName[]): string => {
-  const withKnownNames = longestFirst(knownNames).reduce(
-    (current, { name, role }) => current.replace(namePattern(name), role),
-    text,
-  );
-  return withKnownNames
+  const roles = tokenRoles(knownNames);
+  return text
+    .replace(CAPITALIZED_RUN_PATTERN, (run) => runRole(run, roles) ?? run)
     .replace(RUT_PATTERN, REDACTION_ROLES.rut)
     .replace(
       HONORIFIC_NAME_PATTERN,
