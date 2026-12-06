@@ -6,12 +6,14 @@ import type {
   DocumentUploadTicket,
   ReportJob,
   ReportRequest,
+  StepConfirmation,
+  StepConfirmationRequest,
   VoiceQueryRequest,
   VoiceQueryResponse,
 } from '@hif/contracts';
 import { config } from '../../config';
 import { API_PATHS, DOCUMENT_UPLOAD } from '../../constants/caseFile';
-import { mockCaseFileApi } from './caseFileMock';
+import { mockCaseFileApi, withMockUpdates } from './caseFileMock';
 import { ApiRequestError, postJson, request } from './http';
 
 export { ApiRequestError };
@@ -28,6 +30,12 @@ export type CaseFileApi = {
     body: DocumentUploadRequest,
   ) => Promise<DocumentUploadTicket>;
   putDocument: (ticket: DocumentUploadTicket, file: File) => Promise<void>;
+  confirmStep: (
+    settlementId: string,
+    stepId: string,
+    body: StepConfirmationRequest,
+    idempotencyKey: string,
+  ) => Promise<StepConfirmation>;
 };
 
 const HTTP_NOT_FOUND = 404;
@@ -57,6 +65,12 @@ const httpCaseFileApi: CaseFileApi = {
     });
     if (!response.ok) throw new ApiRequestError(response.status, null);
   },
+  confirmStep: (settlementId, stepId, body, idempotencyKey) =>
+    postJson<StepConfirmation>(
+      API_PATHS.stepConfirmations(settlementId, stepId),
+      body,
+      idempotencyKey,
+    ),
 };
 
 export const isMockApi = config.caseFileMode === 'mock';
@@ -100,8 +114,8 @@ export const caseFileApi: CaseFileApi = {
       () => primaryApi.getReportJob(settlementId),
       () => pregeneratedJob(settlementId),
     );
-    if (job?.status !== 'failed') return job;
-    return (await pregeneratedJob(settlementId)) ?? job;
+    const settled = job?.status !== 'failed' ? job : ((await pregeneratedJob(settlementId)) ?? job);
+    return isMockApi && settled ? withMockUpdates(settled) : settled;
   },
   getAgentRun: async (runId) => {
     const run = await withFallback(

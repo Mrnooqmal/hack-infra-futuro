@@ -51,9 +51,9 @@ export const useCaseDocuments = (settlementId: string) => {
   }, [inProgress, refresh]);
 
   const uploadOne = useCallback(
-    async (file: File) => {
+    async (file: File, stepId: string | null, batchId: string) => {
       const problem = problemOf(file);
-      const entry = localEntry(file, problem);
+      const entry = localEntry(file, problem, stepId, batchId);
       const contentType = contentTypeOf(file.name);
       setDocuments((list) => [...list, entry]);
       if (problem || !contentType) return;
@@ -75,7 +75,10 @@ export const useCaseDocuments = (settlementId: string) => {
   );
 
   const upload = useCallback(
-    (files: FileList | File[]) => Array.from(files).forEach(uploadOne),
+    (files: FileList | File[], stepId: string | null = null) => {
+      const batchId = crypto.randomUUID();
+      Array.from(files).forEach((file) => void uploadOne(file, stepId, batchId));
+    },
     [uploadOne],
   );
 

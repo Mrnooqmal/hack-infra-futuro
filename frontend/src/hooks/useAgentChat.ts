@@ -7,6 +7,7 @@ export type ChatMessage = {
   text: string;
   sourceIds: string[];
   status: 'sent' | 'pending' | 'failed';
+  at: number;
 };
 
 const newMessage = (role: ChatMessage['role'], text: string, status: ChatMessage['status']) => ({
@@ -15,6 +16,7 @@ const newMessage = (role: ChatMessage['role'], text: string, status: ChatMessage
   text,
   sourceIds: [],
   status,
+  at: Date.now(),
 });
 
 export const useAgentChat = (settlementId: string) => {

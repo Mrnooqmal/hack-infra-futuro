@@ -20,7 +20,7 @@ type AgentTabProps = {
   onRetry: () => void;
 };
 
-const RunView = ({ state }: { state: Extract<CaseFileState, { status: 'job' }> }) => {
+export const RunView = ({ state }: { state: Extract<CaseFileState, { status: 'job' }> }) => {
   const { job, run } = state;
   const working = job.status === 'pending' || job.status === 'running';
   const pregeneratedAt =
