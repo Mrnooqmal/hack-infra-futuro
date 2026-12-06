@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Evaluation, Report, Source } from '@hif/contracts';
 import { describe, expect, it } from 'vitest';
-import { REPORT_SCHEMA, REPORTS_DIR } from '../src/constants/case-files.ts';
+import { DEMO_CIP_AFTER_DIR, REPORT_SCHEMA, REPORTS_DIR } from '../src/constants/case-files.ts';
 import { dataPath } from '../src/constants/paths.ts';
 import { contractErrors } from '../src/schemas/contracts.ts';
 import {
@@ -172,12 +172,18 @@ describe('buildReport', () => {
   });
 });
 
-const reportsDir = dataPath(...REPORTS_DIR);
-const reportFiles = existsSync(reportsDir) ? readdirSync(reportsDir) : [];
+const SAVED_REPORT_DIRS = [dataPath(...REPORTS_DIR), dataPath(...DEMO_CIP_AFTER_DIR, 'reports')];
 
-describe.runIf(reportFiles.length > 0)('pregenerated reports', () => {
-  it.each(reportFiles)('%s follows the contract', (file) => {
-    const report = JSON.parse(readFileSync(join(reportsDir, file), 'utf-8')) as Report;
+const reportFiles = SAVED_REPORT_DIRS.filter((dir) => existsSync(dir)).flatMap((dir) =>
+  readdirSync(dir).map((file) => join(dir, file)),
+);
+
+describe.runIf(reportFiles.length > 0)('saved reports', () => {
+  it.each(reportFiles)('%s follows the contract and resolves its sources', (file) => {
+    const report = JSON.parse(readFileSync(file, 'utf-8')) as Report;
     expect(contractErrors(REPORT_SCHEMA, report)).toEqual([]);
+    const { sources, ...body } = report;
+    const present = new Set(sources.map((item) => item.id));
+    expect(citedSourceIds(body).filter((id) => !present.has(id))).toEqual([]);
   });
 });

@@ -8,6 +8,7 @@ import { DOCUMENTS_DIR } from '../constants/documents.ts';
 import { EVALUATIONS_OUTPUT } from '../constants/engine.ts';
 import { LANDS_OUTPUT, SETTLEMENTS_OUTPUT, SOURCES_OUTPUT } from '../constants/sources.ts';
 import {
+  WITH_CASE_DOCUMENTS_FLAG,
   AGENT_RUN_ID_PREFIX,
   AGENT_RUNS_DIR,
   CASE_FILE_DELIVERIES_DIR,
@@ -110,7 +111,7 @@ type ReadScannedPdf = (bytes: Uint8Array) => Promise<string>;
 const runDemoCase = async (
   demoCase: DemoCase,
   deps: CaseFileDeps,
-  readScannedPdf: ReadScannedPdf,
+  readScannedPdf: ReadScannedPdf | null,
 ): Promise<void> => {
   const settlements = byId(featureProperties<Settlement>(SETTLEMENTS_OUTPUT));
   const lands = byId(featureProperties<Land>(LANDS_OUTPUT));
@@ -119,10 +120,9 @@ const runDemoCase = async (
     (item) => item.settlement_id === demoCase.settlement_id,
   );
   const documents = documentSources(sources);
-  const caseDocuments = await loadCaseDocuments(demoCase.settlement_id, {
-    readScannedPdf,
-    now: deps.now,
-  });
+  const caseDocuments = readScannedPdf
+    ? await loadCaseDocuments(demoCase.settlement_id, { readScannedPdf, now: deps.now })
+    : NO_CASE_DOCUMENTS;
   const route = buildProcedureRoute(demoCase.template_id);
   const input = buildCaseInput({
     settlement: required(settlements.get(demoCase.settlement_id), demoCase.settlement_id),
@@ -170,7 +170,10 @@ const main = async (): Promise<void> => {
   getConfig();
   const agentConfig = loadAgentConfig();
   const client = await createAnthropicClient(agentConfig);
-  const readScannedPdf = createScannedPdfReader({ client, model: agentConfig.extractModel });
+  const args = process.argv.slice(2);
+  const readScannedPdf = args.includes(WITH_CASE_DOCUMENTS_FLAG)
+    ? createScannedPdfReader({ client, model: agentConfig.extractModel })
+    : null;
   const deps: CaseFileDeps = {
     client,
     config: agentConfig,
@@ -179,7 +182,7 @@ const main = async (): Promise<void> => {
     now: () => new Date(),
   };
   const { cases } = readJson<{ cases: DemoCase[] }>(configPath(CASE_FILE_DEMO_CONFIG));
-  const onlySettlement = process.argv[2];
+  const onlySettlement = args.find((arg) => arg !== WITH_CASE_DOCUMENTS_FLAG);
   const selected = cases.filter(
     (demoCase) => !onlySettlement || demoCase.settlement_id === onlySettlement,
   );
