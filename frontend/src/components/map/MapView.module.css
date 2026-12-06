@@ -76,6 +76,23 @@
     visibility 0s linear var(--duration-slide);
 }
 
+.focusView {
+  padding-bottom: var(--space-3);
+}
+
+.focus {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+.focusMain {
+  min-height: 0;
+}
+
 @media (max-width: 1023.98px) {
   .inactive {
     display: none;
@@ -105,5 +122,11 @@
 
   .agentOpen {
     grid-template-columns: minmax(0, 1fr) var(--size-agent-panel);
+  }
+
+  .focus {
+    grid-template-columns: var(--size-case-strip) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: var(--space-4);
   }
 }

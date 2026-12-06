@@ -1,4 +1,5 @@
 import { FileText, RotateCw, X } from 'lucide-react';
+import { isFocusLayout } from '../../config';
 import { DOCUMENT_UPLOAD } from '../../constants/caseFile';
 import { TEXTS } from '../../constants/texts';
 import { fillTemplate, formatNumber } from '../map/format';
@@ -121,15 +122,19 @@ export const DocumentsPane = ({
     <h3 className={section.heading}>{T.documentsTitle}</h3>
     <p className={section.hint}>{T.documentsHint}</p>
     {rerun && <RerunNotice offer={rerun} />}
-    <FileUpload
-      title={T.dropTitle}
-      description={fillTemplate(T.dropBody, {
-        size: DOCUMENT_UPLOAD.maxSizeBytes / BYTES_PER_MB,
-      })}
-      buttonLabel={T.chooseFiles}
-      accept={DOCUMENT_UPLOAD.accept}
-      onFiles={onFiles}
-    />
+    {isFocusLayout ? (
+      <p className={section.hint}>{TEXTS.caseFile.focus.uploadFromAssistant}</p>
+    ) : (
+      <FileUpload
+        title={T.dropTitle}
+        description={fillTemplate(T.dropBody, {
+          size: DOCUMENT_UPLOAD.maxSizeBytes / BYTES_PER_MB,
+        })}
+        buttonLabel={T.chooseFiles}
+        accept={DOCUMENT_UPLOAD.accept}
+        onFiles={onFiles}
+      />
+    )}
     <p className={section.hint}>{T.personalDataNotice}</p>
     {loadFailed && (
       <div className={styles.notice} role="alert">

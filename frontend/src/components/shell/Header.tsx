@@ -23,6 +23,8 @@ type HeaderProps = {
   crumbs: Crumb[];
   navOpen: boolean;
   onToggleNav: () => void;
+  showModulesMenu?: boolean;
+  showDataStamp?: boolean;
 };
 
 const SearchField = ({
@@ -85,6 +87,8 @@ export const Header = ({
   crumbs,
   navOpen,
   onToggleNav,
+  showModulesMenu = true,
+  showDataStamp = true,
 }: HeaderProps) => {
   const [openMenu, setOpenMenu] = useState<HeaderMenuId | null>(null);
   const toggle = useCallback(
@@ -104,9 +108,11 @@ export const Header = ({
             {TEXTS.product.name}
           </span>
         </a>
-        <div className={styles.hideBelowSm}>
-          <ModulesMenu groups={modules} onNavigate={onNavigate} {...menu} />
-        </div>
+        {showModulesMenu && (
+          <div className={styles.hideBelowSm}>
+            <ModulesMenu groups={modules} onNavigate={onNavigate} {...menu} />
+          </div>
+        )}
         <div className={[styles.search, styles.hideBelowSm].join(' ')}>
           <SearchField value={search} onChange={onSearchChange} size="md" />
         </div>
@@ -147,9 +153,11 @@ export const Header = ({
           <ParentLink crumbs={crumbs} />
           <CommuneMenu placement="context" {...communeProps} />
         </div>
-        <span className={[styles.dataStamp, styles.hideBelowMd].join(' ')}>
-          {TEXTS.header.dataStamp}
-        </span>
+        {showDataStamp && (
+          <span className={[styles.dataStamp, styles.hideBelowMd].join(' ')}>
+            {TEXTS.header.dataStamp}
+          </span>
+        )}
       </nav>
     </header>
   );

@@ -13,6 +13,7 @@ export type CheckKind = 'ok' | 'bad' | 'unknown';
 
 export type SettlementCheck = {
   label: string;
+  short: string;
   value: string;
   kind: CheckKind;
 };
@@ -99,7 +100,7 @@ const zoneCheck = (settlement: Settlement): SettlementCheck => {
       : allowed
         ? [CHECK_TEXT.zoneAllows, 'ok']
         : [CHECK_TEXT.zoneForbids, 'bad'];
-  return { label: TEXTS.map.checks.zone, value, kind };
+  return { label: TEXTS.map.checks.zone, short: TEXTS.map.checksShort.zone, value, kind };
 };
 
 const RISK_TYPES: Settlement['risks'][number]['type'][] = [
@@ -113,13 +114,23 @@ const riskChecks = (settlement: Settlement): SettlementCheck[] =>
   RISK_TYPES.map((type) => {
     const level = settlement.risks.find((risk) => risk.type === type)?.level ?? 'unknown';
     const [value, kind] = RISK_TEXT[level];
-    return { label: TEXTS.map.riskLabels[type], value, kind };
+    return { label: TEXTS.map.riskLabels[type], short: TEXTS.map.riskShort[type], value, kind };
   });
 
 const ownershipCheck = (settlement: Settlement): SettlementCheck =>
   settlement.land_ownership === 'fiscal'
-    ? { label: TEXTS.map.checks.ownership, value: CHECK_TEXT.ownershipFiscal, kind: 'ok' }
-    : { label: TEXTS.map.checks.ownership, value: CHECK_TEXT.ownershipUnknown, kind: 'unknown' };
+    ? {
+        label: TEXTS.map.checks.ownership,
+        short: TEXTS.map.checksShort.ownership,
+        value: CHECK_TEXT.ownershipFiscal,
+        kind: 'ok',
+      }
+    : {
+        label: TEXTS.map.checks.ownership,
+        short: TEXTS.map.checksShort.ownership,
+        value: CHECK_TEXT.ownershipUnknown,
+        kind: 'unknown',
+      };
 
 const evictionsCheck = (settlement: Settlement): SettlementCheck => {
   const confirmed = settlement.eviction_rulings.filter(
@@ -127,9 +138,11 @@ const evictionsCheck = (settlement: Settlement): SettlementCheck => {
   ).length;
   const pending = settlement.eviction_rulings.length - confirmed;
   const label = TEXTS.map.checks.evictions;
+  const short = TEXTS.map.checksShort.evictions;
   if (confirmed > 0) {
     return {
       label,
+      short,
       value: fillTemplate(CHECK_TEXT.evictionsConfirmed, { n: confirmed }),
       kind: 'bad',
     };
@@ -137,11 +150,12 @@ const evictionsCheck = (settlement: Settlement): SettlementCheck => {
   if (pending > 0) {
     return {
       label,
+      short,
       value: fillTemplate(CHECK_TEXT.evictionsPending, { n: pending }),
       kind: 'unknown',
     };
   }
-  return { label, value: CHECK_TEXT.evictionsNone, kind: 'ok' };
+  return { label, short, value: CHECK_TEXT.evictionsNone, kind: 'ok' };
 };
 
 const MAX_DISTANCE_TEXT = formatNumber(rules.candidate_filters.max_distance_m);

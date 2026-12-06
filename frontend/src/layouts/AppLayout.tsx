@@ -2,6 +2,7 @@ import { useCallback, useState, type ReactNode } from 'react';
 import { Drawer, type Crumb } from '../components/ui';
 import { Header } from '../components/shell/Header';
 import { Sidebar } from '../components/shell/Sidebar';
+import { isFocusLayout } from '../config';
 import { NAV_FOOTER, NAV_GROUPS, type NavItemId } from '../constants/navigation';
 import { TEXTS } from '../constants/texts';
 import styles from './AppLayout.module.css';
@@ -40,6 +41,8 @@ export const AppLayout = ({
     <div className={styles.app}>
       <Header
         modules={NAV_GROUPS}
+        showModulesMenu={!isFocusLayout}
+        showDataStamp={!isFocusLayout}
         onNavigate={onNavigate}
         user={TEXTS.user}
         crumbs={crumbs}

@@ -55,3 +55,15 @@ export const NAV_GROUPS: NavGroup[] = [
 ];
 
 export const NAV_FOOTER: NavItem[] = [item('sources', Database)];
+
+const onlyAvailable = (items: NavItem[]) => items.filter((navItem) => navItem.available);
+
+export const availableGroups = (groups: NavGroup[]): NavGroup[] =>
+  groups
+    .map((group) => ({ ...group, items: onlyAvailable(group.items) }))
+    .filter((group) => group.items.length > 0);
+
+export const availableItems = (items: NavItem[]): NavItem[] => onlyAvailable(items);
+
+export const countItems = (groups: NavGroup[], footer: NavItem[]): number =>
+  groups.reduce((total, group) => total + group.items.length, footer.length);
