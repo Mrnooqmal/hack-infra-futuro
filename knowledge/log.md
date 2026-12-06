@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- D4: el código cruza comuna, superficie (tolerancia 1 %), uso residencial, densidad (tolerancia 1 %) y viviendas cubiertas (la factibilidad debe cubrir al menos la capacidad estimada del terreno). La densidad se busca por el número seguido de "hab/ha" porque el PDF corta la línea y deja el número sin su etiqueta. Con el terreno de Miraflores, los puntos cruzables del CIP, el dominio vigente y Bienes Nacionales quedan ok; los veredictos siguen en meets_with_observations por los puntos sin cruce. Ver [decisions/document-checklists](decisions/document-checklists.md).
 - `step_ids` de las checklists ajustados (aprobado por el usuario): Bienes Nacionales respalda `confirm_fiscal_ownership` y no `request_serviu_transfer`; dominio vigente suma `title_study`. Ver [decisions/document-verdict](decisions/document-verdict.md).
 - Se registra [decisions/report-step-updates](decisions/report-step-updates.md) (G1 #121, G2 #122): `briefing`, `step_id`, `status_note`, `revision` y `updated_at` en la ficha. El veredicto del documento actualiza el paso con escritura condicional en S3, sin volver a correr el agente. Las fichas de `data/processed/` y `data/demo/cip-after/` se regeneran sin costo.
 - Se registra la decisión [decisions/document-verdict](decisions/document-verdict.md) (B1): la Lambda de extracción calcula el veredicto del documento por código y lo guarda como `review`; un fallo del veredicto no deja el documento en `failed`. Queda en `draft`.
