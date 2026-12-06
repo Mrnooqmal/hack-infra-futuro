@@ -1,0 +1,171 @@
+{
+  "version": "0.1.0",
+  "description": "Plantillas fijas de ruta de trámites. Cada plantilla lista sus pasos en orden; cada paso se define una vez en steps. La base legal sale de Ley Chile vía Croma, con excerpt en sources. legal_basis_status y legal_term_status quedan en pending hasta tener el texto del artículo; mientras tanto legal_basis_source_ids va vacío y legal_term_days en null.",
+  "norm_searches": {
+    "lguc": "Ley General de Urbanismo y Construcciones",
+    "oguc": "Ordenanza General de Urbanismo y Construcciones",
+    "dl_1939": "Decreto Ley 1939 adquisición administración y disposición de bienes del Estado",
+    "dl_2695": "Decreto Ley 2695 regularización de la posesión de la pequeña propiedad raíz"
+  },
+  "steps": {
+    "confirm_fiscal_ownership": {
+      "title": "Confirmar el dominio fiscal del terreno",
+      "requirement": "El terreno figura como inmueble fiscal en el catastro de Bienes Nacionales y tiene rol vigente en el SII.",
+      "responsible": "Bienes Nacionales",
+      "legal_basis_search": {
+        "norm": "dl_1939",
+        "topic": "administración de los bienes inmuebles fiscales"
+      },
+      "legal_basis_status": "pending",
+      "legal_basis_source_ids": [],
+      "legal_term_status": "pending",
+      "legal_term_days": null
+    },
+    "request_serviu_transfer": {
+      "title": "Solicitar la destinación o transferencia del terreno al SERVIU",
+      "requirement": "Hay una solicitud de destinación o transferencia del terreno al SERVIU ingresada en Bienes Nacionales.",
+      "responsible": "SERVIU",
+      "legal_basis_search": {
+        "norm": "dl_1939",
+        "topic": "destinación y transferencia de inmuebles fiscales a servicios públicos"
+      },
+      "legal_basis_status": "pending",
+      "legal_basis_source_ids": [],
+      "legal_term_status": "pending",
+      "legal_term_days": null
+    },
+    "confirm_residential_use": {
+      "title": "Obtener el certificado de informaciones previas con uso residencial",
+      "requirement": "La DOM emitió un certificado de informaciones previas que indica uso residencial permitido en la zona del terreno.",
+      "responsible": "Dirección de Obras Municipales",
+      "legal_basis_search": { "norm": "lguc", "topic": "certificado de informaciones previas" },
+      "legal_basis_status": "pending",
+      "legal_basis_source_ids": [],
+      "legal_term_status": "pending",
+      "legal_term_days": null
+    },
+    "confirm_current_land_use": {
+      "title": "Obtener el certificado de informaciones previas con los usos actuales",
+      "requirement": "La DOM emitió un certificado de informaciones previas que indica los usos de suelo permitidos hoy en la zona del terreno.",
+      "responsible": "Dirección de Obras Municipales",
+      "legal_basis_search": { "norm": "lguc", "topic": "certificado de informaciones previas" },
+      "legal_basis_status": "pending",
+      "legal_basis_source_ids": [],
+      "legal_term_status": "pending",
+      "legal_term_days": null
+    },
+    "enable_residential_use": {
+      "title": "Habilitar el uso residencial del terreno",
+      "requirement": "Hay un acto aprobado, como una modificación del plan regulador comunal, que permite uso residencial en el terreno.",
+      "responsible": "Municipalidad y SEREMI MINVU",
+      "legal_basis_search": { "norm": "lguc", "topic": "modificación del plan regulador comunal" },
+      "legal_basis_status": "pending",
+      "legal_basis_source_ids": [],
+      "legal_term_status": "pending",
+      "legal_term_days": null
+    },
+    "check_risk_area": {
+      "title": "Verificar que el terreno no esté en un área de riesgo que impida habitarlo",
+      "requirement": "El plan regulador y los estudios de riesgo vigentes no declaran el terreno como área de riesgo que impida el uso habitacional.",
+      "responsible": "Dirección de Obras Municipales",
+      "legal_basis_search": {
+        "norm": "oguc",
+        "topic": "áreas de riesgo en los instrumentos de planificación territorial"
+      },
+      "legal_basis_status": "pending",
+      "legal_basis_source_ids": [],
+      "legal_term_status": "pending",
+      "legal_term_days": null
+    },
+    "title_study": {
+      "title": "Hacer el estudio de títulos del terreno",
+      "requirement": "Hay un estudio de títulos que identifica al propietario inscrito del terreno en el Conservador de Bienes Raíces.",
+      "responsible": "SERVIU",
+      "legal_basis_search": null,
+      "legal_basis_status": "pending",
+      "legal_basis_source_ids": [],
+      "legal_term_status": "pending",
+      "legal_term_days": null
+    },
+    "define_acquisition_route": {
+      "title": "Definir la vía de adquisición o saneamiento del terreno",
+      "requirement": "Está definida y documentada la vía para que el terreno pase a dominio público o de las familias: compra, expropiación o saneamiento.",
+      "responsible": "SERVIU",
+      "legal_basis_search": { "norm": "dl_2695", "topic": "regularización de la posesión" },
+      "legal_basis_status": "pending",
+      "legal_basis_source_ids": [],
+      "legal_term_status": "pending",
+      "legal_term_days": null
+    },
+    "sanitary_feasibility": {
+      "title": "Obtener la factibilidad de agua potable y alcantarillado",
+      "requirement": "La empresa sanitaria emitió un certificado de factibilidad de agua potable y alcantarillado para el terreno.",
+      "responsible": "Empresa sanitaria",
+      "legal_basis_search": {
+        "norm": "oguc",
+        "topic": "factibilidad de dotación de servicios de agua potable y alcantarillado"
+      },
+      "legal_basis_status": "pending",
+      "legal_basis_source_ids": [],
+      "legal_term_status": "pending",
+      "legal_term_days": null
+    },
+    "approve_subdivision": {
+      "title": "Aprobar el loteo con urbanización",
+      "requirement": "La DOM aprobó el proyecto de loteo con urbanización del terreno.",
+      "responsible": "Dirección de Obras Municipales",
+      "legal_basis_search": { "norm": "lguc", "topic": "aprobación de loteos con urbanización" },
+      "legal_basis_status": "pending",
+      "legal_basis_source_ids": [],
+      "legal_term_status": "pending",
+      "legal_term_days": null
+    },
+    "building_permit": {
+      "title": "Obtener el permiso de edificación",
+      "requirement": "La DOM otorgó el permiso de edificación del proyecto habitacional en el terreno.",
+      "responsible": "Dirección de Obras Municipales",
+      "legal_basis_search": {
+        "norm": "lguc",
+        "topic": "permiso de edificación y plazo de la Dirección de Obras"
+      },
+      "legal_basis_status": "pending",
+      "legal_basis_source_ids": [],
+      "legal_term_status": "pending",
+      "legal_term_days": null
+    }
+  },
+  "templates": {
+    "fiscal_residential": [
+      "confirm_fiscal_ownership",
+      "request_serviu_transfer",
+      "confirm_residential_use",
+      "sanitary_feasibility",
+      "building_permit"
+    ],
+    "fiscal_non_residential": [
+      "confirm_fiscal_ownership",
+      "request_serviu_transfer",
+      "confirm_current_land_use",
+      "enable_residential_use",
+      "sanitary_feasibility",
+      "building_permit"
+    ],
+    "stay_fiscal": [
+      "confirm_fiscal_ownership",
+      "confirm_residential_use",
+      "check_risk_area",
+      "request_serviu_transfer",
+      "approve_subdivision",
+      "building_permit"
+    ],
+    "stay_unknown_ownership": [
+      "title_study",
+      "define_acquisition_route",
+      "confirm_residential_use",
+      "check_risk_area",
+      "approve_subdivision",
+      "building_permit"
+    ]
+  },
+  "sources": []
+}
