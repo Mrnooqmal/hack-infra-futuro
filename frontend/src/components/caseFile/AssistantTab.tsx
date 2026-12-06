@@ -11,7 +11,6 @@ import { Button, FileUpload } from '../ui';
 import { AgentTab, RunView } from './AgentTab';
 import { AssistantSummary } from './AssistantSummary';
 import { AssistantSuggestions } from './AssistantSuggestions';
-import { AssistantSummaryBar } from './AssistantSummaryBar';
 import { AssistantThread } from './AssistantThread';
 import type { DocumentEntry } from './documentModel';
 import section from './section.module.css';
@@ -48,7 +47,7 @@ const FocusAssistant = ({
   };
   return (
     <div className={[styles.tab, styles.focusTab].join(' ')}>
-      <AssistantSummaryBar report={report} />
+      {!report.procedure_route?.steps.length && <p className={section.hint}>{T.noRoute}</p>}
       <AssistantThread report={report} messages={messages} documents={documents} />
       {active && (
         <div>

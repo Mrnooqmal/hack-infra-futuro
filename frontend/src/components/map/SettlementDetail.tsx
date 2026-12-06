@@ -12,6 +12,7 @@ type SettlementDetailProps = {
   onOpen?: (id: string) => void;
   onDecide?: (id: string) => void;
   onTuneWeights?: (id: string) => void;
+  tuning?: boolean;
 };
 
 const CheckList = ({ title, checks }: { title: string; checks: SettlementCheck[] }) => (
@@ -43,6 +44,7 @@ export const SettlementDetail = ({
   onOpen,
   onDecide,
   onTuneWeights,
+  tuning = false,
 }: SettlementDetailProps) => (
   <div className={styles.detail}>
     {isFocusLayout && onOpen && (
@@ -68,7 +70,7 @@ export const SettlementDetail = ({
       <div className={styles.nearby}>
         <p className={styles.text}>{view.nearbyText}</p>
         {view.coverage && <Coverage coverage={view.coverage} />}
-        {view.candidates.length > 0 && (
+        {view.candidates.length > 0 && !tuning && (
           <CandidateList
             candidates={view.candidates}
             onTuneWeights={onTuneWeights && (() => onTuneWeights(view.id))}

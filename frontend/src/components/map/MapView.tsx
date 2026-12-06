@@ -143,6 +143,7 @@ export const MapView = ({ data, commune, query, onQueryChange }: MapViewProps) =
             onOpen={openAgent}
             onDecide={openDecision}
             onTuneWeights={openWeights}
+            tuningId={weightsView?.id ?? null}
           />
           <div
             className={[styles.side, pane === 'map' ? undefined : styles.inactive]

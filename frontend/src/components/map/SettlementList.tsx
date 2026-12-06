@@ -21,6 +21,7 @@ type SettlementListProps = {
   onOpen?: (id: string) => void;
   onDecide?: (id: string) => void;
   onTuneWeights?: (id: string) => void;
+  tuningId?: string | null;
   className?: string;
 };
 
@@ -31,6 +32,7 @@ const SettlementRow = ({
   onOpen,
   onDecide,
   onTuneWeights,
+  tuning,
 }: {
   view: SettlementView;
   selected: boolean;
@@ -38,6 +40,7 @@ const SettlementRow = ({
   onOpen?: (id: string) => void;
   onDecide?: (id: string) => void;
   onTuneWeights?: (id: string) => void;
+  tuning: boolean;
 }) => {
   const itemRef = useRef<HTMLLIElement>(null);
   useEffect(() => {
@@ -64,6 +67,7 @@ const SettlementRow = ({
           onOpen={onOpen}
           onDecide={onDecide}
           onTuneWeights={onTuneWeights}
+          tuning={tuning}
         />
       )}
     </li>
@@ -83,6 +87,7 @@ export const SettlementList = ({
   onOpen,
   onDecide,
   onTuneWeights,
+  tuningId = null,
   className,
 }: SettlementListProps) => (
   <Card
@@ -125,6 +130,7 @@ export const SettlementList = ({
               onOpen={onOpen}
               onDecide={onDecide}
               onTuneWeights={onTuneWeights}
+              tuning={view.id === tuningId}
             />
           ))}
         </ul>

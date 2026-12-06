@@ -1,4 +1,5 @@
 import type { Report } from '@hif/contracts';
+import { FileText } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { TEXTS } from '../../constants/texts';
 import type { ChatMessage } from '../../hooks/useAgentChat';
@@ -89,15 +90,21 @@ type AgentBubbleProps = { lines: string[]; working?: boolean; children?: ReactNo
 const AgentBubble = ({ lines, working = false, children }: AgentBubbleProps) => (
   <li className={[styles.message, styles.agent].join(' ')}>
     <span className={styles.author}>{C.agentName}</span>
-    <p className={styles.text}>
-      {working && (
-        <span className={styles.pending}>
-          <Spinner size="sm" />{' '}
-        </span>
-      )}
-      {lines.join('\n')}
+    <p className={[styles.text, working && styles.working].filter(Boolean).join(' ')}>
+      {working && <Spinner size="sm" />}
+      <span>{lines.join('\n')}</span>
     </p>
     {children}
+  </li>
+);
+
+const UploadBubble = ({ doc }: { doc: DocumentEntry }) => (
+  <li className={[styles.message, styles.user].join(' ')}>
+    <span className={styles.author}>{C.you}</span>
+    <p className={[styles.text, styles.file].join(' ')}>
+      <FileText className={styles.fileIcon} aria-hidden />
+      <span className={styles.fileName}>{nameOf(doc)}</span>
+    </p>
   </li>
 );
 
@@ -123,6 +130,7 @@ const MessageItem = ({ message }: { message: ChatMessage }) => (
 
 const Item = ({ item, report }: { item: ThreadItem; report: Report }) => {
   if (item.kind === 'message') return <MessageItem message={item.message} />;
+  if (item.kind === 'upload') return <UploadBubble doc={item.doc} />;
   if (item.kind === 'batch') return <AgentBubble lines={batchLines(item.docs, report)} />;
   return (
     <AgentBubble lines={documentLines(item.doc, report)} working={isInProgress(item.doc)}>

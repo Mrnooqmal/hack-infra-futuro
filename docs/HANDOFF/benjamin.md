@@ -4,6 +4,26 @@
 
 2026-12-06 (B3, confirmación de pasos; B2, ficha actualizada con el veredicto; D1, checklists de documentos; T29, documentos del caso; T23, actas de decisión)
 
+## Ajustes del chat del asistente (rama fix/frontend-assistant-chat-ux)
+
+### Qué hice
+
+- `AssistantSummaryBar`: la barra de pasos sale del chat y va en la cabecera del panel (fila de "Agente de expediente"); al pulsarla abre un `Popover` con el siguiente paso y qué falta. En celular ocupa una segunda línea de la cabecera.
+- Pesos del ranking: con el panel abierto, el listado de terrenos con puntajes y descartados se muestra en `WeightsPanel` bajo los ajustes y se oculta del detalle del campamento.
+- `assistantThread.ts`: cada documento subido genera un mensaje enviado (`upload`) con el nombre del archivo, justo antes de la respuesta del agente ("Recibí ...").
+- `Conversation.module.css`: el indicador de carga de las respuestas queda centrado en vertical con el texto.
+
+### Qué falta
+
+1. Revisar en el navegador en 360, 768 y 1280 px; solo corrí typecheck, lint y pruebas.
+2. Sin commit todavía.
+
+### Cómo probarlo
+
+```
+cd frontend && npm run typecheck && npm run lint && npm test
+```
+
 ## B3, confirmación de un paso por una persona (Benja S, rama feat/backend-step-confirmation)
 
 ### Qué hice
