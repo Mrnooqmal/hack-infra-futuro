@@ -4,7 +4,9 @@ import type { Source } from '@hif/contracts';
 import {
   DOCUMENT_SLUG_PATTERN,
   MAX_PASSAGE_CHARS,
+  MAX_PASSAGES,
   MAX_QUERY_TERMS,
+  ZONE_CODE_PATTERN,
 } from '../../constants/documents';
 import { redactNames } from '../croma/name-redaction';
 
@@ -27,6 +29,7 @@ export interface DocumentReaderOptions {
 
 interface Section {
   location: string;
+  zoneCode: string | null;
   text: string;
 }
 
@@ -47,6 +50,9 @@ const queryTerms = (query: string): string[] =>
     ),
   ].slice(0, MAX_QUERY_TERMS);
 
+const zoneCodes = (value: string): string[] =>
+  [...fold(value).matchAll(ZONE_CODE_PATTERN)].map(([, letters, number]) => `${letters}${number}`);
+
 const sectionLocation = (article: string | null, zone: string | null): string =>
   [article ? `Artículo ${article}` : null, zone ? `Zona ${zone}` : null]
     .filter((part): part is string => part !== null)
@@ -56,10 +62,18 @@ const parseSections = (text: string): Section[] => {
   const sections: Section[] = [];
   let article: string | null = null;
   let zone: string | null = null;
-  let current: { location: string; lines: string[] } | null = { location: '', lines: [] };
+  let current: { location: string; zoneCode: string | null; lines: string[] } | null = {
+    location: '',
+    zoneCode: null,
+    lines: [],
+  };
   const flush = () => {
     if (current && current.lines.join(' ').trim()) {
-      sections.push({ location: current.location, text: current.lines.join('\n').trim() });
+      sections.push({
+        location: current.location,
+        zoneCode: current.zoneCode,
+        text: current.lines.join('\n').trim(),
+      });
     }
   };
   for (const rawLine of text.split('\n')) {
@@ -70,13 +84,17 @@ const parseSections = (text: string): Section[] => {
       article = articleMatch[1];
       zone = null;
       flush();
-      current = { location: sectionLocation(article, zone), lines: [line] };
+      current = { location: sectionLocation(article, zone), zoneCode: null, lines: [line] };
       continue;
     }
     if (zoneMatch?.[1]) {
       zone = zoneMatch[1].trim();
       flush();
-      current = { location: sectionLocation(article, zone), lines: [line] };
+      current = {
+        location: sectionLocation(article, zone),
+        zoneCode: zoneCodes(zone)[0] ?? null,
+        lines: [line],
+      };
       continue;
     }
     if (current) {
@@ -117,10 +135,21 @@ const excerpt = (section: Section, terms: string[]): string => {
   return kept.join('\n').trim();
 };
 
-const scoreSection = (section: Section, terms: string[]): number => {
+const termHits = (section: Section, terms: string[]): number => {
   const text = normalized(`${section.location} ${section.text}`);
   return terms.reduce((total, term) => total + (text.includes(term) ? 1 : 0), 0);
 };
+
+const rankSection = (section: Section, terms: string[], zones: string[]) => ({
+  section,
+  zoneMatch: section.zoneCode !== null && zones.includes(section.zoneCode),
+  hits: termHits(section, terms),
+});
+
+type RankedSection = ReturnType<typeof rankSection>;
+
+const byRelevance = (a: RankedSection, b: RankedSection): number =>
+  Number(b.zoneMatch) - Number(a.zoneMatch) || b.hits - a.hits;
 
 const findSource = (sources: Source[], slug: string): Source | undefined =>
   sources.find(
@@ -139,15 +168,16 @@ export const createDocumentReader = (options: DocumentReaderOptions) => {
     }
     const text = await readFile(join(documentsDir, `${slug}.md`), 'utf-8');
     const terms = queryTerms(query);
-    if (terms.length === 0) {
+    const zones = zoneCodes(query);
+    if (terms.length === 0 && zones.length === 0) {
       return [];
     }
     return parseSections(text)
       .filter((section) => section.location)
-      .map((section) => ({ section, hits: scoreSection(section, terms) }))
-      .filter(({ hits }) => hits > 0)
-      .sort((a, b) => b.hits - a.hits)
-      .slice(0, 5)
+      .map((section) => rankSection(section, terms, zones))
+      .filter(({ hits, zoneMatch }) => hits > 0 || zoneMatch)
+      .sort(byRelevance)
+      .slice(0, MAX_PASSAGES)
       .map(({ section }) => ({
         slug,
         title: source.title,
