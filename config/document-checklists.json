@@ -1,15 +1,11 @@
 {
-  "source": "OGUC art. 1.4.4 y normas citadas",
+  "source": "Normas citadas en cada punto (data/processed/sources.json)",
   "retrieved_at": "2026-12-06",
   "checklists": {
     "cip": {
       "title": "Certificado de informaciones previas",
       "issuer": "Dirección de Obras Municipales (o SEREMI de Vivienda y Urbanismo si la municipalidad no tiene DOM)",
-      "identify_by": [
-        "certificado de informaciones previas",
-        "C.I.P.",
-        "formulario 5.2"
-      ],
+      "identify_by": ["certificado de informaciones previas", "C.I.P.", "formulario 5.2"],
       "validity": {
         "rule": "Mantiene su validez mientras no entren en vigencia modificaciones al instrumento de planificación territorial o a las disposiciones legales o reglamentarias que afecten las normas urbanísticas aplicables al predio.",
         "source_id": "uploaded_document:oguc-art1.4.4"
@@ -69,6 +65,225 @@
           "id": "limite_urbano",
           "requirement": "Límite urbano o de extensión urbana",
           "source_id": "uploaded_document:oguc-art1.4.4"
+        }
+      ]
+    },
+    "bienes_nacionales": {
+      "title": "Ficha o calificación del inmueble fiscal de Bienes Nacionales",
+      "issuer": "Ministerio de Bienes Nacionales o su Secretaría Regional Ministerial",
+      "identify_by": [
+        "ficha del inmueble fiscal",
+        "ficha catastral",
+        "calificación del inmueble fiscal"
+      ],
+      "validity": {
+        "rule": "La ley no fija plazo de vigencia para la calificación. Habilita al MINVU para solicitar la transferencia del terreno mientras siga siendo fiscal, lo que se confirma con el certificado de dominio vigente.",
+        "source_id": "ley_chile:1176603:art14"
+      },
+      "items": [
+        {
+          "id": "emisor_fecha",
+          "requirement": "Emitida por el Ministerio de Bienes Nacionales o su SEREMI, con fecha",
+          "source_id": "uploaded_document:dl-1939-art1"
+        },
+        {
+          "id": "rol",
+          "requirement": "Número de rol de avalúo del inmueble",
+          "cross_check": "land.rol",
+          "note": "Ninguna norma cargada exige este dato en el documento; sirve para cruzarlo con el terreno."
+        },
+        {
+          "id": "comuna",
+          "requirement": "Comuna en que se ubica el inmueble",
+          "cross_check": "land.commune",
+          "note": "Ninguna norma cargada exige este dato en el documento; sirve para cruzarlo con el terreno."
+        },
+        {
+          "id": "superficie",
+          "requirement": "Superficie del inmueble",
+          "cross_check": "land.area_m2",
+          "note": "Ninguna norma cargada exige este dato. land.area_m2 se calcula desde el polígono de Bienes Nacionales, así que una diferencia menor no es por sí sola un error."
+        },
+        {
+          "id": "inmueble_fiscal",
+          "requirement": "El inmueble es fiscal y lo administra el Ministerio de Bienes Nacionales",
+          "source_id": "uploaded_document:dl-1939-art1"
+        },
+        {
+          "id": "apto_vivienda_social",
+          "requirement": "Calificación del inmueble como apto para la construcción de viviendas sociales",
+          "source_id": "ley_chile:1176603:art14"
+        },
+        {
+          "id": "destinacion_vigente",
+          "requirement": "Destinación, concesión u otra afectación vigente del inmueble, si existe",
+          "note": "Sin norma cargada: las destinaciones y concesiones están en otros artículos del D.L. 1.939 que no se citan como fuente. Una afectación vigente puede impedir la transferencia."
+        }
+      ]
+    },
+    "dominio_vigente": {
+      "title": "Certificado de dominio vigente",
+      "issuer": "Conservador de Bienes Raíces de la comuna",
+      "identify_by": ["certificado de dominio vigente", "dominio vigente"],
+      "validity": {
+        "rule": "Ninguna norma cargada fija su vigencia. Certifica el dominio a la fecha de emisión; cada trámite que lo pide fija la antigüedad máxima que acepta.",
+        "note": "Sin norma cargada: el Reglamento del Registro Conservatorio de Bienes Raíces no está en data/documents. Punto de práctica registral, sin fuente citada."
+      },
+      "items": [
+        {
+          "id": "emisor_fecha",
+          "requirement": "Emitido por el Conservador de Bienes Raíces, con fecha de emisión",
+          "note": "Sin norma cargada: el Reglamento del Registro Conservatorio de Bienes Raíces no está en data/documents. Punto de práctica registral, sin fuente citada."
+        },
+        {
+          "id": "inscripcion",
+          "requirement": "Inscripción en el Registro de Propiedad con fojas, número y año",
+          "note": "Sin norma cargada: el Reglamento del Registro Conservatorio de Bienes Raíces no está en data/documents. Punto de práctica registral, sin fuente citada."
+        },
+        {
+          "id": "titular",
+          "requirement": "Titular del dominio; para un terreno fiscal, el Fisco de Chile",
+          "note": "Sin norma cargada: el Reglamento del Registro Conservatorio de Bienes Raíces no está en data/documents. Punto de práctica registral, sin fuente citada."
+        },
+        {
+          "id": "vigencia",
+          "requirement": "Certifica que la inscripción de dominio está vigente a la fecha de emisión",
+          "note": "Sin norma cargada: el Reglamento del Registro Conservatorio de Bienes Raíces no está en data/documents. Punto de práctica registral, sin fuente citada."
+        },
+        {
+          "id": "rol",
+          "requirement": "Número de rol de avalúo o individualización del inmueble",
+          "cross_check": "land.rol",
+          "note": "Sin norma cargada: el Reglamento del Registro Conservatorio de Bienes Raíces no está en data/documents. Punto de práctica registral, sin fuente citada."
+        },
+        {
+          "id": "comuna",
+          "requirement": "Comuna en que se ubica el inmueble",
+          "cross_check": "land.commune",
+          "note": "Sin norma cargada: el Reglamento del Registro Conservatorio de Bienes Raíces no está en data/documents. Punto de práctica registral, sin fuente citada."
+        },
+        {
+          "id": "anotaciones_marginales",
+          "requirement": "Anotaciones al margen de la inscripción que afecten el dominio, si existen",
+          "note": "Sin norma cargada: el Reglamento del Registro Conservatorio de Bienes Raíces no está en data/documents. Punto de práctica registral, sin fuente citada."
+        }
+      ]
+    },
+    "factibilidad_sanitaria": {
+      "title": "Certificado de factibilidad de dación de servicios de agua potable y alcantarillado",
+      "issuer": "Empresa de servicios sanitarios correspondiente",
+      "identify_by": [
+        "certificado de factibilidad",
+        "factibilidad de dación de servicios",
+        "factibilidad de agua potable"
+      ],
+      "validity": {
+        "rule": "La OGUC lo exige junto a la solicitud del permiso de edificación de obra nueva. Ninguna norma cargada fija su vigencia; se revisa el plazo que indique el propio certificado.",
+        "source_id": "uploaded_document:oguc-art5.1.6"
+      },
+      "items": [
+        {
+          "id": "emisor_fecha_numero_sanitaria",
+          "requirement": "Emitido por la empresa de servicios sanitarios correspondiente, con fecha y número",
+          "source_id": "uploaded_document:oguc-art5.1.6"
+        },
+        {
+          "id": "rol",
+          "requirement": "Predio al que se otorga la factibilidad, identificado por su rol o su dirección",
+          "cross_check": "land.rol",
+          "note": "Ninguna norma cargada exige este dato en el documento; sirve para cruzarlo con el terreno."
+        },
+        {
+          "id": "interesado",
+          "requirement": "Certificado a nombre del interesado en el proyecto, que debe presentarlo; para un terreno del SERVIU, el SERVIU",
+          "source_id": "uploaded_document:oguc-art1.4.5"
+        },
+        {
+          "id": "agua_potable",
+          "requirement": "Factibilidad de dación del servicio de agua potable",
+          "source_id": "uploaded_document:oguc-art5.1.6"
+        },
+        {
+          "id": "alcantarillado",
+          "requirement": "Factibilidad de dación del servicio de alcantarillado",
+          "source_id": "uploaded_document:oguc-art5.1.6"
+        },
+        {
+          "id": "viviendas_cubiertas",
+          "requirement": "Número de viviendas o caudal para el que se otorga la factibilidad",
+          "cross_check": "land.estimated_capacity_households",
+          "note": "Ninguna norma cargada exige este dato. Se compara con la capacidad estimada del terreno para saber si la factibilidad alcanza para las familias."
+        },
+        {
+          "id": "condiciones",
+          "requirement": "Obras o condiciones que la empresa exige para dar el servicio, si las hay",
+          "note": "Ninguna norma cargada fija su contenido; lo define cada empresa sanitaria en el certificado."
+        }
+      ]
+    },
+    "permiso_edificacion": {
+      "title": "Permiso de edificación",
+      "issuer": "Dirección de Obras Municipales",
+      "identify_by": ["permiso de edificación", "permiso de obra nueva"],
+      "validity": {
+        "rule": "Caduca automáticamente a los tres años de concedido si las obras no se iniciaron o permanecieron paralizadas durante ese lapso.",
+        "source_id": "uploaded_document:oguc-art1.4.17"
+      },
+      "items": [
+        {
+          "id": "emisor_fecha_numero",
+          "requirement": "Otorgado por la DOM, fechado y numerado",
+          "source_id": "uploaded_document:lguc-art116"
+        },
+        {
+          "id": "propietario",
+          "requirement": "Otorgado a solicitud del propietario del predio",
+          "source_id": "uploaded_document:lguc-art116"
+        },
+        {
+          "id": "rol",
+          "requirement": "Número de rol de avalúo del predio",
+          "cross_check": "land.rol",
+          "note": "Ninguna norma cargada exige este dato en el documento; sirve para cruzarlo con el terreno."
+        },
+        {
+          "id": "zona_prc",
+          "requirement": "Zona o subzona del Plan Regulador Comunal del predio, según el certificado de informaciones previas que sirvió de base",
+          "cross_check": "land.prc_zone.code",
+          "source_id": "uploaded_document:oguc-art5.1.6"
+        },
+        {
+          "id": "destino_vivienda",
+          "requirement": "Destino de la edificación según los planos del proyecto: vivienda",
+          "cross_check": "land.prc_zone.residential_allowed",
+          "source_id": "uploaded_document:oguc-art5.1.6"
+        },
+        {
+          "id": "densidad",
+          "requirement": "Número de viviendas y densidad del proyecto, dentro de la máxima de la zona",
+          "cross_check": "land.prc_zone.max_density_hab_ha",
+          "note": "La densidad máxima sale del certificado de informaciones previas (OGUC art. 1.4.4); ninguna norma cargada exige repetirla en el permiso."
+        },
+        {
+          "id": "cip_base",
+          "requirement": "Certificado de informaciones previas vigente que sirvió de base para el proyecto",
+          "source_id": "uploaded_document:oguc-art5.1.6"
+        },
+        {
+          "id": "factibilidad_base",
+          "requirement": "Certificado de factibilidad de agua potable y alcantarillado presentado con la solicitud",
+          "source_id": "uploaded_document:oguc-art5.1.6"
+        },
+        {
+          "id": "estudio_riesgo",
+          "requirement": "Estudio fundado aprobado por el organismo competente, si el predio está en un área de riesgo del Plan Regulador",
+          "cross_check": "land.risks",
+          "source_id": "uploaded_document:oguc-art2.1.17"
+        },
+        {
+          "id": "fecha_solicitud",
+          "requirement": "Fecha de ingreso de la solicitud, para revisar el plazo de la DOM: 25 días hábiles, o 15 con informe favorable de revisor independiente",
+          "source_id": "uploaded_document:lguc-art118"
         }
       ]
     }

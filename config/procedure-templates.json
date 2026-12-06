@@ -87,6 +87,11 @@
       "document": "lguc",
       "article": "118",
       "title": "LGUC, artículo 118: plazo de la Dirección de Obras Municipales para pronunciarse sobre el permiso"
+    },
+    "uploaded_document:oguc-art1.4.17": {
+      "document": "oguc",
+      "article": "1.4.17",
+      "title": "OGUC, artículo 1.4.17: caducidad del permiso si las obras no se inician o quedan paralizadas durante tres años"
     }
   },
   "steps": {
@@ -457,6 +462,16 @@
       "excerpt": "Artículo 118.- La Dirección de Obras Municipales dispondrá del plazo de veinticinco días hábiles, contado desde la presentación de la solicitud y sus antecedentes, para pronunciarse sobre los permisos de construcción. Dicho plazo será de quince días hábiles si a la solicitud se acompaña informe favorable de un revisor independiente, con inscripción vigente en el registro a que se refiere el inciso primero del artículo 116 bis. Excepcionalmente, los plazos indicados en el inciso anterior serán de: a) Cincuenta días hábiles en proyectos de edificación cuya carga de ocupación sea igual o superior a 1.000 personas, o de treinta días hábiles si a dicha solicitud se acompaña informe favorable de un revisor independiente. b) Quince días hábiles en el caso de solicitudes de permisos de edificación de obras menores o de autorizaciones de fusión. El Director de Obras Municipales deberá realizar un examen de admisibilidad formal destinado a verificar que se acompañan los antecedentes exigidos para cada tipo de solicitud y que aquéllos corresponden al proyecto respectivo. Si la solicitud no cumple con dichas exigencias declarará su inadmisibilidad mediante resolución, con indicación de la causal que funda el rechazo del ingreso. Lo dispuesto en los artículos 12 y 118 bis será aplicable al caso de las resoluciones que declaren inadmisible una solicitud. La solicitud se entenderá acogida a trámite si el Director de Obras Municipales no emite aquella resolución dentro de los primeros cinco...",
       "data_date": "2026-02-11",
       "retrieved_at": "2026-12-06T03:05:00-03:00"
+    },
+    {
+      "id": "uploaded_document:oguc-art1.4.17",
+      "type": "uploaded_document",
+      "title": "OGUC, artículo 1.4.17: caducidad del permiso si las obras no se inician o quedan paralizadas durante tres años",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=8201",
+      "reference": "OGUC (D.S. 47/1992), art. 1.4.17",
+      "excerpt": "Artículo 1.4.17. El permiso caducará automáticamente a los tres años de concedido si no se hubieren iniciado las obras correspondientes o si éstas hubieren permanecido paralizadas durante el mismo lapso. Una obra se entenderá iniciada una vez realizados los trazados y comenzadas las excavaciones contempladas en los planos del proyecto.",
+      "data_date": "2026-10-02",
+      "retrieved_at": "2026-12-06T03:06:00-03:00"
     }
   ]
 }
