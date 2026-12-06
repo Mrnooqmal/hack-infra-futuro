@@ -84,7 +84,7 @@ Si el domingo a las 08:00 la arquitectura completa no funciona de punta a punta,
 | V02 | Confirmar si Manuel Bustos está en entrega de títulos de dominio (caso "radicar") | Orq. | pendiente |
 | V03 | Revisar en el PRC si el rol 2184-21 (dirección "EQUIP DEPORTIVO") permite vivienda | P1 | terminado: según la capa del PRC, el rol 2184-21 cae en zona V7, que permite vivienda. Falta confirmarlo en la ordenanza |
 | V04 | Verificar el 41,7% en el PDF de TECHO | Orq. | pendiente |
-| V05 | Buscar capas de riesgo de incendio y remoción en masa | P1 | pendiente |
+| V05 | Buscar capas de riesgo de incendio y remoción en masa | P1 | terminado: incendio (SERVIU Valparaíso) y remoción (SERNAGEOMIN 2005) en settlements y lands; inundación sigue faltante |
 | V06 | Revisar el estado real de los campamentos elegidos para la demo | Orq. | pendiente |
 | V07 | Definir el nombre del producto (antes del video y la publicación en redes) | Todos | pendiente |
 

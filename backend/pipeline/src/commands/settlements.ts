@@ -9,6 +9,12 @@ import {
   TSUNAMI_SOURCE_ID,
 } from '../constants/sources.ts';
 import { COMMUNE_CODES } from '../constants/territory.ts';
+import {
+  LANDSLIDE_SOURCE,
+  LANDSLIDE_SOURCE_ID,
+  WILDFIRE_SOURCE,
+  WILDFIRE_SOURCE_ID,
+} from '../constants/risks.ts';
 import { assertContract } from '../schemas/contracts.ts';
 import {
   buildSettlement,
@@ -19,7 +25,8 @@ import { rawSourceRecord, upsertSources } from '../services/source-registry.ts';
 import { FISCAL_LANDS_SOURCE, loadFiscalParcels } from '../sources/fiscal-lands.ts';
 import { loadPrcZones, PRC_VINA_SOURCE, type PrcZone } from '../sources/prc.ts';
 import { loadSettlementFeatures } from '../sources/settlements.ts';
-import { loadTsunamiAreas, TSUNAMI_SOURCE } from '../sources/tsunami.ts';
+import { TSUNAMI_SOURCE } from '../sources/tsunami.ts';
+import { loadHazardLayers } from '../services/territory-layers.ts';
 import type { SettlementProperties, SourceRecord } from '../types/settlement.ts';
 
 const SETTLEMENTS_SOURCE = 'settlements_shapefile_zip';
@@ -28,7 +35,7 @@ const ROL_IN_LAND_ID = /^\d{5}-(.+)$/;
 const layers: SettlementLayers = {
   fiscalParcels: loadFiscalParcels(),
   prcZones: loadPrcZones(),
-  tsunamiAreas: loadTsunamiAreas(),
+  hazards: loadHazardLayers(),
 };
 
 const features = (await loadSettlementFeatures()).filter((f) => f.record.COMUNA in COMMUNE_CODES);
@@ -72,6 +79,8 @@ const sources: SourceRecord[] = [
   ...fiscalSources(properties),
   ...prcSources(built),
   rawSourceRecord(TSUNAMI_SOURCE, { id: TSUNAMI_SOURCE_ID, type: 'senapred' }),
+  rawSourceRecord(WILDFIRE_SOURCE, { id: WILDFIRE_SOURCE_ID, type: 'web' }),
+  rawSourceRecord(LANDSLIDE_SOURCE, { id: LANDSLIDE_SOURCE_ID, type: 'web' }),
   {
     ...rawSourceRecord(SETTLEMENTS_SOURCE, { id: MISSING_DATA_SOURCE_ID, type: 'manual' }),
     title: MISSING_DATA_TITLE,

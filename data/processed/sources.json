@@ -3848,5 +3848,25 @@
     "excerpt": "EDUCACION Y CULTURA",
     "data_date": null,
     "retrieved_at": "2026-12-05T21:25:06.693Z"
+  },
+  {
+    "title": "Peligro de remociones en masa de Valparaíso, Viña del Mar y Concón, escala 1:10.000, SERNAGEOMIN 2005 (IR-05-29)",
+    "url": "https://services1.arcgis.com/OyjvVdFTl5hfSdX3/arcgis/rest/services/REMOCIONES_EN_MASA_SNGM_2005_IR_05_29/FeatureServer",
+    "reference": null,
+    "excerpt": null,
+    "data_date": "2005",
+    "retrieved_at": "2026-12-06T02:16:40.949Z",
+    "id": "web:sernageomin-remociones-2005",
+    "type": "web"
+  },
+  {
+    "title": "Riesgo de incendios urbano forestales, Área Metropolitana de Valparaíso, SERVIU Valparaíso (metodología CONAF 2022)",
+    "url": "https://minvu.maps.arcgis.com/apps/webappviewer/index.html?id=9e29536fa6924b0a9f9e81b5c32b9f4a",
+    "reference": null,
+    "excerpt": null,
+    "data_date": null,
+    "retrieved_at": "2026-12-06T02:16:13.994Z",
+    "id": "web:serviu-riesgo-incendios-amv",
+    "type": "web"
   }
 ]

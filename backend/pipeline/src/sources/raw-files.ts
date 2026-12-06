@@ -8,6 +8,8 @@ export interface DataSource {
   title?: string;
   page_url?: string;
   data_date?: string | null;
+  page_size?: number;
+  coverage_bbox?: [number, number, number, number];
 }
 
 export const dataSources = (): Record<string, DataSource> =>
