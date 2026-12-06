@@ -63,7 +63,7 @@ const buildInput = (job: StoredJob, data: CaseData, deps: ProcessJobDeps): CaseF
     route: planned?.route ?? null,
     routeSources: planned?.sources ?? [],
     availableNorms: data.norms,
-    availableDocuments: [],
+    availableDocuments: data.documents,
     knownSources: data.sources,
     runId: runIdFor(job.report_id),
     reportId: job.report_id,

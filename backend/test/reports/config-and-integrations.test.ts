@@ -114,6 +114,7 @@ describe('published case data', () => {
         prefix: 'data/',
       }),
       listNorms: async () => [{ norm_id: '1', title: 'Norma' }],
+      documents: [{ slug: 'lguc', title: 'Ley General de Urbanismo y Construcciones' }],
     });
 
   it('loads the settlement, land, evaluation and sources by id', async () => {

@@ -20,6 +20,12 @@ generated:
 - El ítem guarda el hash del cuerpo (`settlement_id` y `land_id`, con `land_id` ausente igual a `null`). La misma llave con el mismo cuerpo devuelve el mismo trabajo sin volver a encolar; con otro cuerpo, 409.
 - Si el encolado falla, el trabajo queda `failed` con el error del contrato y la llave sigue ocupada: repetir la solicitud devuelve ese trabajo fallido, y reintentar exige una llave nueva.
 
+## Documentos legales en la nube
+
+- El agente en Lambda lee la ordenanza del PRC de Viña del Mar, la LGUC, la OGUC y el DL 1.939 desde el bucket web, en `data/documents/<slug>.md`, con el mismo lector que usa en local (`createDocumentReaderFrom`) y un cargador sobre S3.
+- La lista de documentos disponibles sale de `config/legal-documents.json`, empaquetado en la Lambda. El permiso de lectura del worker sobre `data/*` ya cubre esa carpeta, así que no hay cambios de Terraform.
+- `npm run publish:data` sube `data/documents/*.md` con `text/markdown`. Los textos son normas públicas y quedan servidos por CloudFront junto con el resto de `data/`.
+
 ## Estados del worker
 
 - `pending` a `running` con una actualización condicional que solo acepta `pending`, o `running` con `updated_at` más viejo que `REPORT_RUN_STALE_SECONDS` (un worker caído). Un mensaje repetido de un trabajo terminado, o en curso y reciente, se ignora.

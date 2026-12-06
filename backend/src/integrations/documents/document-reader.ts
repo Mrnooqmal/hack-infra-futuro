@@ -27,6 +27,11 @@ export interface DocumentReaderOptions {
   sources: Source[];
 }
 
+export interface DocumentLoaderReaderOptions {
+  loadText: (slug: string) => Promise<string>;
+  sources: Source[];
+}
+
 interface Section {
   location: string;
   zoneCode: string | null;
@@ -156,8 +161,8 @@ const findSource = (sources: Source[], slug: string): Source | undefined =>
     (source) => source.type === 'uploaded_document' && source.id === `uploaded_document:${slug}`,
   );
 
-export const createDocumentReader = (options: DocumentReaderOptions) => {
-  const { documentsDir, sources } = options;
+export const createDocumentReaderFrom = (options: DocumentLoaderReaderOptions) => {
+  const { loadText, sources } = options;
   return async (slug: string, query: string): Promise<DocumentPassage[]> => {
     if (!DOCUMENT_SLUG_PATTERN.test(slug)) {
       throw new Error(`Slug de documento inválido: ${slug}`);
@@ -166,7 +171,7 @@ export const createDocumentReader = (options: DocumentReaderOptions) => {
     if (!source) {
       throw new Error(`No hay fuente uploaded_document para el documento ${slug}`);
     }
-    const text = await readFile(join(documentsDir, `${slug}.md`), 'utf-8');
+    const text = await loadText(slug);
     const terms = queryTerms(query);
     const zones = zoneCodes(query);
     if (terms.length === 0 && zones.length === 0) {
@@ -187,3 +192,9 @@ export const createDocumentReader = (options: DocumentReaderOptions) => {
       .filter((passage) => passage.text.trim().length > 0);
   };
 };
+
+export const createDocumentReader = (options: DocumentReaderOptions) =>
+  createDocumentReaderFrom({
+    loadText: (slug) => readFile(join(options.documentsDir, `${slug}.md`), 'utf-8'),
+    sources: options.sources,
+  });
