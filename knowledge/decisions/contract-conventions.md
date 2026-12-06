@@ -32,6 +32,8 @@ Decisiones:
 14. Campamento: `cnc2022-<folio>` del catastro MINVU 2022. Terreno: `<código comuna>-<rol>`, porque el rol se repite entre comunas. Las fuentes de SII, Bienes Nacionales y PRC también llevan el código de comuna. Los roles "NO REGISTRADO" quedan fuera y los duplicados de Bienes Nacionales se unen.
 15. Cada paso de la ruta de trámites lleva `requirement`, la frase verificable que el agente revisa contra la evidencia.
 16. La caché de Croma de Contraloría y del Poder Judicial queda fuera del repo porque trae nombres reales. Al repo, a las fichas y a los registros del agente llegan solo extractos con cada nombre reemplazado por su rol.
+17. Las fuentes `web` usan `web:<organismo>-<conjunto>`.
+18. Los textos oficiales completos (ordenanzas, decretos) se suben con cada nombre de persona reemplazado por su cargo, también el de quienes firman.
 
 ## Relaciones
 
