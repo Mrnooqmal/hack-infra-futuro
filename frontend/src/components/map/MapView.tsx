@@ -5,7 +5,7 @@ import type { MapData } from '../../hooks/useMapData';
 import { AgentPanel } from './AgentPanel';
 import { CoverageBalance } from './CoverageBalance';
 import { fillTemplate } from './format';
-import { buildLandLayer } from './landModel';
+import { buildLandLayer, indexLands } from './landModel';
 import { MapPanel } from './MapPanel';
 import { SettlementList } from './SettlementList';
 import {
@@ -42,7 +42,7 @@ export const MapView = ({ data, commune, query, onQueryChange }: MapViewProps) =
   const [agentId, setAgentId] = useState<string | null>(null);
 
   const views = useMemo(
-    () => buildSettlementViews(data.settlements, data.evaluations, commune),
+    () => buildSettlementViews(data.settlements, data.evaluations, indexLands(data.lands), commune),
     [data, commune],
   );
   const lands = useMemo(() => buildLandLayer(data.lands, commune), [data, commune]);

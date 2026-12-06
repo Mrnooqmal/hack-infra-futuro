@@ -78,6 +78,10 @@ const Legend = () => (
       <Swatch kind="landDiscarded" />
       {TEXTS.map.legendDiscarded}
     </li>
+    <li className={styles.legendItem}>
+      <Swatch kind="landCandidate" />
+      {TEXTS.map.legendCandidate}
+    </li>
     <li className={[styles.legendItem, styles.legendNote].join(' ')}>{TEXTS.map.legendSize}</li>
   </ul>
 );

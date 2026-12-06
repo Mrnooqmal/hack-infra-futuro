@@ -34,3 +34,7 @@ export const BALANCE_TICKS = {
   minorEvery: 2,
   minEndGap: 0.04,
 } as const;
+
+export const VISIBLE_CANDIDATES = 4;
+
+export const CANDIDATE_OUTLINE_PX = 3;

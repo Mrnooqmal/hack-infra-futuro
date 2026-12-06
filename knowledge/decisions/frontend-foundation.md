@@ -16,7 +16,8 @@ generated:
 - Fuente: Source Sans 3 desde `@fontsource/source-sans-3`, servida por el propio sitio. Una sola familia en toda la interfaz.
 - Mapa base: MapLibre GL con el estilo `positron` de OpenFreeMap, sin llave. La URL sale de `VITE_MAP_STYLE_URL`.
 - Datos: el frontend lee `settlements.geojson`, `lands.geojson`, `evaluations.json` y `commune_summary.json` desde `VITE_DATA_BASE_URL` (en desarrollo, `/data`, servido por un plugin de Vite desde la carpeta `data/`). Evaluaciones y resumen son opcionales: si aún no existen, la vista lo dice en vez de inventar cifras.
-- Terreno elegible en el mapa: se calcula con `candidate_filters` de `config/rules.json` (vacante, uso residencial, sin riesgo excluido), sin repetir umbrales en el código.
+- Terreno elegible en el mapa: usa las mismas restricciones duras del motor ([decisions/engine-rules](engine-rules.md)), leídas de `config/rules.json`. Se descarta solo si no es eriazo, si la zona se conoce y no permite vivienda, o si tiene riesgo alto de un tipo de `risk_rules.blocking_types`; un dato desconocido y el incendio alto no descartan. En Viña del Mar da los mismos 5 terrenos y 573 viviendas que `commune_summary.json`.
+- Candidatos por campamento: salen de `evaluations.json` en el orden del motor. El detalle muestra la cobertura del campamento y la lista de candidatos, y el mapa los destaca y encuadra al seleccionar el campamento.
 - Fecha: 2026-12-06. Pendiente de visto bueno del orquestador.
 - Motivo: el boceto ya fue revisado por P4 en tres anchos; llevarlo al código con sus tokens evita una segunda paleta. OpenFreeMap no pide registro ni llave, lo que sirve para la demo.
 

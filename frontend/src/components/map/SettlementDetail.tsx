@@ -1,6 +1,7 @@
 import { Button } from '../ui';
 import { TEXTS } from '../../constants/texts';
-import type { SettlementCheck, SettlementView } from './settlementModel';
+import { CandidateList } from './CandidateList';
+import type { CoverageView, SettlementCheck, SettlementView } from './settlementModel';
 import styles from './SettlementDetail.module.css';
 
 type SettlementDetailProps = {
@@ -22,6 +23,16 @@ const CheckList = ({ title, checks }: { title: string; checks: SettlementCheck[]
   </section>
 );
 
+const Coverage = ({ coverage }: { coverage: CoverageView }) => (
+  <div className={styles.coverageBlock}>
+    <p className={styles.text}>{coverage.text}</p>
+    <span role="img" aria-label={coverage.ariaLabel} className={styles.coverage}>
+      <span className={styles.coverageFill} style={{ width: `${coverage.ratio * 100}%` }} />
+    </span>
+    {coverage.note && <p className={styles.note}>{coverage.note}</p>}
+  </div>
+);
+
 export const SettlementDetail = ({ view, onOpen }: SettlementDetailProps) => (
   <div className={styles.detail}>
     <div className={styles.columns}>
@@ -30,12 +41,11 @@ export const SettlementDetail = ({ view, onOpen }: SettlementDetailProps) => (
     </div>
     <section>
       <h3 className={styles.heading}>{TEXTS.map.nearby}</h3>
-      <p className={styles.text}>{view.nearbyText}</p>
-      {view.coveredRatio !== null && (
-        <span aria-hidden className={styles.coverage}>
-          <span className={styles.coverageFill} style={{ width: `${view.coveredRatio * 100}%` }} />
-        </span>
-      )}
+      <div className={styles.nearby}>
+        <p className={styles.text}>{view.nearbyText}</p>
+        {view.coverage && <Coverage coverage={view.coverage} />}
+        {view.candidates.length > 0 && <CandidateList candidates={view.candidates} />}
+      </div>
     </section>
     {onOpen && (
       <div>
