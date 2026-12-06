@@ -1,5 +1,6 @@
-import { RotateCw, X } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { MoreHorizontal, RotateCw, Upload, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent } from 'react';
+import { isFocusLayout } from '../../config';
 import { CASE_FILE_FEATURES } from '../../constants/caseFile';
 import { TEXTS } from '../../constants/texts';
 import { useAgentChat } from '../../hooks/useAgentChat';
@@ -7,7 +8,16 @@ import { useCaseDocuments } from '../../hooks/useCaseDocuments';
 import { useCaseFile, type CaseFileState } from '../../hooks/useCaseFile';
 import { caseFileApi, isMockApi } from '../../services/api/caseFile';
 import type { SettlementView } from '../map/settlementModel';
-import { Button, Card, IconButton, StatusPill, Tabs, type StatusTone } from '../ui';
+import {
+  Button,
+  Card,
+  IconButton,
+  MenuItem,
+  Popover,
+  StatusPill,
+  Tabs,
+  type StatusTone,
+} from '../ui';
 import { AssistantTab } from './AssistantTab';
 import { Composer } from './Composer';
 import { countUnread } from './documentModel';
@@ -45,6 +55,8 @@ const jobStatusOf = (state: CaseFileState): JobStatus | null =>
 
 export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
   const [chosenTab, setTab] = useState<CaseTab | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [dragging, setDragging] = useState(false);
   const focusSourceRef = useRef<string | null>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const caseFile = useCaseFile(view.id);
@@ -138,10 +150,78 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
     docs.upload(files);
     setTab('agent');
   };
+  const canDrop = isFocusLayout && caseFile.state.status === 'job';
+  const dropHandlers = canDrop
+    ? {
+        onDragOver: (event: DragEvent<HTMLElement>) => {
+          if (!event.dataTransfer.types.includes('Files')) return;
+          event.preventDefault();
+          setDragging(true);
+        },
+        onDragLeave: (event: DragEvent<HTMLElement>) => {
+          if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+          setDragging(false);
+        },
+        onDrop: (event: DragEvent<HTMLElement>) => {
+          event.preventDefault();
+          setDragging(false);
+          if (event.dataTransfer.files.length > 0) addFiles(event.dataTransfer.files);
+        },
+      }
+    : {};
+  const regenerateAction =
+    caseFile.state.status !== 'job' ? null : isFocusLayout ? (
+      <Popover
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        align="end"
+        size="sm"
+        label={TEXTS.caseFile.focus.more}
+        trigger={
+          <IconButton
+            label={TEXTS.caseFile.focus.more}
+            icon={<MoreHorizontal aria-hidden />}
+            aria-haspopup="menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          />
+        }
+      >
+        <MenuItem
+          label={TEXTS.caseFile.regenerate}
+          disabled={busy || caseFile.starting}
+          onSelect={() => {
+            setMenuOpen(false);
+            generate();
+          }}
+        />
+      </Popover>
+    ) : (
+      <Button
+        size="sm"
+        icon={<RotateCw aria-hidden />}
+        loading={caseFile.starting}
+        disabled={busy}
+        aria-label={TEXTS.caseFile.regenerate}
+        onClick={generate}
+      >
+        <span className={styles.regenerateLabel}>{TEXTS.caseFile.regenerate}</span>
+      </Button>
+    );
 
   return (
     <SourceContext.Provider value={sources}>
-      <Card aria-label={TEXTS.caseFile.title} className={styles.card}>
+      <Card
+        aria-label={TEXTS.caseFile.title}
+        className={[styles.card, isFocusLayout && styles.focusCard].filter(Boolean).join(' ')}
+        {...dropHandlers}
+      >
+        {dragging && (
+          <div className={styles.dropOverlay} aria-hidden>
+            <Upload className={styles.dropIcon} />
+            <span>{TEXTS.caseFile.focus.dropOverlay}</span>
+          </div>
+        )}
         <header className={styles.head}>
           <div className={styles.titles}>
             <h2 className={styles.title}>{TEXTS.caseFile.title}</h2>
@@ -155,18 +235,7 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
               )}
             </span>
           </div>
-          {caseFile.state.status === 'job' && (
-            <Button
-              size="sm"
-              icon={<RotateCw aria-hidden />}
-              loading={caseFile.starting}
-              disabled={busy}
-              aria-label={TEXTS.caseFile.regenerate}
-              onClick={generate}
-            >
-              <span className={styles.regenerateLabel}>{TEXTS.caseFile.regenerate}</span>
-            </Button>
-          )}
+          {regenerateAction}
           <IconButton label={TEXTS.caseFile.close} icon={<X aria-hidden />} onClick={onClose} />
         </header>
         {isMockApi && report?.generated_by !== 'pregenerated' && (

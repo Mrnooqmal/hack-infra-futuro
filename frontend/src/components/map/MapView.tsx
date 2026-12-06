@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Card, EmptyState, Tabs, type SelectOption } from '../ui';
 import { TEXTS } from '../../constants/texts';
+import { isFocusLayout } from '../../config';
+import { CaseStrip } from '../caseFile/CaseStrip';
 import type { MapData } from '../../hooks/useMapData';
 import { DecisionPanel } from '../decision/DecisionPanel';
 import { AgentPanel } from './AgentPanel';
@@ -80,6 +82,21 @@ export const MapView = ({ data, commune, query, onQueryChange }: MapViewProps) =
     setSelectedId(id);
     if (panel?.id !== id) setPanel(null);
   };
+
+  if (isFocusLayout && agentView) {
+    return (
+      <RankingContext.Provider value={ranking}>
+        <div className={[styles.view, styles.focusView].join(' ')}>
+          <div className={styles.focus}>
+            <CaseStrip view={agentView} onBack={closePanel} />
+            <div className={styles.focusMain}>
+              <AgentPanel view={agentView} onClose={closePanel} />
+            </div>
+          </div>
+        </div>
+      </RankingContext.Provider>
+    );
+  }
 
   if (views.length === 0) {
     return (

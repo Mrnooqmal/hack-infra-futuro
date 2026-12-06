@@ -19,3 +19,7 @@
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
 }
+
+.focusTab {
+  gap: var(--space-4);
+}

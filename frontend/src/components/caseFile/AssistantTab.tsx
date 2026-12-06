@@ -1,4 +1,5 @@
 import type { Report } from '@hif/contracts';
+import { isFocusLayout } from '../../config';
 import { DOCUMENT_UPLOAD } from '../../constants/caseFile';
 import { TEXTS } from '../../constants/texts';
 import type { ChatMessage } from '../../hooks/useAgentChat';
@@ -7,6 +8,7 @@ import { fillTemplate } from '../map/format';
 import { FileUpload } from '../ui';
 import { AgentTab, RunView } from './AgentTab';
 import { AssistantSummary } from './AssistantSummary';
+import { AssistantSummaryBar } from './AssistantSummaryBar';
 import { AssistantThread } from './AssistantThread';
 import type { DocumentEntry } from './documentModel';
 import section from './section.module.css';
@@ -37,6 +39,18 @@ export const AssistantTab = ({
 }: AssistantTabProps) => {
   if (state.status !== 'job' || !report) {
     return <AgentTab state={state} messages={messages} {...agentProps} />;
+  }
+  if (isFocusLayout) {
+    return (
+      <div className={[styles.tab, styles.focusTab].join(' ')}>
+        <AssistantSummaryBar report={report} />
+        <AssistantThread report={report} messages={messages} documents={documents} />
+        <details className={styles.details}>
+          <summary className={styles.summary}>{T.howItWorked}</summary>
+          <RunView state={state} />
+        </details>
+      </div>
+    );
   }
   return (
     <div className={styles.tab}>

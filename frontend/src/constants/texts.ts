@@ -304,6 +304,21 @@ export const TEXTS = {
         not_checked: 'Sin revisar',
       },
     },
+    focus: {
+      back: 'Volver al mapa',
+      stripLabel: 'Campamento del expediente',
+      households: '{n} hogares',
+      soilTitle: 'Suelo',
+      risksTitle: 'Riesgos',
+      more: 'Más acciones',
+      next: 'Siguiente: {action}',
+      nextStep: 'paso {order}, {title}',
+      showMissing: 'Ver qué falta ({n})',
+      hideMissing: 'Ocultar qué falta',
+      dropOverlay: 'Suelta los documentos: el asistente los ordena y revisa',
+      uploadFromAssistant:
+        'Para subir documentos usa el clip del asistente o arrástralos sobre el chat. Aquí queda el repositorio con su veredicto.',
+    },
     assistant: {
       summaryTitle: 'Resumen del expediente',
       progress: '{met} de {total} pasos cumplidos',
