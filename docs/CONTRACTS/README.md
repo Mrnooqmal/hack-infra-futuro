@@ -55,6 +55,7 @@ En `examples/` hay un ejemplo ficticio y válido por esquema. P3 y P4 los usan c
 | `court_ruling` | `court_ruling:<tribunal>:<rol>` | `court_ruling:<tribunal>:1234-2024` |
 | `ley_chile` | `ley_chile:<idNorma>:art<n>` | `ley_chile:<idNorma>:art<n>` |
 | `uploaded_document` | `uploaded_document:<slug>` | `uploaded_document:ordenanza-prc-vina` |
+| `web` | `web:<organismo>-<conjunto>`, en minúsculas y con guiones | `web:serviu-riesgo-incendios-amv` |
 | `manual` | `manual:<slug>` | `manual:dato-faltante` |
 
 El rol de una causa se repite entre tribunales; por eso el tribunal va en el id. Las normas se citan por artículo, no por ley completa. En fuentes de tipo `contraloria_dictamen`, `court_ruling`, `ley_chile` y `uploaded_document`, `excerpt` es obligatorio: toda afirmación legal de la ficha queda respaldada por un texto citable.
@@ -94,6 +95,7 @@ El rol de una causa se repite entre tribunales; por eso el tribunal va en el id.
 - Una salida del agente que no pasa la validación (fuente inexistente, sin `excerpt`, fuera de contrato) queda como paso `validation` con `result: rejected` y no llega a la ficha.
 - Croma: el cliente es `queryCroma` en `backend/pipeline/src/integrations/croma/`, con caché en `data/cache/`. Las rutas y parámetros están en el catálogo público de Croma (`/catalog` y `/openapi`).
 - Las respuestas de Contraloría y del Poder Judicial traen nombres reales (partes, reclamantes, abogados). Su caché no se sube al repo (`.gitignore`). Al repo, a las fichas y a los registros del agente llegan solo el id, la referencia oficial y un `excerpt` sin nombres de personas: el agente reemplaza cada nombre por su rol (`[reclamante]`, `[demandado]`). La caché de Ley Chile sí se sube: son normas, sin datos personales.
+- Una norma o documento oficial que llega como texto completo (por ejemplo, la ordenanza del PRC extraída con Croma) se sube al repo solo en versión limpia: cada nombre de persona, incluidos quienes firman, se reemplaza por su cargo (`[alcalde]`, `[secretario municipal]`). La respuesta original de Croma queda fuera del repo.
 - Los documentos que carga el equipo (ordenanza, oficios, informes) se guardan en el bucket de artefactos, bajo el prefijo de evidencias, y se registran como fuente `uploaded_document:<slug>`.
 
 ## Acta de decisión y hash
