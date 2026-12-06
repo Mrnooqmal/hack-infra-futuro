@@ -39,6 +39,10 @@
         "legal_term_days": null,
         "legal_basis_source_ids": [
           "ley_chile:0000:art1"
+        ],
+        "status": "met",
+        "evidence_source_ids": [
+          "sii_mapas:05109-9999-1"
         ]
       }
     ]
@@ -96,9 +100,40 @@
       "excerpt": null,
       "data_date": null,
       "retrieved_at": "2026-12-05T21:00:00-03:00"
+    },
+    {
+      "id": "uploaded_document:ordenanza-ejemplo",
+      "type": "uploaded_document",
+      "title": "Ordenanza del plan regulador (documento de ejemplo ficticio)",
+      "url": null,
+      "reference": "art. de ejemplo",
+      "excerpt": "Densidad máxima de ejemplo: 100 hab/ha.",
+      "data_date": null,
+      "retrieved_at": "2026-12-05T21:00:00-03:00"
     }
   ],
   "rules_version": "0.1.0",
   "generated_at": "2026-12-05T21:00:00-03:00",
-  "generated_by": "pregenerated"
+  "generated_by": "pregenerated",
+  "coverage": {
+    "households": 120,
+    "covered_households": 85,
+    "gap_households": 35,
+    "candidates_without_capacity": 0,
+    "status": "partial"
+  },
+  "agent_run_id": "run-ejemplo-001",
+  "drafts": [
+    {
+      "id": "draft-ejemplo-001",
+      "kind": "bbnn_destination_request",
+      "title": "Borrador de solicitud de destinación (ejemplo)",
+      "body": "Texto de ejemplo del borrador.",
+      "source_ids": [
+        "ley_chile:0000:art1",
+        "sii_mapas:05109-9999-1"
+      ],
+      "status": "draft"
+    }
+  ]
 }

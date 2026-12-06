@@ -1,0 +1,16 @@
+{
+  "commune": "Viña del Mar",
+  "commune_code": "05109",
+  "settlements": 2,
+  "households": 300,
+  "eligible_lands": 3,
+  "capacity_households": 120,
+  "lands_without_capacity": 1,
+  "gap_households": 180,
+  "source_ids": [
+    "minvu_catastro:cnc2022-0000001",
+    "sii_mapas:05109-9999-1"
+  ],
+  "rules_version": "0.1.0",
+  "generated_at": "2026-12-05T21:00:00-03:00"
+}

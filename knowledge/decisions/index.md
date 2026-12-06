@@ -9,3 +9,5 @@
 - [decisions/product-name-pending](product-name-pending.md): el nombre del producto se define durante el proceso.
 - [decisions/python-port](python-port.md): port de los scripts de Python a TypeScript.
 - [decisions/contract-conventions](contract-conventions.md): convenciones de los contratos acordadas en T01.
+- [decisions/coverage-gap](coverage-gap.md): el producto dice si hay suelo, cuánto cubre y cuánto falta.
+- [decisions/case-file-agent](case-file-agent.md): agente que investiga la capa legal, lee documentos, revisa la ruta de trámites y prepara borradores.

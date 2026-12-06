@@ -1,0 +1,93 @@
+{
+  "id": "run-ejemplo-001",
+  "report_id": "report-ejemplo-001",
+  "settlement_id": "cnc2022-0000001",
+  "land_id": "05109-9999-1",
+  "model": "modelo-de-ejemplo",
+  "status": "completed",
+  "limits": {
+    "max_tool_calls": 20,
+    "max_cost_usd": 1.0
+  },
+  "usage": {
+    "tool_calls": 2,
+    "input_tokens": 12000,
+    "output_tokens": 1800,
+    "cost_usd": 0.12
+  },
+  "steps": [
+    {
+      "order": 1,
+      "at": "2026-12-05T21:00:00-03:00",
+      "kind": "plan",
+      "summary": "Terreno fiscal con uso residencial: busco destinación de inmuebles fiscales y requisitos de la ruta fiscal_residential.",
+      "tool": null,
+      "input": null,
+      "source_ids": [],
+      "result": "ok"
+    },
+    {
+      "order": 2,
+      "at": "2026-12-05T21:00:00-03:00",
+      "kind": "tool_call",
+      "summary": "Busco dictámenes sobre destinación de inmuebles fiscales a vivienda.",
+      "tool": "croma_search_dictamenes",
+      "input": {
+        "query_id": "q-ejemplo-1"
+      },
+      "source_ids": [],
+      "result": "ok"
+    },
+    {
+      "order": 3,
+      "at": "2026-12-05T21:00:00-03:00",
+      "kind": "read_document",
+      "summary": "Leo la ordenanza cargada y extraigo la densidad máxima de la zona.",
+      "tool": "read_document",
+      "input": {
+        "document_id": "uploaded_document:ordenanza-ejemplo"
+      },
+      "source_ids": [
+        "uploaded_document:ordenanza-ejemplo"
+      ],
+      "result": "ok"
+    },
+    {
+      "order": 4,
+      "at": "2026-12-05T21:00:00-03:00",
+      "kind": "check_requirement",
+      "summary": "Paso 1: el terreno es eriazo según SII. Cumplido.",
+      "tool": null,
+      "input": null,
+      "source_ids": [
+        "sii_mapas:05109-9999-1"
+      ],
+      "result": "ok"
+    },
+    {
+      "order": 5,
+      "at": "2026-12-05T21:00:00-03:00",
+      "kind": "draft",
+      "summary": "Preparo el borrador de solicitud de destinación a Bienes Nacionales.",
+      "tool": null,
+      "input": null,
+      "source_ids": [
+        "ley_chile:0000:art1",
+        "sii_mapas:05109-9999-1"
+      ],
+      "result": "ok"
+    },
+    {
+      "order": 6,
+      "at": "2026-12-05T21:00:00-03:00",
+      "kind": "validation",
+      "summary": "Todas las afirmaciones tienen fuente con extracto. Ficha aceptada.",
+      "tool": null,
+      "input": null,
+      "source_ids": [],
+      "result": "ok"
+    }
+  ],
+  "started_at": "2026-12-05T21:00:00-03:00",
+  "finished_at": "2026-12-05T21:00:00-03:00"
+}

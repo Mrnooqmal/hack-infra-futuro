@@ -30,7 +30,8 @@
         "mineduc",
         "minsal",
         "web",
-        "manual"
+        "manual",
+        "uploaded_document"
       ]
     },
     "title": {
@@ -54,7 +55,7 @@
         "string",
         "null"
       ],
-      "description": "Fragmento textual que respalda la afirmación. Obligatorio en dictámenes, fallos y normas"
+      "description": "Fragmento textual que respalda la afirmación. Obligatorio en dictámenes, fallos, normas y documentos cargados"
     },
     "data_date": {
       "type": [
@@ -76,7 +77,8 @@
             "enum": [
               "contraloria_dictamen",
               "court_ruling",
-              "ley_chile"
+              "ley_chile",
+              "uploaded_document"
             ]
           }
         },

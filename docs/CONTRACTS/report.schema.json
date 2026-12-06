@@ -16,7 +16,10 @@
     "sources",
     "rules_version",
     "generated_at",
-    "generated_by"
+    "generated_by",
+    "coverage",
+    "drafts",
+    "agent_run_id"
   ],
   "additionalProperties": false,
   "properties": {
@@ -120,7 +123,9 @@
               "order",
               "title",
               "responsible",
-              "legal_basis_source_ids"
+              "legal_basis_source_ids",
+              "status",
+              "evidence_source_ids"
             ],
             "properties": {
               "order": {
@@ -143,6 +148,23 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "met",
+                  "missing",
+                  "at_risk",
+                  "unknown"
+                ],
+                "description": "Revisión del agente contra la evidencia. La confirma una persona"
+              },
+              "evidence_source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Fuentes que respaldan el status"
               }
             }
           }
@@ -176,6 +198,60 @@
         "pregenerated",
         "live"
       ]
+    },
+    "coverage": {
+      "$ref": "evaluation.schema.json#/properties/coverage"
+    },
+    "drafts": {
+      "type": "array",
+      "description": "Borradores que prepara el agente. Nunca se envían solos: los revisa y firma una persona",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "body",
+          "source_ids",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "bbnn_destination_request",
+              "dom_inquiry"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "status": {
+            "const": "draft"
+          }
+        }
+      }
+    },
+    "agent_run_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Registro del agente que generó la ficha. null en fichas sin agente"
     }
   }
 }
