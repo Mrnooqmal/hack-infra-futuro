@@ -24,7 +24,8 @@ export type SettlementView = {
   recLabel: string;
   tone: StatusTone;
   center: [number, number];
-  checks: SettlementCheck[];
+  landChecks: SettlementCheck[];
+  riskChecks: SettlementCheck[];
   nearbyText: string;
   coveredRatio: number | null;
 };
@@ -73,11 +74,19 @@ const zoneCheck = (settlement: Settlement): SettlementCheck => {
   return { label: TEXTS.map.checks.zone, value, kind };
 };
 
-const tsunamiCheck = (settlement: Settlement): SettlementCheck => {
-  const level = settlement.risks.find((risk) => risk.type === 'tsunami')?.level ?? 'unknown';
-  const [value, kind] = RISK_TEXT[level];
-  return { label: TEXTS.map.checks.tsunami, value, kind };
-};
+const RISK_TYPES: Settlement['risks'][number]['type'][] = [
+  'tsunami',
+  'flood',
+  'landslide',
+  'wildfire',
+];
+
+const riskChecks = (settlement: Settlement): SettlementCheck[] =>
+  RISK_TYPES.map((type) => {
+    const level = settlement.risks.find((risk) => risk.type === type)?.level ?? 'unknown';
+    const [value, kind] = RISK_TEXT[level];
+    return { label: TEXTS.map.riskLabels[type], value, kind };
+  });
 
 const ownershipCheck = (settlement: Settlement): SettlementCheck =>
   settlement.land_ownership === 'fiscal'
@@ -148,12 +157,8 @@ export const buildSettlementViews = (
         recLabel: TEXTS.map.recs[recommendation],
         tone: REC_TONE[recommendation],
         center: boundsCenter(collectPositions(feature.geometry)),
-        checks: [
-          zoneCheck(settlement),
-          tsunamiCheck(settlement),
-          ownershipCheck(settlement),
-          evictionsCheck(settlement),
-        ],
+        landChecks: [zoneCheck(settlement), ownershipCheck(settlement), evictionsCheck(settlement)],
+        riskChecks: riskChecks(settlement),
         nearbyText: nearbyText(evaluation, settlement.households),
         coveredRatio: coveredRatio(evaluation),
       };

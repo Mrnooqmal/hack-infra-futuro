@@ -132,7 +132,7 @@ export const landLayers = (): [
         'case',
         ['get', 'eligible'],
         readToken('--color-land-eligible'),
-        readToken('--color-surface'),
+        readToken('--color-land-discarded'),
       ],
       'fill-opacity': LAND_FILL_OPACITY,
     },

@@ -1,4 +1,5 @@
 import { Search } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import { Card, EmptyState, Input, Select, StatusPill, type SelectOption } from '../ui';
 import { TEXTS } from '../../constants/texts';
 import { fillTemplate } from './format';
@@ -31,24 +32,30 @@ const SettlementRow = ({
   selected: boolean;
   onSelect: (id: string) => void;
   onOpen?: (id: string) => void;
-}) => (
-  <li>
-    <button
-      type="button"
-      className={styles.row}
-      aria-expanded={selected}
-      onClick={() => onSelect(view.id)}
-    >
-      <Swatch kind="settlement" tone={view.tone} />
-      <span className={styles.rowText}>
-        <span className={styles.name}>{view.name}</span>
-        <span className={styles.meta}>{view.householdsText}</span>
-      </span>
-      <StatusPill tone={view.tone} label={view.recLabel} />
-    </button>
-    {selected && <SettlementDetail view={view} onOpen={onOpen} />}
-  </li>
-);
+}) => {
+  const itemRef = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    if (selected) itemRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [selected]);
+  return (
+    <li ref={itemRef}>
+      <button
+        type="button"
+        className={styles.row}
+        aria-expanded={selected}
+        onClick={() => onSelect(view.id)}
+      >
+        <Swatch kind="settlement" tone={view.tone} />
+        <span className={styles.rowText}>
+          <span className={styles.name}>{view.name}</span>
+          <span className={styles.meta}>{view.householdsText}</span>
+        </span>
+        <StatusPill tone={view.tone} label={view.recLabel} />
+      </button>
+      {selected && <SettlementDetail view={view} onOpen={onOpen} />}
+    </li>
+  );
+};
 
 export const SettlementList = ({
   rows,

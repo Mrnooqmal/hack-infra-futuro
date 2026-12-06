@@ -25,7 +25,7 @@ export const MARKER_STROKE_PX = 2;
 
 export const LAND_OUTLINE_PX = 1.5;
 
-export const LAND_FILL_OPACITY = 0.25;
+export const LAND_FILL_OPACITY = 0.4;
 
 export const LAND_DISCARDED_DASH = [2, 2] as const;
 
