@@ -6,6 +6,7 @@ export interface AgentConfig {
   reportModel: string;
   extractModel: string;
   apiKeyParameterName: string;
+  baseUrl: string;
   effort: AgentEffort;
   maxToolCalls: number;
   maxCostUsd: number;
@@ -16,6 +17,7 @@ const AGENT_KEYS = [
   'ANTHROPIC_MODEL_REPORT',
   'ANTHROPIC_MODEL_EXTRACT',
   'ANTHROPIC_API_KEY_PARAMETER_NAME',
+  'ANTHROPIC_BASE_URL',
   'AGENT_EFFORT',
   'AGENT_MAX_TOOL_CALLS',
   'AGENT_MAX_COST_USD',
@@ -58,6 +60,7 @@ export const loadAgentConfig = (env: NodeJS.ProcessEnv = process.env): AgentConf
     reportModel: values.ANTHROPIC_MODEL_REPORT,
     extractModel: values.ANTHROPIC_MODEL_EXTRACT,
     apiKeyParameterName: values.ANTHROPIC_API_KEY_PARAMETER_NAME,
+    baseUrl: values.ANTHROPIC_BASE_URL,
     effort: effortLevel(values.AGENT_EFFORT),
     maxToolCalls: positiveNumber('AGENT_MAX_TOOL_CALLS', values.AGENT_MAX_TOOL_CALLS, true),
     maxCostUsd: positiveNumber('AGENT_MAX_COST_USD', values.AGENT_MAX_COST_USD, false),

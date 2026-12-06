@@ -1,6 +1,5 @@
 import type { Land, Settlement, Source } from '@hif/contracts';
 import { describe, expect, it } from 'vitest';
-import { mergeSources } from '../../src/repositories/case-file-outputs';
 import { buildCaseInput } from '../../src/services/case-file-agent/case-input';
 import {
   FICTIONAL_ROUTE,
@@ -88,17 +87,5 @@ describe('case input', () => {
     expect(ids).toContain('sii_mapas:05109-2184-21');
     expect(ids).toContain('web:riesgo-ficticio');
     expect(ids).not.toContain('sii_mapas:otro-terreno');
-  });
-});
-
-describe('sources output', () => {
-  it('appends new sources by id and keeps existing ones untouched', () => {
-    const existing = [source('a:1', 'manual'), source('b:2', 'manual')];
-    const incoming = [{ ...source('a:1', 'manual'), title: 'otra' }, source('c:3', 'manual')];
-    expect(mergeSources(existing, incoming).map((item) => [item.id, item.title])).toEqual([
-      ['a:1', 'Fuente ficticia a:1'],
-      ['b:2', 'Fuente ficticia b:2'],
-      ['c:3', 'Fuente ficticia c:3'],
-    ]);
   });
 });

@@ -5,6 +5,7 @@ const ENV = {
   ANTHROPIC_MODEL_REPORT: 'claude-opus-5-5',
   ANTHROPIC_MODEL_EXTRACT: 'claude-haiku-5-5',
   ANTHROPIC_API_KEY_PARAMETER_NAME: '/hif/dev/anthropic-key-ficticia',
+  ANTHROPIC_BASE_URL: 'https://proxy.ficticio.example',
   AGENT_EFFORT: 'medium',
   AGENT_MAX_TOOL_CALLS: '20',
   AGENT_MAX_COST_USD: '1.5',
