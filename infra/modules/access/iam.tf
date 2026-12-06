@@ -229,7 +229,7 @@ data "aws_iam_policy_document" "document_extractor" {
 
   statement {
     sid       = "ReadAndUpdateCaseDocuments"
-    actions   = ["dynamodb:GetItem", "dynamodb:UpdateItem"]
+    actions   = ["dynamodb:GetItem", "dynamodb:UpdateItem", "dynamodb:Query"]
     resources = [var.case_documents_table_arn]
   }
 
