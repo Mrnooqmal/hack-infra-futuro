@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { contractErrors } from '../src/schemas/contracts.ts';
 import {
+  articleSource,
+  excerptOf,
+  findArticle,
+  parseLeyChileId,
+  readCachedNorm,
+  type LegalArticleRef,
+} from '../src/services/ley-chile-articles.ts';
+import {
   buildProcedureRoute,
   procedureTemplates,
   type TemplateId,
@@ -56,5 +64,47 @@ describe('procedure templates', () => {
       expect(contractErrors(SOURCE_SCHEMA, source)).toEqual([]);
       expect(source.excerpt).toBeTruthy();
     });
+  });
+
+  it('has one source for each cited article', () => {
+    expect([...sourceIds].sort()).toEqual(Object.keys(procedureTemplates.legal_articles).sort());
+  });
+
+  it.each(procedureTemplates.sources.map((source) => [source.id, source] as const))(
+    'source %s matches the cached Ley Chile text',
+    async (id, source) => {
+      const norm = await readCachedNorm(parseLeyChileId(id).normId);
+      const ref = procedureTemplates.legal_articles[id] as LegalArticleRef;
+      expect(articleSource(id, ref, norm, procedureTemplates.legal_articles_retrieved_at)).toEqual(
+        source,
+      );
+    },
+  );
+});
+
+describe('ley chile articles', () => {
+  it('parses article ids', () => {
+    expect(parseLeyChileId('ley_chile:1176603:art14')).toEqual({
+      normId: '1176603',
+      article: '14',
+    });
+    expect(() => parseLeyChileId('manual:dato-faltante')).toThrow();
+  });
+
+  it('collapses whitespace and cuts long excerpts at a word boundary', () => {
+    expect(excerptOf('  Artículo 1.-\n   texto  ')).toBe('Artículo 1.- texto');
+    expect(excerptOf('uno dos tres cuatro', 9)).toBe('uno dos...');
+  });
+
+  it('finds only permanent articles by name', () => {
+    const norm = {
+      official_url: null,
+      articles: [
+        { kind: 'Artículo', name: null, text: 'transitorio', transitory: true, version_date: null },
+        { kind: 'Artículo', name: '2', text: 'dos', transitory: false, version_date: null },
+      ],
+    };
+    expect(findArticle(norm, '2').text).toBe('dos');
+    expect(() => findArticle(norm, '3')).toThrow();
   });
 });

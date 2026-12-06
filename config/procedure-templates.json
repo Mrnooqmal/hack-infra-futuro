@@ -1,11 +1,45 @@
 {
-  "version": "0.1.0",
-  "description": "Plantillas fijas de ruta de trámites. Cada plantilla lista sus pasos en orden; cada paso se define una vez en steps. La base legal sale de Ley Chile vía Croma, con excerpt en sources. legal_basis_status y legal_term_status quedan en pending hasta tener el texto del artículo; mientras tanto legal_basis_source_ids va vacío y legal_term_days en null.",
+  "version": "0.2.0",
+  "description": "Plantillas fijas de ruta de trámites. Cada plantilla lista sus pasos en orden; cada paso se define una vez en steps. La base legal sale de Ley Chile vía Croma: legal_articles dice qué artículos se citan y sources se genera desde la caché con npm run procedure-sources, sin consultas nuevas. Un paso con legal_basis_status pending no tiene base legal verificada: legal_basis_source_ids va vacío y legal_basis_search guarda la hipótesis de búsqueda. legal_term_days en null con legal_term_status pending significa plazo no verificado, no ausencia de plazo.",
   "norm_searches": {
     "lguc": "Ley General de Urbanismo y Construcciones",
     "oguc": "Ordenanza General de Urbanismo y Construcciones",
-    "dl_1939": "Decreto Ley 1939 adquisición administración y disposición de bienes del Estado",
-    "dl_2695": "Decreto Ley 2695 regularización de la posesión de la pequeña propiedad raíz"
+    "dl_1939": "Decreto Ley 1939 adquisición administración y disposición de bienes del Estado"
+  },
+  "legal_articles_retrieved_at": "2026-12-06T00:40:00-03:00",
+  "legal_articles": {
+    "ley_chile:1176603:art1": {
+      "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 1: adquisición de terrenos por los SERVIU",
+      "reference": "Ley 21.450, art. cuarto, art. 1"
+    },
+    "ley_chile:1176603:art3": {
+      "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 3: normas urbanísticas especiales",
+      "reference": "Ley 21.450, art. cuarto, art. 3"
+    },
+    "ley_chile:1176603:art4": {
+      "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 4: propuesta de la SEREMI de Vivienda y Urbanismo",
+      "reference": "Ley 21.450, art. cuarto, art. 4"
+    },
+    "ley_chile:1176603:art8": {
+      "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 8: pronunciamiento del Concejo Municipal",
+      "reference": "Ley 21.450, art. cuarto, art. 8"
+    },
+    "ley_chile:1176603:art9": {
+      "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 9: publicación y permiso de edificación",
+      "reference": "Ley 21.450, art. cuarto, art. 9"
+    },
+    "ley_chile:1176603:art14": {
+      "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 14: transferencia de terrenos fiscales",
+      "reference": "Ley 21.450, art. cuarto, art. 14"
+    },
+    "ley_chile:1176603:art20": {
+      "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 20: permisos en campamentos en saneamiento",
+      "reference": "Ley 21.450, art. cuarto, art. 20"
+    },
+    "ley_chile:1176603:art28": {
+      "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 28: regularización ante Bienes Nacionales",
+      "reference": "Ley 21.450, art. cuarto, art. 28"
+    }
   },
   "steps": {
     "confirm_fiscal_ownership": {
@@ -22,15 +56,12 @@
       "legal_term_days": null
     },
     "request_serviu_transfer": {
-      "title": "Solicitar la destinación o transferencia del terreno al SERVIU",
-      "requirement": "Hay una solicitud de destinación o transferencia del terreno al SERVIU ingresada en Bienes Nacionales.",
+      "title": "Solicitar la transferencia del terreno fiscal al SERVIU",
+      "requirement": "Bienes Nacionales calificó el terreno como apto para vivienda social y hay una solicitud de transferencia al SERVIU ingresada.",
       "responsible": "SERVIU",
-      "legal_basis_search": {
-        "norm": "dl_1939",
-        "topic": "destinación y transferencia de inmuebles fiscales a servicios públicos"
-      },
-      "legal_basis_status": "pending",
-      "legal_basis_source_ids": [],
+      "legal_basis_search": null,
+      "legal_basis_status": "confirmed",
+      "legal_basis_source_ids": ["ley_chile:1176603:art14"],
       "legal_term_status": "pending",
       "legal_term_days": null
     },
@@ -38,7 +69,10 @@
       "title": "Obtener el certificado de informaciones previas con uso residencial",
       "requirement": "La DOM emitió un certificado de informaciones previas que indica uso residencial permitido en la zona del terreno.",
       "responsible": "Dirección de Obras Municipales",
-      "legal_basis_search": { "norm": "lguc", "topic": "certificado de informaciones previas" },
+      "legal_basis_search": {
+        "norm": "lguc",
+        "topic": "certificado de informaciones previas"
+      },
       "legal_basis_status": "pending",
       "legal_basis_source_ids": [],
       "legal_term_status": "pending",
@@ -48,21 +82,29 @@
       "title": "Obtener el certificado de informaciones previas con los usos actuales",
       "requirement": "La DOM emitió un certificado de informaciones previas que indica los usos de suelo permitidos hoy en la zona del terreno.",
       "responsible": "Dirección de Obras Municipales",
-      "legal_basis_search": { "norm": "lguc", "topic": "certificado de informaciones previas" },
+      "legal_basis_search": {
+        "norm": "lguc",
+        "topic": "certificado de informaciones previas"
+      },
       "legal_basis_status": "pending",
       "legal_basis_source_ids": [],
       "legal_term_status": "pending",
       "legal_term_days": null
     },
     "enable_residential_use": {
-      "title": "Habilitar el uso residencial del terreno",
-      "requirement": "Hay un acto aprobado, como una modificación del plan regulador comunal, que permite uso residencial en el terreno.",
-      "responsible": "Municipalidad y SEREMI MINVU",
-      "legal_basis_search": { "norm": "lguc", "topic": "modificación del plan regulador comunal" },
-      "legal_basis_status": "pending",
-      "legal_basis_source_ids": [],
-      "legal_term_status": "pending",
-      "legal_term_days": null
+      "title": "Aprobar normas urbanísticas especiales para el terreno",
+      "requirement": "Hay una resolución del Ministerio de Vivienda y Urbanismo, publicada en el Diario Oficial, que fija normas urbanísticas especiales que permiten vivienda en el terreno.",
+      "responsible": "SEREMI de Vivienda y Urbanismo y Concejo Municipal",
+      "legal_basis_search": null,
+      "legal_basis_status": "confirmed",
+      "legal_basis_source_ids": [
+        "ley_chile:1176603:art3",
+        "ley_chile:1176603:art4",
+        "ley_chile:1176603:art8",
+        "ley_chile:1176603:art9"
+      ],
+      "legal_term_status": "confirmed",
+      "legal_term_days": 30
     },
     "check_risk_area": {
       "title": "Verificar que el terreno no esté en un área de riesgo que impida habitarlo",
@@ -88,12 +130,12 @@
       "legal_term_days": null
     },
     "define_acquisition_route": {
-      "title": "Definir la vía de adquisición o saneamiento del terreno",
-      "requirement": "Está definida y documentada la vía para que el terreno pase a dominio público o de las familias: compra, expropiación o saneamiento.",
+      "title": "Definir la vía de adquisición o regularización del terreno",
+      "requirement": "Está definida y documentada la vía para que el terreno pase al SERVIU o se regularice: adquisición con recursos del Fondo Solidario de Elección de Vivienda o regularización ante Bienes Nacionales.",
       "responsible": "SERVIU",
-      "legal_basis_search": { "norm": "dl_2695", "topic": "regularización de la posesión" },
-      "legal_basis_status": "pending",
-      "legal_basis_source_ids": [],
+      "legal_basis_search": null,
+      "legal_basis_status": "confirmed",
+      "legal_basis_source_ids": ["ley_chile:1176603:art1", "ley_chile:1176603:art28"],
       "legal_term_status": "pending",
       "legal_term_days": null
     },
@@ -114,7 +156,10 @@
       "title": "Aprobar el loteo con urbanización",
       "requirement": "La DOM aprobó el proyecto de loteo con urbanización del terreno.",
       "responsible": "Dirección de Obras Municipales",
-      "legal_basis_search": { "norm": "lguc", "topic": "aprobación de loteos con urbanización" },
+      "legal_basis_search": {
+        "norm": "lguc",
+        "topic": "aprobación de loteos con urbanización"
+      },
       "legal_basis_status": "pending",
       "legal_basis_source_ids": [],
       "legal_term_status": "pending",
@@ -130,6 +175,16 @@
       },
       "legal_basis_status": "pending",
       "legal_basis_source_ids": [],
+      "legal_term_status": "pending",
+      "legal_term_days": null
+    },
+    "stay_building_permit": {
+      "title": "Obtener el permiso de edificación en el campamento",
+      "requirement": "La DOM otorgó el permiso de edificación de las viviendas; si el campamento está en saneamiento por la Ley 20.234, el permiso es compatible con las obras de urbanización.",
+      "responsible": "Dirección de Obras Municipales",
+      "legal_basis_search": null,
+      "legal_basis_status": "confirmed",
+      "legal_basis_source_ids": ["ley_chile:1176603:art20"],
       "legal_term_status": "pending",
       "legal_term_days": null
     }
@@ -156,7 +211,7 @@
       "check_risk_area",
       "request_serviu_transfer",
       "approve_subdivision",
-      "building_permit"
+      "stay_building_permit"
     ],
     "stay_unknown_ownership": [
       "title_study",
@@ -164,8 +219,89 @@
       "confirm_residential_use",
       "check_risk_area",
       "approve_subdivision",
-      "building_permit"
+      "stay_building_permit"
     ]
   },
-  "sources": []
+  "sources": [
+    {
+      "id": "ley_chile:1176603:art1",
+      "type": "ley_chile",
+      "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 1: adquisición de terrenos por los SERVIU",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+      "reference": "Ley 21.450, art. cuarto, art. 1",
+      "excerpt": "Artículo 1.- El Ministerio de Vivienda y Urbanismo, con el objeto de promover la integración urbana de las familias ubicadas en el tramo del 40% más vulnerable de la población, podrá destinar una parte de los recursos anuales del programa Fondo Solidario de Elección de Vivienda, o aquel que lo reemplace, para financiar estudios preliminares y/o la adquisición de terrenos por parte de los Servicios Regionales de Vivienda y Urbanización, conforme a las siguientes reglas: a) El porcentaje máximo de recursos que el Ministerio podrá destinar a tales efectos será definido anualmente en la Ley de Presupuestos del Sector Público. b) Los terrenos que podrán ser objeto de este tipo de financiamiento deberán estar ubicados en comunas o intercomunas en las que, conforme a los datos que otorgue el Sistema de Información Territorial de la Demanda que administra el Ministerio de Vivienda y Urbanismo, exista una demanda significativa de viviendas para familias ubicadas en el tramo del 40% más vulnerable de la población o en comunas o intercomunas con un alto déficit habitacional de acuerdo a los datos del último Censo de Población y Vivienda disponible. Asimismo, los terrenos podrán estar emplazados en sectores en los que se han realizado o se realizarán inversiones públicas en materia de movilidad, transporte público, áreas verdes o equipamientos de interés público. c) Mediante decreto supremo del Ministerio de Vivienda y Urbanismo, suscrito también por el Ministro de Hacienda, se...",
+      "data_date": "2025-12-31",
+      "retrieved_at": "2026-12-06T00:40:00-03:00"
+    },
+    {
+      "id": "ley_chile:1176603:art3",
+      "type": "ley_chile",
+      "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 3: normas urbanísticas especiales",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+      "reference": "Ley 21.450, art. cuarto, art. 3",
+      "excerpt": "Artículo 3.- El Ministerio de Vivienda y Urbanismo, atendida la necesidad de viabilizar la construcción de viviendas para beneficiarios del programa Fondo Solidario de Elección de Vivienda o del programa destinado preferentemente a las familias más vulnerables que lo reemplace, podrá establecer normas urbanísticas especiales aplicables a uno o más terrenos, en forma excepcional y dando cumplimiento a lo dispuesto en este Párrafo y en las normas reglamentarias que pudieren dictarse al efecto. Adicionalmente, el Ministerio podrá establecer normas urbanísticas especiales para el o los terrenos destinados a la construcción de viviendas de interés público y el equipamiento de clase comercio, culto y cultura, seguridad, deporte, educación o salud necesario para asegurar la integración en la ciudad y una adecuada relación con el entorno urbano de las familias beneficiadas por dichos proyectos. Este mecanismo excepcional sólo podrá ser aplicado respecto de terrenos que se encuentren inscritos a nombre del Servicio Regional de Vivienda y Urbanización respectivo o de otro órgano que integre la Administración del Estado. También podrá aplicarse respecto de terrenos sobre los cuales exista una promesa de compraventa en favor del Servicio Regional de Vivienda y Urbanización. Respecto de terrenos de propiedad de un comité de vivienda, entidad o grupo organizado o sobre los cuales exista una promesa de compraventa en favor de éstos, en ambos casos inscritos o firmadas con anterioridad a la...",
+      "data_date": "2025-04-26",
+      "retrieved_at": "2026-12-06T00:40:00-03:00"
+    },
+    {
+      "id": "ley_chile:1176603:art4",
+      "type": "ley_chile",
+      "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 4: propuesta de la SEREMI de Vivienda y Urbanismo",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+      "reference": "Ley 21.450, art. cuarto, art. 4",
+      "excerpt": "Artículo 4.- Corresponderá a las Secretarías Regionales Ministeriales de Vivienda y Urbanismo elaborar la propuesta de normas urbanísticas especiales aplicables a uno o más terrenos, de oficio o a solicitud del Servicio Regional de Vivienda y Urbanización respectivo o del órgano o servicio público propietario del predio. Para determinar la pertinencia de elaborar una propuesta de normas urbanísticas especiales, la Secretaría Regional Ministerial de Vivienda y Urbanismo deberá verificar que se trate de proyectos que puedan contribuir a la integración de las familias en la ciudad y generar una adecuada relación con el entorno urbano, junto con ponderar las dificultades técnicas que pudiere presentar la ejecución de dichos proyectos, tales como la necesidad de efectuar obras extraordinarias de urbanización o de mitigación de riesgos. Lo anterior, sin perjuicio de la posibilidad de establecer normas urbanísticas especiales para la construcción de equipamientos, y de los criterios y límites que en esta materia pudiere establecer la Ordenanza General, relativos a los estándares urbanos, de sustentabilidad y de integración social mínimos que deberán cumplir estos terrenos para poder aplicar este mecanismo. Cuando se requiera establecer normas urbanísticas especiales para la construcción del equipamiento necesario a fin de asegurar la integración social y urbana de las familias, la respectiva Secretaría Regional Ministerial deberá verificar que dichos proyectos cuenten con el...",
+      "data_date": "2025-04-26",
+      "retrieved_at": "2026-12-06T00:40:00-03:00"
+    },
+    {
+      "id": "ley_chile:1176603:art8",
+      "type": "ley_chile",
+      "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 8: pronunciamiento del Concejo Municipal",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+      "reference": "Ley 21.450, art. cuarto, art. 8",
+      "excerpt": "Artículo 8.- La Secretaría Regional Ministerial de Vivienda y Urbanismo enviará al alcalde o alcaldesa respectivo la propuesta de normas urbanísticas especiales, quien informará a la comunidad y deberá remitirla al Concejo Municipal en el plazo máximo de diez días, para su pronunciamiento. Si transcurridos treinta días desde el ingreso de la propuesta a la municipalidad, la Secretaría Regional Ministerial no ha recibido copia del acta en que conste el pronunciamiento del Concejo, la propuesta se tendrá por aprobada por parte del municipio. Por otra parte, si en el plazo antes referido el municipio rechazare la propuesta o presentare observaciones, la Secretaría Regional Ministerial tendrá el plazo de treinta días para analizar los argumentos esgrimidos por el Concejo y, eventualmente, remitirle una nueva propuesta para su pronunciamiento, en el mismo plazo y condiciones señalados en este artículo. Obtenida la aprobación del Concejo Municipal, sea de manera expresa o mediante silencio positivo, el Ministro o Ministra podrá proceder a sancionar el texto aprobatorio de la propuesta, mediante resolución fundada. Con todo, cuando se trate de una propuesta de normas urbanísticas especiales que haya debido someterse al procedimiento de Evaluación Ambiental Estratégica, la Secretaría Regional Ministerial de Vivienda y Urbanismo deberá, en forma previa, remitir al Ministro o Ministra la resolución de término de dicho procedimiento.",
+      "data_date": "2022-05-27",
+      "retrieved_at": "2026-12-06T00:40:00-03:00"
+    },
+    {
+      "id": "ley_chile:1176603:art9",
+      "type": "ley_chile",
+      "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 9: publicación y permiso de edificación",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+      "reference": "Ley 21.450, art. cuarto, art. 9",
+      "excerpt": "Artículo 9.- La resolución que apruebe el establecimiento de normas urbanísticas especiales aplicables a uno o más terrenos deberá publicarse en el Diario Oficial. Los planos y una copia de la resolución correspondiente se archivarán en el Conservador de Bienes Raíces, en la Secretaría Regional Ministerial de Vivienda y Urbanismo y en la municipalidad correspondientes. La publicación de la referida resolución no implicará la derogación o modificación de las normas urbanísticas preexistentes en el predio, sino el establecimiento de normas urbanísticas especiales, que sólo podrían aplicarse para la construcción de los proyectos referidos en el artículo 3. Al solicitar el correspondiente permiso de edificación para tales proyectos se deberá especificar la resolución que aprobó las normas urbanísticas especiales, sin necesidad de adjuntar un certificado de informaciones previas que deje constancia de tales normas.",
+      "data_date": "2022-05-27",
+      "retrieved_at": "2026-12-06T00:40:00-03:00"
+    },
+    {
+      "id": "ley_chile:1176603:art14",
+      "type": "ley_chile",
+      "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 14: transferencia de terrenos fiscales",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+      "reference": "Ley 21.450, art. cuarto, art. 14",
+      "excerpt": "Artículo 14.- El Ministerio de Vivienda y Urbanismo podrá solicitar la transferencia de terrenos fiscales que hubieren sido calificados por el Ministerio de Bienes Nacionales como aptos para la construcción de viviendas sociales. Con el mismo objeto, el Ministerio de Vivienda y Urbanismo podrá solicitar la transferencia de bienes raíces que sean parte del Patrimonio de Afectación Fiscal de las Fuerzas Armadas. Todo lo anterior, con el objeto de destinar tales inmuebles a la ejecución de proyectos habitacionales o urbanos que formen parte del Plan de Emergencia Habitacional. Sin perjuicio de lo señalado en el inciso precedente, el Ministerio de Vivienda y Urbanismo también podrá solicitar la declaración de prescindencia de otros terrenos públicos o fiscales. Una vez declarada la prescindencia de un terreno, éste podrá ser transferido al correspondiente Servicio Regional de Vivienda y Urbanización para la ejecución de un proyecto habitacional o urbano que forme parte del Plan de Emergencia Habitacional. El Ministerio de Vivienda y Urbanismo mediante resolución propondrá un mecanismo para que las referidas declaraciones de prescindencia y transferencias de los terrenos se efectúen de manera expedita, tomando en consideración el tipo de terreno y el órgano que lo transfiere.",
+      "data_date": "2022-05-27",
+      "retrieved_at": "2026-12-06T00:40:00-03:00"
+    },
+    {
+      "id": "ley_chile:1176603:art20",
+      "type": "ley_chile",
+      "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 20: permisos en campamentos en saneamiento",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+      "reference": "Ley 21.450, art. cuarto, art. 20",
+      "excerpt": "Artículo 20.- En aquellos campamentos o asentamientos irregulares urbanos que se encuentren en proceso de saneamiento conforme a las disposiciones de la ley N° 20.234, excepcionalmente podrán otorgarse permisos para la construcción, regularización y/o ampliación de viviendas, de manera simultánea y compatible con las obras de urbanización que se indiquen en el certificado de recepción provisoria a que se refiere el artículo 4 de la mencionada ley. Las nuevas viviendas que se construyan conforme a lo dispuesto en este artículo no podrán habitarse mientras no se reciban, de manera definitiva, las correspondientes obras de urbanización, salvo que se acredite que tales viviendas contarían con acceso peatonal, alumbrado público, agua potable, tratamiento de aguas servidas y energía eléctrica mediante mecanismos o soluciones alternativas, aprobadas por las autoridades competentes. En tal caso, dichos mecanismos o soluciones alternativas tendrán carácter transitorio y excepcional, por lo que, una vez recibidas las obras de urbanización del campamento o asentamiento irregular, las referidas viviendas deberán conectarse a las nuevas redes de servicios básicos y proceder al cierre, inhabilitación o desinstalación de aquellos mecanismos o soluciones que fueren incompatibles con las referidas redes.",
+      "data_date": "2022-05-27",
+      "retrieved_at": "2026-12-06T00:40:00-03:00"
+    },
+    {
+      "id": "ley_chile:1176603:art28",
+      "type": "ley_chile",
+      "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 28: regularización ante Bienes Nacionales",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+      "reference": "Ley 21.450, art. cuarto, art. 28",
+      "excerpt": "Artículo 28.- Los poseedores materiales de bienes raíces urbanos o rurales en los cuales se ejecuten proyectos que formen parte del Plan de Emergencia Habitacional podrán solicitar al Ministerio de Bienes Nacionales la regularización de sus deslindes y el reconocimiento de la calidad de poseedores regulares de aquella superficie que no se encuentra amparada en la respectiva inscripción conservatoria de acuerdo con la normativa y el procedimiento establecido en el decreto ley Nº 2.695, de 1979, en lo que fuera procedente. Lo anterior, siempre que se dé cumplimiento a los siguientes requisitos mínimos: a) Que, teniendo título inscrito, los deslindes amparados por la inscripción conservatoria del inmueble se encuentren indefinidos o no coincidan con el estudio de levantamiento topográfico efectuado al efecto. b) Que el solicitante detente la posesión del inmueble, por si o por otra persona a su nombre, en forma continua y exclusiva, sin violencia ni clandestinidad, durante cinco años a lo menos. c) Que no exista juicio pendiente en contra del solicitante en que se discuta el dominio o posesión del inmueble, iniciado con anterioridad a la fecha de entrada en vigor de esta ley. d) Que no exista en contra del solicitante juicio pendiente o sentencia condenatoria respecto del delito de usurpación regulado en los artículos 457, 457 bis, 458 y 458 bis del Código Penal. No será obstáculo para el ejercicio de este derecho la circunstancia de que existan inscripciones de dominio...",
+      "data_date": "2025-04-26",
+      "retrieved_at": "2026-12-06T00:40:00-03:00"
+    }
+  ]
 }
