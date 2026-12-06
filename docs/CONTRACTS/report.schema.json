@@ -297,9 +297,10 @@
                     "enum": [
                       "agent",
                       "risk_rule",
-                      "document_review"
+                      "document_review",
+                      "person"
                     ],
-                    "description": "Quién fijó el estado: el agente al generar la ficha, la regla de riesgo o el veredicto de un documento subido"
+                    "description": "Quién fijó el estado: el agente al generar la ficha, la regla de riesgo, el veredicto de un documento subido o una persona que confirmó o rechazó el paso"
                   },
                   "document_id": {
                     "type": [

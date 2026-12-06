@@ -126,6 +126,14 @@ El rol de una causa se repite entre tribunales; por eso el tribunal va en el id.
 - Un veredicto actualiza el paso sin regenerar la ficha: `meets` lo deja `met`; `meets_with_observations` deja `at_risk` un paso que no estaba `met`; `does_not_meet` deja `missing` uno que no estaba `met`. Un documento nunca baja un paso `met`: queda `met` y `status_note` registra las observaciones o la discrepancia; `unidentified` no cambia nada. Un paso fijado por la regla de riesgo no sube de `at_risk`. El documento entra a `evidence_source_ids` y a `sources`, y `status_note` explica el cambio con `origin` `document_review`.
 - La actualización es idempotente y no depende del orden: el estado de cada paso se calcula con todos los veredictos del campamento. Cada actualización sube `revision`, fija `updated_at` y se escribe con control de concurrencia optimista sobre el objeto en S3 (versionado), de modo que una ficha nueva del agente y un veredicto que llegan juntos no se pisan. Al terminar una ficha nueva, el worker aplica los veredictos existentes antes de guardarla.
 
+### Confirmación de un paso por una persona
+
+- Una persona responsable confirma o rechaza el estado de un paso con `POST /api/reports/{settlementId}/steps/{stepId}/confirmations` (`step_confirmation_request`). Solo se guarda su rol, nunca su nombre.
+- `confirm` deja el paso `met`; `reject` lo deja `missing`. El servidor guarda el registro `step_confirmation` con `content_hash` calculado igual que el acta de decisión, y actualiza la ficha con el mismo control de concurrencia de los veredictos: sube `revision`, fija `updated_at` y recalcula `briefing`.
+- `status_note` del paso queda con `origin` `person`, `document_id` null, un texto con la decisión y el rol (sin la nota libre) y `source_ids` con `manual:step-confirmation:<id>`. Esa fuente (`type` `manual`) entra a `sources` con un extracto de la decisión, el rol, la fecha y el hash.
+- Un paso con `origin` `person` no lo cambian veredictos posteriores ni la regla de riesgo: solo otra confirmación. Una ficha nueva del agente reaplica las confirmaciones vigentes, igual que los veredictos.
+- Si `report_revision` no coincide con la ficha vigente, responde 409 `error` con código `report_changed` y el frontend recarga la ficha antes de reintentar. Si la ficha o el paso no existen, 404.
+
 ## Acta de decisión y hash
 
 - El frontend envía `decision-request`. El servidor asigna `id`, calcula `content_hash` y guarda `decision`.
@@ -144,10 +152,11 @@ El rol de una causa se repite entre tribunales; por eso el tribunal va en el id.
 | `POST /api/case-files/{settlementId}/documents` | `document_upload_request` | 201 `document_upload_ticket` |
 | `PUT <upload_url>` (S3, directo desde el navegador) | el archivo, con `upload_headers` | 200 de S3 |
 | `GET /api/case-files/{settlementId}/documents` | | 200 `case_document_list` |
+| `POST /api/reports/{settlementId}/steps/{stepId}/confirmations` | `step_confirmation_request` | 201 `step_confirmation`, 404 o 409 `error` |
 
 - Los nombres sin archivo son `$defs` de `api.schema.json`.
 - Todo error responde con `error`: código estable, mensaje para el usuario y `trace_id`. Nunca trazas internas.
-- `POST /api/reports` y `POST /api/decisions` reciben el encabezado `Idempotency-Key`. Repetir la solicitud con la misma llave devuelve la misma respuesta sin repetir el efecto.
+- `POST /api/reports`, `POST /api/decisions` y la confirmación de pasos reciben el encabezado `Idempotency-Key`. Repetir la solicitud con la misma llave devuelve la misma respuesta sin repetir el efecto.
 
 ## Clasificación de datos (Ley 21.719)
 
@@ -157,6 +166,7 @@ Todos los campos son `public`, salvo:
 |---|---|---|---|
 | `settlement` | `eviction_rulings[].confirmed_by` | `personal` | Guarda el rol de quien confirmó, nunca su nombre |
 | `decision-request`, `decision` | `decision.justification` | `personal` | Texto libre: no debe incluir nombres ni RUT. No se envía al modelo ni a los logs |
+| `api` | `step_confirmation_request.note`, `step_confirmation.note` | `personal` | Texto libre: no debe incluir nombres ni RUT. No se copia a la ficha, ni al modelo, ni a los logs |
 | `api` | `document_upload_request.file_name`, `case_document.file_name` | `personal` | Puede traer nombres. No se envía al modelo ni a los logs; la fuente usa el id del documento |
 | documentos subidos | contenido original | `personal` | Cifrado en el bucket de artefactos. Al agente solo llega el texto limpio |
 | `api` | `voice_query_request.question` | `personal` | Puede traer datos de quien pregunta. No se guarda en logs; al modelo se envía solo lo necesario |

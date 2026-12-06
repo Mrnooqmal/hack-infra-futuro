@@ -438,6 +438,132 @@
           "format": "date-time"
         }
       }
+    },
+    "step_confirmation_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "confirmed_by_role"
+      ],
+      "description": "Cuerpo de POST /api/reports/{settlementId}/steps/{stepId}/confirmations: una persona responsable confirma o rechaza el estado de un paso de la ruta. Sin datos personales: solo rol",
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "confirm",
+            "reject"
+          ],
+          "description": "confirm deja el paso met; reject lo deja missing"
+        },
+        "confirmed_by_role": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Cargo e institución de quien confirma, sin nombre"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000,
+          "description": "Texto libre opcional: no debe incluir nombres ni RUT. No se envía al modelo ni a los logs"
+        },
+        "report_revision": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "revision de la ficha que vio la persona. Si la ficha cambió, el servidor responde 409"
+        }
+      }
+    },
+    "step_confirmation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "settlement_id",
+        "report_id",
+        "step_id",
+        "step_order",
+        "decision",
+        "confirmed_by_role",
+        "note",
+        "status_before",
+        "status_after",
+        "report_revision",
+        "confirmed_at",
+        "content_hash"
+      ],
+      "description": "Registro de la confirmación de un paso. El servidor asigna id, confirmed_at y content_hash y actualiza la ficha",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "settlement_id": {
+          "type": "string"
+        },
+        "report_id": {
+          "type": "string"
+        },
+        "step_id": {
+          "type": "string",
+          "description": "Clave del paso en config/procedure-templates.json"
+        },
+        "step_order": {
+          "type": "integer"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "confirm",
+            "reject"
+          ]
+        },
+        "confirmed_by_role": {
+          "type": "string"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status_before": {
+          "type": "string",
+          "enum": [
+            "met",
+            "missing",
+            "at_risk",
+            "unknown"
+          ]
+        },
+        "status_after": {
+          "type": "string",
+          "enum": [
+            "met",
+            "missing",
+            "at_risk",
+            "unknown"
+          ]
+        },
+        "report_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "revision de la ficha después de aplicar la confirmación"
+        },
+        "confirmed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "content_hash": {
+          "type": "string",
+          "description": "SHA-256 en hexadecimal del registro sin id ni content_hash, como JSON canónico (igual que el acta de decisión)"
+        }
+      }
     }
   }
 }

@@ -1,0 +1,15 @@
+{
+  "id": "step-confirmation-ejemplo-01",
+  "settlement_id": "cnc2022-5109001",
+  "report_id": "report-cnc2022-5109001",
+  "step_id": "confirm_residential_use",
+  "step_order": 3,
+  "decision": "confirm",
+  "confirmed_by_role": "Encargado de suelo, SERVIU Valparaíso",
+  "note": null,
+  "status_before": "at_risk",
+  "status_after": "met",
+  "report_revision": 3,
+  "confirmed_at": "2026-12-06T11:30:00-03:00",
+  "content_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+}
