@@ -302,6 +302,11 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
               onFiles={addFiles}
               onRemove={docs.remove}
               onReload={docs.refresh}
+              handlers={{
+                onRetire: docs.retire,
+                onReplace: docs.replace,
+                loadVersions: docs.versions,
+              }}
             />
           )}
         </div>

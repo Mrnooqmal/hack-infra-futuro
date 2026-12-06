@@ -36,6 +36,8 @@ export type CaseFileApi = {
     body: StepConfirmationRequest,
     idempotencyKey: string,
   ) => Promise<StepConfirmation>;
+  retireDocument: (settlementId: string, documentId: string) => Promise<void>;
+  listDocumentVersions: (settlementId: string, documentId: string) => Promise<CaseDocument[]>;
 };
 
 const HTTP_NOT_FOUND = 404;
@@ -64,6 +66,15 @@ const httpCaseFileApi: CaseFileApi = {
       signal: AbortSignal.timeout(DOCUMENT_UPLOAD.putTimeoutMs),
     });
     if (!response.ok) throw new ApiRequestError(response.status, null);
+  },
+  retireDocument: async (settlementId, documentId) => {
+    await request<unknown>(API_PATHS.document(settlementId, documentId), { method: 'DELETE' });
+  },
+  listDocumentVersions: async (settlementId, documentId) => {
+    const body = await request<{ documents?: CaseDocument[]; versions?: CaseDocument[] }>(
+      API_PATHS.documentVersions(settlementId, documentId),
+    );
+    return body.versions ?? body.documents ?? [];
   },
   confirmStep: (settlementId, stepId, body, idempotencyKey) =>
     postJson<StepConfirmation>(

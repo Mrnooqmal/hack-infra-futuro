@@ -416,6 +416,26 @@ export const TEXTS = {
     rerunHint:
       'Hay {n} documento(s) listo(s) que el agente aún no lee. Vuelve a ejecutar la ficha para que los cite.',
     removeDocument: 'Quitar {name}',
+    documentActions: {
+      retire: 'Retirar',
+      retireLabel: 'Retirar {name} del expediente',
+      retireConfirm:
+        '¿Retirar este documento? Deja de contar en los pasos y queda en el historial.',
+      retireYes: 'Sí, retirar',
+      cancel: 'Cancelar',
+      retireFailed: 'No se pudo retirar el documento. Intenta de nuevo.',
+      replace: 'Reemplazar',
+      replaceLabel: 'Reemplazar {name} por una versión nueva',
+      version: 'Versión {n}',
+      versions: 'Ver versiones',
+      versionsEmpty: 'Sin versiones anteriores.',
+      versionsFailed: 'No se pudo cargar el historial.',
+      versionRetired: {
+        removed: 'Retirada',
+        replaced: 'Reemplazada',
+      },
+      versionCurrent: 'Vigente',
+    },
     personalDataNotice: 'No cargues documentos con datos personales de familias.',
   },
   map: {

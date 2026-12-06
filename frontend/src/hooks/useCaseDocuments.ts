@@ -51,9 +51,14 @@ export const useCaseDocuments = (settlementId: string) => {
   }, [inProgress, refresh]);
 
   const uploadOne = useCallback(
-    async (file: File, stepId: string | null, batchId: string) => {
+    async (
+      file: File,
+      stepId: string | null,
+      batchId: string,
+      replacesDocumentId: string | null = null,
+    ) => {
       const problem = problemOf(file);
-      const entry = localEntry(file, problem, stepId, batchId);
+      const entry = localEntry(file, problem, stepId, batchId, replacesDocumentId);
       const contentType = contentTypeOf(file.name);
       setDocuments((list) => [...list, entry]);
       if (problem || !contentType) return;
@@ -62,6 +67,7 @@ export const useCaseDocuments = (settlementId: string) => {
           file_name: file.name,
           content_type: contentType,
           size_bytes: file.size,
+          ...(replacesDocumentId ? { replaces_document_id: replacesDocumentId } : {}),
         });
         patch(entry.key, { documentId: ticket.document_id });
         await caseFileApi.putDocument(ticket, file);
@@ -90,5 +96,37 @@ export const useCaseDocuments = (settlementId: string) => {
     });
   }, []);
 
-  return { documents, loadFailed, upload, remove, refresh };
+  const retire = useCallback(
+    async (key: string) => {
+      const target = documents.find((item) => item.key === key);
+      if (!target?.documentId) return false;
+      try {
+        await caseFileApi.retireDocument(settlementId, target.documentId);
+        dismissed.current.add(target.documentId);
+        setDocuments((list) => list.filter((item) => item.key !== key));
+        void refresh();
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    [documents, settlementId, refresh],
+  );
+
+  const replace = useCallback(
+    (key: string, files: FileList) => {
+      const target = documents.find((item) => item.key === key);
+      const file = files[0];
+      if (!target?.documentId || !file) return;
+      void uploadOne(file, target.stepId, crypto.randomUUID(), target.documentId);
+    },
+    [documents, uploadOne],
+  );
+
+  const versions = useCallback(
+    async (documentId: string) => caseFileApi.listDocumentVersions(settlementId, documentId),
+    [settlementId],
+  );
+
+  return { documents, loadFailed, upload, remove, retire, replace, versions, refresh };
 };
