@@ -5,7 +5,6 @@ STAGE="${STAGE:-dev}"
 DIST_DIR="${DIST_DIR:-frontend/dist}"
 CONFIG_PREFIX="/hif-${STAGE}/config"
 CACHE_CONTROL="public,max-age=300"
-DATA_FOLDER="${DATA_FOLDER:-data}"
 REQUIRED_VARIABLES=(VITE_DATA_BASE_URL VITE_MAP_STYLE_URL VITE_CASE_FILE_MODE)
 
 fail() {
@@ -35,11 +34,13 @@ npm run -s build -w frontend
 [ -f "$DIST_DIR/index.html" ] || fail "build did not produce $DIST_DIR/index.html"
 
 bucket="$(read_setting published-data-bucket-name)"
+data_prefix="$(read_setting published-data-prefix)"
+[ -n "${data_prefix%/}" ] || fail "published-data-prefix must not be empty"
 distribution_id="$(resolve_distribution_id)"
 
 aws s3 sync "$DIST_DIR/assets" "s3://${bucket}/assets/" --cache-control "$CACHE_CONTROL" --only-show-errors
 aws s3 cp "$DIST_DIR/index.html" "s3://${bucket}/index.html" --cache-control "$CACHE_CONTROL" --content-type 'text/html' --only-show-errors
-aws s3 sync "$DIST_DIR" "s3://${bucket}/" --exclude "${DATA_FOLDER}/*" --delete --cache-control "$CACHE_CONTROL" --only-show-errors
+aws s3 sync "$DIST_DIR" "s3://${bucket}/" --exclude "${data_prefix%/}/*" --delete --cache-control "$CACHE_CONTROL" --only-show-errors
 
 aws cloudfront create-invalidation \
   --distribution-id "$distribution_id" \
