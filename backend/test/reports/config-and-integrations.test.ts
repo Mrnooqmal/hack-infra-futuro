@@ -15,6 +15,7 @@ const API_ENV = {
   ARTIFACTS_BUCKET_NAME: 'bucket',
   REPORTS_PREFIX: 'reports/',
   AGENT_RUNS_PREFIX: 'reports/agent-runs/',
+  STEP_CONFIRMATIONS_PREFIX: 'reports/step-confirmations/',
   REPORT_QUEUE_URL: 'cola',
   REPORT_RUN_STALE_SECONDS: '900',
   REPORT_STALE_MARGIN_SECONDS: '60',
@@ -26,6 +27,7 @@ const WORKER_ENV = {
   ARTIFACTS_BUCKET_NAME: 'bucket',
   REPORTS_PREFIX: 'reports/',
   AGENT_RUNS_PREFIX: 'reports/agent-runs/',
+  STEP_CONFIRMATIONS_PREFIX: 'reports/step-confirmations/',
   PUBLISHED_DATA_BUCKET_NAME: 'publicado',
   PUBLISHED_DATA_PREFIX: 'data/',
   REPORT_RUN_STALE_SECONDS: '900',
@@ -50,6 +52,7 @@ describe('configuration', () => {
       queryPageSize: 50,
       reportQueueUrl: 'cola',
       pendingRequeueSeconds: 120,
+      stepConfirmationsPrefix: 'reports/step-confirmations/',
     });
   });
 
@@ -60,6 +63,7 @@ describe('configuration', () => {
   it('loads the worker configuration with the agent limits', () => {
     const settings = loadReportWorkerConfig(WORKER_ENV);
     expect(settings.runStaleSeconds).toBe(900);
+    expect(settings.stepConfirmationsPrefix).toBe('reports/step-confirmations/');
     expect(settings.agent).toMatchObject({ maxToolCalls: 8, maxCostUsd: 1.5 });
   });
 

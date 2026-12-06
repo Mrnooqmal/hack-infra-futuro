@@ -39,6 +39,7 @@ Objetivo: al abrir el expediente se ven primero los trámites y el agente explic
 | O2 | Orquestación y prueba de punta a punta en el sitio publicado | Alonso | en curso | #118 | todas |
 | B1 | Veredicto inmediato al terminar la extracción | Benja S | en revisión | #119 | O1 |
 | B2 | Conectar el veredicto con la actualización del agente y desplegar | Benja S | en curso: código y pruebas listos en la rama; falta aplicar Terraform, desplegar y probar en dev con el CIP de Miraflores | #120 | B1, G2 |
+| B3 | Endpoint de confirmación de paso por una persona | Benja S | en curso: backend y pruebas listos en la rama; falta desplegar y probar en dev | #153 | O1 |
 | G1 | Explicación amigable del agente al abrir el expediente | Adrean | pendiente | #121 | — |
 | G2 | Actualización del paso con el veredicto del documento | Adrean | pendiente | #122 | B1 |
 | G3 | Pitch con el nuevo flujo y nombre del producto (V07) | Adrean | pendiente | #123 | F1, F2, G2 |

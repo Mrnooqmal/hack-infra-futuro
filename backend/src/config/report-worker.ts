@@ -6,6 +6,7 @@ const KEYS = [
   'ARTIFACTS_BUCKET_NAME',
   'REPORTS_PREFIX',
   'AGENT_RUNS_PREFIX',
+  'STEP_CONFIRMATIONS_PREFIX',
   'PUBLISHED_DATA_BUCKET_NAME',
   'PUBLISHED_DATA_PREFIX',
   'REPORT_RUN_STALE_SECONDS',
@@ -21,6 +22,7 @@ export interface ReportWorkerConfig {
   artifactsBucketName: string;
   reportsPrefix: string;
   agentRunsPrefix: string;
+  stepConfirmationsPrefix: string;
   publishedDataBucketName: string;
   publishedDataPrefix: string;
   runStaleSeconds: number;
@@ -41,6 +43,7 @@ export const loadReportWorkerConfig = (
     artifactsBucketName: values.ARTIFACTS_BUCKET_NAME,
     reportsPrefix: values.REPORTS_PREFIX,
     agentRunsPrefix: values.AGENT_RUNS_PREFIX,
+    stepConfirmationsPrefix: values.STEP_CONFIRMATIONS_PREFIX,
     publishedDataBucketName: values.PUBLISHED_DATA_BUCKET_NAME,
     publishedDataPrefix: values.PUBLISHED_DATA_PREFIX,
     runStaleSeconds: positiveInteger('REPORT_RUN_STALE_SECONDS', values.REPORT_RUN_STALE_SECONDS),

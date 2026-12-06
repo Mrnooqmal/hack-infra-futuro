@@ -1,4 +1,4 @@
-import type { AgentRun, Settlement, Source } from '@hif/contracts';
+import type { AgentRun, Settlement, Source, StepConfirmation } from '@hif/contracts';
 import type { DocumentChecklists } from '../../config/document-checklists';
 import { ERRORS, type ErrorDefinition } from '../../constants/errors';
 import { AGENT_RUN_ID_PREFIX, JOB_STATUS, MILLISECONDS_PER_SECOND } from '../../constants/reports';
@@ -34,6 +34,7 @@ export interface ProcessJobDeps {
   routes: RouteCatalog;
   documentChecklists: DocumentChecklists;
   caseDocumentReviews: (settlementId: string) => Promise<ReviewedDocument[]>;
+  stepConfirmations: (settlementId: string) => Promise<StepConfirmation[]>;
   stepKeysFor: (templateId: TemplateId) => string[];
   afterReportSaved: (reportId: string, settlementId: string) => Promise<void>;
   runAgent: (input: CaseFileInput, onRunChange: (run: AgentRun) => void) => Promise<CaseFileResult>;
@@ -114,6 +115,7 @@ const generate = async (job: StoredJob, context: ProcessJobContext, deps: Proces
         : [],
       riskLocks: riskLocksFrom(input.route, input.locked_step_orders ?? []),
       documents: await deps.caseDocumentReviews(job.settlement_id),
+      confirmations: await deps.stepConfirmations(job.settlement_id),
       knownSources,
       rulesEngineSource: rulesEngineSource(data.evaluation),
       now: deps.now(),

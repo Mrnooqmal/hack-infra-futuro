@@ -1,6 +1,7 @@
 import type { CaseDocument, Report, Source } from '@hif/contracts';
 import { DOCUMENT_SOURCE_TEXTS, STEP_NOTE_TEXTS } from '../../constants/report-briefing';
 import { isLockedByRiskRule } from './route-annotations';
+import { isConfirmedByPerson } from './step-confirmations';
 
 type Route = NonNullable<Report['procedure_route']>;
 type Step = Route['steps'][number];
@@ -189,7 +190,8 @@ export const applyDocumentVerdicts = (input: ApplyVerdictsInput): VerdictResult 
   const changes: StepChange[] = [];
   const used: ReviewedDocument[] = [];
   const steps = route.steps.map((step) => {
-    const document = step.step_id ? bestFor(step.step_id, input.documents) : null;
+    const document =
+      step.step_id && !isConfirmedByPerson(step) ? bestFor(step.step_id, input.documents) : null;
     if (!document || !step.step_id) {
       return step;
     }
