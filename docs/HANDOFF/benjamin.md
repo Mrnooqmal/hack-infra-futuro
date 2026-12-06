@@ -1,18 +1,69 @@
 # Handoff: benjamin
 
 ## Última actualización
-2026-12-06
+
+2026-12-06 (T09)
 
 ## Herramienta y cuenta en uso
+
 Claude Code, perfil AWS local `hif`
 
+## T09, ficha en vivo: API, cola y worker (rama feat/api-reports, sin commit, en revisión)
+
+### Qué hice
+
+- `POST /api/reports`: valida con Ajv contra `report_request`, exige `Idempotency-Key` y crea el trabajo con una escritura condicional en DynamoDB; el id sale del hash de la llave. Misma llave y mismo cuerpo devuelve el mismo trabajo sin reencolar; otro cuerpo, 409. Si el encolado falla, el trabajo queda `failed` con el error del contrato y la llave sigue ocupada (reintentar exige llave nueva). Responde 202 con `report_job`.
+- `GET /api/reports/{settlementId}`: el trabajo más reciente del campamento (GSI `settlement_id-index`, el más nuevo por `created_at`); si está `done` incluye la ficha leída de S3. `GET /api/agent-runs/{id}`: el registro desde S3 (404 si no existe). Ruta, evento y throttling (10 por segundo, ráfaga 20) en `backend/serverless.yml`.
+- Worker (`reportWorker.ts` y `services/report-worker/`): toma el trabajo con transición condicional, arma el `CaseFileInput` desde los datos publicados, corre `runCaseFileAgent` y guarda el agent-run completo en S3 en cada cambio, arma la ficha con la evaluación (`report-assembler`), la valida con Ajv, la guarda en `reports/` y marca `done`. Agente `failed` o `stopped_by_limit`: ficha con la evaluación, sin capa legal y con el faltante en `missing_data`. Error inesperado: `failed` con el error del contrato y sin reintento. Error antes de tomar el trabajo: el mensaje vuelve a la cola.
+- Capas: `handlers/` (router, rutas, worker), `services/reports/` y `services/report-worker/`, `repositories/` (DynamoDB y S3), `integrations/queue/` y `integrations/croma-http/`, `config/` (`reports-api.ts` y `report-worker.ts`, validan al iniciar). Errores en `constants/errors.ts`, textos en `constants/report-messages.ts`.
+- Decisión registrada en `knowledge/decisions/live-report-worker.md`.
+
+### Cómo probarlo
+
+```
+npm run build && npm run typecheck && npm run lint && npm test && npm run format:check
+cd backend && AWS_REGION=us-east-1 ALLOWED_ORIGINS=http://localhost:5173 npx serverless package --param=infraSource=local
+```
+
+Las pruebas están en `backend/test/reports/` (69): idempotencia, transiciones, mensaje repetido, fallo de encolado, `stopped_by_limit`, plazo, validación Ajv, 404 y una prueba de punta a punta del worker con `runCaseFileAgent` y un modelo simulado que verifica que el agent-run se guarda en cada cambio. No hay prueba contra AWS ni contra Anthropic o Croma.
+
+### Qué falta
+
+1. Cambios de Terraform (no los hice, `infra/` quedó intacto):
+   - `infra/modules/access/iam.tf`, política `api`: agregar `dynamodb:UpdateItem` sobre `var.reports_table_arn` (sin eso un fallo de encolado no puede marcar el trabajo como `failed`).
+   - `infra/modules/access/iam.tf`, política `worker`: `s3:GetObject` sobre `<bucket web>/<prefijo de datos publicados>*` (variables nuevas `published_data_bucket_arn` y `published_data_prefix`, por defecto `data/`); el bucket web usa AES256, no hace falta KMS. Y `ssm:GetParameter` sobre el secreto de Croma además del de Anthropic (hoy `ReadAnthropicSecret` solo lista `var.secret_parameter_arns[var.anthropic_secret_key]`).
+   - `infra/modules/data/ssm.tf`: agregar `croma = "croma-api-key"` a `secret_parameter_suffixes` (crea `/hif-<stage>/croma-api-key` como SecureString) y cargar la llave a mano con `aws ssm put-parameter --overwrite`.
+   - `infra/exports.tf` (`backend_settings`): agregar `published-data-bucket-name` (nombre del bucket web), `published-data-prefix` (`data/`) y `croma-key-parameter-name` (`module.data.secret_parameter_names["croma"]`). `backend/deploy/infra.aws.yml` ya los lee.
+   - OBLIGATORIO antes de habilitar el worker (`WORKER_ENABLED=true`): `worker_timeout_seconds` del módulo `data` (hoy 120) debe ser 900, igual que `custom.worker.timeoutSeconds` en `serverless.yml`. Con el multiplicador 6, la visibilidad de la cola queda en 5.400 s. Con 120 el mensaje reaparecería a los 720 s con el agente aún corriendo y, tras `queue_max_receive_count` recepciones, iría a la DLQ.
+   - Los permisos de S3 sobre `reports/` ya cubren `reports/agent-runs/`, y SQS, la cola y el índice no cambian.
+   - `queue_max_receive_count` debe ser mayor que `custom.worker.busyMaxReceives` (3) de `serverless.yml`.
+2. Claves a agregar a mano en `.env.example` (raíz y `backend/`; no las pude tocar): `ANTHROPIC_BASE_URL`, `AGENT_EFFORT`, `AGENT_MAX_TOOL_CALLS`, `AGENT_MAX_COST_USD`, `AGENT_MAX_TOKENS`, `CROMA_BASE_URL` (y `WORKER_ENABLED=true` para activar el worker al desplegar). `backend/deploy/infra.aws.yml` las exige del entorno al desplegar; `infra.local.yml` tiene valores por defecto.
+3. Publicar `settlements.geojson`, `lands.geojson`, `evaluations.json` y `sources.json` de `data/processed/` en el bucket web bajo `data/`. Sin ellos cada trabajo termina `failed` con `report_generation_failed`.
+4. Desplegar con el visto bueno del equipo: `terraform apply`, `npm run deploy` en `backend/` y la prueba de punta a punta en el entorno de desarrollo (no se hizo; pendiente para cerrar la definición de terminado).
+5. Con el visto bueno del orquestador, registrar la decisión como estable.
+
+### Qué está roto o limitado
+
+- Sin autenticación: `POST /api/reports` lanza un agente que gasta créditos y solo lo protegen el throttling (1 por segundo) y los topes `AGENT_*`. Falta autenticar o fijar un tope de gasto en la consola de Anthropic.
+- Croma en Lambda: el worker consulta Croma por HTTP (`integrations/croma-http/`) con la llave de Parameter Store, sin caché en disco. Los artículos de Ley Chile se leen de `data/cache/cl_leychile_*`, que `serverless.yml` empaqueta con un patrón `../data/cache/...`; por un comportamiento de serverless-esbuild ese patrón también entra en el zip de la Lambda `api` (3 MB, inofensivo). La rama `feat/legal-corpus` puede reemplazar esta lectura: reconciliar al mergear.
+- `leer_documento` no se ofrece al modelo en la nube: el lector de documentos lee de disco y la lista de documentos disponibles va vacía.
+- Correcciones de la revisión: `POST` valida `settlement_id` y `land_id` (400 `invalid_resource_id`); la ficha no deja `source_ids` inexistentes y se verifica antes de guardar (`report_integrity_failed`); `GET` presenta como `failed` con `report_timeout` un trabajo `running` abandonado; un mensaje que llega con el trabajo en curso vuelve a la cola hasta `REPORT_BUSY_MAX_RECEIVES`; un `POST` repetido reencola un `pending` huérfano; traslado sin el `land_id` entre los candidatos no tiene ruta. Variables nuevas en `serverless.yml`: `REPORT_STALE_MARGIN_SECONDS`, `REPORT_PENDING_REQUEUE_SECONDS`, `REPORT_BUSY_MAX_RECEIVES`.
+- `withDeadline` no cancela al agente (no hay `AbortSignal`); riesgo documentado en `knowledge/decisions/live-report-worker.md`.
+- Hasta que se guarda el primer paso, `GET /api/agent-runs/{id}` responde 404; la web debe tratar ese 404 como "aún sin pasos" mientras el trabajo está `running`.
+- El trabajo `failed` por error tras tomarlo no se reintenta, ni siquiera si el error fue transitorio (por ejemplo, S3 al guardar la ficha): se pide de nuevo con otra llave.
+- La ficha no incluye candidatos: `report.schema.json` no tiene ese campo (`additionalProperties: false`); solo `recommendation`, `criteria`, `coverage` y `rules_version` salen de la evaluación. El terreno que se revisa es el `land_id` de la solicitud.
+- El worker importa `buildProcedureRoute` y `procedureSources` desde `backend/pipeline/src/sources/procedure-templates.ts`; por eso `backend/tsconfig.json` activa `allowImportingTsExtensions`.
+- Formateé con prettier tres archivos de T12 que ya fallaban `format:check` en main (`document-reader.ts` y dos pruebas), sin cambios de lógica.
+
 ## T05 y T20, motor de reglas (rama feat/engine-rules, en revisión)
+
 - `npm run evaluate` en `backend/pipeline` genera `data/processed/evaluations.json` (uno por campamento) y `commune_summary.json` (uno por comuna). Valida con Ajv y revisa que cada `source_id` exista en `sources.json`.
 - Reglas, fórmulas y tabla de riesgo en `knowledge/decisions/engine-rules.md`. Todo sale de `config/rules.json` (versión 0.2.0): se quitaron `weights` de nivel superior y `hard_constraints_not_weightable`; los perfiles suman 1,0 y hay prueba.
 - Probar: `npm run evaluate` y `npm test` en `backend/pipeline` (pruebas en `test/engine.test.ts`).
 - Falta: `services` y `legal_clean` quedan en 0 sin dato hasta que haya capa de servicios y regla legal; robustez (T22) en el navegador; el frontend (`landModel.ts`) usa `candidate_filters` y excluye cualquier riesgo alto y uso residencial no confirmado, distinto del motor; `docs/CONTRACTS/README.md` aún describe `weights_editable` como fuente de las claves de pesos, que se mantiene.
 
 ## T06, shell y mapa (PR #48, en main)
+
 - Se llevaron al código los componentes del boceto de diseño: `Header` y `Sidebar` (expandido, íconos y panel en celular) en `frontend/src/components/shell/`, `AppLayout` en `layouts/` y la vista de mapa en `components/map/` (barra de cobertura, mapa con capas y leyenda, lista con búsqueda y filtro, detalle del campamento y hoja de selección en celular).
 - Componentes base nuevos en `components/ui/`: Button, IconButton, Card, Tabs, Select, Input, Checkbox, StatusPill, Breadcrumbs, Drawer, Popover con MenuItem, EmptyState, ErrorState y Spinner.
 - Datos reales: campamentos y terrenos desde `data/processed/`. `evaluations.json` y `commune_summary.json` son opcionales: mientras T05 no los publique, los campamentos salen "Sin evaluación" y la barra de cobertura muestra que el resumen aún no está disponible.
@@ -23,6 +74,7 @@ Claude Code, perfil AWS local `hif`
 - El bundle pesa unos 1,3 MB por MapLibre; se puede separar con import dinámico si hace falta.
 
 ## Rediseño del mapa y panel del agente (PR #57, en main)
+
 - Escritorio: la lista de campamentos es la columna principal y el mapa un panel lateral de 400 px (`--size-map-panel`). En celular y tablet siguen las pestañas Mapa y Lista.
 - Detalle del campamento en `SettlementDetail.tsx`: dos columnas simples (suelo y normativa, riesgos naturales), cobertura cercana y botón "Abrir expediente". Muestra los cuatro riesgos del contrato (tsunami, inundación, remoción en masa, incendio); `settlementModel.ts` expone `landChecks` y `riskChecks`.
 - Botón "Abrir expediente" en el detalle y en la hoja de selección del mapa. Abre `AgentPanel.tsx` en la columna derecha: el mapa sale hacia la derecha, el panel entra por la derecha y la columna crece a 720 px (`--size-agent-panel`, duración y curva en `--duration-slide` y `--ease-slide`). Elegir otro campamento cierra el expediente y vuelve al mapa centrado en el nuevo.
@@ -42,6 +94,7 @@ Claude Code, perfil AWS local `hif`
 - Probar: `npm run dev` en `frontend/`, abrir un campamento, "Abrir expediente", "Generar ficha". Pasan typecheck, lint y prettier. Revisado en navegador real en 1280 y 360 px; falta 768 px.
 
 ## T00, monorepo (rama chore/monorepo-workspaces)
+
 - npm workspaces con un solo lockfile en la raíz; `packages/pipeline/` se movió a `backend/pipeline/`.
 - Tipos generados en `shared/contracts/` (`@hif/contracts`).
 - Probar: en la raíz `npm install`, `npm run build`, `npm test`. En `backend/`: `npm run package:local` y `npm run dev`.
@@ -49,25 +102,30 @@ Claude Code, perfil AWS local `hif`
 - Alonso: después del merge, borrar `node_modules` locales, ejecutar `npm install` en la raíz y trabajar en `backend/pipeline/`.
 
 ## Qué hice
+
 - Terraform en `infra/` y backend con Serverless conectado a esa infraestructura, rama `feat/infra-terraform`.
 - Pasan `fmt`, `validate` y `tflint`, una prueba de Terraform con AWS simulado, `typecheck`, lint y formato del backend, el empaquetado local y `GET /api/health` en local. No se ha ejecutado `plan` contra AWS, `apply` ni `deploy`.
 
 ## Qué falta
+
 - Visto bueno para aplicar y desplegar.
 - Confirmación del orquestador de `knowledge/decisions/serverless-backend.md` y ajuste de `CLAUDE.md` sección 10.
 - Lógica de fichas, actas, voz y worker.
 - Proteger `POST /api/reports` y `POST /api/voice/query` y fijar un tope de gasto en la consola de Anthropic.
 
 ## Qué está roto o limitado
-- Solo responde `GET /api/health`; las demás rutas devuelven 503.
-- El worker queda deshabilitado con `WORKER_ENABLED=false`.
+
+- Las rutas de fichas y agent-runs (T09) están implementadas; `POST /api/decisions`, `GET /api/decisions/{id}` y `POST /api/voice/query` siguen devolviendo 503.
+- El worker se despliega deshabilitado por defecto (`WORKER_ENABLED=false`); ver la sección T09 para habilitarlo.
 - La cuota de concurrencia Lambda de la cuenta es 10: no hay concurrencia reservada.
 - Serverless v3 avisa que `nodejs22.x` no está en su lista de runtimes; empaqueta igual.
 
 ## Cómo probarlo
+
 Local: en `backend/`, completar `.env` desde `.env.example` y ejecutar `npm run dev`.
 
 Despliegue:
+
 1. En `infra/bootstrap`: `terraform init` y `terraform apply` para crear el bucket de estado.
 2. En `infra`: copiar `backend.hcl.example` a `backend.hcl` y `terraform.tfvars.example` a `terraform.tfvars`.
 3. `terraform init -backend-config=backend.hcl`, `terraform plan -out=hif.tfplan`, revisar y `terraform apply hif.tfplan`.

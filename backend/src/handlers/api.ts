@@ -1,22 +1,50 @@
-import type { ApiError } from '@hif/contracts';
-import type { APIGatewayProxyEventV2, APIGatewayProxyResultV2 } from 'aws-lambda';
-import { ERRORS } from '../constants/errors';
-import { HTTP_STATUS } from '../constants/http';
+import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
+import { S3Client } from '@aws-sdk/client-s3';
+import { SQSClient } from '@aws-sdk/client-sqs';
+import { DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
+import { loadReportsApiConfig } from '../config/reports-api';
+import { LOG_COMPONENTS } from '../constants/logging';
+import { createReportQueue } from '../integrations/queue/report-queue';
+import { createLogger } from '../logging/logger';
+import { createS3ObjectStore } from '../repositories/object-store';
+import { createReportArtifactsRepository } from '../repositories/report-artifacts-repository';
+import {
+  createReportJobsQuery,
+  createReportJobsRepository,
+} from '../repositories/report-jobs-repository';
+import { createApiHandler } from './api-router';
 import { health } from './health';
-import { jsonResponse } from './responses';
+import { buildReportRoutes } from './reports-routes';
 
-const routes: Partial<Record<string, () => APIGatewayProxyResultV2>> = {
-  'GET /api/health': health,
-};
+const settings = loadReportsApiConfig();
+const documents = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 
-export const handler = async (event: APIGatewayProxyEventV2): Promise<APIGatewayProxyResultV2> => {
-  const route = routes[event.routeKey];
-  if (route) {
-    return route();
-  }
-  const error: ApiError = {
-    ...ERRORS.serviceUnavailable,
-    trace_id: event.requestContext.requestId,
-  };
-  return jsonResponse(HTTP_STATUS.serviceUnavailable, error);
-};
+export const handler = createApiHandler(
+  {
+    'GET /api/health': async () => health(),
+    ...buildReportRoutes({
+      jobs: createReportJobsRepository({ client: documents, tableName: settings.reportsTableName }),
+      query: createReportJobsQuery({
+        client: documents,
+        tableName: settings.reportsTableName,
+        settlementIndexName: settings.settlementIndexName,
+        pageSize: settings.queryPageSize,
+      }),
+      artifacts: createReportArtifactsRepository({
+        store: createS3ObjectStore({
+          client: new S3Client({}),
+          bucket: settings.artifactsBucketName,
+        }),
+        reportsPrefix: settings.reportsPrefix,
+        agentRunsPrefix: settings.agentRunsPrefix,
+      }),
+      queue: createReportQueue({ client: new SQSClient({}), queueUrl: settings.reportQueueUrl }),
+      now: () => new Date(),
+      pendingRequeueSeconds: settings.pendingRequeueSeconds,
+      runStaleSeconds: settings.runStaleSeconds,
+      staleMarginSeconds: settings.staleMarginSeconds,
+      logger: createLogger({ component: LOG_COMPONENTS.api }),
+    }),
+  },
+  createLogger({ component: LOG_COMPONENTS.api }),
+);

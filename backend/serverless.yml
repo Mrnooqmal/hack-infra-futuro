@@ -33,6 +33,7 @@ provider:
     REPORTS_TABLE_NAME: ${self:custom.infra.reportsTableName}
     ARTIFACTS_BUCKET_NAME: ${self:custom.infra.artifactsBucketName}
     REPORTS_PREFIX: ${self:custom.infra.reportsPrefix}
+    AGENT_RUNS_PREFIX: ${self:custom.infra.reportsPrefix}${self:custom.agentRuns.subPrefix}
 
 custom:
   infra: ${file(./deploy/infra.${param:infraSource, 'aws'}.yml)}
@@ -40,13 +41,21 @@ custom:
     project: hif-2026
   lambda:
     logRetentionDays: 14
+  agentRuns:
+    subPrefix: agent-runs/
   api:
     memorySize: 512
     timeoutSeconds: 10
+    reportsQueryPageSize: 50
+    staleMarginSeconds: 60
+    pendingRequeueSeconds: 120
   worker:
     memorySize: 1024
-    timeoutSeconds: 120
+    timeoutSeconds: 900
+    leyChileCacheDir: data/cache
+    systemPromptPath: prompts/case-file-agent/system.md
     batchSize: 1
+    busyMaxReceives: 3
     maximumConcurrency: 5
     enabled: ${strToBool(${env:WORKER_ENABLED, 'false'})}
   throttling:
@@ -57,6 +66,9 @@ custom:
       'POST /api/reports':
         ThrottlingRateLimit: 1
         ThrottlingBurstLimit: 3
+      'GET /api/agent-runs/{id}':
+        ThrottlingRateLimit: 10
+        ThrottlingBurstLimit: 20
       'POST /api/decisions':
         ThrottlingRateLimit: 5
         ThrottlingBurstLimit: 10
@@ -91,6 +103,10 @@ functions:
     disableLogs: true
     environment:
       REPORTS_SETTLEMENT_INDEX_NAME: ${self:custom.infra.reportsSettlementIndex}
+      REPORTS_QUERY_PAGE_SIZE: ${self:custom.api.reportsQueryPageSize}
+      REPORT_RUN_STALE_SECONDS: ${self:custom.worker.timeoutSeconds}
+      REPORT_STALE_MARGIN_SECONDS: ${self:custom.api.staleMarginSeconds}
+      REPORT_PENDING_REQUEUE_SECONDS: ${self:custom.api.pendingRequeueSeconds}
       DECISIONS_TABLE_NAME: ${self:custom.infra.decisionsTableName}
       DECISIONS_PREFIX: ${self:custom.infra.decisionsPrefix}
       REPORT_QUEUE_URL: ${self:custom.infra.reportQueueUrl}
@@ -98,6 +114,7 @@ functions:
       - httpApi: 'GET /api/health'
       - httpApi: 'GET /api/reports/{settlementId}'
       - httpApi: 'POST /api/reports'
+      - httpApi: 'GET /api/agent-runs/{id}'
       - httpApi: 'POST /api/decisions'
       - httpApi: 'GET /api/decisions/{id}'
       - httpApi: 'POST /api/voice/query'
@@ -108,12 +125,29 @@ functions:
     memorySize: ${self:custom.worker.memorySize}
     timeout: ${self:custom.worker.timeoutSeconds}
     disableLogs: true
+    package:
+      patterns:
+        - ${self:custom.worker.systemPromptPath}
+        - ../data/cache/cl_leychile_*
     environment:
       EVIDENCE_PREFIX: ${self:custom.infra.evidencePrefix}
       ANTHROPIC_API_KEY_PARAMETER_NAME: ${self:custom.infra.anthropicKeyParameterName}
       ANTHROPIC_MODEL_REPORT: ${self:custom.infra.anthropicModelReport}
       ANTHROPIC_MODEL_EXTRACT: ${self:custom.infra.anthropicModelExtract}
+      ANTHROPIC_BASE_URL: ${self:custom.infra.anthropicBaseUrl}
       BEDROCK_ENABLED: ${self:custom.infra.bedrockEnabled}
+      AGENT_EFFORT: ${self:custom.infra.agentEffort}
+      AGENT_MAX_TOOL_CALLS: ${self:custom.infra.agentMaxToolCalls}
+      AGENT_MAX_COST_USD: ${self:custom.infra.agentMaxCostUsd}
+      AGENT_MAX_TOKENS: ${self:custom.infra.agentMaxTokens}
+      PUBLISHED_DATA_BUCKET_NAME: ${self:custom.infra.publishedDataBucketName}
+      PUBLISHED_DATA_PREFIX: ${self:custom.infra.publishedDataPrefix}
+      REPORT_RUN_STALE_SECONDS: ${self:custom.worker.timeoutSeconds}
+      REPORT_BUSY_MAX_RECEIVES: ${self:custom.worker.busyMaxReceives}
+      CROMA_BASE_URL: ${self:custom.infra.cromaBaseUrl}
+      CROMA_API_KEY_PARAMETER_NAME: ${self:custom.infra.cromaKeyParameterName}
+      LEY_CHILE_CACHE_DIR: ${self:custom.worker.leyChileCacheDir}
+      CASE_FILE_PROMPT_PATH: ${self:custom.worker.systemPromptPath}
     events:
       - sqs:
           arn: ${self:custom.infra.reportQueueArn}
@@ -127,6 +161,7 @@ resources:
     HttpApiStage:
       DependsOn:
         - HttpApiRoutePostApiReports
+        - HttpApiRouteGetApiAgentDashrunsIdVar
         - HttpApiRoutePostApiDecisions
         - HttpApiRoutePostApiVoiceQuery
       Properties:
