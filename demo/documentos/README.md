@@ -14,3 +14,15 @@ Campamento: Miraflores Granadillas 6 y 5 (`cnc2022-510994`), terreno rol 2223-21
 | `informe-visita-ficticio.pdf` | — | — | No corresponde a ningún trámite (no identificado) |
 
 Orden sugerido para la demo: `cip-sin-densidad` (observación) → `cip-ficticio` (cumple) → `cip-otro-rol` (no cumple) → `permiso-edificacion` (el riesgo manda) → `informe-visita` (no corresponde). Reiniciar Miraflores antes de presentar.
+
+## Nueva Constitución (`cnc2022-5109117`), terreno rol 2184-21 (traslado, 110 hogares)
+
+| Archivo | Paso | Resultado esperado |
+|---|---|---|
+| `cip-otro-rol-ficticio.pdf` | 3 | **Cumple**: es el CIP del rol 2184-21 (el mismo documento no cumple en Miraflores) |
+| `factibilidad-sanitaria-nueva-constitucion.pdf` | 4 | Cumple → paso 4 cumplido |
+| `permiso-edificacion-nueva-constitucion.pdf` | 5 | Cumple, pero el paso 5 sigue en riesgo por la regla de riesgo |
+| `cip-ficticio.pdf` | 3 | No cumple: es del rol 2223-21 |
+| `informe-visita-ficticio.pdf` | — | No corresponde a ningún trámite |
+
+Punto para la demo: el mismo CIP cumple en un expediente y no en el otro, porque se revisa contra el terreno de cada caso.
