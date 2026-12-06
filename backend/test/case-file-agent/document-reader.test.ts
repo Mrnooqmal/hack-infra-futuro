@@ -10,9 +10,18 @@ const DOCS_DIR = resolve(REPO, 'data/documents');
 const SOURCES = JSON.parse(
   readFileSync(resolve(REPO, 'data/processed/sources.json'), 'utf-8'),
 ) as Source[];
-const PRC_CONFIG = JSON.parse(
-  readFileSync(resolve(REPO, 'config/prc-density.json'), 'utf-8'),
-) as { tables: Record<string, { rows: Array<{ up_to_m2: number | null; max_density_hab_ha: number; max_density_viv_ha: number }> }> };
+const PRC_CONFIG = JSON.parse(readFileSync(resolve(REPO, 'config/prc-density.json'), 'utf-8')) as {
+  tables: Record<
+    string,
+    {
+      rows: Array<{
+        up_to_m2: number | null;
+        max_density_hab_ha: number;
+        max_density_viv_ha: number;
+      }>;
+    }
+  >;
+};
 
 const reader = createDocumentReader({ documentsDir: DOCS_DIR, sources: SOURCES });
 
@@ -43,7 +52,9 @@ describe('document reader', () => {
 
   it('rejects an invalid slug and an unknown slug', async () => {
     await expect(reader('../secrets', 'densidad')).rejects.toThrow('inválido');
-    await expect(reader('documento-que-no-existe', 'densidad')).rejects.toThrow('uploaded_document');
+    await expect(reader('documento-que-no-existe', 'densidad')).rejects.toThrow(
+      'uploaded_document',
+    );
   });
 
   it('returns no passages for a query with no terms', async () => {
