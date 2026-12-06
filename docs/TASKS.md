@@ -43,8 +43,8 @@ Dependencias: P3 y P4 necesitan T03 y T04 de P1. Mientras tanto usan datos de ej
 
 | ID | Tarea | Resp. | Estado | Terminado cuando |
 |---|---|---|---|---|
-| T09 | API (`POST/GET /api/reports`, `GET /api/agent-runs/{id}`) + SQS + `report-worker` que ejecuta el agente con límite de llamadas y gasto, valida cada salida con Ajv y guarda ficha y `agent-run` en S3 y DynamoDB | P3 + P2 | pendiente | Una ficha en vivo en menos de 45 s, con estado y pasos del agente consultables y sin afirmaciones sin fuente |
-| T10 | Vista de ficha en el frontend | P4 | pendiente | Muestra cobertura, criterios, capa legal, ruta con estado por paso, borradores, pasos del agente y datos faltantes con fuentes |
+| T09 | API (`POST/GET /api/reports`, `GET /api/agent-runs/{id}`) + SQS + `report-worker` que ejecuta el agente con límite de llamadas y gasto, valida cada salida con Ajv y guarda ficha y `agent-run` en S3 y DynamoDB | P3 + P2 | pendiente | El primer paso del agente se ve en menos de 5 s y cada paso nuevo aparece mientras trabaja; la ficha termina dentro de los límites de llamadas y gasto, sin afirmaciones sin fuente |
+| T10 | Vista de ficha en el frontend | P4 | pendiente | Mientras la ficha se genera, muestra los pasos del agente a medida que ocurren; al terminar, muestra cobertura, criterios, capa legal, ruta con estado por paso, borradores y datos faltantes con fuentes |
 | T11 | Fichas pre-generadas de los campamentos de la demo | P2 | pendiente | Guardadas en `data/processed/reports/` |
 | T12 | Densidad máxima de las zonas PRC donde caen los candidatos: el agente lee la ordenanza cargada y la extrae con cita; P1 la revisa | P1 + P2 | pendiente | `max_density_hab_ha` y `estimated_capacity_households` llenos para los candidatos, cada uno con fuente `uploaded_document` y revisión humana |
 | T13 | Confirmar a mano los fallos de desalojo vinculados a campamentos de la demo | P2 | pendiente | `confirmed_by_human` en true solo con revisión |

@@ -29,6 +29,7 @@ Para un campamento y el terreno elegido, el agente (modelo con herramientas tipa
 - El modelo decide y la infraestructura ejecuta: un servicio determinista valida cada salida contra el contrato, exige `source_id` existente con `excerpt` y rechaza lo que no cumple.
 - Cada paso queda en un registro de auditoría (`agent-run`): qué vio, qué decidió, qué ejecutó, cuándo y con qué resultado. Se muestra en la ficha.
 - Límite de llamadas y de gasto por ejecución; si se alcanza, se detiene y lo informa.
+- La espera se muestra como trabajo: mientras el agente corre, la pantalla muestra cada paso a medida que ocurre (`GET /api/agent-runs/{id}`). No hay un tiempo máximo fijo para la ficha completa; el primer paso debe verse en menos de 5 s.
 - Prompts en archivos versionados. Al modelo se envían solo ids internos y datos públicos.
 
 ## Alcance para la demo

@@ -2,6 +2,7 @@
 
 ## 2026-12-05
 
+- [decisions/case-file-agent](decisions/case-file-agent.md): la ficha en vivo muestra los pasos del agente mientras trabaja, en vez de exigir que termine en 45 s.
 - Se registran las decisiones [decisions/coverage-gap](decisions/coverage-gap.md) y [decisions/case-file-agent](decisions/case-file-agent.md). Los contratos agregan cobertura, resumen por comuna, revisión de cada paso de la ruta, borradores y registro del agente.
 - Resuelto el pendiente sobre el mensaje del producto: pasa a "si hay suelo, cuánto cubre y cuánto falta".
 - [decisions/contract-conventions](decisions/contract-conventions.md) pasa a `stable`: P1 confirma los ids de campamentos y terrenos, y personas por hogar = 2,8 (Censo 2024).
