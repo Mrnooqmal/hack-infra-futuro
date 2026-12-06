@@ -13,3 +13,7 @@ export const REPORTS_DIR = ['processed', 'reports'] as const;
 export const REPORT_SCHEMA = 'report.schema.json';
 export const PREGENERATED = 'pregenerated';
 export const STAY_TEMPLATE_PREFIX = 'stay_';
+export const CASE_DOCUMENTS_CONFIG = 'case-documents.json';
+export const CASE_DOCUMENTS_DIR = ['demo', 'case-documents'] as const;
+export const WITH_CASE_DOCUMENTS_FLAG = '--with-case-documents';
+export const DEMO_CIP_AFTER_DIR = ['demo', 'cip-after'] as const;

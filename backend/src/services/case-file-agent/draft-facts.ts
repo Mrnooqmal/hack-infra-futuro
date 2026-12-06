@@ -4,6 +4,7 @@ import {
   CATASTRO_SOURCE_PREFIX,
 } from '../../constants/case-file-agent';
 import { DRAFT_FACT_VALUES } from '../../constants/case-file-agent-messages';
+import { rulesEngineSourceId } from './rules-engine-source';
 
 export interface DraftFact {
   value: string;
@@ -40,15 +41,16 @@ const landFacts = (land: Land) => {
   };
 };
 
-const coverageFacts = (settlement: Settlement, land: Land, coverage: Evaluation['coverage']) => {
+const coverageFacts = (evaluation: Evaluation) => {
+  const { coverage } = evaluation;
   if (!coverage) {
     return {};
   }
-  const catastroId = catastroSourceId(settlement);
+  const engineId = rulesEngineSourceId(evaluation);
   return {
-    coverage_households: fact(coverage.households, catastroId),
-    coverage_covered: fact(coverage.covered_households, land.prc_zone?.source_id),
-    coverage_missing: fact(coverage.households - coverage.covered_households, catastroId),
+    coverage_households: fact(coverage.households, engineId),
+    coverage_covered: fact(coverage.covered_households, engineId),
+    coverage_missing: fact(coverage.households - coverage.covered_households, engineId),
   };
 };
 
@@ -61,6 +63,6 @@ export const buildDraftFacts = (
     Object.entries({
       ...settlementFacts(settlement),
       ...(land ? landFacts(land) : {}),
-      ...(land && evaluation ? coverageFacts(settlement, land, evaluation.coverage) : {}),
+      ...(land && evaluation ? coverageFacts(evaluation) : {}),
     }).filter((entry): entry is [string, DraftFact] => entry[1] !== null),
   );
