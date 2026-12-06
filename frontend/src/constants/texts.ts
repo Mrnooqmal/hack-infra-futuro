@@ -365,11 +365,14 @@ export const TEXTS = {
       failed: 'No pude leer {name}: {reason}',
       unidentified:
         '{name} no corresponde a ningún trámite que reconozca. Revisa que sea un documento del expediente.',
-      classified: '{name} es un {type}.',
+      classified: '{name}: {type}.',
       goesTo: 'Va en {steps}.',
       noStepInRoute: 'Ningún paso de esta ruta usa ese documento.',
       verdict: 'Veredicto: {verdict}.',
       stepNow: 'El paso {order} queda {status}.',
+      stepKept:
+        'Este documento no cambia el paso {order}: sigue {status} por otro respaldo del expediente.',
+      mismatch: 'No coincide {requirement}: el caso dice {expected} y el documento {found}.',
       personItems: '{n} puntos quedan para revisión de una persona.',
       noVerdict: '{name} está cargado; el veredicto aún no está disponible.',
       batch: 'Revisé {n} documentos: {classified} reconocidos y {unidentified} sin reconocer.',
