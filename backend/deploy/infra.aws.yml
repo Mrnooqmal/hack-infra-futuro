@@ -16,3 +16,12 @@ anthropicKeyParameterName: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config
 bedrockEnabled: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/bedrock-enabled}
 anthropicModelReport: ${env:ANTHROPIC_MODEL_REPORT}
 anthropicModelExtract: ${env:ANTHROPIC_MODEL_EXTRACT}
+publishedDataBucketName: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/published-data-bucket-name}
+publishedDataPrefix: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/published-data-prefix}
+cromaKeyParameterName: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/croma-key-parameter-name}
+anthropicBaseUrl: ${env:ANTHROPIC_BASE_URL}
+cromaBaseUrl: ${env:CROMA_BASE_URL}
+agentEffort: ${env:AGENT_EFFORT}
+agentMaxToolCalls: ${env:AGENT_MAX_TOOL_CALLS}
+agentMaxCostUsd: ${env:AGENT_MAX_COST_USD}
+agentMaxTokens: ${env:AGENT_MAX_TOKENS}

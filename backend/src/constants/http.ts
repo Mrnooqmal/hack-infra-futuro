@@ -1,4 +1,13 @@
 export const HTTP_STATUS = {
   ok: 200,
+  accepted: 202,
+  badRequest: 400,
+  notFound: 404,
+  conflict: 409,
+  internalError: 500,
   serviceUnavailable: 503,
 } as const;
+
+export const JSON_CONTENT_TYPE = 'application/json';
+
+export const IDEMPOTENCY_HEADER = 'idempotency-key';

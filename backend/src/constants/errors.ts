@@ -1,6 +1,76 @@
+import { HTTP_STATUS } from './http';
+
+export interface ErrorDefinition {
+  code: string;
+  message: string;
+  status: number;
+}
+
 export const ERRORS = {
   serviceUnavailable: {
     code: 'service_unavailable',
     message: 'El servicio todavía no está disponible.',
+    status: HTTP_STATUS.serviceUnavailable,
   },
-} as const;
+  internal: {
+    code: 'internal_error',
+    message: 'No pudimos procesar la solicitud. Intenta de nuevo en unos minutos.',
+    status: HTTP_STATUS.internalError,
+  },
+  invalidRequest: {
+    code: 'invalid_request',
+    message: 'La solicitud no es válida. Revisa los datos enviados.',
+    status: HTTP_STATUS.badRequest,
+  },
+  invalidResourceId: {
+    code: 'invalid_resource_id',
+    message: 'El identificador indicado no es válido.',
+    status: HTTP_STATUS.badRequest,
+  },
+  idempotencyKeyRequired: {
+    code: 'idempotency_key_required',
+    message: 'Falta el encabezado Idempotency-Key o su valor no es válido.',
+    status: HTTP_STATUS.badRequest,
+  },
+  idempotencyConflict: {
+    code: 'idempotency_key_conflict',
+    message: 'La llave de idempotencia ya se usó con otra solicitud.',
+    status: HTTP_STATUS.conflict,
+  },
+  reportNotFound: {
+    code: 'report_not_found',
+    message: 'No hay ficha para este campamento.',
+    status: HTTP_STATUS.notFound,
+  },
+  agentRunNotFound: {
+    code: 'agent_run_not_found',
+    message: 'No hay registro del agente con este identificador.',
+    status: HTTP_STATUS.notFound,
+  },
+  enqueueFailed: {
+    code: 'report_enqueue_failed',
+    message: 'No pudimos poner en cola la ficha. Intenta de nuevo con una nueva solicitud.',
+    status: HTTP_STATUS.internalError,
+  },
+  caseNotFound: {
+    code: 'case_not_found',
+    message: 'El campamento o el terreno indicado no está en los datos publicados.',
+    status: HTTP_STATUS.notFound,
+  },
+  reportTimeout: {
+    code: 'report_timeout',
+    message: 'La ficha no terminó a tiempo. Intenta de nuevo con una nueva solicitud.',
+    status: HTTP_STATUS.internalError,
+  },
+  reportInconsistent: {
+    code: 'report_integrity_failed',
+    message:
+      'La ficha generada citaba fuentes inexistentes y no se guardó. Intenta de nuevo con una nueva solicitud.',
+    status: HTTP_STATUS.internalError,
+  },
+  reportFailed: {
+    code: 'report_generation_failed',
+    message: 'No pudimos generar la ficha. Intenta de nuevo con una nueva solicitud.',
+    status: HTTP_STATUS.internalError,
+  },
+} as const satisfies Record<string, ErrorDefinition>;
