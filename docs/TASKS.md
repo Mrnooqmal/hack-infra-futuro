@@ -37,7 +37,7 @@ Dependencias: P3 y P4 necesitan T03 y T04 de P1. Mientras tanto usan datos de ej
 | T05 | Motor de reglas en `backend/pipeline`: evaluación de radicación, ranking según `config/rules.json` con `normalized` por criterio, `coverage` por campamento y `commune_summary.json` | P3 | pendiente | `evaluations.json` y `commune_summary.json` validan, y cada puntaje muestra su desglose |
 | T06 | Frontend: mapa con capas estáticas, selección de campamento, lista de candidatos y cobertura (cuántos hogares cubre y cuántos faltan) | P4 | en curso: header, sidebar, mapa con campamentos y terrenos reales, lista con búsqueda y filtro, y barra de cobertura; faltan los candidatos por campamento y la cobertura real, que dependen de T05 | Funciona en 360 px y 1280 px con datos reales |
 | T07 | Agente de expediente: herramientas tipadas sobre Croma (dictámenes, fallos, Ley Chile) y lectura de documentos cargados, prompts versionados; planifica, busca según lo que encuentra y revisa cada paso de la ruta contra la evidencia. Caché de Croma | P2 | terminado | Para los campamentos de la demo: `sources.json` con extractos y un `agent-run` válido con cada paso |
-| T08 | Plantillas de ruta de trámites para los cuatro casos, con artículos desde Ley Chile | P2 | terminado | Cada paso tiene `legal_basis_source_ids` |
+| T08 | Plantillas de ruta de trámites para los cuatro casos, con artículos desde Ley Chile | P2 | terminado en parte: 4 de 12 pasos con base legal (Ley 21.450); los 8 restantes dependen de la LGUC, la OGUC y el DL 1.939, que Croma no indexa (ver T27) | Cada paso tiene `legal_basis_source_ids` |
 
 ## Hito 2: ficha y demo (meta: domingo 08:00)
 
@@ -59,6 +59,7 @@ Si el domingo a las 08:00 la arquitectura completa no funciona de punta a punta,
 
 | ID | Tarea | Resp. | Estado | Terminado cuando |
 |---|---|---|---|---|
+| T27 | Base legal de los 8 pasos pendientes de T08: extraer la LGUC, la OGUC y el DL 1.939 con el extractor de Croma, subirlos limpios a `data/documents/` como `uploaded_document` y citarlos por artículo | P2 | pendiente | Los 12 pasos de las plantillas tienen `legal_basis_source_ids` con extracto |
 | T26 | Agente: borrador de solicitud de destinación a Bienes Nacionales para el terreno elegido (opcional) | P2 | pendiente | El borrador aparece en la ficha con `status: draft` y cada afirmación con fuente |
 | T15 | Canal de voz con ElevenLabs que consulta el endpoint (opcional) | P4 | pendiente | Un dirigente pregunta y recibe respuesta simple sin promesas |
 | T16 | Completar las 20 consultas SII pendientes de Valparaíso con el script en TypeScript (domingo temprano) | P1 | terminado | `terrenos_sii.json` con 96 de 96 |
