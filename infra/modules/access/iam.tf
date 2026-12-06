@@ -28,7 +28,7 @@ data "aws_iam_policy_document" "api" {
 
   statement {
     sid       = "ReadAndCreateReports"
-    actions   = ["dynamodb:GetItem", "dynamodb:PutItem"]
+    actions   = ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:UpdateItem"]
     resources = [var.reports_table_arn]
   }
 
@@ -145,9 +145,15 @@ data "aws_iam_policy_document" "worker" {
   }
 
   statement {
-    sid       = "ReadAnthropicSecret"
+    sid       = "ReadPublishedData"
+    actions   = ["s3:GetObject"]
+    resources = ["${var.published_data_bucket_arn}/${var.published_data_prefix}*"]
+  }
+
+  statement {
+    sid       = "ReadWorkerSecrets"
     actions   = ["ssm:GetParameter"]
-    resources = [var.secret_parameter_arns[var.anthropic_secret_key]]
+    resources = [for key in var.worker_secret_keys : var.secret_parameter_arns[key]]
   }
 
   statement {

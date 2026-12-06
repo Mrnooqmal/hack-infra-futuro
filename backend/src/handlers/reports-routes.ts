@@ -14,7 +14,8 @@ import {
 import type { RouteTable } from './api-router';
 import { jsonResponse } from './responses';
 
-export type ReportRoutesDeps = CreateReportJobDeps & GetReportDeps;
+export type ReportRoutesDeps = CreateReportJobDeps &
+  GetReportDeps & { allowedSettlementIds: ReadonlySet<string> };
 
 const readBody = (event: APIGatewayProxyEventV2): unknown => {
   const raw = event.isBase64Encoded
@@ -27,7 +28,10 @@ const readBody = (event: APIGatewayProxyEventV2): unknown => {
   }
 };
 
-const readReportRequest = (event: APIGatewayProxyEventV2): ReportRequest => {
+const readReportRequest = (
+  event: APIGatewayProxyEventV2,
+  allowedSettlementIds: ReadonlySet<string>,
+): ReportRequest => {
   const body = readBody(event);
   if (!checkContract('report-request', body).valid) {
     throw new AppError(ERRORS.invalidRequest);
@@ -38,6 +42,9 @@ const readReportRequest = (event: APIGatewayProxyEventV2): ReportRequest => {
       throw new AppError(ERRORS.invalidResourceId);
     }
   });
+  if (!allowedSettlementIds.has(request.settlement_id)) {
+    throw new AppError(ERRORS.reportNotAllowed);
+  }
   return request;
 };
 
@@ -61,7 +68,7 @@ export const buildReportRoutes = (deps: ReportRoutesDeps): RouteTable => ({
   'POST /api/reports': async (event, context) => {
     const job = await createReportJob(
       {
-        request: readReportRequest(event),
+        request: readReportRequest(event, deps.allowedSettlementIds),
         idempotencyKey: readIdempotencyKey(event),
         traceId: context.traceId,
       },

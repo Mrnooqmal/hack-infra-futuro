@@ -1,6 +1,7 @@
 locals {
   secret_parameter_suffixes = {
     anthropic  = "anthropic-api-key"
+    croma      = "croma-api-key"
     elevenlabs = "elevenlabs-api-key"
   }
   secret_placeholder_value   = "unset"

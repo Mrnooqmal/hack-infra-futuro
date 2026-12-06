@@ -16,6 +16,9 @@ locals {
     "report-queue-arn"             = module.data.report_queue_arn
     "anthropic-key-parameter-name" = module.data.secret_parameter_names[module.access.anthropic_secret_key]
     "bedrock-enabled"              = tostring(var.enable_bedrock)
+    "published-data-bucket-name"   = module.edge.web_bucket_name
+    "published-data-prefix"        = module.access.published_data_prefix
+    "croma-key-parameter-name"     = module.data.secret_parameter_names["croma"]
   }
 }
 

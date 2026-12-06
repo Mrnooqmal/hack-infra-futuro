@@ -2,6 +2,7 @@ import type { APIGatewayProxyResultV2 } from 'aws-lambda';
 import { createApiHandler } from '../../../src/handlers/api-router';
 import { buildReportRoutes } from '../../../src/handlers/reports-routes';
 import { createLogger } from '../../../src/logging/logger';
+import { SETTLEMENT_ID } from './case-data';
 import { memoryArtifacts, memoryJobs, memoryQueue, type MemoryQueue } from './memory';
 
 export const FIXED_NOW = new Date('2026-12-06T12:00:00.000Z');
@@ -20,6 +21,7 @@ export const buildApi = (
       query: jobs,
       artifacts,
       queue,
+      allowedSettlementIds: new Set([SETTLEMENT_ID]),
       now: () => clock.now,
       logger,
       pendingRequeueSeconds: 120,

@@ -39,7 +39,7 @@ variable "table_recovery_period_days" {
 
 variable "worker_timeout_seconds" {
   type    = number
-  default = 120
+  default = 900
 }
 
 variable "queue_visibility_timeout_multiplier" {
@@ -74,5 +74,5 @@ variable "queue_data_key_reuse_seconds" {
 
 variable "queue_max_receive_count" {
   type    = number
-  default = 3
+  default = 5
 }

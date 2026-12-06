@@ -2,11 +2,31 @@
 
 ## Última actualización
 
-2026-12-06 (T09)
+2026-12-06 (activación de T09 en dev)
 
 ## Herramienta y cuenta en uso
 
 Claude Code, perfil AWS local `hif`
+
+## Activación de T09 en dev (rama feat/infra-enable-worker, PR abierto)
+
+### Qué hice
+
+- Apliqué en `infra/` los cambios de Terraform de la lista de T09: política de la API con `UpdateItem`, política del worker con lectura de datos publicados y secreto de Croma, parámetro `/hif-dev/croma-api-key`, parámetros de configuración nuevos, timeout del worker en 900 s y 5 recepciones en la cola. Plan: 4 recursos nuevos, 3 modificados, 0 destruidos.
+- `POST /api/reports` responde 403 `report_not_allowed` si el campamento no está en `config/case-file-demo.json` (`backend/src/config/demo-cases.ts`, prueba en `backend/test/reports/report-allowlist.test.ts`). Los ids de la lista se empaquetan en la Lambda de la API.
+- Desplegué con `npm run deploy` y publiqué en el bucket web, bajo `data/`, los datos procesados y las fichas pregeneradas. La llave de Croma está cargada en la versión 2 del parámetro.
+
+### Qué falta
+
+- `ANTHROPIC_BASE_URL` y `CROMA_BASE_URL` quedaron en el worker con texto de ejemplo, sin `https://`. La ficha en vivo falla en 3 s con `report_generation_failed` antes de llamar al agente, sin gasto. Hay que poner las URLs reales en `backend/.env` y volver a desplegar.
+- Se decidió no probar la generación en vivo por ahora: la demo usa las fichas pregeneradas de `cnc2022-510930` y `cnc2022-510994`. Si no se va a probar, conviene `WORKER_ENABLED=false` y que la web no ofrezca generar en vivo.
+- Prueba desde un teléfono real: no se hizo.
+- El log del worker guarda solo el nombre del error, no su mensaje.
+
+### Cómo probarlo
+
+- `curl -X POST <sitio>/api/reports` con un `settlement_id` fuera de la lista y `Idempotency-Key` válida: 403 con `code: report_not_allowed`.
+- `GET <sitio>/api/health`: 200.
 
 ## T09, ficha en vivo: API, cola y worker (rama feat/api-reports, sin commit, en revisión)
 

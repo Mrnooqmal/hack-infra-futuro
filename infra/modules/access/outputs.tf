@@ -33,3 +33,7 @@ output "evidence_prefix" {
 output "anthropic_secret_key" {
   value = var.anthropic_secret_key
 }
+
+output "published_data_prefix" {
+  value = var.published_data_prefix
+}
