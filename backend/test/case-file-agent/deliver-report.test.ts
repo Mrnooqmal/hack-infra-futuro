@@ -27,7 +27,7 @@ const INPUT = {
   land_id: '05109-1502-593',
   case_context: { commune_code: '05109' },
   route: FICTIONAL_ROUTE,
-  route_sources: FICTIONAL_ROUTE_SOURCES,
+  known_sources: FICTIONAL_ROUTE_SOURCES,
 };
 
 const delivery = (overrides: Record<string, unknown> = {}) => ({

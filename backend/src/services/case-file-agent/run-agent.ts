@@ -18,16 +18,16 @@ import {
 import { buildLegalTools } from './tools/legal-tools';
 import { priceFor, usageDelta, type ModelPrice } from './usage-cost';
 
-export type CaseContextValue = string | number | boolean | null;
+export type CaseContext = Record<string, unknown>;
 
 export interface CaseFileInput {
   run_id: string;
   report_id: string;
   settlement_id: string;
   land_id: string | null;
-  case_context: Record<string, CaseContextValue>;
+  case_context: CaseContext;
   route: ProcedureRoute | null;
-  route_sources: Source[];
+  known_sources: Source[];
 }
 
 export interface CaseFileDeps {
@@ -180,7 +180,7 @@ const drive = async (session: Session): Promise<AgentRun> => {
 
 const startSession = (input: CaseFileInput, deps: CaseFileDeps): Session => {
   const registry = createSourceRegistry();
-  input.route_sources.forEach(registry.capture);
+  input.known_sources.forEach(registry.capture);
   const recorder = createAgentRunRecorder(
     {
       id: input.run_id,
