@@ -28,6 +28,8 @@ const doc = (over: Partial<DocumentEntry>): DocumentEntry => ({
   stepId: null,
   batchId: null,
   addedAt: 0,
+  version: 1,
+  replacesDocumentId: null,
   ...over,
 });
 

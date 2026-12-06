@@ -242,6 +242,8 @@ const mockDocuments = new Map<string, MockDocument[]>([
   ],
 ]);
 
+const mockRetired = new Map<string, MockDocument>();
+
 const withProgress = ({ uploadedAt, ...doc }: MockDocument): CaseDocument => {
   if (uploadedAt === null) return doc;
   const readyAt = uploadedAt + MOCK_AGENT.documentProcessingMs;
@@ -533,11 +535,23 @@ export const mockCaseFileApi: CaseFileApi = {
   registerDocument: async (settlementId, body) => {
     const now = Date.now();
     const documentId = crypto.randomUUID();
+    const replaced = body.replaces_document_id
+      ? (mockDocuments.get(settlementId) ?? []).find(
+          (item) => item.document_id === body.replaces_document_id,
+        )
+      : undefined;
+    if (replaced) {
+      mockRetired.set(replaced.document_id, { ...replaced, retired_reason: 'replaced' });
+      mockDocuments.set(
+        settlementId,
+        (mockDocuments.get(settlementId) ?? []).filter((item) => item !== replaced),
+      );
+    }
     const doc: MockDocument = {
       ...body,
       document_id: documentId,
-      series_id: documentId,
-      version: 1,
+      series_id: replaced?.series_id ?? documentId,
+      version: (replaced?.version ?? 0) + 1,
       settlement_id: settlementId,
       status: 'pending_upload',
       extraction: null,
@@ -562,6 +576,24 @@ export const mockCaseFileApi: CaseFileApi = {
       .find((item) => item.document_id === ticket.document_id);
     if (!doc) throw new Error(`Unknown document ${ticket.document_id}`);
     doc.uploadedAt = Date.now();
+  },
+  retireDocument: async (settlementId, documentId) => {
+    await delay(MOCK_AGENT.uploadDelayMs);
+    const list = mockDocuments.get(settlementId) ?? [];
+    const target = list.find((item) => item.document_id === documentId);
+    if (target) mockRetired.set(documentId, { ...target, retired_reason: 'removed' });
+    mockDocuments.set(
+      settlementId,
+      list.filter((item) => item.document_id !== documentId),
+    );
+  },
+  listDocumentVersions: async (settlementId, documentId) => {
+    const all = [...(mockDocuments.get(settlementId) ?? []), ...mockRetired.values()];
+    const series = all.find((item) => item.document_id === documentId)?.series_id ?? documentId;
+    return all
+      .filter((item) => item.series_id === series)
+      .sort((a, b) => a.version - b.version)
+      .map(withProgress);
   },
   confirmStep: async (settlementId, stepId, body, idempotencyKey) => {
     const existing = mockConfirmationsByKey.get(idempotencyKey);

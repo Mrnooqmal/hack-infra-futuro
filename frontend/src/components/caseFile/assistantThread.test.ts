@@ -19,6 +19,8 @@ const doc = (over: Partial<DocumentEntry>): DocumentEntry => ({
   stepId: null,
   batchId: 'b1',
   addedAt: 10,
+  version: 1,
+  replacesDocumentId: null,
   ...over,
 });
 
