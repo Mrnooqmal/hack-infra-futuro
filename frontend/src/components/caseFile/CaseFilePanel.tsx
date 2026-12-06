@@ -23,6 +23,7 @@ import { Composer } from './Composer';
 import { countUnread } from './documentModel';
 import type { StepLabel } from './DocumentVerdict';
 import { DocumentsPane } from './DocumentsPane';
+import { printCaseFile } from './exportCaseFile';
 import { ProcedureRoute } from './ProcedureRoute';
 import { ReportSummary } from './ReportSummary';
 import type { ConfirmStep } from './StepConfirm';
@@ -196,6 +197,15 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
             generate();
           }}
         />
+        {routeView && (
+          <MenuItem
+            label={TEXTS.caseFile.print.action}
+            onSelect={() => {
+              setMenuOpen(false);
+              printCaseFile(routeView.report, view.name, docs.documents);
+            }}
+          />
+        )}
       </Popover>
     ) : (
       <Button
