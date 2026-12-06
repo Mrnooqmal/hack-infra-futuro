@@ -43,7 +43,7 @@ Objetivo: al abrir el expediente se ven primero los trámites y el agente explic
 | G2 | Actualización del paso con el veredicto del documento | Adrean | pendiente | #122 | B1 |
 | G3 | Pitch con el nuevo flujo y nombre del producto (V07) | Adrean | pendiente | #123 | F1, F2, G2 |
 | D1 | Checklists de Bienes Nacionales, dominio vigente, factibilidad y permiso | Benja P | en revisión: cinco checklists; la prueba del pipeline pasa para las cinco | #124 | — |
-| D2 | Documentos ficticios para la demo de cumplimiento | Benja P | pendiente | #125 | D1 |
+| D2 | Documentos ficticios para la demo de cumplimiento | Benja P | en revisión: dominio vigente y Bienes Nacionales del rol 2223-21 cumplen (meets_with_observations); CIP del rol 2184-21 no cumple (does_not_meet) | #125 | D1 |
 | D3 | Video de respaldo del flujo | Benja P | pendiente | #126 | F2, G2 |
 
 Orden: primero O1, D1 y G1 en paralelo (F1 puede partir); con O1, B1 y F2; con B1, G2 y B2; al final O2, D3 y G3.

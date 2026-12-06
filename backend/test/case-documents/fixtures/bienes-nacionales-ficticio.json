@@ -1,0 +1,54 @@
+{
+  "watermark": "DOCUMENTO FICTICIO PARA DEMOSTRACIÓN",
+  "title": "FICHA DEL INMUEBLE FISCAL N° 0000/2026 (FICTICIO)",
+  "basis_sources": {
+    "structure": "Ley 21.450, artículo cuarto, artículo 14 (calificación de terrenos fiscales aptos para vivienda social) y D.L. 1.939, artículo 1 (administración de los bienes fiscales); ver config/document-checklists.json, bienes_nacionales",
+    "land": "Terreno 05109-2223-21 en data/processed/lands.geojson; figura en el catastro de Bienes Nacionales (fuente bienes_nacionales:05109-2223-21)"
+  },
+  "sections": [
+    {
+      "heading": null,
+      "lines": [
+        "Ministerio de Bienes Nacionales",
+        "Secretaría Regional Ministerial de Bienes Nacionales, Región de Valparaíso",
+        "Fecha de emisión: 6 de diciembre de 2026"
+      ]
+    },
+    {
+      "heading": "Identificación del inmueble",
+      "lines": [
+        "Rol de avalúo: 2223-21.",
+        "Comuna: Viña del Mar.",
+        "Dirección: Los Ranúnculos s/n, Lomas Latorre.",
+        "Superficie según polígono catastral: 1.567 m2.",
+        "Destino según el Servicio de Impuestos Internos: sitio eriazo."
+      ]
+    },
+    {
+      "heading": "Situación jurídica",
+      "lines": [
+        "Inmueble fiscal, inscrito a nombre del Fisco de Chile a fojas 0000 número 0000 del Registro de Propiedad del año 2000 del Conservador de Bienes Raíces de Viña del Mar.",
+        "Administración: Ministerio de Bienes Nacionales, conforme al artículo 1 del D.L. 1.939 de 1977."
+      ]
+    },
+    {
+      "heading": "Calificación",
+      "lines": [
+        "Inmueble calificado como apto para la construcción de viviendas sociales, para los efectos del artículo 14 de la Ley 21.450 (artículo cuarto)."
+      ]
+    },
+    {
+      "heading": "Destinaciones, concesiones y otras afectaciones",
+      "lines": [
+        "El inmueble no registra destinaciones, concesiones, arriendos ni otras afectaciones vigentes."
+      ]
+    },
+    {
+      "heading": null,
+      "lines": [
+        "[Secretario Regional Ministerial de Bienes Nacionales]",
+        "Secretaría Regional Ministerial de Bienes Nacionales, Región de Valparaíso"
+      ]
+    }
+  ]
+}

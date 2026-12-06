@@ -4,6 +4,25 @@
 
 2026-12-06 (D1, checklists de documentos; T29, documentos del caso; T23, actas de decisión)
 
+## D2, documentos ficticios de cumplimiento (Benja P, rama feat/data-compliance-fixtures)
+
+### Qué hice
+
+- En `backend/test/case-documents/fixtures/`: `dominio-vigente-ficticio`, `bienes-nacionales-ficticio` (rol 2223-21, Fisco de Chile) y `cip-otro-rol-ficticio` (rol 2184-21, que no es el del caso). Contenido en el `.json` y PDF generado. Marca de ficticio, firmas como cargo y PDF sin autor en los metadatos.
+- `backend/scripts/generate-case-document-fixtures.mts` genera los cuatro documentos; con nombres como argumento genera solo esos. Los nuevos son solo PDF y solo necesitan LibreOffice; el CIP sigue con PDF, DOCX y escaneado.
+- Prueba `backend/test/case-documents/compliance-fixtures.test.ts`: extrae los tres PDF, los identifica y cruza el rol.
+- Verificado con el código del PR #131 (B1): CIP, dominio y Bienes Nacionales dan `meets_with_observations`; el CIP ajeno da `does_not_meet`.
+
+### Qué falta
+
+- Para la demo en el sitio (O2) los documentos se suben a mano desde la interfaz. No los agregué a `config/case-documents.json`, que cambiaría las fichas pregeneradas.
+- `meets` exige todos los puntos ok, y los puntos sin cruce por código quedan `not_checked`, así que ningún documento real llega a `meets` sin el agente.
+
+### Cómo probarlo
+
+- `npx vitest run test/case-documents/compliance-fixtures.test.ts` en `backend`.
+- Regenerar: `npx tsx scripts/generate-case-document-fixtures.mts dominio-vigente-ficticio bienes-nacionales-ficticio cip-otro-rol-ficticio` en `backend` (requiere `soffice`).
+
 ## D1, checklists de documentos (Benja P, rama feat/data-document-checklists)
 
 ### Qué hice

@@ -14,19 +14,37 @@ interface DocumentSpec {
   sections: Section[];
 }
 
+type Output = 'pdf' | 'docx' | 'scanned';
+
+interface Fixture {
+  name: string;
+  outputs: Output[];
+}
+
+interface Tool {
+  command: string;
+  versionArg: string;
+  purpose: string;
+}
+
 const FIXTURES_DIR = resolve(import.meta.dirname, '../test/case-documents/fixtures');
-const SPEC_FILE = join(FIXTURES_DIR, 'cip-ficticio.json');
-const BASE_NAME = 'cip-ficticio';
-const SCANNED_NAME = `${BASE_NAME}-escaneado.pdf`;
 const SCAN_DPI = '150';
 const DOCX_FILTER = 'docx:MS Word 2007 XML';
 
-const REQUIRED_TOOLS: Array<{ command: string; versionArg: string; purpose: string }> = [
-  {
-    command: 'soffice',
-    versionArg: '--version',
-    purpose: 'LibreOffice, para el PDF con texto y el .docx',
-  },
+const FIXTURES: Fixture[] = [
+  { name: 'cip-ficticio', outputs: ['pdf', 'docx', 'scanned'] },
+  { name: 'dominio-vigente-ficticio', outputs: ['pdf'] },
+  { name: 'bienes-nacionales-ficticio', outputs: ['pdf'] },
+  { name: 'cip-otro-rol-ficticio', outputs: ['pdf'] },
+];
+
+const OFFICE_TOOL: Tool = {
+  command: 'soffice',
+  versionArg: '--version',
+  purpose: 'LibreOffice, para el PDF con texto y el .docx',
+};
+
+const SCAN_TOOLS: Tool[] = [
   { command: 'pdftoppm', versionArg: '-v', purpose: 'poppler-utils, para rasterizar el PDF' },
   {
     command: 'convert',
@@ -35,8 +53,13 @@ const REQUIRED_TOOLS: Array<{ command: string; versionArg: string; purpose: stri
   },
 ];
 
-const assertTools = (): void => {
-  const missing = REQUIRED_TOOLS.filter(
+const requiredTools = (fixtures: Fixture[]): Tool[] =>
+  fixtures.some((fixture) => fixture.outputs.includes('scanned'))
+    ? [OFFICE_TOOL, ...SCAN_TOOLS]
+    : [OFFICE_TOOL];
+
+const assertTools = (tools: Tool[]): void => {
+  const missing = tools.filter(
     (tool) => spawnSync(tool.command, [tool.versionArg], { stdio: 'ignore' }).status !== 0,
   );
   if (missing.length > 0) {
@@ -126,20 +149,53 @@ const scannedPdf = (pdf: string, workDir: string, output: string): void => {
   run('convert', [...pages, output]);
 };
 
-const main = (): void => {
-  assertTools();
-  const spec = JSON.parse(readFileSync(SPEC_FILE, 'utf-8')) as DocumentSpec;
+const selectFixtures = (names: string[]): Fixture[] => {
+  const unknown = names.filter((name) => !FIXTURES.some((fixture) => fixture.name === name));
+  if (unknown.length > 0) {
+    throw new Error(
+      `Documentos desconocidos: ${unknown.join(', ')}. Disponibles: ${FIXTURES.map((fixture) => fixture.name).join(', ')}`,
+    );
+  }
+  return names.length === 0 ? FIXTURES : FIXTURES.filter((fixture) => names.includes(fixture.name));
+};
+
+const outputFile = (name: string, output: Output): string =>
+  output === 'scanned' ? `${name}-escaneado.pdf` : `${name}.${output}`;
+
+const generate = (fixture: Fixture): void => {
+  const spec = JSON.parse(
+    readFileSync(join(FIXTURES_DIR, `${fixture.name}.json`), 'utf-8'),
+  ) as DocumentSpec;
   const workDir = mkdtempSync(join(tmpdir(), 'hif-case-documents-'));
-  const source = join(workDir, `${BASE_NAME}.fodt`);
+  const source = join(workDir, `${fixture.name}.fodt`);
   writeFileSync(source, flatOdt(spec));
   convertWithOffice(source, 'pdf', workDir);
-  convertWithOffice(source, DOCX_FILTER, workDir);
-  const pdf = join(workDir, `${BASE_NAME}.pdf`);
-  scannedPdf(pdf, workDir, join(workDir, SCANNED_NAME));
-  [`${BASE_NAME}.pdf`, `${BASE_NAME}.docx`, SCANNED_NAME].forEach((file) =>
-    copyFileSync(join(workDir, file), join(FIXTURES_DIR, file)),
+  if (fixture.outputs.includes('docx')) {
+    convertWithOffice(source, DOCX_FILTER, workDir);
+  }
+  if (fixture.outputs.includes('scanned')) {
+    scannedPdf(
+      join(workDir, outputFile(fixture.name, 'pdf')),
+      workDir,
+      join(workDir, outputFile(fixture.name, 'scanned')),
+    );
+  }
+  fixture.outputs
+    .map((output) => outputFile(fixture.name, output))
+    .forEach((file) => copyFileSync(join(workDir, file), join(FIXTURES_DIR, file)));
+};
+
+const main = (): void => {
+  const fixtures = selectFixtures(process.argv.slice(2));
+  assertTools(requiredTools(fixtures));
+  fixtures.forEach(generate);
+  console.log(
+    JSON.stringify({
+      event: 'fixtures_written',
+      dir: FIXTURES_DIR,
+      fixtures: fixtures.map((fixture) => fixture.name),
+    }),
   );
-  console.log(JSON.stringify({ event: 'fixtures_written', dir: FIXTURES_DIR }));
 };
 
 main();
