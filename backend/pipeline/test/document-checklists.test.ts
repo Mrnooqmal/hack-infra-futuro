@@ -8,10 +8,11 @@ interface ChecklistItem {
   requirement: string;
   cross_check?: string;
   source_id?: string;
+  note?: string;
 }
 
 interface Checklist {
-  validity: { source_id?: string };
+  validity: { source_id?: string; note?: string };
   items: ChecklistItem[];
 }
 
@@ -40,8 +41,25 @@ const crossCheckExists = (path: string): boolean => {
   return Boolean(property) && (!nested || Boolean(property?.properties?.[nested]));
 };
 
+const COMPLIANCE_STAGE_CHECKLISTS = [
+  'cip',
+  'bienes_nacionales',
+  'dominio_vigente',
+  'factibilidad_sanitaria',
+  'permiso_edificacion',
+];
+
 describe('document checklists', () => {
   const entries = Object.entries(checklists);
+
+  it('covers the documents of the compliance stage', () => {
+    expect(Object.keys(checklists)).toEqual(COMPLIANCE_STAGE_CHECKLISTS);
+  });
+
+  it.each(entries)('%s explains every point that cites no source', (_name, checklist) => {
+    const points = [checklist.validity, ...checklist.items];
+    expect(points.filter((point) => !point.source_id && !point.note)).toEqual([]);
+  });
 
   it.each(entries)('%s cites only sources present in sources.json', (_name, checklist) => {
     const ids = [checklist.validity.source_id, ...checklist.items.map((item) => item.source_id)];
