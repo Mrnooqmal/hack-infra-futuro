@@ -30,6 +30,10 @@ output "evidence_prefix" {
   value = var.evidence_prefix
 }
 
+output "case_documents_prefix" {
+  value = local.case_documents_prefix
+}
+
 output "anthropic_secret_key" {
   value = var.anthropic_secret_key
 }

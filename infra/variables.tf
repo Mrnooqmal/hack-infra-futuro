@@ -75,3 +75,13 @@ variable "backend_service_name" {
   type    = string
   default = "hif-backend"
 }
+
+variable "artifacts_cors_max_age_seconds" {
+  type    = number
+  default = 3600
+
+  validation {
+    condition     = var.artifacts_cors_max_age_seconds > 0
+    error_message = "artifacts_cors_max_age_seconds must be greater than zero."
+  }
+}

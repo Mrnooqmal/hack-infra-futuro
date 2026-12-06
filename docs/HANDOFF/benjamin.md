@@ -2,11 +2,58 @@
 
 ## Última actualización
 
-2026-12-06 (pesos del ranking en el panel lateral; T23, acta de decisión: frontend y backend)
+2026-12-06 (T29, documentos del caso; T23, actas de decisión)
 
 ## Herramienta y cuenta en uso
 
 Claude Code, perfil AWS local `hif`
+
+## T29, documentos del caso: API, Terraform y worker (rama feat/case-documents-api, en revisión)
+
+### Qué hice
+
+- `POST /api/case-files/{settlementId}/documents` y `GET` del mismo camino (`handlers/documents-routes.ts`, `services/document-uploads/`, `repositories/case-documents-repository.ts`, `integrations/storage/upload-url-signer.ts`). La subida firma un `PUT` de S3 con tipo, largo exacto y cifrado con la llave de datos. Errores nuevos: `document_not_allowed` (403), `document_too_large` (400, con el máximo en MB), `document_limit_reached` (409) y `upload_expired` (solo al leer).
+- Worker: `documents` de la ficha = generales + `ready` del campamento. El lector enruta por slug: general desde el bucket web, documento del caso desde `clean.txt` del bucket de artefactos (`integrations/documents/case-document-reader.ts`). `createDocumentReaderFrom` quedó igual; el nuevo `createDocumentReaderWith` acepta una función que resuelve la fuente.
+- Terraform: tabla `case-documents`, permisos mínimos de la API y del worker, CORS del bucket de artefactos (`infra/cors.tf`) y tres parámetros nuevos de configuración.
+- Dependencia nueva: `@aws-sdk/s3-request-presigner` 3.1185.0 en `backend/package.json`.
+- Decisión en `knowledge/decisions/case-documents-api.md`.
+
+### Qué falta
+
+1. El punto 4: la Lambda de extracción. Se dispara con el evento de S3 sobre `evidence/case-documents/` con sufijo `original`, pasa el documento de `pending_upload` a `processing`, y deja `clean.txt` junto al original y el documento en `ready` o `failed`. Las claves salen de `repositories/case-document-keys.ts` (reutilizarlo) y el título y la fuente de `services/document-uploads/document-identity.ts`. Su rol necesita `dynamodb:UpdateItem` sobre la tabla, `s3:GetObject` del original y `s3:PutObject` de `clean.txt`.
+2. Aplicar Terraform (no se aplicó nada): `terraform -chdir=infra plan` y revisar. Recursos nuevos: `aws_dynamodb_table.case_documents`, `aws_s3_bucket_cors_configuration.artifacts_uploads` y 3 parámetros SSM (`case-documents-table-name`, `case-documents-prefix`, `data-key-arn`); 2 políticas IAM modificadas (`aws_iam_role_policy.api` y `aws_iam_role_policy.worker`). El CORS usa `module.edge.site_url` y `extra_allowed_origins`: para probar desde `localhost` hay que tenerlo en `extra_allowed_origins`.
+3. Claves nuevas en `backend/.env` y `.env.example` (valores de ejemplo, ajustables): `DOCUMENT_MAX_BYTES=10485760`, `DOCUMENT_MAX_PER_SETTLEMENT=10`, `DOCUMENT_UPLOAD_URL_TTL_SECONDS=300`, `DOCUMENT_PENDING_UPLOAD_EXPIRY_SECONDS=900`. El despliegue contra AWS falla sin ellas. El vencimiento no puede ser menor que el TTL de la URL.
+4. Desplegar la API y el worker con `npm run deploy` después de aplicar Terraform, porque leen los parámetros nuevos.
+5. El texto limpio de la extracción debe ser texto plano; el lector devuelve el pasaje que mejor calza con la consulta aunque no tenga artículos.
+6. Sin prueba contra AWS: la firma, los permisos de KMS y el CORS no se probaron contra la cuenta real.
+
+### Cómo probarlo
+
+```
+npm run build && npm run typecheck && npm run lint && npm test && npm run format:check
+cd backend && AWS_REGION=us-east-1 ALLOWED_ORIGINS=http://localhost:5173 npx serverless package --param=infraSource=local
+terraform -chdir=infra fmt -check -recursive && terraform -chdir=infra validate
+```
+
+Las pruebas nuevas están en `backend/test/case-documents/` (validación, ticket, lista, configuración, repositorio y lector del worker).
+
+Contra dev, ya aplicado y desplegado:
+
+```
+curl -s -X POST "$SITE/api/case-files/cnc2022-510930/documents" -H 'content-type: application/json' \
+  -d '{"file_name":"prueba.pdf","content_type":"application/pdf","size_bytes":2048}'
+```
+
+La respuesta trae `upload_url`, `upload_headers` y `document_id`. Para subir el archivo (debe pesar exactamente `size_bytes`):
+
+```
+curl -s -X PUT "$UPLOAD_URL" -H 'content-type: application/pdf' \
+  -H 'x-amz-server-side-encryption: aws:kms' \
+  -H "x-amz-server-side-encryption-aws-kms-key-id: $KMS_KEY_ID" --data-binary @prueba.pdf
+curl -s "$SITE/api/case-files/cnc2022-510930/documents"
+```
+
+Con otro tamaño o sin los encabezados, S3 responde 403. Hasta que exista la extracción, el documento queda en `pending_upload` y pasado el vencimiento se ve como `failed` con `upload_expired`.
 
 ## Pesos del ranking en el panel lateral (rama feat/frontend-weights-side-panel, PR #94)
 

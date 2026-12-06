@@ -75,6 +75,9 @@ custom:
       'POST /api/voice/query':
         ThrottlingRateLimit: 5
         ThrottlingBurstLimit: 10
+      'POST /api/case-files/{settlementId}/documents':
+        ThrottlingRateLimit: 2
+        ThrottlingBurstLimit: 5
   prune:
     automatic: true
     includeLayers: true
@@ -86,7 +89,11 @@ custom:
     target: node22
     platform: node
     exclude:
-      - '@aws-sdk/*'
+      - '@aws-sdk/client-dynamodb'
+      - '@aws-sdk/client-s3'
+      - '@aws-sdk/client-sqs'
+      - '@aws-sdk/client-ssm'
+      - '@aws-sdk/lib-dynamodb'
   serverless-offline:
     httpPort: 3000
 
@@ -110,6 +117,13 @@ functions:
       DECISIONS_TABLE_NAME: ${self:custom.infra.decisionsTableName}
       DECISIONS_PREFIX: ${self:custom.infra.decisionsPrefix}
       REPORT_QUEUE_URL: ${self:custom.infra.reportQueueUrl}
+      CASE_DOCUMENTS_TABLE_NAME: ${self:custom.infra.caseDocumentsTableName}
+      CASE_DOCUMENTS_PREFIX: ${self:custom.infra.caseDocumentsPrefix}
+      DATA_KMS_KEY_ARN: ${self:custom.infra.dataKeyArn}
+      DOCUMENT_MAX_BYTES: ${self:custom.infra.documentMaxBytes}
+      DOCUMENT_MAX_PER_SETTLEMENT: ${self:custom.infra.documentMaxPerSettlement}
+      DOCUMENT_UPLOAD_URL_TTL_SECONDS: ${self:custom.infra.documentUploadUrlTtlSeconds}
+      DOCUMENT_PENDING_UPLOAD_EXPIRY_SECONDS: ${self:custom.infra.documentPendingUploadExpirySeconds}
     events:
       - httpApi: 'GET /api/health'
       - httpApi: 'GET /api/reports/{settlementId}'
@@ -118,6 +132,8 @@ functions:
       - httpApi: 'POST /api/decisions'
       - httpApi: 'GET /api/decisions/{id}'
       - httpApi: 'POST /api/voice/query'
+      - httpApi: 'POST /api/case-files/{settlementId}/documents'
+      - httpApi: 'GET /api/case-files/{settlementId}/documents'
   reportWorker:
     name: ${self:custom.infra.workerFunctionName}
     handler: src/handlers/reportWorker.handler
@@ -131,6 +147,8 @@ functions:
         - ../data/cache/cl_leychile_*
     environment:
       EVIDENCE_PREFIX: ${self:custom.infra.evidencePrefix}
+      CASE_DOCUMENTS_TABLE_NAME: ${self:custom.infra.caseDocumentsTableName}
+      CASE_DOCUMENTS_PREFIX: ${self:custom.infra.caseDocumentsPrefix}
       ANTHROPIC_API_KEY_PARAMETER_NAME: ${self:custom.infra.anthropicKeyParameterName}
       ANTHROPIC_MODEL_REPORT: ${self:custom.infra.anthropicModelReport}
       ANTHROPIC_MODEL_EXTRACT: ${self:custom.infra.anthropicModelExtract}
@@ -164,6 +182,7 @@ resources:
         - HttpApiRouteGetApiAgentDashrunsIdVar
         - HttpApiRoutePostApiDecisions
         - HttpApiRoutePostApiVoiceQuery
+        - HttpApiRoutePostApiCaseDashfilesSettlementidVarDocuments
       Properties:
         DefaultRouteSettings: ${self:custom.throttling.default}
         RouteSettings: ${self:custom.throttling.routes}

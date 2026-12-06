@@ -2,6 +2,7 @@ locals {
   name               = "${var.name_prefix}-${var.stage}"
   backend_stack_name = "${var.backend_service_name}-${var.stage}"
   api_endpoint       = var.connect_backend ? data.aws_cloudformation_stack.backend[0].outputs["HttpApiUrl"] : null
+  allowed_origins    = concat([module.edge.site_url], var.extra_allowed_origins)
   api_id             = var.connect_backend ? split(".", trimprefix(local.api_endpoint, "https://"))[0] : null
 }
 
@@ -33,6 +34,7 @@ module "access" {
   reports_table_arn         = module.data.reports_table_arn
   reports_settlement_index  = module.data.reports_settlement_index
   decisions_table_arn       = module.data.decisions_table_arn
+  case_documents_table_arn  = module.data.case_documents_table_arn
   report_queue_arn          = module.data.report_queue_arn
   secret_parameter_arns     = module.data.secret_parameter_arns
   published_data_bucket_arn = module.edge.web_bucket_arn

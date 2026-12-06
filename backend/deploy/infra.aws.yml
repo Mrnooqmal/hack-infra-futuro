@@ -10,6 +10,13 @@ artifactsBucketName: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/artif
 reportsPrefix: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/reports-prefix}
 decisionsPrefix: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/decisions-prefix}
 evidencePrefix: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/evidence-prefix}
+caseDocumentsTableName: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/case-documents-table-name}
+caseDocumentsPrefix: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/case-documents-prefix}
+dataKeyArn: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/data-key-arn}
+documentMaxBytes: ${env:DOCUMENT_MAX_BYTES}
+documentMaxPerSettlement: ${env:DOCUMENT_MAX_PER_SETTLEMENT}
+documentUploadUrlTtlSeconds: ${env:DOCUMENT_UPLOAD_URL_TTL_SECONDS}
+documentPendingUploadExpirySeconds: ${env:DOCUMENT_PENDING_UPLOAD_EXPIRY_SECONDS}
 reportQueueUrl: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/report-queue-url}
 reportQueueArn: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/report-queue-arn}
 anthropicKeyParameterName: ${ssm:/${param:namePrefix, 'hif'}-${sls:stage}/config/anthropic-key-parameter-name}

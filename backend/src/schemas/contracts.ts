@@ -15,6 +15,10 @@ export type ContractName =
   | 'report-request'
   | 'report-job'
   | 'api-error'
+  | 'document-upload-request'
+  | 'document-upload-ticket'
+  | 'case-document'
+  | 'case-document-list'
   | 'decision-request'
   | 'decision';
 
@@ -42,6 +46,10 @@ const SCHEMA_IDS: Record<ContractName, string> = {
   'report-request': `${apiSchema.$id}#/$defs/report_request`,
   'report-job': `${apiSchema.$id}#/$defs/report_job`,
   'api-error': `${apiSchema.$id}#/$defs/error`,
+  'document-upload-request': `${apiSchema.$id}#/$defs/document_upload_request`,
+  'document-upload-ticket': `${apiSchema.$id}#/$defs/document_upload_ticket`,
+  'case-document': `${apiSchema.$id}#/$defs/case_document`,
+  'case-document-list': `${apiSchema.$id}#/$defs/case_document_list`,
   'decision-request': decisionRequestSchema.$id,
   decision: decisionSchema.$id,
 };

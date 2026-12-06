@@ -30,6 +30,14 @@ output "decisions_table_arn" {
   value = aws_dynamodb_table.decisions.arn
 }
 
+output "case_documents_table_name" {
+  value = aws_dynamodb_table.case_documents.name
+}
+
+output "case_documents_table_arn" {
+  value = aws_dynamodb_table.case_documents.arn
+}
+
 output "report_queue_url" {
   value = aws_sqs_queue.report_jobs.url
 }
