@@ -1,3 +1,5 @@
+import { isFocusLayout } from '../../config';
+import { CheckChips } from '../caseFile/CaseStrip';
 import { DecisionSection } from '../decision/DecisionSection';
 import { Button } from '../ui';
 import { TEXTS } from '../../constants/texts';
@@ -43,10 +45,24 @@ export const SettlementDetail = ({
   onTuneWeights,
 }: SettlementDetailProps) => (
   <div className={styles.detail}>
-    <div className={styles.columns}>
-      <CheckList title={TEXTS.map.currentLand} checks={view.landChecks} />
-      <CheckList title={TEXTS.map.risksTitle} checks={view.riskChecks} />
-    </div>
+    {isFocusLayout && onOpen && (
+      <div>
+        <Button variant="primary" onClick={() => onOpen(view.id)}>
+          {TEXTS.map.open}
+        </Button>
+      </div>
+    )}
+    {isFocusLayout ? (
+      <div className={styles.columns}>
+        <CheckChips title={TEXTS.map.currentLand} checks={view.landChecks} />
+        <CheckChips title={TEXTS.map.risksTitle} checks={view.riskChecks} />
+      </div>
+    ) : (
+      <div className={styles.columns}>
+        <CheckList title={TEXTS.map.currentLand} checks={view.landChecks} />
+        <CheckList title={TEXTS.map.risksTitle} checks={view.riskChecks} />
+      </div>
+    )}
     <section>
       <h3 className={styles.heading}>{TEXTS.map.nearby}</h3>
       <div className={styles.nearby}>
@@ -61,7 +77,7 @@ export const SettlementDetail = ({
       </div>
     </section>
     {onDecide && <DecisionSection view={view} onDecide={onDecide} />}
-    {onOpen && (
+    {!isFocusLayout && onOpen && (
       <div>
         <Button variant="primary" onClick={() => onOpen(view.id)}>
           {TEXTS.map.open}

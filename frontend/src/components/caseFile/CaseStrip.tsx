@@ -13,7 +13,7 @@ const CHECK_TONES: Record<CheckKind, StatusTone> = {
   unknown: 'neutral',
 };
 
-const Checks = ({ title, checks }: { title: string; checks: SettlementCheck[] }) =>
+export const CheckChips = ({ title, checks }: { title: string; checks: SettlementCheck[] }) =>
   checks.length > 0 ? (
     <section className={styles.group}>
       <h3 className={styles.groupTitle}>{title}</h3>
@@ -51,8 +51,8 @@ export const CaseStrip = ({ view, onBack }: { view: SettlementView; onBack: () =
       </div>
     </div>
     <div className={styles.details}>
-      <Checks title={T.soilTitle} checks={view.landChecks} />
-      <Checks title={T.risksTitle} checks={view.riskChecks} />
+      <CheckChips title={T.soilTitle} checks={view.landChecks} />
+      <CheckChips title={T.risksTitle} checks={view.riskChecks} />
     </div>
   </aside>
 );
