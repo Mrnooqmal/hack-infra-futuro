@@ -960,6 +960,16 @@
     "retrieved_at": "2026-12-06T04:19:07.090Z"
   },
   {
+    "id": "contraloria_dictamen:0031427N10",
+    "type": "contraloria_dictamen",
+    "title": "Dictamen 31427/2010 de la Contraloría",
+    "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/0031427N10/html",
+    "reference": "31427/2010",
+    "excerpt": "Se refiere a presentación de Junta de Vecinos A-12 de Lo Curro y otros, relativa a solicitud de aprobación de anteproyecto de edificación.",
+    "data_date": "2010-06-11",
+    "retrieved_at": "2026-12-06T07:00:34.618Z"
+  },
+  {
     "id": "contraloria_dictamen:003205N17",
     "type": "contraloria_dictamen",
     "title": "Dictamen 3205/2017 de la Contraloría",
@@ -1018,6 +1028,16 @@
     "excerpt": "Se pronuncia sobre juridicidad de los permisos de edificación que detalla, emitidos por la [destinatario].",
     "data_date": "2019-12-23",
     "retrieved_at": "2026-12-06T06:31:26.018Z"
+  },
+  {
+    "id": "contraloria_dictamen:038824N06",
+    "type": "contraloria_dictamen",
+    "title": "Dictamen 38824/2006 de la Contraloría",
+    "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/038824N06/html",
+    "reference": "38824/2006",
+    "excerpt": "La Dirección de Obras de la Municipalidad de Vitacura, no se ajustó a derecho al otorgar permisos de edificación en el Cerro Alvarado. Ello, porque aunque el actual artículo 1/4/11 de la Ordenanza General de Urbanismo y Construcciones establece que para obtener un permiso de edificación, los anteproyectos que superen, entre otros, una superficie edificada de 10000 metros cuadrados, tendrán una vigencia de un año a contar de su aprobación, a la época en que se otorgaron tales permisos, esto es, en 1995 y 1996, regía el artículo 3/1/.6 de esa Ordenanza, conforme al cual dicho plazo era de sólo 180 días. Asimismo, no procedió que esa Dirección ampliara el plazo de vigencia de los anteproyectos que fundaron la emisión de los permisos, ya que en derecho público no pueden renovarse o ampliarse plazos de caducidad para el ejercicio o la conservación de determinadas acciones o derechos concedidos a los particulares, a falta de disposición expresa en tal sentido. A la fecha comentada, regía el artículo 6/1/15 de la Ordenanza, por el cual, al momento de requerirse el permiso de edificación de edificios o conjuntos de edificios en altura o en extensión en que existiese propiedad común del terreno, debía acompañarse una solicitud de ejecución del proyecto por etapas; plano de las edificaciones en el predio común, indicando las etapas del conjunto o las partes del edificio que se ejecutarían y las medidas de seguridad que se adoptarían durante la construcción de las siguientes etapas, y una declaración jurada que señalara el compromiso irrevocable de la ejecución completa del proyecto dentro del plazo que indicaba el requirente del permiso. No pudo otorgarse un permiso para varios edificios en un gran lote, y luego de subdividido el predio, proceder a \"redistribuir\" el permiso en el nuevo terreno loteado, confiriendo de esta forma \"autonomía\" a los nuevos permisos, fundándose en el citado artículo 6/1/15, el DFL 2/59 y la ley 6071, luego reemplazada por la ley 19537. Ello, porque mediante ese mecanismo bastaría con solicitar un solo permiso de edificación sobre una gran extensión de terreno para mantener vigente la normativa urbanística vigente en ese momento, y luego proceder a \"redistribuirlo\" periódicamente en distintos lotes, lo que es absurdo e insostenible. Además la extensión de un predio tiene efectos, entre otros, en materias de constructibilidad, y existen trámites administrativos como la fusión de terrenos que se sustentan precisamente en la individualidad de cada inmueble y permiso de edificación. Por otra parte, la autonomía legal de un permiso de edificación no se encuentra considerada en la ley del ramo, y la tramitación de dichos permisos está sujeta a un procedimiento reglado. En ese sentido, la Administración no puede pretender fundar la licitud de un acto administrativo en el solo hecho de que debe tener un sentido determinado y por tanto efectos concretos, ya que ello carece de relevancia en esa materia, puesto que cualquier acto, sea válido o no, se ajusta a ese criterio. Lo anterior no obsta a que el permiso de 1996 constituya en los hechos un nuevo permiso, sujeto por ende a un plazo diferente de caducidad, el que debe contarse en la forma que ha señalado la División de Desarrollo Urbano del Ministerio de Vivienda. Tampoco ha procedido que la situación sobre ocupación de suelo, condicionada por las pendientes de los terrenos, se resolvieran, en algunos casos, mediante la aplicación del artículo 3 transitorio de la Ordenanza del Plan Regulador de Santiago, ya que este mismo precepto señala que no tiene aplicación cuando se oponga a lo señalado en el artículo 3/3/2/2, de acuerdo al cual los proyectos de edificación que se emplacen en terrenos que presenten pendientes promedio superiores al 10 por ciento, resultantes o no de subdivisiones de loteos, deberán cumplir con los porcentajes máximos de ocupación de suelo que dicha norma establece. En cuanto al límite del sector destinado a área verde en el Cerro Alvarado, el á",
+    "data_date": "2006-08-21",
+    "retrieved_at": "2026-12-06T07:00:34.618Z"
   },
   {
     "id": "contraloria_dictamen:059370N14",
@@ -1128,6 +1148,16 @@
     "excerpt": "Oficio circular que se indica del [destinatario] debe ajustarse a los términos del decreto ley N° 2.695, de 1979, y a la jurisprudencia administrativa aplicable en la materia.",
     "data_date": "2021-08-13",
     "retrieved_at": "2026-12-06T06:31:26.018Z"
+  },
+  {
+    "id": "contraloria_dictamen:E172004N22",
+    "type": "contraloria_dictamen",
+    "title": "Dictamen E172004/2022 de la Contraloría",
+    "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/E172004N22/html",
+    "reference": "E172004/2022",
+    "excerpt": "Representa el decreto N° 18, de 2021, del [destinatario], que aprueba la modificación del Plan Regulador Comunal de Copiapó que indica.",
+    "data_date": "2022-01-05",
+    "retrieved_at": "2026-12-06T07:00:34.618Z"
   },
   {
     "id": "contraloria_dictamen:E258993N22",
