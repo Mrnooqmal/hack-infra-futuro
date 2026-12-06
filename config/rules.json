@@ -26,7 +26,8 @@
       "data_date": "2024",
       "retrieved_at": "2026-12-05T21:30:00-03:00",
       "notes": "Promedio nacional. Los hogares de campamentos pueden ser más grandes; no hay cifra oficial."
-    }
+    },
+    "notes_capacity": "La capacidad de un terreno se calcula con las viviendas por hectárea de la tabla de densidad de la ordenanza (config/prc-density.json), no con este valor. La ordenanza de Viña del Mar equivale 1.734 hab/há a 434 viv/há, o sea 4 personas por vivienda. 2,8 queda como dato demográfico."
   },
   "weights": {
     "distance": 0.3,

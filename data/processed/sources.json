@@ -940,12 +940,32 @@
     "type": "bienes_nacionales"
   },
   {
+    "id": "ley_chile:208029:art17",
+    "type": "ley_chile",
+    "title": "Ordenanza del Plan Regulador Comunal de Viña del Mar (D.A. 10.949 de 2002), artículo 17, Zona V7",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=208029",
+    "reference": "D.A. 10.949/2002, art. 17, Zona V7, numeral 2.9",
+    "excerpt": "Zona V 7. [...] 2.9. Densidad neta máxima: se determinará de acuerdo a la Tabla 2 incluida en el Artículo 6 de la presente Ordenanza.",
+    "data_date": "2002-12-13",
+    "retrieved_at": "2026-12-06T00:05:00-03:00"
+  },
+  {
+    "id": "ley_chile:208029:art6",
+    "type": "ley_chile",
+    "title": "Ordenanza del Plan Regulador Comunal de Viña del Mar (D.A. 10.949 de 2002), artículo 6, Tabla 2",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=208029",
+    "reference": "D.A. 10.949/2002, art. 6, Tabla 2",
+    "excerpt": "TABLA 2 (**) SUPERFICIE PREDIAL SEGÚN RANGOS M2 | COEFICIENTE MÁXIMO DE CONSTRUCTIBILIDAD | DENSIDAD NETA MAXIMA (háb/há) | (viv/há) ... Sobre 1.000 | 2,00 | 1.734 | 434. (**) Se aplica sobre Zonas V7, E3, E5, E5E.",
+    "data_date": "2002-12-13",
+    "retrieved_at": "2026-12-06T00:05:00-03:00"
+  },
+  {
     "title": "Dato faltante: no hay capa disponible para este riesgo",
     "url": null,
     "reference": null,
     "excerpt": null,
     "data_date": null,
-    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "retrieved_at": "2026-12-06T00:49:04.498Z",
     "id": "manual:dato-faltante",
     "type": "manual"
   },
@@ -3828,5 +3848,25 @@
     "excerpt": "EDUCACION Y CULTURA",
     "data_date": null,
     "retrieved_at": "2026-12-05T21:25:06.693Z"
+  },
+  {
+    "title": "Peligro de remociones en masa de Valparaíso, Viña del Mar y Concón, escala 1:10.000, SERNAGEOMIN 2005 (IR-05-29)",
+    "url": "https://services1.arcgis.com/OyjvVdFTl5hfSdX3/arcgis/rest/services/REMOCIONES_EN_MASA_SNGM_2005_IR_05_29/FeatureServer",
+    "reference": null,
+    "excerpt": null,
+    "data_date": "2005",
+    "retrieved_at": "2026-12-06T02:16:40.949Z",
+    "id": "web:sernageomin-remociones-2005",
+    "type": "web"
+  },
+  {
+    "title": "Riesgo de incendios urbano forestales, Área Metropolitana de Valparaíso, SERVIU Valparaíso (metodología CONAF 2022)",
+    "url": "https://minvu.maps.arcgis.com/apps/webappviewer/index.html?id=9e29536fa6924b0a9f9e81b5c32b9f4a",
+    "reference": null,
+    "excerpt": null,
+    "data_date": null,
+    "retrieved_at": "2026-12-06T02:16:13.994Z",
+    "id": "web:serviu-riesgo-incendios-amv",
+    "type": "web"
   }
 ]

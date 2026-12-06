@@ -2,7 +2,7 @@ import type { Geometry } from 'geojson';
 import { MISSING_DATA_SOURCE_ID, TSUNAMI_SOURCE_ID } from '../constants/sources.ts';
 import { COMMUNE_CODES, MIN_OVERLAP_M2 } from '../constants/territory.ts';
 import { areaM2, overlapping, type IndexedGeometry } from '../geo/overlap.ts';
-import { dominantZone, prcZoneRef, risksOf } from './territory-layers.ts';
+import { dominantZone, prcZoneRef, risksOf, type HazardLayers } from './territory-layers.ts';
 import type { FiscalParcel } from '../sources/fiscal-lands.ts';
 import type { PrcZone } from '../sources/prc.ts';
 import { householdsOf, type SettlementFeature } from '../sources/settlements.ts';
@@ -11,7 +11,7 @@ import type { SettlementProperties } from '../types/settlement.ts';
 export interface SettlementLayers {
   fiscalParcels: IndexedGeometry<FiscalParcel>[];
   prcZones: IndexedGeometry<PrcZone>[];
-  tsunamiAreas: IndexedGeometry<unknown>[];
+  hazards: HazardLayers;
 }
 
 export const settlementId = (folio: string | number): string => `cnc2022-${Number(folio)}`;
@@ -32,7 +32,7 @@ export const buildSettlement = (
   const fiscalLandIds = [...new Set(fiscal.map((m) => m.value.landId).filter(Boolean))] as string[];
   const zone = dominantZone(geometry, layers.prcZones);
   const prcZone = prcZoneRef(zone, communeCode);
-  const risks = risksOf(geometry, layers.tsunamiAreas);
+  const risks = risksOf(geometry, layers.hazards);
   return {
     zone,
     properties: {

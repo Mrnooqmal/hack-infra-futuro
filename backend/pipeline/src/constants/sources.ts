@@ -6,7 +6,7 @@ export const MISSING_DATA_TITLE = 'Dato faltante: no hay capa disponible para es
 
 export const TSUNAMI_SOURCE_ID = 'senapred:tsunami';
 
-export const UNAVAILABLE_RISK_TYPES = ['flood', 'landslide', 'wildfire'] as const;
+export const UNAVAILABLE_RISK_TYPES = ['flood'] as const;
 
 export const LANDS_OUTPUT = ['processed', 'lands.geojson'] as const;
 

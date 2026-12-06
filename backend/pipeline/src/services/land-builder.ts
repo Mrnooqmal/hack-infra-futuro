@@ -13,19 +13,18 @@ import { areaM2, type IndexedGeometry } from '../geo/overlap.ts';
 import { unionGeometries } from '../geo/union.ts';
 import type { FiscalLandFeature } from '../sources/fiscal-lands.ts';
 import type { PrcZone } from '../sources/prc.ts';
-import { densityKey } from '../sources/prc-density.ts';
+import { densityFor, type DensityConfig } from '../sources/prc-density.ts';
 import { siiKey } from '../sources/sii-results.ts';
 import type { LandProperties } from '../types/settlement.ts';
 import { estimatedCapacityHouseholds } from './capacity.ts';
 import type { SiiResult } from './sii-lookup.ts';
-import { dominantZone, prcZoneRef, risksOf } from './territory-layers.ts';
+import { dominantZone, prcZoneRef, risksOf, type HazardLayers } from './territory-layers.ts';
 
 export interface LandLayers {
   prcZones: IndexedGeometry<PrcZone>[];
-  tsunamiAreas: IndexedGeometry<unknown>[];
+  hazards: HazardLayers;
   siiResults: Map<string, SiiResult | null>;
-  personsPerHousehold: number;
-  zoneDensities: Record<string, { max_density_hab_ha: number; source_id: string }>;
+  densities: DensityConfig;
 }
 
 export interface BuiltLand {
@@ -68,8 +67,7 @@ export const buildLand = (group: FiscalLandFeature[], layers: LandLayers): Built
   const zone = dominantZone(geometry, layers.prcZones);
   const prcRef = prcZoneRef(zone, communeCode);
   const vacant = vacantOf(first.landId, sii);
-  const density = zone ? layers.zoneDensities[densityKey(communeCode, zone.code)] : undefined;
-  const maxDensity = density?.max_density_hab_ha ?? null;
+  const density = zone ? densityFor(layers.densities, communeCode, zone.code, area) : null;
   return {
     geometry,
     zone,
@@ -81,20 +79,19 @@ export const buildLand = (group: FiscalLandFeature[], layers: LandLayers): Built
       address: sii?.direccion ?? null,
       area_m2: area,
       vacant,
-      prc_zone: prcRef ? { ...prcRef, max_density_hab_ha: maxDensity } : null,
+      prc_zone: prcRef ? { ...prcRef, max_density_hab_ha: density?.maxDensityHabHa ?? null } : null,
       estimated_capacity_households: estimatedCapacityHouseholds(
-        maxDensity,
+        density?.maxDensityVivHa ?? null,
         area,
-        layers.personsPerHousehold,
       ),
-      risks: risksOf(geometry, layers.tsunamiAreas),
+      risks: risksOf(geometry, layers.hazards),
       services: { school_m: null, health_center_m: null, transport_m: null, source_ids: [] },
       legal_evidence: [],
       source_ids: [
         `bienes_nacionales:${first.landId}`,
         ...(sii?.encontrado ? [`sii_mapas:${first.landId}`] : []),
         ...(prcRef ? [prcRef.source_id] : []),
-        ...(density ? [density.source_id] : []),
+        ...(density?.sourceIds ?? []),
         TSUNAMI_SOURCE_ID,
         MISSING_DATA_SOURCE_ID,
       ],

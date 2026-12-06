@@ -38,6 +38,7 @@ En `examples/` hay un ejemplo ficticio y válido por esquema. P3 y P4 los usan c
 | `data/processed/commune_summary.json` | Arreglo de resúmenes por comuna |
 | `data/processed/sources.json` | Arreglo de fuentes |
 | `data/processed/reports/<settlement_id>.json` | Fichas pre-generadas |
+| `data/processed/agent-runs/<id>.json` | Registros del agente de las fichas pre-generadas, según `agent-run.schema.json` |
 
 ## Identificadores de fuentes
 
@@ -69,7 +70,7 @@ El rol de una causa se repite entre tribunales; por eso el tribunal va en el id.
 - Las claves de `breakdown[].key` y de `weights` son las de `weights_editable` en `config/rules.json`: `distance`, `capacity_fit`, `risk`, `services`, `legal_clean`. Los perfiles son `default`, `serviu`, `municipio`, `comite` y `custom`.
 - `normalized` va de 0 a 1. `points` = 100 * `weight` * `normalized`. `score` = suma de `points`.
 - Restricciones duras (`blocking_issues`): `risk_high`, `residential_not_allowed`, `not_vacant`. Ningún peso las compensa. Los candidatos bloqueados se incluyen al final del ranking con `score` 0 y el motivo, para que el usuario vea por qué se descartaron.
-- `estimated_capacity_households` = densidad máxima (hab/ha) * área (ha) / personas por hogar. Personas por hogar = 2,8 (promedio nacional, Censo 2024, INE): P1 lo agrega a `config/rules.json` como dato con su fuente. Sin densidad máxima, el campo va en `null`.
+- `estimated_capacity_households` = viviendas por hectárea (viv/ha) de la tabla de densidad de la ordenanza * área (ha), redondeado hacia abajo. La tabla de cada zona está en `config/prc-density.json`, con su fuente. `max_density_hab_ha` guarda el valor en habitantes de la misma fila. No se divide por personas por hogar: la ordenanza ya fija las viviendas (en Viña del Mar, 1.734 hab/ha equivale a 434 viv/ha). Personas por hogar (2,8, Censo 2024) queda en `config/rules.json` solo como dato demográfico. Sin densidad máxima, el campo va en `null`.
 
 ## Cobertura
 
@@ -81,6 +82,7 @@ El rol de una causa se repite entre tribunales; por eso el tribunal va en el id.
 ## Ficha
 
 - `procedure_route` es `null` cuando `recommendation` es `insufficient_information`. En ese caso `missing_data` dice qué falta para decidir.
+- Cada paso de la ruta lleva `requirement`: qué exige el paso, en una frase verificable (por ejemplo, "El terreno debe estar destinado al SERVIU por decreto de Bienes Nacionales"). Sale de la plantilla de `config/procedure-templates.json` y es el texto que el agente revisa contra la evidencia.
 - Cada paso de la ruta lleva `status` (`met`, `missing`, `at_risk`, `unknown`) y `evidence_source_ids`: la revisión del agente contra la evidencia. La confirma una persona.
 - `drafts`: borradores que prepara el agente (solicitud de destinación a Bienes Nacionales, consulta a la DOM). Siempre `status: draft`, con fuentes. Nunca se envían solos.
 - `agent_run_id` apunta al registro del agente (`agent-run.schema.json`).
@@ -90,6 +92,8 @@ El rol de una causa se repite entre tribunales; por eso el tribunal va en el id.
 - Cada ejecución deja un `agent-run`: límites, uso, y un paso por cada plan, herramienta, documento leído, requisito revisado, borrador y validación. Sin datos personales: las entradas usan ids internos.
 - Si se alcanza `max_tool_calls` o `max_cost_usd`, el agente se detiene con `status: stopped_by_limit` y la ficha lo informa en `missing_data`.
 - Una salida del agente que no pasa la validación (fuente inexistente, sin `excerpt`, fuera de contrato) queda como paso `validation` con `result: rejected` y no llega a la ficha.
+- Croma: el cliente es `queryCroma` en `backend/pipeline/src/integrations/croma/`, con caché en `data/cache/`. Las rutas y parámetros están en el catálogo público de Croma (`/catalog` y `/openapi`).
+- Las respuestas de Contraloría y del Poder Judicial traen nombres reales (partes, reclamantes, abogados). Su caché no se sube al repo (`.gitignore`). Al repo, a las fichas y a los registros del agente llegan solo el id, la referencia oficial y un `excerpt` sin nombres de personas: el agente reemplaza cada nombre por su rol (`[reclamante]`, `[demandado]`). La caché de Ley Chile sí se sube: son normas, sin datos personales.
 - Los documentos que carga el equipo (ordenanza, oficios, informes) se guardan en el bucket de artefactos, bajo el prefijo de evidencias, y se registran como fuente `uploaded_document:<slug>`.
 
 ## Acta de decisión y hash
