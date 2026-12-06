@@ -19,8 +19,13 @@ Claude Code, cuenta de Adrean
 - Comando reproducible que arme `sources` desde la caché de Ley Chile.
 - Subir la caché `data/cache/cl_leychile_*` (sí va al repo).
 
+### Estado de Croma (2026-12-06 00:30)
+- Usadas 6 consultas a `/cl/leychile/norms-search/v1` (2 de fase 1 y 4 de la fase 2, que tiene tope de 20). Caché en `data/cache/cl_leychile_norms-search_v1_*`.
+- Ninguna dio el `norm_id` de la LGUC ni de la OGUC: la búsqueda por texto trae solo leyes que las modifican. `{type:"dfl",number:"458"}`, `{type:"dl",number:"1939"}` y `{type:"dl",number:"2695"}` dieron 0, y `{type:"decreto",number:"47",query:"urbanismo"}` trajo otro Decreto 47 (norm_id 1192003, no es la OGUC).
+- Siguiente intento: `/cl/leychile/norm/v1` acepta `official_url` en `norm_id`; probar con el idNorma de la LGUC y la OGUC tomado de bcn.cl (verificarlo en la página, no de memoria), o `norms-search` con `year` y sin `number`. Después, `articles-search` con `norm_id` y el tema de `legal_basis_search` de cada paso. Quedan 14 consultas del tope aprobado.
+
 ### Qué está roto o a medias
-- Bloqueado: no hay `.env` con `CROMA_API_KEY` en el worktree ni en el checkout principal. No se ha hecho ninguna consulta.
+- Todavía no hay `.env` en el checkout principal; el del worktree lo creó el usuario.
 - Mientras tanto todos los pasos tienen `legal_basis_status: "pending"`, `legal_basis_source_ids: []` y `legal_term_days: null`. Ningún artículo ni plazo está puesto de memoria.
 
 ### Cómo probarlo
