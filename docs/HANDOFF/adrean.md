@@ -1,10 +1,28 @@
 # Handoff: adrean
 
 ## Última actualización
-2026-12-06 07:20
+2026-12-06 12:30
 
 ## Herramienta y cuenta en uso
 Claude Code, cuenta de Adrean
+
+## Vista previa de la ficha y actualización de pasos (G1 #121, G2 #122)
+
+Qué se hizo:
+- Contrato: `briefing`, `step_id`, `status_note`, `revision` y `updated_at` en `report.schema.json`, todos opcionales. Falta la aprobación de Alonso.
+- `services/report-updates/`: `finalizeReport` (worker y pipeline), `refreshReport` (solo veredictos), `applyDocumentVerdicts`, `buildBriefing` y `updateReportFromDocuments`, que lee la ficha con ETag, aplica los veredictos y la guarda con `If-Match`, con reintentos.
+- `repositories/versioned-object-store.ts`: lectura con ETag y escritura condicional; un 412 se vuelve `StaleWriteError`.
+- Worker: arma la ficha con `finalizeReport` y, tras marcar `done`, aplica los veredictos que llegaron mientras corría el agente. Si eso falla, el trabajo queda `done` y se registra `report_late_verdicts_failed`.
+- Pipeline: `npm run reports` (y con `--with-case-documents`) agrega la vista previa sin correr el agente.
+
+Qué falta:
+- B2 (Benja S): llamar a `updateReportFromDocuments` cuando el extractor deja un documento `ready` con `review`. El rol de esa Lambda necesita `s3:GetObject` y `s3:PutObject` sobre `reports/` y `dynamodb:Query` sobre el índice por campamento.
+- F1: la pestaña de vista previa lee `briefing`.
+- Desplegar y probar de punta a punta con el CIP de Miraflores.
+
+Cómo probarlo: `npx vitest run test/report-updates test/reports/worker-briefing.test.ts` en backend.
+
+Rama: feat/report-briefing-step-updates
 
 ## Emisor, fecha y número del documento por código
 
