@@ -19,6 +19,10 @@ export const DOCUMENT_UPLOAD = {
 
 export const SPEECH_LANG = 'es-CL';
 
+export const CASE_FILE_FEATURES = {
+  agentChat: false,
+} as const;
+
 export const MOCK_AGENT = {
   stepIntervalMs: 1200,
   answerDelayMs: 900,

@@ -1,5 +1,6 @@
 import { RotateCw, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { CASE_FILE_FEATURES } from '../../constants/caseFile';
 import { TEXTS } from '../../constants/texts';
 import { useAgentChat } from '../../hooks/useAgentChat';
 import { useCaseDocuments } from '../../hooks/useCaseDocuments';
@@ -177,7 +178,9 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
             />
           )}
         </div>
-        <Composer sending={chat.sending} onSend={send} onFiles={addFiles} />
+        {CASE_FILE_FEATURES.agentChat && (
+          <Composer sending={chat.sending} onSend={send} onFiles={addFiles} />
+        )}
       </Card>
     </SourceContext.Provider>
   );
