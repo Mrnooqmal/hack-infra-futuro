@@ -1210,6 +1210,16 @@
     "retrieved_at": "2026-12-06T06:31:26.017Z"
   },
   {
+    "id": "contraloria_dictamen:E263242N22",
+    "type": "contraloria_dictamen",
+    "title": "Dictamen E263242/2022 de la Contraloría",
+    "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/E263242N22/html",
+    "reference": "E263242/2022",
+    "excerpt": "En un terreno ubicado en el área rural declarado de utilidad pública, no resulta admisible el emplazamiento de una infraestructura energética.",
+    "data_date": "2022-10-04",
+    "retrieved_at": "2026-12-06T09:27:19.879Z"
+  },
+  {
     "id": "contraloria_dictamen:E280428N22",
     "type": "contraloria_dictamen",
     "title": "Dictamen E280428/2022 de la Contraloría",
@@ -1218,6 +1228,16 @@
     "excerpt": "[destinatario] pueden aprobar proyectos particulares de agua potable y alcantarillado, siempre que se cumpla con las condiciones que exige la normativa. Complementa dictamen N° 102.845, de 2015, de esta Contraloría General. Reconsidera el oficio E208889, de 2022, de la Contraloría Regional de Valparaíso.",
     "data_date": "2022-11-23",
     "retrieved_at": "2026-12-06T04:18:33.334Z"
+  },
+  {
+    "id": "contraloria_dictamen:E325488N23",
+    "type": "contraloria_dictamen",
+    "title": "Dictamen E325488/2023 de la Contraloría",
+    "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/E325488N23/html",
+    "reference": "E325488/2023",
+    "excerpt": "No resulta admisible emplazar nuevas actividades peligrosas en las áreas que indica del plano “RM-PRM-95-CH-1.A.” del Plan Regulador Metropolitano de Santiago. Estas solo pueden ubicarse en las áreas de interés silvoagropecuario mixto ISAM 6.",
+    "data_date": "2023-03-24",
+    "retrieved_at": "2026-12-06T09:27:19.879Z"
   },
   {
     "id": "contraloria_dictamen:E357187N23",
@@ -4928,6 +4948,16 @@
     "retrieved_at": "2026-12-06T00:49:07.321Z",
     "id": "prc:05109:ZR.jardin-del-mar",
     "type": "prc"
+  },
+  {
+    "id": "rules_engine:0.2.0:cnc2022-510930",
+    "type": "rules_engine",
+    "title": "Motor de reglas, versión 0.2.0: evaluación del campamento",
+    "url": null,
+    "reference": "cnc2022-510930",
+    "excerpt": "Recomendación del motor: radicar. Candidatos elegibles: 0.",
+    "data_date": "2026-12-06",
+    "retrieved_at": "2026-12-06T06:51:36.148Z"
   },
   {
     "title": "Amenaza por Tsunami, área a evacuar, SENAPRED",

@@ -1,10 +1,30 @@
 # Handoff: adrean
 
 ## Última actualización
-2026-12-06 03:40
+2026-12-06 06:30
 
 ## Herramienta y cuenta en uso
 Claude Code, cuenta de Adrean
+
+## Densidad de la zona y paso de riesgo
+
+Qué se hizo:
+- Lector de documentos: ignora palabras vacías ("de", "y", "en") al armar los términos de la consulta. Después de la sección de la zona pone los artículos que esa sección cita: V7 remite al artículo 6 por la Tabla 2, que ahora sale segundo.
+- Los 4.000 caracteres del extracto se reparten entre los pasajes. Antes la sección de la zona los llenaba sola y los demás pasajes se cortaban. El mismo reparto se aplica a las lecturas repetidas de un documento en el registro de fuentes.
+- Una segunda lectura del mismo documento le devuelve al modelo sus propios pasajes. Antes repetía el extracto de la primera lectura, y por eso Manuel Bustos no encontraba la densidad.
+- Regla de riesgo en código, en `risk_rule` de `config/procedure-templates.json`:
+  - Si el terreno, o el campamento cuando no hay terreno, tiene riesgo medio o alto de un tipo que el motor evalúa (`risk_rules` de `config/rules.json`: tsunami, remoción, incendio), el paso de riesgo queda en at_risk con esas fuentes.
+  - El paso es `check_risk_area` o, si la plantilla no lo tiene, el permiso de edificación.
+  - El modelo ve ese paso con `system_status` y no puede cambiarlo; su evidencia se suma.
+  - Se aplica en `applyRiskRule` (pipeline) y en el worker por `RouteCatalog.build(templateId, risks)`.
+- Manuel Bustos regenerado (USD 0,187). Densidad verificada en la Tabla 2, con fuente, y paso 3 at_risk fijado por la regla. Miraflores no se regeneró: su paso 5 ya estaba at_risk con la misma evidencia.
+
+Cómo probarlo:
+- `npx vitest run test/case-file-agent/document-reader.test.ts test/case-file-agent/read-document-flow.test.ts test/case-file-agent/locked-risk-step.test.ts` en backend.
+- `npx vitest run test/procedure-templates.test.ts` en backend/pipeline.
+
+Qué falta:
+- La inundación no entra en la regla porque el motor no la evalúa.
 
 ## Documentos del caso y fuente rules_engine
 
