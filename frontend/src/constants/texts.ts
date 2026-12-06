@@ -269,6 +269,8 @@ export const TEXTS = {
       upload: 'Subir documento',
       uploadFor: 'Subir documento para el paso {order}: {title}',
       met: 'Cumplido con: {name}.',
+      risk_locked:
+        '{name} se recibió y se revisó, pero el paso sigue en riesgo: el terreno tiene riesgo medio o alto y el paso exige un estudio fundado antes de darlo por cumplido.',
       observations: '{name} cumple con observaciones. Revisa el detalle en Documentos.',
       reviewing: 'Revisando {name}',
       does_not_meet: '{name} no cumple este paso. Revisa el detalle en Documentos.',

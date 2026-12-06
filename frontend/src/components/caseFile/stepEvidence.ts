@@ -11,6 +11,15 @@ export type StepEvidenceKind =
 
 export type StepEvidence = { kind: StepEvidenceKind; doc: DocumentEntry };
 
+export type EvidenceMessageKey = StepEvidenceKind | 'risk_locked';
+
+const KINDS_HELD_BY_RISK: StepEvidenceKind[] = ['met', 'observations'];
+
+export const evidenceMessageKey = (
+  kind: StepEvidenceKind,
+  riskLocked: boolean,
+): EvidenceMessageKey => (riskLocked && KINDS_HELD_BY_RISK.includes(kind) ? 'risk_locked' : kind);
+
 const VERDICT_KINDS: Record<string, StepEvidenceKind> = {
   meets: 'met',
   meets_with_observations: 'observations',
