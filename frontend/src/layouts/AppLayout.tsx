@@ -3,14 +3,7 @@ import { Drawer, type Crumb } from '../components/ui';
 import { Header } from '../components/shell/Header';
 import { Sidebar } from '../components/shell/Sidebar';
 import { isFocusLayout } from '../config';
-import {
-  NAV_FOOTER,
-  NAV_GROUPS,
-  availableGroups,
-  availableItems,
-  countItems,
-  type NavItemId,
-} from '../constants/navigation';
+import { NAV_FOOTER, NAV_GROUPS, type NavItemId } from '../constants/navigation';
 import { TEXTS } from '../constants/texts';
 import styles from './AppLayout.module.css';
 
@@ -25,10 +18,6 @@ type AppLayoutProps = {
   onSearchChange: (value: string) => void;
   children: ReactNode;
 };
-
-const GROUPS = isFocusLayout ? availableGroups(NAV_GROUPS) : NAV_GROUPS;
-const FOOTER = isFocusLayout ? availableItems(NAV_FOOTER) : NAV_FOOTER;
-const SHOW_NAV = !isFocusLayout || countItems(GROUPS, FOOTER) > 1;
 
 export const AppLayout = ({
   activeId,
@@ -46,13 +35,13 @@ export const AppLayout = ({
     },
     [onNavigate, closeNav],
   );
-  const sidebarProps = { groups: GROUPS, footer: FOOTER, activeId };
+  const sidebarProps = { groups: NAV_GROUPS, footer: NAV_FOOTER, activeId };
 
   return (
     <div className={styles.app}>
       <Header
-        modules={GROUPS}
-        showNav={SHOW_NAV}
+        modules={NAV_GROUPS}
+        showModulesMenu={!isFocusLayout}
         showDataStamp={!isFocusLayout}
         onNavigate={onNavigate}
         user={TEXTS.user}
@@ -62,25 +51,23 @@ export const AppLayout = ({
         {...headerProps}
       />
       <div className={styles.body}>
-        {SHOW_NAV && navOpen && (
+        {navOpen && (
           <div className={styles.sidebarDesktop}>
             <Sidebar layout="expanded" onNavigate={onNavigate} {...sidebarProps} />
           </div>
         )}
         <main className={styles.main}>{children}</main>
       </div>
-      {SHOW_NAV && (
-        <div className={styles.drawerMobile}>
-          <Drawer open={navOpen} onClose={closeNav} closeLabel={TEXTS.header.closeNav}>
-            <Sidebar
-              layout="drawer"
-              onNavigate={navigateAndClose}
-              onClose={closeNav}
-              {...sidebarProps}
-            />
-          </Drawer>
-        </div>
-      )}
+      <div className={styles.drawerMobile}>
+        <Drawer open={navOpen} onClose={closeNav} closeLabel={TEXTS.header.closeNav}>
+          <Sidebar
+            layout="drawer"
+            onNavigate={navigateAndClose}
+            onClose={closeNav}
+            {...sidebarProps}
+          />
+        </Drawer>
+      </div>
     </div>
   );
 };

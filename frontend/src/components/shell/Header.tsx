@@ -23,7 +23,7 @@ type HeaderProps = {
   crumbs: Crumb[];
   navOpen: boolean;
   onToggleNav: () => void;
-  showNav?: boolean;
+  showModulesMenu?: boolean;
   showDataStamp?: boolean;
 };
 
@@ -87,7 +87,7 @@ export const Header = ({
   crumbs,
   navOpen,
   onToggleNav,
-  showNav = true,
+  showModulesMenu = true,
   showDataStamp = true,
 }: HeaderProps) => {
   const [openMenu, setOpenMenu] = useState<HeaderMenuId | null>(null);
@@ -108,7 +108,7 @@ export const Header = ({
             {TEXTS.product.name}
           </span>
         </a>
-        {showNav && (
+        {showModulesMenu && (
           <div className={styles.hideBelowSm}>
             <ModulesMenu groups={modules} onNavigate={onNavigate} {...menu} />
           </div>
@@ -138,21 +138,14 @@ export const Header = ({
         </div>
       )}
 
-      <nav
-        aria-label={TEXTS.header.breadcrumbs}
-        className={[styles.context, !showNav && styles.contextPlain].filter(Boolean).join(' ')}
-      >
-        {showNav && (
-          <>
-            <IconButton
-              label={navOpen ? TEXTS.header.closeNav : TEXTS.header.openNav}
-              icon={<PanelLeft aria-hidden />}
-              aria-expanded={navOpen}
-              onClick={onToggleNav}
-            />
-            <span aria-hidden className={styles.contextDivider} />
-          </>
-        )}
+      <nav aria-label={TEXTS.header.breadcrumbs} className={styles.context}>
+        <IconButton
+          label={navOpen ? TEXTS.header.closeNav : TEXTS.header.openNav}
+          icon={<PanelLeft aria-hidden />}
+          aria-expanded={navOpen}
+          onClick={onToggleNav}
+        />
+        <span aria-hidden className={styles.contextDivider} />
         <div className={[styles.crumbs, styles.hideBelowSm].join(' ')}>
           <Breadcrumbs items={crumbs} />
         </div>
