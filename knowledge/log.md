@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- T12: densidad de la zona V7 cargada desde la ordenanza del PRC de Viña del Mar (D.A. 10.949/2002). La capacidad usa viviendas por hectárea de la ordenanza en vez de 2,8 personas por hogar; ver [decisions/land-layer-rules](decisions/land-layer-rules.md). Pendiente de confirmar con el orquestador porque cambia la fórmula del README de contratos.
 - Se registra la decisión [decisions/land-layer-rules](decisions/land-layer-rules.md): reglas de T04 para lands.geojson. Personas por hogar (2,8, Censo 2024) queda en config/rules.json con su fuente.
 
 ## 2026-12-05

@@ -1,4 +1,42 @@
 {
-  "description": "Densidad máxima por zona del PRC en habitantes por hectárea. Se completa en T12 desde la ordenanza, con la fuente de cada valor.",
-  "zones": {}
+  "description": "Densidad neta máxima del PRC por zona. Cada zona apunta a una tabla de la ordenanza que fija la densidad según la superficie del predio. La capacidad se calcula con las viviendas por hectárea de la tabla.",
+  "tables": {
+    "05109:tabla_2": {
+      "source_id": "ley_chile:208029:art6",
+      "rows": [
+        { "up_to_m2": 500, "max_density_hab_ha": 955, "max_density_viv_ha": 239 },
+        { "up_to_m2": 600, "max_density_hab_ha": 1085, "max_density_viv_ha": 271 },
+        { "up_to_m2": 700, "max_density_hab_ha": 1215, "max_density_viv_ha": 304 },
+        { "up_to_m2": 800, "max_density_hab_ha": 1345, "max_density_viv_ha": 336 },
+        { "up_to_m2": 900, "max_density_hab_ha": 1475, "max_density_viv_ha": 369 },
+        { "up_to_m2": 1000, "max_density_hab_ha": 1604, "max_density_viv_ha": 401 },
+        { "up_to_m2": null, "max_density_hab_ha": 1734, "max_density_viv_ha": 434 }
+      ]
+    }
+  },
+  "zones": {
+    "05109:V7": { "table": "05109:tabla_2", "source_id": "ley_chile:208029:art17" }
+  },
+  "sources": [
+    {
+      "id": "ley_chile:208029:art6",
+      "type": "ley_chile",
+      "title": "Ordenanza del Plan Regulador Comunal de Viña del Mar (D.A. 10.949 de 2002), artículo 6, Tabla 2",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=208029",
+      "reference": "D.A. 10.949/2002, art. 6, Tabla 2",
+      "excerpt": "TABLA 2 (**) SUPERFICIE PREDIAL SEGÚN RANGOS M2 | COEFICIENTE MÁXIMO DE CONSTRUCTIBILIDAD | DENSIDAD NETA MAXIMA (háb/há) | (viv/há) ... Sobre 1.000 | 2,00 | 1.734 | 434. (**) Se aplica sobre Zonas V7, E3, E5, E5E.",
+      "data_date": "2002-12-13",
+      "retrieved_at": "2026-12-06T00:05:00-03:00"
+    },
+    {
+      "id": "ley_chile:208029:art17",
+      "type": "ley_chile",
+      "title": "Ordenanza del Plan Regulador Comunal de Viña del Mar (D.A. 10.949 de 2002), artículo 17, Zona V7",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=208029",
+      "reference": "D.A. 10.949/2002, art. 17, Zona V7, numeral 2.9",
+      "excerpt": "Zona V 7. [...] 2.9. Densidad neta máxima: se determinará de acuerdo a la Tabla 2 incluida en el Artículo 6 de la presente Ordenanza.",
+      "data_date": "2002-12-13",
+      "retrieved_at": "2026-12-06T00:05:00-03:00"
+    }
+  ]
 }

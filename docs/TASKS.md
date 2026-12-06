@@ -30,10 +30,10 @@ Dependencias: P3 y P4 necesitan T03 y T04 de P1. Mientras tanto usan datos de ej
 | ID | Tarea | Resp. | Estado | Terminado cuando |
 |---|---|---|---|---|
 | T01 | Cerrar contratos de `docs/CONTRACTS/` con todo el equipo | Orq. | terminado | Los cuatro confirman que pueden producir o consumir su parte |
-| T00 | Monorepo con npm workspaces: `frontend`, `backend` (api y report-worker), `backend/pipeline` y `shared/contracts` (tipos generados) | P3 + P4 | en revisión | `npm run build` compila todo con los tipos compartidos |
-| T02 | Port a TypeScript de `croma.py` y `sii_terrenos.py` (originales en `legacy/python/`), con caché compatible | P1 | en revisión | Regenera `terrenos_sii.json` con los mismos resultados y cero consultas nuevas |
-| T03 | Pipeline: `settlements.geojson` de Viña y Valparaíso con hogares, área, propiedad fiscal por cruce de polígonos y riesgo tsunami | P1 | en revisión | Valida contra `settlement.schema.json` |
-| T04 | Pipeline: `lands.geojson` deduplicado por rol, con área desde polígono, resultado SII, zona PRC y riesgos | P1 | en revisión | Sin roles repetidos, valida contra `land.schema.json` |
+| T00 | Monorepo con npm workspaces: `frontend`, `backend` (api y report-worker), `backend/pipeline` y `shared/contracts` (tipos generados) | P3 + P4 | terminado | `npm run build` compila todo con los tipos compartidos |
+| T02 | Port a TypeScript de `croma.py` y `sii_terrenos.py` (originales en `legacy/python/`), con caché compatible | P1 | terminado | Regenera `terrenos_sii.json` con los mismos resultados y cero consultas nuevas |
+| T03 | Pipeline: `settlements.geojson` de Viña y Valparaíso con hogares, área, propiedad fiscal por cruce de polígonos y riesgo tsunami | P1 | terminado | Valida contra `settlement.schema.json` |
+| T04 | Pipeline: `lands.geojson` deduplicado por rol, con área desde polígono, resultado SII, zona PRC y riesgos | P1 | terminado | Sin roles repetidos, valida contra `land.schema.json` |
 | T05 | Motor de reglas en `backend/pipeline`: evaluación de radicación, ranking según `config/rules.json` con `normalized` por criterio, `coverage` por campamento y `commune_summary.json` | P3 | pendiente | `evaluations.json` y `commune_summary.json` validan, y cada puntaje muestra su desglose |
 | T06 | Frontend: mapa con capas estáticas, selección de campamento, lista de candidatos y cobertura (cuántos hogares cubre y cuántos faltan) | P4 | pendiente | Funciona en 360 px y 1280 px con datos reales |
 | T07 | Agente de expediente: herramientas tipadas sobre Croma (dictámenes, fallos, Ley Chile) y lectura de documentos cargados, prompts versionados; planifica, busca según lo que encuentra y revisa cada paso de la ruta contra la evidencia. Caché de Croma | P2 | pendiente | Para los campamentos de la demo: `sources.json` con extractos y un `agent-run` válido con cada paso |
@@ -46,7 +46,7 @@ Dependencias: P3 y P4 necesitan T03 y T04 de P1. Mientras tanto usan datos de ej
 | T09 | API (`POST/GET /api/reports`, `GET /api/agent-runs/{id}`) + SQS + `report-worker` que ejecuta el agente con límite de llamadas y gasto, valida cada salida con Ajv y guarda ficha y `agent-run` en S3 y DynamoDB | P3 + P2 | pendiente | El primer paso del agente se ve en menos de 5 s y cada paso nuevo aparece mientras trabaja; la ficha termina dentro de los límites de llamadas y gasto, sin afirmaciones sin fuente |
 | T10 | Vista de ficha en el frontend | P4 | pendiente | Mientras la ficha se genera, muestra los pasos del agente a medida que ocurren; al terminar, muestra cobertura, criterios, capa legal, ruta con estado por paso, borradores y datos faltantes con fuentes |
 | T11 | Fichas pre-generadas de los campamentos de la demo | P2 | pendiente | Guardadas en `data/processed/reports/` |
-| T12 | Densidad máxima de las zonas PRC donde caen los candidatos: el agente lee la ordenanza cargada y la extrae con cita; P1 la revisa | P1 + P2 | pendiente | `max_density_hab_ha` y `estimated_capacity_households` llenos para los candidatos, cada uno con fuente `uploaded_document` y revisión humana |
+| T12 | Densidad máxima de las zonas PRC donde caen los candidatos: el agente lee la ordenanza cargada y la extrae con cita; P1 la revisa | P1 + P2 | en curso: V7 cargada desde la ordenanza (4 eriazos de Viña con capacidad); falta REP-2 y la revisión del agente | `max_density_hab_ha` y `estimated_capacity_households` llenos para los candidatos, cada uno con fuente `uploaded_document` y revisión humana |
 | T13 | Confirmar a mano los fallos de desalojo vinculados a campamentos de la demo | P2 | pendiente | `confirmed_by_human` en true solo con revisión |
 | T24 | Infraestructura base temprana: primer `terraform apply` en `infra/` y `npm run deploy` en `backend/`, con bucket, CloudFront y una ruta de salud de la API | P3 | pendiente | URL pública respondiendo antes de las 23:00 del sábado |
 | T14 | Infraestructura con Terraform en `infra/` y backend con Serverless en `backend/`: buckets, CloudFront con dos orígenes, API Gateway, Lambdas, SQS con DLQ, DynamoDB, parámetros, alarmas y presupuesto | P3 | pendiente | `terraform apply` y `npm run deploy` levantan todo y el jurado lo abre desde su teléfono |
@@ -61,7 +61,7 @@ Si el domingo a las 08:00 la arquitectura completa no funciona de punta a punta,
 |---|---|---|---|---|
 | T26 | Agente: borrador de solicitud de destinación a Bienes Nacionales para el terreno elegido (opcional) | P2 | pendiente | El borrador aparece en la ficha con `status: draft` y cada afirmación con fuente |
 | T15 | Canal de voz con ElevenLabs que consulta el endpoint (opcional) | P4 | pendiente | Un dirigente pregunta y recibe respuesta simple sin promesas |
-| T16 | Completar las 20 consultas SII pendientes de Valparaíso con el script en TypeScript (domingo temprano) | P1 | en revisión | `terrenos_sii.json` con 96 de 96 |
+| T16 | Completar las 20 consultas SII pendientes de Valparaíso con el script en TypeScript (domingo temprano) | P1 | terminado | `terrenos_sii.json` con 96 de 96 |
 | T17 | Video de respaldo de la demo | P4 | pendiente | Grabado antes de las 12:00 |
 | T18 | Publicación en redes (requisito de entrega) | Orq. | pendiente | Publicado antes de las 13:00 |
 | T19 | Pitch y respuestas a preguntas difíciles | Orq. | pendiente | Ensayado dos veces |
