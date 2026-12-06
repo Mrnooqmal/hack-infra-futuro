@@ -8,7 +8,7 @@ import { useCaseFile, type CaseFileState } from '../../hooks/useCaseFile';
 import { caseFileApi, isMockApi } from '../../services/api/caseFile';
 import type { SettlementView } from '../map/settlementModel';
 import { Button, Card, IconButton, StatusPill, Tabs, type StatusTone } from '../ui';
-import { AgentTab } from './AgentTab';
+import { AssistantTab } from './AssistantTab';
 import { Composer } from './Composer';
 import { countUnread } from './documentModel';
 import type { StepLabel } from './DocumentVerdict';
@@ -53,7 +53,7 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
   const report = reportOf(caseFile.state);
   const jobStatus = jobStatusOf(caseFile.state);
   const busy = jobStatus === 'pending' || jobStatus === 'running';
-  const tab: CaseTab = chosenTab ?? (report ? 'route' : 'agent');
+  const tab: CaseTab = chosenTab ?? 'agent';
 
   const sources = useMemo<SourceLookup>(() => {
     const index = buildSourceIndex(report?.sources ?? []);
@@ -136,7 +136,7 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
   };
   const addFiles = (files: FileList) => {
     docs.upload(files);
-    setTab('documents');
+    setTab('agent');
   };
 
   return (
@@ -178,8 +178,8 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
           value={tab}
           onChange={setTab}
           options={[
-            { id: 'route', label: TEXTS.caseFile.tabs.route },
             { id: 'agent', label: TEXTS.caseFile.tabs.agent },
+            { id: 'route', label: TEXTS.caseFile.tabs.route },
             { id: 'report', label: TEXTS.caseFile.tabs.report },
             {
               id: 'documents',
@@ -190,13 +190,16 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
         />
         <div ref={bodyRef} className={styles.body} role="tabpanel">
           {tab === 'agent' && (
-            <AgentTab
+            <AssistantTab
               state={caseFile.state}
+              report={routeView?.report ?? null}
+              documents={docs.documents}
               messages={chat.messages}
               starting={caseFile.starting}
               startFailed={caseFile.startFailed}
               onGenerate={generate}
               onRetry={caseFile.reload}
+              onFiles={(files) => docs.upload(files)}
             />
           )}
           {tab === 'report' &&
@@ -229,7 +232,7 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
             />
           )}
         </div>
-        {CASE_FILE_FEATURES.agentChat && (
+        {(CASE_FILE_FEATURES.agentChat || isMockApi) && (
           <Composer sending={chat.sending} onSend={send} onFiles={addFiles} />
         )}
       </Card>

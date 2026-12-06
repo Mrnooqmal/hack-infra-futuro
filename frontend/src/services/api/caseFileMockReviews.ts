@@ -1,127 +1,112 @@
-import type { DocumentReview } from '@hif/contracts';
+import type { DocumentReview, DocumentReviewItem } from '@hif/contracts';
 
-const OGUC_SOURCE = 'uploaded_document:oguc-art1.4.4';
+type Value = DocumentReviewItem['expected'];
+type MockItem = [id: string, requirement: string, expected?: Value, found?: Value];
 
-const CIP_PATTERN = /cip|informaciones[-_ ]previas/i;
-const BBNN_PATTERN = /bienes[-_ ]nacionales|bbnn|calificaci/i;
-const DOMINIO_PATTERN = /dominio/i;
-const BBNN_SOURCE = 'ley_chile:1176603:art14';
+type MockChecklist = {
+  id: string;
+  pattern: RegExp;
+  title: string;
+  stepIds: string[];
+  code: MockItem[];
+  person: MockItem[];
+};
 
-const cipReview = (reviewedAt: string): DocumentReview => ({
-  checklist_id: 'cip',
-  title: 'Certificado de informaciones previas',
-  step_ids: ['confirm_residential_use', 'confirm_current_land_use'],
-  verdict: 'meets_with_observations',
-  items: [
-    {
-      id: 'emisor_fecha_numero',
-      requirement: 'Emitido por la DOM, fechado y numerado correlativamente',
-      expected: null,
-      found: 'DOM Viña del Mar, N 0000 (ficticio)',
-      result: 'ok',
-      source_id: OGUC_SOURCE,
-    },
-    {
-      id: 'rol',
-      requirement: 'Número de rol de avalúo que identifica la propiedad',
-      expected: '2223-21',
-      found: '2223-21',
-      result: 'ok',
-      source_id: OGUC_SOURCE,
-    },
-    {
-      id: 'zona_prc',
-      requirement: 'Zona o subzona del Plan Regulador Comunal en que se emplaza el predio',
-      expected: 'V7',
-      found: 'V 7',
-      result: 'ok',
-      source_id: OGUC_SOURCE,
-    },
-    {
-      id: 'usos_de_suelo',
-      requirement: 'Usos de suelo permitidos en la zona, incluido el uso residencial',
-      expected: true,
-      found: true,
-      result: 'ok',
-      source_id: OGUC_SOURCE,
-    },
-    {
-      id: 'densidad',
-      requirement: 'Densidad máxima de la zona',
-      expected: 1734,
-      found: 1734,
-      result: 'ok',
-      source_id: OGUC_SOURCE,
-    },
-    {
-      id: 'riesgo',
-      requirement:
-        'Áreas de riesgo o de protección del instrumento de planificación territorial que afectan al predio',
-      expected: null,
-      found: null,
-      result: 'missing',
-      source_id: OGUC_SOURCE,
-    },
-  ],
-  reviewed_at: reviewedAt,
+const ROL: MockItem = ['rol', 'Número de rol de avalúo del predio', '2223-21', '2223-21'];
+const COMMUNE: MockItem = [
+  'comuna',
+  'Comuna en que se ubica el inmueble',
+  'Viña del Mar',
+  'Viña del Mar',
+];
+
+const MOCK_CHECKLISTS: MockChecklist[] = [
+  {
+    id: 'cip',
+    pattern: /cip|informaciones[-_ ]previas/i,
+    title: 'Certificado de informaciones previas',
+    stepIds: ['confirm_residential_use', 'confirm_current_land_use'],
+    code: [
+      ['emisor_fecha_numero', 'Emitido por la DOM, fechado y numerado', null, 'DOM, N 0000/2026'],
+      ROL,
+      ['zona_prc', 'Zona o subzona del Plan Regulador Comunal', 'V7', 'V7'],
+      ['usos_de_suelo', 'Uso residencial permitido en la zona', true, true],
+      ['densidad', 'Densidad máxima de la zona (hab/ha)', 1734, 1734],
+    ],
+    person: [
+      ['subdivision_minima', 'Superficie de subdivisión predial mínima'],
+      ['riesgo', 'Áreas de riesgo o de protección que afectan al predio'],
+      ['utilidad_publica', 'Declaración de utilidad pública, si existe'],
+    ],
+  },
+  {
+    id: 'dominio_vigente',
+    pattern: /dominio/i,
+    title: 'Certificado de dominio vigente',
+    stepIds: ['confirm_fiscal_ownership', 'title_study'],
+    code: [ROL, COMMUNE],
+    person: [
+      ['inscripcion', 'Inscripción con fojas, número y año'],
+      ['titular', 'Titular del dominio: Fisco de Chile'],
+      ['vigencia', 'Inscripción vigente a la fecha de emisión'],
+    ],
+  },
+  {
+    id: 'bienes_nacionales',
+    pattern: /bienes[-_ ]nacionales|bbnn|calificaci/i,
+    title: 'Ficha o calificación del inmueble fiscal de Bienes Nacionales',
+    stepIds: ['confirm_fiscal_ownership'],
+    code: [ROL, COMMUNE, ['superficie', 'Superficie del inmueble (m²)', 1567, 1567]],
+    person: [
+      ['inmueble_fiscal', 'Inmueble fiscal administrado por Bienes Nacionales'],
+      ['apto_vivienda_social', 'Calificado apto para vivienda social'],
+    ],
+  },
+  {
+    id: 'factibilidad_sanitaria',
+    pattern: /factibilidad|sanitari/i,
+    title: 'Certificado de factibilidad de agua potable y alcantarillado',
+    stepIds: ['sanitary_feasibility'],
+    code: [ROL, ['viviendas_cubiertas', 'Viviendas cubiertas por la factibilidad', 68, 68]],
+    person: [
+      ['agua_potable', 'Factibilidad del servicio de agua potable'],
+      ['alcantarillado', 'Factibilidad del servicio de alcantarillado'],
+    ],
+  },
+  {
+    id: 'permiso_edificacion',
+    pattern: /permiso/i,
+    title: 'Permiso de edificación',
+    stepIds: ['building_permit', 'stay_building_permit'],
+    code: [ROL, ['zona_prc', 'Zona del Plan Regulador Comunal', 'V7', 'V7']],
+    person: [
+      ['cip_base', 'CIP vigente que sirvió de base'],
+      ['factibilidad_base', 'Factibilidad sanitaria presentada'],
+    ],
+  },
+];
+
+const toItem = (
+  [id, requirement, expected = null, found = null]: MockItem,
+  check: 'code' | 'person',
+): DocumentReviewItem => ({
+  id,
+  requirement,
+  expected,
+  found,
+  result: check === 'code' ? 'ok' : 'not_checked',
+  check,
+  source_id: null,
 });
 
-const bienesNacionalesReview = (reviewedAt: string): DocumentReview => ({
-  checklist_id: 'bienes_nacionales',
-  title: 'Ficha o calificación del inmueble fiscal de Bienes Nacionales',
-  step_ids: ['confirm_fiscal_ownership'],
+const reviewOf = (checklist: MockChecklist, reviewedAt: string): DocumentReview => ({
+  checklist_id: checklist.id,
+  title: checklist.title,
+  step_ids: checklist.stepIds,
   verdict: 'meets',
   items: [
-    {
-      id: 'rol',
-      requirement: 'Rol de avalúo del inmueble fiscal',
-      expected: '2223-21',
-      found: '2223-21',
-      result: 'ok',
-      source_id: BBNN_SOURCE,
-    },
-    {
-      id: 'calificacion',
-      requirement: 'Calificación del inmueble como apto para vivienda social',
-      expected: true,
-      found: true,
-      result: 'ok',
-      source_id: BBNN_SOURCE,
-    },
-  ],
-  reviewed_at: reviewedAt,
-});
-
-const dominioReview = (reviewedAt: string): DocumentReview => ({
-  checklist_id: 'dominio_vigente',
-  title: 'Certificado de dominio vigente',
-  step_ids: ['confirm_fiscal_ownership', 'title_study'],
-  verdict: 'meets_with_observations',
-  items: [
-    {
-      id: 'rol',
-      requirement: 'Rol de avalúo de la propiedad inscrita',
-      expected: '2223-21',
-      found: '2223-21',
-      result: 'ok',
-      source_id: null,
-    },
-    {
-      id: 'titular',
-      requirement: 'Titular del dominio: Fisco de Chile',
-      expected: 'Fisco de Chile',
-      found: 'Fisco de Chile',
-      result: 'ok',
-      source_id: null,
-    },
-    {
-      id: 'fecha_emision',
-      requirement: 'Fecha de emisión del certificado',
-      expected: null,
-      found: null,
-      result: 'not_checked',
-      source_id: null,
-    },
+    ...checklist.code.map((item) => toItem(item, 'code')),
+    ...checklist.person.map((item) => toItem(item, 'person')),
   ],
   reviewed_at: reviewedAt,
 });
@@ -135,13 +120,9 @@ const unidentifiedReview = (reviewedAt: string): DocumentReview => ({
   reviewed_at: reviewedAt,
 });
 
-const MOCK_REVIEWS: [RegExp, (reviewedAt: string) => DocumentReview][] = [
-  [CIP_PATTERN, cipReview],
-  [BBNN_PATTERN, bienesNacionalesReview],
-  [DOMINIO_PATTERN, dominioReview],
-];
-
 export const mockReviewFor = (fileName: string | null | undefined, reviewedAt: string) => {
-  const match = fileName ? MOCK_REVIEWS.find(([pattern]) => pattern.test(fileName)) : undefined;
-  return match ? match[1](reviewedAt) : unidentifiedReview(reviewedAt);
+  const checklist = fileName
+    ? MOCK_CHECKLISTS.find((item) => item.pattern.test(fileName))
+    : undefined;
+  return checklist ? reviewOf(checklist, reviewedAt) : unidentifiedReview(reviewedAt);
 };

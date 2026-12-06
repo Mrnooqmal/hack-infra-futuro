@@ -26,6 +26,8 @@ const doc = (over: Partial<DocumentEntry>): DocumentEntry => ({
   review: null,
   sourceId: 'uploaded_document:d1',
   stepId: null,
+  batchId: null,
+  addedAt: 0,
   ...over,
 });
 

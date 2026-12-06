@@ -19,6 +19,8 @@ export type DocumentEntry = {
   review: DocumentReview | null;
   sourceId: string | null;
   stepId: string | null;
+  batchId: string | null;
+  addedAt: number;
 };
 
 const IN_PROGRESS: DocumentStatus[] = ['uploading', 'pending_upload', 'processing'];
@@ -39,6 +41,7 @@ export const localEntry = (
   file: File,
   problem: DocumentProblem | null,
   stepId: string | null = null,
+  batchId: string | null = null,
 ): DocumentEntry => ({
   key: crypto.randomUUID(),
   documentId: null,
@@ -53,6 +56,8 @@ export const localEntry = (
   review: null,
   sourceId: null,
   stepId,
+  batchId,
+  addedAt: Date.now(),
 });
 
 const fromServer = (doc: CaseDocument, local: DocumentEntry | undefined): DocumentEntry => {
@@ -71,6 +76,8 @@ const fromServer = (doc: CaseDocument, local: DocumentEntry | undefined): Docume
     review: doc.review ?? null,
     sourceId: doc.source_id,
     stepId: local?.stepId ?? null,
+    batchId: local?.batchId ?? null,
+    addedAt: local?.addedAt ?? Date.parse(doc.created_at),
   };
 };
 

@@ -12,10 +12,13 @@ import documentListExample from '../../../../docs/CONTRACTS/examples/api-case-do
 import uploadTicketExample from '../../../../docs/CONTRACTS/examples/api-document-upload-ticket.example.json';
 import { MOCK_AGENT, STEP_CONFIRMATION_SOURCE_PREFIX } from '../../constants/caseFile';
 import { TEXTS } from '../../constants/texts';
+import { fillTemplate } from '../../components/map/format';
 import { canonicalJson, sha256Hex } from '../../components/decision/contentHash';
 import { applyDocumentVerdicts, type ReviewedDocument } from '../reportVerdicts';
 import type { CaseFileApi } from './caseFile';
 import { mockReviewFor } from './caseFileMockReviews';
+import { isMissingQuestion, summarize } from '../caseFileAssistant';
+import { getPregeneratedReport } from './staticData';
 
 const MOCK_MODEL = 'modelo-simulado';
 const MOCK_LIMITS = { max_tool_calls: 20, max_cost_usd: 1 };
@@ -441,6 +444,72 @@ export const withMockUpdates = (job: ReportJob): ReportJob => {
   };
 };
 
+const A = TEXTS.caseFile.assistant;
+
+const currentMockReport = async (settlementId: string): Promise<Report | null> => {
+  const run = runs.get(settlementId);
+  const report = run
+    ? (buildJob(settlementId, run).report ?? null)
+    : await getPregeneratedReport(settlementId).catch(() => null);
+  if (!report) return null;
+  const job: ReportJob = {
+    report_id: report.id,
+    settlement_id: settlementId,
+    status: 'done',
+    report,
+    created_at: report.generated_at,
+    updated_at: report.generated_at,
+    agent_run_id: report.agent_run_id,
+  };
+  return withMockUpdates(job).report ?? report;
+};
+
+const missingAnswer = (report: Report) => {
+  const summary = summarize(report);
+  if (summary.pending.length === 0) {
+    return { answer: A.answerAllMet, source_ids: report.summary.source_ids };
+  }
+  const items = summary.pending
+    .map((pending) =>
+      fillTemplate(A.answerMissingItem, {
+        order: pending.step.order,
+        title: pending.step.title,
+        action:
+          pending.documents.length > 0
+            ? fillTemplate(A.answerUpload, {
+                documents: pending.documents.map((doc) => doc.title).join(A.documentsJoin),
+              })
+            : fillTemplate(A.answerManaged, { who: pending.step.responsible }),
+      }),
+    )
+    .join('. ');
+  return {
+    answer: fillTemplate(A.answerMissing, {
+      n: summary.pending.length,
+      total: summary.total,
+      items: `${items}.`,
+    }),
+    source_ids: [
+      ...new Set(summary.pending.flatMap((pending) => pending.step.legal_basis_source_ids)),
+    ],
+  };
+};
+
+const mockAnswer = async (settlementId: string, question: string) => {
+  const report = await currentMockReport(settlementId);
+  if (!report) return { answer: NOTES.noReportAnswer, source_ids: [] };
+  if (isMissingQuestion(question)) return missingAnswer(report);
+  const summary = summarize(report);
+  return {
+    answer: fillTemplate(A.answerSummary, {
+      summary: report.summary.text,
+      met: summary.met,
+      total: summary.total,
+    }),
+    source_ids: report.summary.source_ids,
+  };
+};
+
 export const mockCaseFileApi: CaseFileApi = {
   getReportJob: async (settlementId) => {
     const run = runs.get(settlementId);
@@ -456,12 +525,9 @@ export const mockCaseFileApi: CaseFileApi = {
     if (!entry) throw new Error(`Unknown run ${runId}`);
     return buildRun(entry[0], entry[1]);
   },
-  askAgent: async ({ question }) => {
+  askAgent: async ({ settlement_id, question }) => {
     await delay(MOCK_AGENT.answerDelayMs);
-    return {
-      answer: `Respuesta simulada a "${question}". Cuando el servicio esté conectado, el agente responde con fuentes de la ficha.`,
-      source_ids: ['ley_chile:ficticio:art1'],
-    };
+    return mockAnswer(settlement_id, question);
   },
   listDocuments: async (settlementId) => (mockDocuments.get(settlementId) ?? []).map(withProgress),
   registerDocument: async (settlementId, body) => {
