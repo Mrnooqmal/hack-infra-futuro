@@ -214,6 +214,8 @@ export interface DocumentReview {
   verdict: 'meets' | 'meets_with_observations' | 'does_not_meet' | 'unidentified';
   items: DocumentReviewItem[];
   reviewed_at: string;
+  identified_by?: 'text' | 'agent';
+  identification_note?: string | null;
 }
 export interface DocumentReviewItem {
   id: string;
