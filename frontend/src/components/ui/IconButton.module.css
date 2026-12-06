@@ -1,0 +1,60 @@
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.iconButton:focus-visible {
+  outline: 2px solid var(--color-focus-on-light);
+  outline-offset: -2px;
+}
+
+.iconButton:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--color-canvas);
+}
+
+.ghost:active,
+.ghost[aria-expanded='true'] {
+  background: var(--color-selected-bg);
+  color: var(--color-link);
+}
+
+.secondary {
+  background: var(--color-surface);
+  border-radius: 0;
+}
+
+.secondary:hover:not(:disabled) {
+  background: var(--color-canvas);
+}
+
+.onDark {
+  color: var(--color-bar-fg);
+}
+
+.onDark:hover:not(:disabled) {
+  background: var(--color-bar-hover);
+}
+
+.onDark:active,
+.onDark[aria-expanded='true'] {
+  background: var(--color-bar-active);
+}
+
+.onDark:focus-visible {
+  outline-color: var(--color-focus);
+}

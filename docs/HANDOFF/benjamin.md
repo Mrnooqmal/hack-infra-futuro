@@ -1,10 +1,20 @@
 # Handoff: benjamin
 
 ## Última actualización
-2026-12-05
+2026-12-06
 
 ## Herramienta y cuenta en uso
 Claude Code, perfil AWS local `hif`
+
+## T06, shell y mapa (PR #48, en main)
+- Se llevaron al código los componentes del boceto de diseño: `Header` y `Sidebar` (expandido, íconos y panel en celular) en `frontend/src/components/shell/`, `AppLayout` en `layouts/` y la vista de mapa en `components/map/` (barra de cobertura, mapa con capas y leyenda, lista con búsqueda y filtro, detalle del campamento y hoja de selección en celular).
+- Componentes base nuevos en `components/ui/`: Button, IconButton, Card, Tabs, Select, Input, Checkbox, StatusPill, Breadcrumbs, Drawer, Popover con MenuItem, EmptyState, ErrorState y Spinner.
+- Datos reales: campamentos y terrenos desde `data/processed/`. `evaluations.json` y `commune_summary.json` son opcionales: mientras T05 no los publique, los campamentos salen "Sin evaluación" y la barra de cobertura muestra que el resumen aún no está disponible.
+- Decisión registrada en `knowledge/decisions/frontend-foundation.md` (en `draft`).
+- Probar: en `frontend/`, crear `.env` desde `.env.example` (`VITE_DATA_BASE_URL=/data`, `VITE_MAP_STYLE_URL`) y ejecutar `npm run dev`.
+- Pasan typecheck, lint, prettier y build. Layout revisado en 1280 y 360 px, y el mapa revisado en navegador real: se ven los campamentos y los terrenos. Mergeado a `main` en el PR #48.
+- Falta: candidatos y cobertura por campamento (depende de T05), botón "Abrir evaluación" (la vista de evaluación aún no existe; `MapView` lo muestra solo si recibe `onOpen`), router para los demás módulos (hoy aparecen como "Disponible pronto"), capa de inundación por tsunami (no hay geometría publicada en `data/processed/`).
+- El bundle pesa unos 1,3 MB por MapLibre; se puede separar con import dinámico si hace falta.
 
 ## T00, monorepo (rama chore/monorepo-workspaces)
 - npm workspaces con un solo lockfile en la raíz; `packages/pipeline/` se movió a `backend/pipeline/`.

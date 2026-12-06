@@ -34,7 +34,6 @@ config/                reglas y pesos del motor
 data/raw/              datos descargados
 data/cache/            respuestas de Croma
 data/processed/        salidas del pipeline
-legacy/python/         scripts originales, hasta validar el port
 docs/                  plan, contratos, tareas y traspasos
 ```
 
