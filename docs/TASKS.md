@@ -87,7 +87,7 @@ Si el domingo a las 08:00 la arquitectura completa no funciona de punta a punta,
 | V03 | Revisar en el PRC si el rol 2184-21 (dirección "EQUIP DEPORTIVO") permite vivienda | P1 | terminado: según la capa del PRC, el rol 2184-21 cae en zona V7, que permite vivienda. Falta confirmarlo en la ordenanza |
 | V04 | Verificar el 41,7% en el PDF de TECHO | Orq. | pendiente |
 | V05 | Buscar capas de riesgo de incendio y remoción en masa | P1 | terminado: incendio (SERVIU Valparaíso) y remoción (SERNAGEOMIN 2005) en settlements y lands; inundación sigue faltante |
-| V06 | Revisar el estado real de los campamentos elegidos para la demo | Orq. | pendiente |
+| V06 | Revisar el estado real de los campamentos elegidos para la demo | Orq. | casos elegidos: Manuel Bustos (radicar) y Miraflores Granadillas 6 y 5 (trasladar a 05109-2223-21); falta revisar su estado real |
 | V07 | Definir el nombre del producto (antes del video y la publicación en redes) | Todos | pendiente |
 
 ## Hallazgos y errores fuera de alcance
@@ -99,3 +99,4 @@ Anotar aquí lo que se encuentre y no corresponda a la tarea en curso.
 - 2026-12-06, T07: todos los pasos de la ruta quedan en `unknown` porque las fuentes de Bienes Nacionales y de riesgos no tienen `excerpt`. P1 debe agregarlo para que el agente pueda citarlas.
 - 2026-12-06, T12: los terrenos V7 de Viña del Mar no citan `uploaded_document:ordenanza-prc-vina` en sus `source_ids`; el agente lee el documento por slug, pero el terreno no lo cita. Pasado al orquestador para que se lo pase a Alonso.
 - 2026-12-06, T10: el esqueleto del panel del agente carga documentos y conversa, pero no hay contrato para esas dos cosas. La carga usa como propuesta `POST /api/case-files/{settlementId}/documents` (multipart, responde `{ id, name, sizeBytes, status }`), y la conversación reutiliza `POST /api/voice/query`, pensado para respuestas cortas de voz. Hay que acordar con el orquestador ambos endpoints en docs/CONTRACTS antes de conectarlos.
+- 2026-12-06, orquestador: la vista de ficha (PR #65) sube documentos, pero no hay endpoint de subida en docs/CONTRACTS. Hoy solo funciona en modo simulado; hay que definirlo en T09 antes de conectarlo.
