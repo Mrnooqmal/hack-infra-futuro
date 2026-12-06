@@ -1,4 +1,4 @@
-import type { Land, Settlement } from '@hif/contracts';
+import type { Evaluation, Land, Settlement } from '@hif/contracts';
 import {
   BIENES_NACIONALES_SOURCE_PREFIX,
   CATASTRO_SOURCE_PREFIX,
@@ -15,8 +15,11 @@ export type DraftFacts = Record<string, DraftFact>;
 const fact = (value: string | number, sourceId: string | undefined | null) =>
   sourceId ? { value: String(value), source_id: sourceId } : null;
 
+const catastroSourceId = (settlement: Settlement): string | undefined =>
+  settlement.source_ids.find((id) => id.startsWith(CATASTRO_SOURCE_PREFIX));
+
 const settlementFacts = (settlement: Settlement) => {
-  const catastroId = settlement.source_ids.find((id) => id.startsWith(CATASTRO_SOURCE_PREFIX));
+  const catastroId = catastroSourceId(settlement);
   return {
     settlement_commune: fact(settlement.commune, catastroId),
     settlement_households: fact(settlement.households, catastroId),
@@ -37,9 +40,27 @@ const landFacts = (land: Land) => {
   };
 };
 
-export const buildDraftFacts = (settlement: Settlement, land: Land | null): DraftFacts =>
+const coverageFacts = (settlement: Settlement, land: Land, coverage: Evaluation['coverage']) => {
+  if (!coverage) {
+    return {};
+  }
+  const catastroId = catastroSourceId(settlement);
+  return {
+    coverage_households: fact(coverage.households, catastroId),
+    coverage_covered: fact(coverage.covered_households, land.prc_zone?.source_id),
+    coverage_missing: fact(coverage.households - coverage.covered_households, catastroId),
+  };
+};
+
+export const buildDraftFacts = (
+  settlement: Settlement,
+  land: Land | null,
+  evaluation: Evaluation | null,
+): DraftFacts =>
   Object.fromEntries(
-    Object.entries({ ...settlementFacts(settlement), ...(land ? landFacts(land) : {}) }).filter(
-      (entry): entry is [string, DraftFact] => entry[1] !== null,
-    ),
+    Object.entries({
+      ...settlementFacts(settlement),
+      ...(land ? landFacts(land) : {}),
+      ...(land && evaluation ? coverageFacts(settlement, land, evaluation.coverage) : {}),
+    }).filter((entry): entry is [string, DraftFact] => entry[1] !== null),
   );

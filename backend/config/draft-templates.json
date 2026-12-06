@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "by_route_template": {
     "fiscal_residential": "serviu_transfer_request",
     "fiscal_non_residential": "serviu_transfer_request",
@@ -18,7 +18,10 @@
     "land_rol": "rol de avalúo del terreno",
     "land_commune": "comuna del terreno",
     "land_fiscal": "registro del terreno como inmueble fiscal",
-    "land_zone": "zona del Plan Regulador Comunal del terreno"
+    "land_zone": "zona del Plan Regulador Comunal del terreno",
+    "coverage_households": "hogares del campamento según la evaluación",
+    "coverage_covered": "hogares que cubren los terrenos elegibles según la evaluación",
+    "coverage_missing": "hogares que quedan sin solución según la evaluación"
   },
   "templates": {
     "serviu_transfer_request": {
@@ -42,6 +45,7 @@
         "",
         "Necesidad habitacional que atiende:",
         "- El campamento a relocalizar, en la comuna de {{settlement_commune}}, tiene {{settlement_households}} hogares según el catastro del MINVU.",
+        "- Según la evaluación del motor de reglas, los terrenos elegibles cubren {{coverage_covered}} de {{coverage_households}} hogares; {{coverage_missing}} quedan sin solución.",
         "",
         "Fundamentos revisados por el agente:",
         "{{grounds}}",

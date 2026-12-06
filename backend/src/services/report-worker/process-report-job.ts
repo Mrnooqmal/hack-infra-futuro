@@ -60,6 +60,7 @@ const buildInput = (job: StoredJob, data: CaseData, deps: ProcessJobDeps): CaseF
   return buildCaseInput({
     settlement: data.settlement,
     land: data.land,
+    evaluation: data.evaluation,
     route: planned?.route ?? null,
     routeSources: planned?.sources ?? [],
     availableNorms: data.norms,
