@@ -34,7 +34,7 @@ import {
   loadFiscalParcels,
 } from '../sources/fiscal-lands.ts';
 import { loadPrcZones, PRC_VINA_SOURCE, type PrcZone } from '../sources/prc.ts';
-import { loadSettlementFeatures } from '../sources/settlements.ts';
+import { catastroAreaM2, loadSettlementFeatures } from '../sources/settlements.ts';
 import { TSUNAMI_SOURCE } from '../sources/tsunami.ts';
 import { loadHazardLayers } from '../services/territory-layers.ts';
 import type { SettlementProperties, SourceRecord } from '../types/settlement.ts';
@@ -54,9 +54,20 @@ const properties = built.map((b) => b.properties);
 
 assertContract('settlement.schema.json', properties, 'settlements');
 
-const entryById = new Map(
-  features.map((f) => [`cnc2022-${Number(f.record.FOLIO_NUM)}`, f.record.AN_CAT ?? null]),
+const recordById = new Map(
+  features.map((f) => [`cnc2022-${Number(f.record.FOLIO_NUM)}`, f.record]),
 );
+
+const catastroExcerptFor = (s: SettlementProperties): string => {
+  const record = recordById.get(s.id);
+  return catastroExcerpt(
+    s.name,
+    s.commune,
+    s.households,
+    record ? catastroAreaM2(record) : null,
+    record?.AN_CAT ?? null,
+  );
+};
 
 const catastroSources = (items: SettlementProperties[]): SourceRecord[] =>
   items.map((s) =>
@@ -64,7 +75,7 @@ const catastroSources = (items: SettlementProperties[]): SourceRecord[] =>
       id: catastroSourceId(s.id),
       type: 'minvu_catastro',
       reference: s.id.replace('cnc2022-', ''),
-      excerpt: catastroExcerpt(s.name, s.commune, s.households, entryById.get(s.id) ?? null),
+      excerpt: catastroExcerptFor(s),
     }),
   );
 
