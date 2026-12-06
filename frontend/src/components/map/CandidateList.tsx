@@ -7,6 +7,7 @@ import { fillTemplate } from './format';
 import { rankCandidates } from './ranking';
 import { useRanking } from './rankingContext';
 import { RankingWeights } from './RankingWeights';
+import { RobustnessNote } from './RobustnessNote';
 import type { CandidateView } from './settlementModel';
 import styles from './CandidateList.module.css';
 
@@ -59,6 +60,7 @@ export const CandidateList = ({ candidates }: { candidates: CandidateView[] }) =
         </Button>
       )}
       {canRank && tuning && <RankingWeights id={weightsId} />}
+      {canRank && <RobustnessNote candidates={candidates} weights={weights} />}
       <ol aria-label={TEXTS.map.candidatesLabel} className={styles.list}>
         {visible.map((candidate) => (
           <CandidateItem key={candidate.landId} candidate={candidate} />

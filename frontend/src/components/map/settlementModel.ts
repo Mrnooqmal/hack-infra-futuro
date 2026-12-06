@@ -42,6 +42,7 @@ export type CoverageView = {
 
 export type CandidateView = {
   landId: string;
+  rol: string;
   title: string;
   address: string | null;
   distanceText: string;
@@ -155,6 +156,7 @@ const toCandidateView = (candidate: Candidate, land: Land | undefined): Candidat
   const capacity = land?.estimated_capacity_households ?? null;
   return {
     landId: candidate.land_id,
+    rol: land?.rol ?? candidate.land_id,
     title: fillTemplate(TEXTS.map.candidateRol, { rol: land?.rol ?? candidate.land_id }),
     address: land?.address ?? null,
     distanceText: fillTemplate(TEXTS.map.candidateDistance, {

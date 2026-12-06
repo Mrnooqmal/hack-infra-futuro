@@ -256,6 +256,17 @@ export const TEXTS = {
     showMore: 'Ver {n} más',
     showLess: 'Ver menos',
     legendCandidate: 'Candidato del campamento elegido',
+    robustness: {
+      title: 'Robustez del primer lugar',
+      stable: 'Estable',
+      fragile: 'Frágil',
+      summary:
+        'El rol {rol} sigue primero en el {share} % de {n} escenarios con pesos variados hasta {variation} %.',
+      challenger: 'Cuando cambia, queda primero el rol {rol} ({share} % de los escenarios).',
+      fragileWarning:
+        'El primer lugar cambia con ajustes menores de los pesos. Revisa los criterios antes de decidir.',
+      single: 'Hay un solo terreno elegible: el primer lugar no depende de los pesos.',
+    },
     weights: {
       toggle: 'Ajustar pesos del ranking',
       title: 'Pesos del ranking',
