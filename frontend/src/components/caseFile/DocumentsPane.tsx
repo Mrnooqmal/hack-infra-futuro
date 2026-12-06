@@ -1,19 +1,22 @@
-import { FileText, X } from 'lucide-react';
+import { FileText, RotateCw, X } from 'lucide-react';
 import { DOCUMENT_UPLOAD } from '../../constants/caseFile';
 import { TEXTS } from '../../constants/texts';
-import type { DocumentEntry } from '../../hooks/useCaseDocuments';
 import { fillTemplate, formatNumber } from '../map/format';
-import { FileUpload, IconButton, Spinner, StatusPill, type StatusTone } from '../ui';
+import { Button, FileUpload, IconButton, Spinner, StatusPill, type StatusTone } from '../ui';
+import { isInProgress, type DocumentEntry, type DocumentStatus } from './documentModel';
 import section from './section.module.css';
 import styles from './DocumentsPane.module.css';
 
+const T = TEXTS.caseFile;
 const BYTES_PER_KB = 1024;
 const BYTES_PER_MB = BYTES_PER_KB * BYTES_PER_KB;
 const SIZE_DECIMALS_FACTOR = 10;
 
-const STATUS_TONES: Record<DocumentEntry['status'], StatusTone> = {
+const STATUS_TONES: Record<DocumentStatus, StatusTone> = {
   uploading: 'neutral',
-  uploaded: 'success',
+  pending_upload: 'neutral',
+  processing: 'info',
+  ready: 'success',
   failed: 'danger',
 };
 
@@ -22,56 +25,116 @@ const formatSize = (bytes: number) =>
     ? `${formatNumber(Math.round((bytes / BYTES_PER_MB) * SIZE_DECIMALS_FACTOR) / SIZE_DECIMALS_FACTOR)} MB`
     : `${formatNumber(Math.max(1, Math.round(bytes / BYTES_PER_KB)))} KB`;
 
-type DocumentsPaneProps = {
-  documents: DocumentEntry[];
-  onFiles: (files: FileList) => void;
-  onRemove: (id: string) => void;
+const detailsOf = (doc: DocumentEntry) =>
+  [
+    formatSize(doc.sizeBytes),
+    doc.pages !== null && fillTemplate(T.documentPages, { n: doc.pages }),
+    doc.extraction === 'ocr' && T.documentOcr,
+    doc.problem && T.documentProblems[doc.problem],
+    !doc.problem && doc.status === 'failed' && (doc.serverMessage ?? T.documentFailed),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
+export type RerunOffer = {
+  count: number;
+  loading: boolean;
+  disabled: boolean;
+  onRerun: () => void;
 };
 
-const DocumentRow = ({ doc, onRemove }: { doc: DocumentEntry; onRemove: (id: string) => void }) => (
-  <li className={styles.row}>
-    {doc.status === 'uploading' ? (
-      <Spinner size="sm" />
-    ) : (
-      <FileText aria-hidden className={styles.icon} />
-    )}
-    <div className={styles.info}>
-      <span className={styles.name}>{doc.name}</span>
-      <span className={section.meta}>
-        {formatSize(doc.sizeBytes)}
-        {doc.error === 'tooLarge' && ` · ${TEXTS.caseFile.documentTooLarge}`}
-        {doc.error === 'failed' && ` · ${TEXTS.caseFile.documentFailed}`}
-      </span>
+type DocumentsPaneProps = {
+  documents: DocumentEntry[];
+  loadFailed: boolean;
+  rerun: RerunOffer | null;
+  onFiles: (files: FileList) => void;
+  onRemove: (key: string) => void;
+  onReload: () => void;
+};
+
+const DocumentRow = ({
+  doc,
+  onRemove,
+}: {
+  doc: DocumentEntry;
+  onRemove: (key: string) => void;
+}) => {
+  const name = doc.fileName ?? T.documentUnnamed;
+  return (
+    <li className={styles.row}>
+      {isInProgress(doc) ? <Spinner size="sm" /> : <FileText aria-hidden className={styles.icon} />}
+      <div className={styles.info}>
+        <span className={styles.name}>{name}</span>
+        <span className={section.meta}>{detailsOf(doc)}</span>
+      </div>
+      <StatusPill tone={STATUS_TONES[doc.status]} label={T.documentStatus[doc.status]} />
+      {doc.problem && (
+        <IconButton
+          label={fillTemplate(T.removeDocument, { name })}
+          icon={<X aria-hidden />}
+          onClick={() => onRemove(doc.key)}
+        />
+      )}
+    </li>
+  );
+};
+
+const RerunNotice = ({ offer }: { offer: RerunOffer }) => (
+  <div className={styles.notice} role="status">
+    <p className={styles.noticeText}>{fillTemplate(T.rerunHint, { n: offer.count })}</p>
+    <div>
+      <Button
+        size="sm"
+        variant="primary"
+        icon={<RotateCw aria-hidden />}
+        loading={offer.loading}
+        disabled={offer.disabled}
+        onClick={offer.onRerun}
+      >
+        {T.regenerate}
+      </Button>
     </div>
-    <StatusPill tone={STATUS_TONES[doc.status]} label={TEXTS.caseFile.documentStatus[doc.status]} />
-    <IconButton
-      label={fillTemplate(TEXTS.caseFile.removeDocument, { name: doc.name })}
-      icon={<X aria-hidden />}
-      onClick={() => onRemove(doc.id)}
-    />
-  </li>
+  </div>
 );
 
-export const DocumentsPane = ({ documents, onFiles, onRemove }: DocumentsPaneProps) => (
+export const DocumentsPane = ({
+  documents,
+  loadFailed,
+  rerun,
+  onFiles,
+  onRemove,
+  onReload,
+}: DocumentsPaneProps) => (
   <div className={section.section}>
-    <h3 className={section.heading}>{TEXTS.caseFile.documentsTitle}</h3>
-    <p className={section.hint}>{TEXTS.caseFile.documentsHint}</p>
+    <h3 className={section.heading}>{T.documentsTitle}</h3>
+    <p className={section.hint}>{T.documentsHint}</p>
+    {rerun && <RerunNotice offer={rerun} />}
     <FileUpload
-      title={TEXTS.caseFile.dropTitle}
-      description={fillTemplate(TEXTS.caseFile.dropBody, {
+      title={T.dropTitle}
+      description={fillTemplate(T.dropBody, {
         size: DOCUMENT_UPLOAD.maxSizeBytes / BYTES_PER_MB,
       })}
-      buttonLabel={TEXTS.caseFile.chooseFiles}
+      buttonLabel={T.chooseFiles}
       accept={DOCUMENT_UPLOAD.accept}
       onFiles={onFiles}
     />
-    <p className={section.hint}>{TEXTS.caseFile.personalDataNotice}</p>
+    <p className={section.hint}>{T.personalDataNotice}</p>
+    {loadFailed && (
+      <div className={styles.notice} role="alert">
+        <p className={styles.noticeText}>{T.documentsLoadFailed}</p>
+        <div>
+          <Button size="sm" onClick={onReload}>
+            {T.retry}
+          </Button>
+        </div>
+      </div>
+    )}
     {documents.length === 0 ? (
-      <p className={section.hint}>{TEXTS.caseFile.documentsEmpty}</p>
+      !loadFailed && <p className={section.hint}>{T.documentsEmpty}</p>
     ) : (
       <ul className={section.list}>
         {documents.map((doc) => (
-          <DocumentRow key={doc.id} doc={doc} onRemove={onRemove} />
+          <DocumentRow key={doc.key} doc={doc} onRemove={onRemove} />
         ))}
       </ul>
     )}

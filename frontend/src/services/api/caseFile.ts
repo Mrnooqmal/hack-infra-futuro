@@ -1,31 +1,33 @@
 import type {
   AgentRun,
+  CaseDocument,
+  CaseDocumentList,
+  DocumentUploadRequest,
+  DocumentUploadTicket,
   ReportJob,
   ReportRequest,
   VoiceQueryRequest,
   VoiceQueryResponse,
 } from '@hif/contracts';
 import { config } from '../../config';
-import { API_PATHS } from '../../constants/caseFile';
+import { API_PATHS, DOCUMENT_UPLOAD } from '../../constants/caseFile';
 import { mockCaseFileApi } from './caseFileMock';
 import { ApiRequestError, postJson, request } from './http';
 
 export { ApiRequestError };
 import { getPregeneratedAgentRun, getPregeneratedReport } from './staticData';
 
-export type CaseDocument = {
-  id: string;
-  name: string;
-  sizeBytes: number;
-  status: 'uploading' | 'uploaded' | 'failed';
-};
-
 export type CaseFileApi = {
   getReportJob: (settlementId: string) => Promise<ReportJob | null>;
   createReport: (request: ReportRequest) => Promise<ReportJob>;
   getAgentRun: (runId: string) => Promise<AgentRun>;
   askAgent: (request: VoiceQueryRequest) => Promise<VoiceQueryResponse>;
-  uploadDocument: (settlementId: string, file: File) => Promise<CaseDocument>;
+  listDocuments: (settlementId: string) => Promise<CaseDocument[]>;
+  registerDocument: (
+    settlementId: string,
+    body: DocumentUploadRequest,
+  ) => Promise<DocumentUploadTicket>;
+  putDocument: (ticket: DocumentUploadTicket, file: File) => Promise<void>;
 };
 
 const HTTP_NOT_FOUND = 404;
@@ -42,13 +44,18 @@ const httpCaseFileApi: CaseFileApi = {
   createReport: (body) => postJson<ReportJob>(API_PATHS.reports, body, crypto.randomUUID()),
   getAgentRun: (runId) => request<AgentRun>(API_PATHS.agentRun(runId)),
   askAgent: (body) => postJson<VoiceQueryResponse>(API_PATHS.voiceQuery, body),
-  uploadDocument: async (settlementId, file) => {
-    const form = new FormData();
-    form.append('file', file);
-    return request<CaseDocument>(API_PATHS.documents(settlementId), {
-      method: 'POST',
-      body: form,
+  listDocuments: async (settlementId) =>
+    (await request<CaseDocumentList>(API_PATHS.documents(settlementId))).documents,
+  registerDocument: (settlementId, body) =>
+    postJson<DocumentUploadTicket>(API_PATHS.documents(settlementId), body, crypto.randomUUID()),
+  putDocument: async (ticket, file) => {
+    const response = await fetch(ticket.upload_url, {
+      method: 'PUT',
+      headers: ticket.upload_headers,
+      body: file,
+      signal: AbortSignal.timeout(DOCUMENT_UPLOAD.putTimeoutMs),
     });
+    if (!response.ok) throw new ApiRequestError(response.status, null);
   },
 };
 
