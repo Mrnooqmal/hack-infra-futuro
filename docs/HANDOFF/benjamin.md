@@ -13,6 +13,8 @@
 - Fuente nueva `uploaded_document:oguc-art1.4.17` (caducidad del permiso), con `npm run procedure-sources`.
 - `document-review.ts`: la identificación elige la checklist cuyo término aparece primero en el texto. Antes, un permiso que cita su CIP salía como CIP.
 - Decisión en `knowledge/decisions/document-checklists.md`.
+- `backend/prompts/case-file-agent/system.md`: dos líneas de la revisión con checklist; puntos sin `source_id` y vigencia por tipo de documento.
+- Sin desplegar: el worker en dev sigue con las checklists anteriores hasta B2, y `uploaded_document:oguc-art1.4.17` necesita publicar `data/` (`scripts/publish-data.sh`) para que el agente la conozca.
 
 ### Qué falta
 

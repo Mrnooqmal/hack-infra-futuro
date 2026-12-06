@@ -19,6 +19,7 @@ generated:
 - No hay cruce de propiedad: el contrato de terrenos no tiene un campo de dueño, así que "inscrito a nombre del Fisco" es un punto sin cruce.
 - Identificación: con varias checklists, un permiso que menciona su CIP se identificaba como CIP, porque ganaba la primera checklist del archivo. Ahora gana la checklist cuyo término de `identify_by` aparece primero en el texto, que suele ser el título del documento. Los términos se eligieron para no chocar entre sí (por ejemplo, "factibilidad sanitaria" sola no identifica un certificado).
 - El id `emisor_fecha_numero` activa la búsqueda de emisor DOM o SEREMI de Vivienda; solo lo usan el CIP y el permiso. Las demás checklists usan otro id para no marcar como faltante un emisor que no es la DOM.
+- Prompt del agente: un punto sin `source_id` se explica con su `note` y no se le atribuye norma; la vigencia se revisa con la regla de `validity` de cada checklist, no con la del CIP.
 
 ## Relaciones
 

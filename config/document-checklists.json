@@ -191,7 +191,7 @@
           "id": "rol",
           "requirement": "Predio al que se otorga la factibilidad, identificado por su rol o su dirección",
           "cross_check": "land.rol",
-          "source_id": "uploaded_document:oguc-art1.4.5"
+          "note": "Ninguna norma cargada exige este dato en el documento; sirve para cruzarlo con el terreno."
         },
         {
           "id": "agua_potable",
@@ -239,7 +239,7 @@
           "id": "rol",
           "requirement": "Número de rol de avalúo del predio",
           "cross_check": "land.rol",
-          "source_id": "uploaded_document:lguc-art116"
+          "note": "Ninguna norma cargada exige este dato en el documento; sirve para cruzarlo con el terreno."
         },
         {
           "id": "zona_prc",
@@ -249,9 +249,9 @@
         },
         {
           "id": "destino_vivienda",
-          "requirement": "Destino de la edificación: vivienda",
+          "requirement": "Destino de la edificación según los planos del proyecto: vivienda",
           "cross_check": "land.prc_zone.residential_allowed",
-          "source_id": "uploaded_document:lguc-art116"
+          "source_id": "uploaded_document:oguc-art5.1.6"
         },
         {
           "id": "densidad",
