@@ -3,10 +3,13 @@ import { S3Client } from '@aws-sdk/client-s3';
 import { SQSClient } from '@aws-sdk/client-sqs';
 import { DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
 import { loadAllowedSettlementIds } from '../config/demo-cases';
+import { loadDecisionsApiConfig } from '../config/decisions-api';
 import { loadReportsApiConfig } from '../config/reports-api';
 import { LOG_COMPONENTS } from '../constants/logging';
 import { createReportQueue } from '../integrations/queue/report-queue';
 import { createLogger } from '../logging/logger';
+import { createDecisionArtifactsRepository } from '../repositories/decision-artifacts-repository';
+import { createDecisionsRepository } from '../repositories/decisions-repository';
 import { createS3ObjectStore } from '../repositories/object-store';
 import { createReportArtifactsRepository } from '../repositories/report-artifacts-repository';
 import {
@@ -14,14 +17,29 @@ import {
   createReportJobsRepository,
 } from '../repositories/report-jobs-repository';
 import { createApiHandler } from './api-router';
+import { buildDecisionRoutes } from './decisions-routes';
 import { health } from './health';
 import { buildReportRoutes } from './reports-routes';
 
 const settings = loadReportsApiConfig();
+const decisionSettings = loadDecisionsApiConfig();
 const documents = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 
 export const handler = createApiHandler(
   {
+    ...buildDecisionRoutes({
+      decisions: createDecisionsRepository({
+        client: documents,
+        tableName: decisionSettings.decisionsTableName,
+      }),
+      artifacts: createDecisionArtifactsRepository({
+        store: createS3ObjectStore({
+          client: new S3Client({}),
+          bucket: decisionSettings.artifactsBucketName,
+        }),
+        decisionsPrefix: decisionSettings.decisionsPrefix,
+      }),
+    }),
     'GET /api/health': async () => health(),
     ...buildReportRoutes({
       jobs: createReportJobsRepository({ client: documents, tableName: settings.reportsTableName }),

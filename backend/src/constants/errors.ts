@@ -52,6 +52,11 @@ export const ERRORS = {
     message: 'No hay registro del agente con este identificador.',
     status: HTTP_STATUS.notFound,
   },
+  decisionNotFound: {
+    code: 'decision_not_found',
+    message: 'No hay un acta de decisión con este identificador.',
+    status: HTTP_STATUS.notFound,
+  },
   enqueueFailed: {
     code: 'report_enqueue_failed',
     message: 'No pudimos poner en cola la ficha. Intenta de nuevo con una nueva solicitud.',

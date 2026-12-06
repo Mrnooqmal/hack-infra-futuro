@@ -1,5 +1,6 @@
 export const HTTP_STATUS = {
   ok: 200,
+  created: 201,
   accepted: 202,
   badRequest: 400,
   forbidden: 403,
