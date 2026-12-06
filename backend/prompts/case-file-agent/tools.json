@@ -1,0 +1,33 @@
+{
+  "buscar_dictamenes": {
+    "description": "Busca dictámenes de la Contraloría General de la República. Devuelve cada dictamen con su source_id y su texto.",
+    "fields": { "consulta": "Términos de búsqueda, sin datos personales" }
+  },
+  "buscar_fallos": {
+    "description": "Busca fallos de la Corte Suprema y de las Cortes de Apelaciones. Devuelve cada fallo con su source_id y su texto.",
+    "fields": { "consulta": "Términos de búsqueda, sin datos personales" }
+  },
+  "leer_articulo": {
+    "description": "Lee el texto vigente de un artículo de una norma en Ley Chile. Devuelve el artículo con su source_id.",
+    "fields": {
+      "id_norma": "idNorma de Ley Chile, por ejemplo el de la LGUC",
+      "articulo": "Número del artículo, por ejemplo 55"
+    }
+  },
+  "leer_documento": {
+    "description": "Busca pasajes dentro de un documento cargado por el equipo (ordenanza, oficio, informe). Devuelve un solo bloque por documento, con su source_id y los pasajes encontrados.",
+    "fields": {
+      "slug": "Identificador del documento cargado",
+      "consulta": "Qué buscar dentro del documento"
+    }
+  },
+  "entregar_ficha": {
+    "description": "Entrega el resultado final: resumen, capa legal, revisión de cada paso de la ruta y datos faltantes. Solo puedes citar source_id devueltos por las herramientas en esta ejecución o los de la base legal de la ruta. El título, el requisito y el responsable de cada paso los pone el sistema: tú entregas solo status y evidence_source_ids por order.",
+    "fields": {
+      "summary": "Resumen para el encargado de suelo, en dos a cuatro frases, con sus fuentes",
+      "legal_layer": "Afirmaciones legales: dictámenes, fallos y normas que afectan el caso, cada una con sus fuentes",
+      "route_review": "Un elemento por cada paso de la ruta, con su order. Los status met y at_risk exigen evidence_source_ids",
+      "missing_data": "Datos que faltan para decidir, en texto para el usuario"
+    }
+  }
+}

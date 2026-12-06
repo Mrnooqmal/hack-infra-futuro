@@ -1,0 +1,3 @@
+export const ANTHROPIC_MAX_RETRIES = 2;
+
+export const ANTHROPIC_TIMEOUT_MS = 600_000;

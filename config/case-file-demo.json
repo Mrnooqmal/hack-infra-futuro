@@ -1,0 +1,16 @@
+{
+  "version": "0.1.0",
+  "decided_by": "orquestador, con confirmación del equipo, 2026-12-06",
+  "cases": [
+    {
+      "settlement_id": "cnc2022-510930",
+      "land_id": "05109-2184-21",
+      "template_id": "fiscal_residential"
+    },
+    {
+      "settlement_id": "cnc2022-510181",
+      "land_id": "05101-7278-2",
+      "template_id": "stay_fiscal"
+    }
+  ]
+}
