@@ -24,7 +24,7 @@ const defaultType = (view: SettlementView, canRelocate: boolean): DecisionType =
 
 type FormProps = { view: SettlementView; rulesVersion: string; onCancel: () => void };
 
-const DecisionForm = ({ view, rulesVersion, onCancel }: FormProps) => {
+export const DecisionForm = ({ view, rulesVersion, onCancel }: FormProps) => {
   const ranking = useRanking();
   const decision = useDecision();
   const ranked = useMemo(
@@ -189,25 +189,18 @@ const DecisionForm = ({ view, rulesVersion, onCancel }: FormProps) => {
   );
 };
 
-export const DecisionSection = ({ view }: { view: SettlementView }) => {
-  const [open, setOpen] = useState(false);
+type DecisionSectionProps = { view: SettlementView; onDecide: (id: string) => void };
+
+export const DecisionSection = ({ view, onDecide }: DecisionSectionProps) => {
   if (!view.rulesVersion) return null;
   return (
     <section className={styles.section}>
       <h3 className={styles.heading}>{T.title}</h3>
-      {open ? (
-        <DecisionForm
-          view={view}
-          rulesVersion={view.rulesVersion}
-          onCancel={() => setOpen(false)}
-        />
-      ) : (
-        <div>
-          <Button icon={<FileCheck aria-hidden />} onClick={() => setOpen(true)}>
-            {T.open}
-          </Button>
-        </div>
-      )}
+      <div>
+        <Button icon={<FileCheck aria-hidden />} onClick={() => onDecide(view.id)}>
+          {T.open}
+        </Button>
+      </div>
     </section>
   );
 };

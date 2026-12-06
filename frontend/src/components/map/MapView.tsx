@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Card, EmptyState, Tabs, type SelectOption } from '../ui';
 import { TEXTS } from '../../constants/texts';
 import type { MapData } from '../../hooks/useMapData';
+import { DecisionPanel } from '../decision/DecisionPanel';
 import { AgentPanel } from './AgentPanel';
 import { CoverageBalance } from './CoverageBalance';
 import { fillTemplate } from './format';
@@ -28,6 +29,8 @@ type MapViewProps = {
 
 type Pane = 'map' | 'list';
 
+type SidePanel = { kind: 'agent' | 'decision'; id: string };
+
 const FILTER_ALL = 'all';
 
 const buildFilterOptions = (views: SettlementView[]): SelectOption[] => [
@@ -42,7 +45,7 @@ export const MapView = ({ data, commune, query, onQueryChange }: MapViewProps) =
   const [filter, setFilter] = useState(FILTER_ALL);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [pane, setPane] = useState<Pane>('map');
-  const [agentId, setAgentId] = useState<string | null>(null);
+  const [panel, setPanel] = useState<SidePanel | null>(null);
   const weights = useRankingWeights();
   const withData = useMemo(() => criteriaWithData(data.evaluations), [data]);
   const ranking = useMemo(() => ({ ...weights, criteriaWithData: withData }), [weights, withData]);
@@ -57,18 +60,22 @@ export const MapView = ({ data, commune, query, onQueryChange }: MapViewProps) =
     [views, filter, query],
   );
   const visibleIds = useMemo(() => new Set(rows.map((view) => view.id)), [rows]);
-  const agentView = views.find((view) => view.id === agentId) ?? null;
+  const panelView = views.find((view) => view.id === panel?.id) ?? null;
+  const agentView = panel?.kind === 'agent' ? panelView : null;
+  const decisionView = panel?.kind === 'decision' ? panelView : null;
   const summary = data.communeSummaries?.find((item) => item.commune === commune) ?? null;
 
-  const openAgent = (id: string) => {
+  const openPanel = (kind: SidePanel['kind']) => (id: string) => {
     setSelectedId(id);
-    setAgentId(id);
+    setPanel({ kind, id });
     setPane('map');
   };
-  const closeAgent = () => setAgentId(null);
+  const openAgent = openPanel('agent');
+  const openDecision = openPanel('decision');
+  const closePanel = () => setPanel(null);
   const selectSettlement = (id: string) => {
     setSelectedId(id);
-    if (agentId !== id) setAgentId(null);
+    if (panel?.id !== id) setPanel(null);
   };
 
   if (views.length === 0) {
@@ -101,7 +108,7 @@ export const MapView = ({ data, commune, query, onQueryChange }: MapViewProps) =
             { id: 'list', label: TEXTS.map.tabList, count: rows.length },
           ]}
         />
-        <div className={[styles.layout, agentView && styles.agentOpen].filter(Boolean).join(' ')}>
+        <div className={[styles.layout, panelView && styles.agentOpen].filter(Boolean).join(' ')}>
           <SettlementList
             className={pane === 'list' ? undefined : styles.inactive}
             rows={rows}
@@ -114,13 +121,14 @@ export const MapView = ({ data, commune, query, onQueryChange }: MapViewProps) =
             selectedId={selectedId}
             onSelect={selectSettlement}
             onOpen={openAgent}
+            onDecide={openDecision}
           />
           <div
             className={[styles.side, pane === 'map' ? undefined : styles.inactive]
               .filter(Boolean)
               .join(' ')}
           >
-            <div className={[styles.slot, agentView && styles.mapAway].filter(Boolean).join(' ')}>
+            <div className={[styles.slot, panelView && styles.mapAway].filter(Boolean).join(' ')}>
               <MapPanel
                 settlements={views}
                 visibleIds={visibleIds}
@@ -132,9 +140,12 @@ export const MapView = ({ data, commune, query, onQueryChange }: MapViewProps) =
               />
             </div>
             <div
-              className={[styles.slot, !agentView && styles.agentAway].filter(Boolean).join(' ')}
+              className={[styles.slot, !panelView && styles.agentAway].filter(Boolean).join(' ')}
             >
-              <AgentPanel view={agentView} onClose={closeAgent} />
+              <AgentPanel view={agentView} onClose={closePanel} />
+              {decisionView && (
+                <DecisionPanel key={decisionView.id} view={decisionView} onClose={closePanel} />
+              )}
             </div>
           </div>
         </div>

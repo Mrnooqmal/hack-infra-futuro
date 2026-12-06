@@ -8,6 +8,7 @@ import styles from './SettlementDetail.module.css';
 type SettlementDetailProps = {
   view: SettlementView;
   onOpen?: (id: string) => void;
+  onDecide?: (id: string) => void;
 };
 
 const CheckList = ({ title, checks }: { title: string; checks: SettlementCheck[] }) => (
@@ -34,7 +35,7 @@ const Coverage = ({ coverage }: { coverage: CoverageView }) => (
   </div>
 );
 
-export const SettlementDetail = ({ view, onOpen }: SettlementDetailProps) => (
+export const SettlementDetail = ({ view, onOpen, onDecide }: SettlementDetailProps) => (
   <div className={styles.detail}>
     <div className={styles.columns}>
       <CheckList title={TEXTS.map.currentLand} checks={view.landChecks} />
@@ -48,7 +49,7 @@ export const SettlementDetail = ({ view, onOpen }: SettlementDetailProps) => (
         {view.candidates.length > 0 && <CandidateList candidates={view.candidates} />}
       </div>
     </section>
-    <DecisionSection view={view} />
+    {onDecide && <DecisionSection view={view} onDecide={onDecide} />}
     {onOpen && (
       <div>
         <Button variant="primary" onClick={() => onOpen(view.id)}>

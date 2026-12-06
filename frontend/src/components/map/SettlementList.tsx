@@ -19,6 +19,7 @@ type SettlementListProps = {
   selectedId: string | null;
   onSelect: (id: string) => void;
   onOpen?: (id: string) => void;
+  onDecide?: (id: string) => void;
   className?: string;
 };
 
@@ -27,11 +28,13 @@ const SettlementRow = ({
   selected,
   onSelect,
   onOpen,
+  onDecide,
 }: {
   view: SettlementView;
   selected: boolean;
   onSelect: (id: string) => void;
   onOpen?: (id: string) => void;
+  onDecide?: (id: string) => void;
 }) => {
   const itemRef = useRef<HTMLLIElement>(null);
   useEffect(() => {
@@ -52,7 +55,7 @@ const SettlementRow = ({
         </span>
         <StatusPill tone={view.tone} label={view.recLabel} />
       </button>
-      {selected && <SettlementDetail view={view} onOpen={onOpen} />}
+      {selected && <SettlementDetail view={view} onOpen={onOpen} onDecide={onDecide} />}
     </li>
   );
 };
@@ -68,6 +71,7 @@ export const SettlementList = ({
   selectedId,
   onSelect,
   onOpen,
+  onDecide,
   className,
 }: SettlementListProps) => (
   <Card
@@ -108,6 +112,7 @@ export const SettlementList = ({
               selected={view.id === selectedId}
               onSelect={onSelect}
               onOpen={onOpen}
+              onDecide={onDecide}
             />
           ))}
         </ul>
