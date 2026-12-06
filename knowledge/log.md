@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- T21: deslizadores y selector de perfil en el detalle del campamento; el ranking se recalcula en el navegador con la misma fórmula y orden del motor (verificado contra los 94 candidatos elegibles de `evaluations.json`). Ver [decisions/frontend-foundation](decisions/frontend-foundation.md).
 - T06: el mapa marca los terrenos elegibles con las restricciones duras del motor y coincide con el resumen comunal (5 terrenos y 573 viviendas en Viña). El detalle del campamento muestra la cobertura y los candidatos de `evaluations.json`. Ver [decisions/frontend-foundation](decisions/frontend-foundation.md).
 - Se integra el catastro MINVU 2026 ([data/minvu-settlements-2026](data/minvu-settlements-2026.md)) con las reglas de contratos: propiedad fiscal y radicación en curso. Corrección: el PRC de Viña del Mar ya no se aplica a campamentos ni terrenos de Valparaíso cercanos al límite comunal (4 campamentos y 2 terrenos lo tenían).
 - Corrección: en el PRC de Viña del Mar cinco códigos de zona se repiten en sectores con usos distintos, y su fuente guardaba un solo extracto. El id de esas fuentes agrega el sector; cambio de convención propuesto en el README de contratos, pendiente del orquestador.

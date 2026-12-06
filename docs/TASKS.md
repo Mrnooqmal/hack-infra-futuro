@@ -73,7 +73,7 @@ Si el domingo a las 08:00 la arquitectura completa no funciona de punta a punta,
 | ID | Tarea | Resp. | Estado | Terminado cuando |
 |---|---|---|---|---|
 | T20 | Motor: incluir `normalized` por criterio en `evaluations.json` y perfiles en `config/rules.json` | P3 | en revisión | El navegador puede recalcular el puntaje con cualquier peso |
-| T21 | Frontend: deslizadores, selector de perfil y ranking que se recalcula al instante, con restricciones duras fijas | P4 | pendiente | Cambiar un peso reordena la lista en menos de 100 ms |
+| T21 | Frontend: deslizadores, selector de perfil y ranking que se recalcula al instante, con restricciones duras fijas | P4 | terminado: selector de perfil y deslizadores en el detalle del campamento; el ranking se recalcula en el navegador con la fórmula y el orden del motor, con los descartados fijos al final. Recalcular todas las comunas con los cuatro perfiles toma 3 ms. Pruebas en `frontend/src/components/map/ranking.test.ts` | Cambiar un peso reordena la lista en menos de 100 ms |
 | T22 | Frontend: indicador de robustez con simulación de pesos perturbados | P4 | pendiente | Muestra el porcentaje de escenarios en que el primero se mantiene |
 | T23 | Acta de decisión: `POST/GET /api/decisions`, validación, hash en el servidor y registro en DynamoDB y S3 versionado; descarga en JSON o PDF | P3 + P4 | pendiente | El acta valida, se puede recuperar por id y su hash cambia si se altera |
 | T25 | Endpoint `POST /api/voice/query` para la herramienta de ElevenLabs | P3 | pendiente | Responde en menos de 3 s con texto simple y sin promesas |

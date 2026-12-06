@@ -66,7 +66,7 @@ Toda decisión nueva se registra como concepto en knowledge/decisions/ y en know
 Antes de crear un componente, revisa este catálogo. Si no existe, se agrega aquí y en `components/ui/` con la misma API para todo el proyecto.
 
 - Acciones: `Button` (variantes primary, secondary, ghost, danger; tamaños sm, md, lg; estados loading y disabled), `IconButton`, `Link`.
-- Formularios: `Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, `Switch`, `DatePicker`, `FileUpload`, `FormField` (etiqueta, ayuda y error alrededor de cualquier control).
+- Formularios: `Input`, `Textarea`, `Select`, `Slider`, `Checkbox`, `Radio`, `Switch`, `DatePicker`, `FileUpload`, `FormField` (etiqueta, ayuda y error alrededor de cualquier control).
 - Superposiciones: `Modal` (en celular se muestra como hoja desde abajo), `Drawer`, `ConfirmDialog`, `Tooltip`, `Popover`, `Toast`.
 - Datos: `Table` (en celular se transforma en lista de tarjetas), `Card`, `List`, `Badge`, `StatusPill`, `Timeline`, `Stat`.
 - Feedback: `Spinner`, `Skeleton`, `EmptyState`, `ErrorState`, `Alert`, `ProgressBar`.
