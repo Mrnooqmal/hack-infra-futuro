@@ -120,7 +120,7 @@ Respaldo: si la API no responde, el frontend muestra las fichas pregeneradas de 
 - ¿Y los datos personales? Diseñado según la Ley 21.719: datos agregados de campamentos, sin nombres ni RUT. Los documentos subidos quedan cifrados y al modelo solo llega el texto sin nombres.
 - ¿Por qué radicar primero? Trasladar es más caro y más lento, y radicar es la política vigente del MINVU. El motor solo propone trasladar cuando el riesgo o la norma lo impiden.
 - ¿El catastro 2026 prueba que el suelo es fiscal? Lo indica, pero no es un título. Por eso la ficha pide la inscripción de dominio al Conservador.
-- ¿Y si hay un desalojo? El agente busca fallos, pero no inventa vínculos: un fallo cuenta solo cuando una persona lo confirma (T13).
+- ¿Y si hay un desalojo? El agente busca en la jurisprudencia y, si una persona confirma una causa vinculada, sube la urgencia. En los dos casos de la demo se buscó también a mano (Poder Judicial y OJV) y no hay causas vinculadas (T13).
 
 ## 10. Por verificar y por decidir
 
@@ -129,5 +129,5 @@ Respaldo: si la API no responde, el frontend muestra las fichas pregeneradas de 
 - Confirmar con mentores de la CChC la lectura de V01: el cuello más medible está después de tener el terreno.
 - Estado real de Manuel Bustos y Miraflores (V06) y si Manuel Bustos está en entrega de títulos (V02).
 - Las cifras de Contraloría vienen de prensa: decirlo así o leer el informe original.
-- Resultado de T13 (fallos de desalojo) y de la prueba de punta a punta (T30).
+- Resultado de la prueba de punta a punta (T30).
 - Quién presenta, ensayo con cronómetro (T19) y video de respaldo (T17).
