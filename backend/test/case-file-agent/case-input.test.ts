@@ -68,6 +68,7 @@ const input = () =>
     route: FICTIONAL_ROUTE,
     routeSources: FICTIONAL_ROUTE_SOURCES,
     availableNorms: [],
+    availableDocuments: [{ slug: 'ordenanza-prc-vina', title: 'Ordenanza ficticia' }],
     knownSources: KNOWN,
     runId: 'run-ficticio',
     reportId: 'cnc2022-510930',

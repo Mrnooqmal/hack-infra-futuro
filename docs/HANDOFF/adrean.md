@@ -1,10 +1,43 @@
 # Handoff: adrean
 
 ## Última actualización
-2026-12-06 01:45
+2026-12-06 03:00
 
 ## Herramienta y cuenta en uso
 Claude Code, cuenta de Adrean
+
+## T12: lector de documentos y densidad PRC
+
+### Qué hice
+- `backend/src/integrations/documents/document-reader.ts`: `createDocumentReader({ documentsDir, sources })` devuelve `readDocument(slug, query)`. Valida el slug con `DOCUMENT_SLUG_PATTERN`, exige una fuente `uploaded_document:<slug>` en `sources.json` (el título sale de esa fuente), lee `data/documents/<slug>.md`, divide el texto en secciones por `ARTICULO`/`Zona`, puntúa cada sección por los términos de la consulta (normalizados, sin tildes), y devuelve hasta 5 pasajes con texto redactado (honoríficos, RUT y firmas). El pasaje arranca en la línea con más términos y se corta en 4.000 caracteres.
+- `backend/src/constants/documents.ts`: `DOCUMENT_SLUG_PATTERN`, `MAX_QUERY_TERMS=8`, `MAX_PASSAGE_CHARS=4_000`.
+- `run-agent.ts`: `available_documents` en `CaseFileInput` (slug + título), renderizado en el mensaje del usuario con `RUN_MESSAGES.availableDocuments`.
+- `case-input.ts`: `availableDocuments` en `CaseSelection` y mapeado a `available_documents`.
+- `case-files.ts` (pipeline): el comando crea el lector con `data/documents` y las fuentes leídas por caso (se releen por caso para que una fuente agregada por un caso anterior sea visible al siguiente), y pasa `availableDocuments` desde `sources.json` (solo `uploaded_document`, con slug no vacío).
+- `system.md`: nuevas reglas de pertinencia (citar solo lo que respalda o pone en riesgo un paso concreto), `legal_layer` con el paso o requisito que aporta, `missing_data` con documento concreto, emisor y paso, y verificación de la densidad neta máxima de la zona contra la ordenanza cargada (Tabla de densidad y referencia de la zona).
+- Pruebas: `document-reader.test.ts` (lector real contra la ordenanza del repo: pasajes V7, valores de `config/prc-density.json`, slug inválido/desconocido, consulta sin términos, redacción de nombres y de firmas), `prompt-rules.test.ts` (el prompt exige las reglas), `read-document-flow.test.ts` (modelo simulado: lee la ordenanza real, cita `uploaded_document:ordenanza-prc-vina` y la entrega se valida).
+
+### Qué falta
+- No corrí el agente con el modelo real: falta el visto bueno del orquestador (Alonso debe agregar extractos a Bienes Nacionales, SII y riesgos antes; hasta entonces los pasos siguen en `unknown`). Con el visto bueno, volver a correr Manuel Bustos y Simpson con tope de USD 1,0 en total.
+- No agregué `uploaded_document:ordenanza-prc-vina` a los `source_ids` de los terrenos V7: lo paso al orquestador para que se lo pase a Alonso.
+- El lector asume documentos pre-redactados (el pipeline lo exige al publicar); el backstop cubre honoríficos, RUT y firmas, no nombres en texto plano.
+
+### Qué está roto o a medias
+- Nada.
+
+### Cómo probarlo
+```
+cd backend && npm test && npm run typecheck && npm run lint
+cd pipeline && npm run typecheck && npm run lint
+```
+
+### Rama y último commit
+feat/agent-read-document / ver git log
+
+### Decisiones que tomé y que otros deben saber
+- El lector vive en `integrations/documents/` y no en `legal-research-port.ts`: el puerto es la interfaz; el lector lee disco. El orquestador aprobó esa ubicación.
+- Los pasajes salen de secciones (`ARTICULO`/`Zona`), no de párrafos sueltos: las tablas se dividen en líneas y un párrafo suelto no se entiende.
+- La redacción de nombres en el lector cubre honoríficos (`don`, `doña`, `señor`, `señora`), RUT y firmas de alcaldes/secretarios/directores; no cubre nombres en texto plano, por lo que los documentos deben venir pre-redactados (el pipeline lo exige).
 
 ## T08: plantillas de ruta de trámites
 

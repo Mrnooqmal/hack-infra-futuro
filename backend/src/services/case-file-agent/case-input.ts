@@ -1,5 +1,5 @@
 import type { Land, Settlement, Source } from '@hif/contracts';
-import type { AvailableNorm, CaseFileInput } from './run-agent';
+import type { AvailableDocument, AvailableNorm, CaseFileInput } from './run-agent';
 import type { ProcedureRoute } from './tools/deliver-report';
 
 export interface CaseSelection {
@@ -8,6 +8,7 @@ export interface CaseSelection {
   route: ProcedureRoute | null;
   routeSources: Source[];
   availableNorms: AvailableNorm[];
+  availableDocuments: AvailableDocument[];
   knownSources: Source[];
   runId: string;
   reportId: string;
@@ -68,6 +69,7 @@ export const buildCaseInput = (selection: CaseSelection): CaseFileInput => {
     case_context: caseContext,
     route: selection.route,
     available_norms: selection.availableNorms,
+    available_documents: selection.availableDocuments,
     known_sources: [
       ...selection.routeSources,
       ...selection.knownSources.filter((source) => referenced.has(source.id)),

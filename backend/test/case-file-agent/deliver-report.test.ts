@@ -29,6 +29,7 @@ const INPUT = {
   route: FICTIONAL_ROUTE,
   known_sources: FICTIONAL_ROUTE_SOURCES,
   available_norms: [{ norm_id: '9999999', title: 'Norma ficticia' }],
+  available_documents: [{ slug: 'ordenanza-ficticia', title: 'Ordenanza ficticia' }],
 };
 
 const delivery = (overrides: Record<string, unknown> = {}) => ({
