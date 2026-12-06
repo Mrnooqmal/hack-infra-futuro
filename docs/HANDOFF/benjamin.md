@@ -8,7 +8,7 @@
 
 Claude Code, perfil AWS local `hif`
 
-## T29, documentos del caso: API, Terraform y worker (rama feat/case-documents-api, sin commit, en revisión)
+## T29, documentos del caso: API, Terraform y worker (rama feat/case-documents-api, en revisión)
 
 ### Qué hice
 
