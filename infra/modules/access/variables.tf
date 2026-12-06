@@ -22,6 +22,10 @@ variable "decisions_table_arn" {
   type = string
 }
 
+variable "case_documents_table_arn" {
+  type = string
+}
+
 variable "report_queue_arn" {
   type = string
 }
@@ -74,6 +78,16 @@ variable "evidence_prefix" {
   validation {
     condition     = can(regex("^[^*?]+/$", var.evidence_prefix))
     error_message = "evidence_prefix must end with a slash and contain no wildcards."
+  }
+}
+
+variable "case_documents_subprefix" {
+  type    = string
+  default = "case-documents/"
+
+  validation {
+    condition     = can(regex("^[^*?]+/$", var.case_documents_subprefix))
+    error_message = "case_documents_subprefix must end with a slash and contain no wildcards."
   }
 }
 

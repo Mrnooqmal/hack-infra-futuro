@@ -32,6 +32,14 @@ export interface DocumentLoaderReaderOptions {
   sources: Source[];
 }
 
+export interface DocumentSourceReaderOptions {
+  loadText: (slug: string) => Promise<string>;
+  resolveSource: (slug: string) => Promise<Source | undefined>;
+  includeUnlabeledSections?: boolean;
+}
+
+export type DocumentReader = (slug: string, query: string) => Promise<DocumentPassage[]>;
+
 interface Section {
   location: string;
   zoneCode: string | null;
@@ -161,13 +169,13 @@ const findSource = (sources: Source[], slug: string): Source | undefined =>
     (source) => source.type === 'uploaded_document' && source.id === `uploaded_document:${slug}`,
   );
 
-export const createDocumentReaderFrom = (options: DocumentLoaderReaderOptions) => {
-  const { loadText, sources } = options;
-  return async (slug: string, query: string): Promise<DocumentPassage[]> => {
+export const createDocumentReaderWith = (options: DocumentSourceReaderOptions): DocumentReader => {
+  const { loadText, resolveSource, includeUnlabeledSections = false } = options;
+  return async (slug, query) => {
     if (!DOCUMENT_SLUG_PATTERN.test(slug)) {
       throw new Error(`Slug de documento inválido: ${slug}`);
     }
-    const source = findSource(sources, slug);
+    const source = await resolveSource(slug);
     if (!source) {
       throw new Error(`No hay fuente uploaded_document para el documento ${slug}`);
     }
@@ -178,7 +186,7 @@ export const createDocumentReaderFrom = (options: DocumentLoaderReaderOptions) =
       return [];
     }
     return parseSections(text)
-      .filter((section) => section.location)
+      .filter((section) => includeUnlabeledSections || section.location)
       .map((section) => rankSection(section, terms, zones))
       .filter(({ hits, zoneMatch }) => hits > 0 || zoneMatch)
       .sort(byRelevance)
@@ -192,6 +200,12 @@ export const createDocumentReaderFrom = (options: DocumentLoaderReaderOptions) =
       .filter((passage) => passage.text.trim().length > 0);
   };
 };
+
+export const createDocumentReaderFrom = (options: DocumentLoaderReaderOptions): DocumentReader =>
+  createDocumentReaderWith({
+    loadText: options.loadText,
+    resolveSource: async (slug) => findSource(options.sources, slug),
+  });
 
 export const createDocumentReader = (options: DocumentReaderOptions) =>
   createDocumentReaderFrom({

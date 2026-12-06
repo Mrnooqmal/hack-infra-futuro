@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- Se registra la decisión [decisions/case-documents-api](decisions/case-documents-api.md) (T29): API de subida de documentos del caso con URL firmada, tabla `case-documents`, CORS del bucket de artefactos y lectura del worker. Queda en `draft` y falta la Lambda de extracción.
 - Se registra la decisión [decisions/case-documents](decisions/case-documents.md): subida de documentos del caso (PDF, Word y texto) con URL firmada, extracción y lectura del agente. Contratos nuevos en `api.schema.json`.
 - [decisions/contract-conventions](decisions/contract-conventions.md): fuente `rules_engine` para las cifras del motor.
 - El usuario sube el tope de gasto del agente a USD 5 en total (llevaba USD 2,69) para probar la subida de documentos.

@@ -33,6 +33,12 @@ data "aws_iam_policy_document" "api" {
   }
 
   statement {
+    sid       = "ManageCaseDocuments"
+    actions   = ["dynamodb:PutItem", "dynamodb:Query"]
+    resources = [var.case_documents_table_arn]
+  }
+
+  statement {
     sid       = "QueryReportsBySettlement"
     actions   = ["dynamodb:Query"]
     resources = [local.reports_index_arn]
@@ -66,6 +72,12 @@ data "aws_iam_policy_document" "api" {
     sid       = "WriteDecisionArtifacts"
     actions   = ["s3:PutObject"]
     resources = [local.decisions_objects_arn]
+  }
+
+  statement {
+    sid       = "UploadCaseDocuments"
+    actions   = ["s3:PutObject"]
+    resources = [local.case_documents_objects_arn]
   }
 
   statement {
@@ -124,6 +136,12 @@ data "aws_iam_policy_document" "worker" {
     sid       = "ReadAndUpdateReports"
     actions   = ["dynamodb:GetItem", "dynamodb:UpdateItem"]
     resources = [var.reports_table_arn]
+  }
+
+  statement {
+    sid       = "ReadCaseDocuments"
+    actions   = ["dynamodb:GetItem", "dynamodb:Query"]
+    resources = [var.case_documents_table_arn]
   }
 
   statement {

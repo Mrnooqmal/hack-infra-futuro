@@ -78,4 +78,25 @@ export const ERRORS = {
     message: 'No pudimos generar la ficha. Intenta de nuevo con una nueva solicitud.',
     status: HTTP_STATUS.internalError,
   },
+  documentNotAllowed: {
+    code: 'document_not_allowed',
+    message: 'Por ahora solo se pueden subir documentos a los campamentos de la demostración.',
+    status: HTTP_STATUS.forbidden,
+  },
+  documentLimitReached: {
+    code: 'document_limit_reached',
+    message: 'Este campamento ya tiene el máximo de documentos permitidos.',
+    status: HTTP_STATUS.conflict,
+  },
+  uploadExpired: {
+    code: 'upload_expired',
+    message: 'El archivo no llegó a tiempo. Vuelve a subirlo.',
+    status: HTTP_STATUS.badRequest,
+  },
 } as const satisfies Record<string, ErrorDefinition>;
+
+export const documentTooLarge = (maxMegabytes: number): ErrorDefinition => ({
+  code: 'document_too_large',
+  message: `El archivo supera el tamaño máximo de ${maxMegabytes} MB.`,
+  status: HTTP_STATUS.badRequest,
+});

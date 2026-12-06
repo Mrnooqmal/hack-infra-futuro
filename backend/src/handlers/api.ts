@@ -1,12 +1,17 @@
+import { randomBytes } from 'node:crypto';
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { S3Client } from '@aws-sdk/client-s3';
 import { SQSClient } from '@aws-sdk/client-sqs';
 import { DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
 import { loadAllowedSettlementIds } from '../config/demo-cases';
+import { loadDocumentsApiConfig } from '../config/documents-api';
 import { loadReportsApiConfig } from '../config/reports-api';
+import { DOCUMENT_ID_BYTES } from '../constants/document-uploads';
 import { LOG_COMPONENTS } from '../constants/logging';
 import { createReportQueue } from '../integrations/queue/report-queue';
+import { createS3UploadUrlSigner } from '../integrations/storage/upload-url-signer';
 import { createLogger } from '../logging/logger';
+import { createCaseDocumentsRepository } from '../repositories/case-documents-repository';
 import { createS3ObjectStore } from '../repositories/object-store';
 import { createReportArtifactsRepository } from '../repositories/report-artifacts-repository';
 import {
@@ -14,10 +19,13 @@ import {
   createReportJobsRepository,
 } from '../repositories/report-jobs-repository';
 import { createApiHandler } from './api-router';
+import { buildDocumentRoutes } from './documents-routes';
 import { health } from './health';
 import { buildReportRoutes } from './reports-routes';
 
 const settings = loadReportsApiConfig();
+const documentSettings = loadDocumentsApiConfig();
+const allowedSettlementIds = loadAllowedSettlementIds();
 const documents = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 
 export const handler = createApiHandler(
@@ -40,11 +48,31 @@ export const handler = createApiHandler(
         agentRunsPrefix: settings.agentRunsPrefix,
       }),
       queue: createReportQueue({ client: new SQSClient({}), queueUrl: settings.reportQueueUrl }),
-      allowedSettlementIds: loadAllowedSettlementIds(),
+      allowedSettlementIds,
       now: () => new Date(),
       pendingRequeueSeconds: settings.pendingRequeueSeconds,
       runStaleSeconds: settings.runStaleSeconds,
       staleMarginSeconds: settings.staleMarginSeconds,
+      logger: createLogger({ component: LOG_COMPONENTS.api }),
+    }),
+    ...buildDocumentRoutes({
+      documents: createCaseDocumentsRepository({
+        client: documents,
+        tableName: documentSettings.tableName,
+      }),
+      signer: createS3UploadUrlSigner({
+        client: new S3Client({ requestChecksumCalculation: 'WHEN_REQUIRED' }),
+        bucket: documentSettings.artifactsBucketName,
+        kmsKeyArn: documentSettings.dataKeyArn,
+      }),
+      allowedSettlementIds,
+      now: () => new Date(),
+      newDocumentId: () => randomBytes(DOCUMENT_ID_BYTES).toString('hex'),
+      documentsPrefix: documentSettings.documentsPrefix,
+      maxBytes: documentSettings.maxBytes,
+      maxPerSettlement: documentSettings.maxPerSettlement,
+      uploadUrlTtlSeconds: documentSettings.uploadUrlTtlSeconds,
+      pendingUploadExpirySeconds: documentSettings.pendingUploadExpirySeconds,
       logger: createLogger({ component: LOG_COMPONENTS.api }),
     }),
   },

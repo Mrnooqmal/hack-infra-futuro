@@ -4,6 +4,7 @@ import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { S3Client } from '@aws-sdk/client-s3';
 import { DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
 import type { Context, SQSBatchResponse, SQSEvent } from 'aws-lambda';
+import { loadCaseDocumentsReaderConfig } from '../config/case-documents-reader';
 import { loadDocumentSources } from '../config/legal-documents';
 import { loadReportWorkerConfig } from '../config/report-worker';
 import { MAX_RESULTS_PER_SEARCH } from '../constants/case-file-agent';
@@ -13,9 +14,14 @@ import { createAnthropicClient, readSecretParameter } from '../integrations/anth
 import { createCromaQuery } from '../integrations/croma-http/croma-query';
 import { listCachedNorms } from '../integrations/croma/ley-chile-cache';
 import { createCromaLegalResearch } from '../integrations/croma/legal-research';
+import {
+  createCaseDocumentReader,
+  createRoutedDocumentReader,
+} from '../integrations/documents/case-document-reader';
 import { createDocumentReaderFrom } from '../integrations/documents/document-reader';
 import { createPublishedDocumentLoader } from '../integrations/documents/published-documents';
 import { createLogger } from '../logging/logger';
+import { createCaseDocumentsRepository } from '../repositories/case-documents-repository';
 import { createS3ObjectStore } from '../repositories/object-store';
 import { createPublishedData } from '../repositories/published-data-repository';
 import { createS3TextStore } from '../repositories/text-store';
@@ -24,12 +30,18 @@ import { createReportJobsRepository } from '../repositories/report-jobs-reposito
 import { createAgentRunner } from '../services/report-worker/agent-runner';
 import { documentSlug } from '../../pipeline/src/services/readable-documents.ts';
 import { createPublishedCaseDataSource } from '../services/report-worker/case-data';
+import { listReadyCaseDocuments } from '../services/report-worker/case-documents';
 import { lazy } from '../services/report-worker/lazy';
 import { procedureRouteCatalog } from '../services/report-worker/route-catalog';
 import { createReportWorkerHandler } from './report-worker-handler';
 
 const settings = loadReportWorkerConfig();
+const caseDocumentsSettings = loadCaseDocumentsReaderConfig();
 const s3 = new S3Client({});
+const caseDocuments = createCaseDocumentsRepository({
+  client: DynamoDBDocumentClient.from(new DynamoDBClient({})),
+  tableName: caseDocumentsSettings.tableName,
+});
 const logger = createLogger({ component: LOG_COMPONENTS.worker });
 const now = (): Date => new Date();
 const documentSources = loadDocumentSources();
@@ -55,6 +67,7 @@ const processBatch = createReportWorkerHandler(
         slug: documentSlug(source),
         title: source.title,
       })),
+      listCaseDocuments: (settlementId) => listReadyCaseDocuments(caseDocuments, settlementId),
     }),
     routes: procedureRouteCatalog,
     runAgent: createAgentRunner({
@@ -70,12 +83,23 @@ const processBatch = createReportWorkerHandler(
           perPage: MAX_RESULTS_PER_SEARCH,
           leyChileCacheDir: settings.leyChileCacheDir,
         }),
-        readDocument: createDocumentReaderFrom({
-          loadText: createPublishedDocumentLoader({
-            store: createS3TextStore({ client: s3, bucket: settings.publishedDataBucketName }),
-            prefix: settings.publishedDataPrefix,
+        readDocument: createRoutedDocumentReader({
+          general: createDocumentReaderFrom({
+            loadText: createPublishedDocumentLoader({
+              store: createS3TextStore({ client: s3, bucket: settings.publishedDataBucketName }),
+              prefix: settings.publishedDataPrefix,
+            }),
+            sources: documentSources,
           }),
-          sources: documentSources,
+          caseDocuments: createCaseDocumentReader({
+            documents: caseDocuments,
+            store: createS3TextStore({
+              client: s3,
+              bucket: caseDocumentsSettings.artifactsBucketName,
+            }),
+            documentsPrefix: caseDocumentsSettings.documentsPrefix,
+          }),
+          generalSlugs: new Set(documentSources.map(documentSlug)),
         }),
       })),
       now,

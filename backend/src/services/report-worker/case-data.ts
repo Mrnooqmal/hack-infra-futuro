@@ -21,6 +21,7 @@ export interface PublishedCaseDataOptions {
   published: PublishedData;
   listNorms: () => Promise<AvailableNorm[]>;
   documents: AvailableDocument[];
+  listCaseDocuments: (settlementId: string) => Promise<AvailableDocument[]>;
 }
 
 const required = <Item>(item: Item | undefined): Item => {
@@ -34,14 +35,16 @@ export const createPublishedCaseDataSource = ({
   published,
   listNorms,
   documents,
+  listCaseDocuments,
 }: PublishedCaseDataOptions): CaseDataSource => ({
   load: async (settlementId, landId) => {
-    const [settlements, lands, evaluations, sources, norms] = await Promise.all([
+    const [settlements, lands, evaluations, sources, norms, caseDocuments] = await Promise.all([
       published.settlements(),
       published.lands(),
       published.evaluations(),
       published.sources(),
       listNorms(),
+      listCaseDocuments(settlementId),
     ]);
     return {
       settlement: required(settlements.find((item) => item.id === settlementId)),
@@ -49,7 +52,7 @@ export const createPublishedCaseDataSource = ({
       evaluation: required(evaluations.find((item) => item.settlement_id === settlementId)),
       sources,
       norms,
-      documents,
+      documents: [...documents, ...caseDocuments],
     };
   },
 });

@@ -10,6 +10,13 @@ artifactsBucketName: local-artifacts
 reportsPrefix: reports/
 decisionsPrefix: decisions/
 evidencePrefix: evidence/
+caseDocumentsTableName: local-case-documents
+caseDocumentsPrefix: evidence/case-documents/
+dataKeyArn: arn:aws:kms:us-east-1:000000000000:key/local-data-key
+documentMaxBytes: ${env:DOCUMENT_MAX_BYTES, '10485760'}
+documentMaxPerSettlement: ${env:DOCUMENT_MAX_PER_SETTLEMENT, '10'}
+documentUploadUrlTtlSeconds: ${env:DOCUMENT_UPLOAD_URL_TTL_SECONDS, '300'}
+documentPendingUploadExpirySeconds: ${env:DOCUMENT_PENDING_UPLOAD_EXPIRY_SECONDS, '900'}
 reportQueueUrl: http://localhost/local-report-jobs
 reportQueueArn: arn:aws:sqs:us-east-1:000000000000:local-report-jobs
 anthropicKeyParameterName: /hif-local/anthropic-api-key

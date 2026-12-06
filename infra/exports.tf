@@ -4,10 +4,13 @@ locals {
     "worker-role-arn"              = module.access.worker_role_arn
     "api-function-name"            = module.access.api_function_name
     "worker-function-name"         = module.access.worker_function_name
-    "allowed-origins"              = join(",", concat([module.edge.site_url], var.extra_allowed_origins))
+    "allowed-origins"              = join(",", local.allowed_origins)
     "reports-table-name"           = module.data.reports_table_name
     "reports-settlement-index"     = module.data.reports_settlement_index
     "decisions-table-name"         = module.data.decisions_table_name
+    "case-documents-table-name"    = module.data.case_documents_table_name
+    "case-documents-prefix"        = module.access.case_documents_prefix
+    "data-key-arn"                 = module.data.kms_key_arn
     "artifacts-bucket-name"        = module.data.artifacts_bucket_name
     "reports-prefix"               = module.access.reports_prefix
     "decisions-prefix"             = module.access.decisions_prefix

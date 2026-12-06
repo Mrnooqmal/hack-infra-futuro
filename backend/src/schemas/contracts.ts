@@ -7,7 +7,16 @@ import reportSchema from '../../../docs/CONTRACTS/report.schema.json' with { typ
 import sourceSchema from '../../../docs/CONTRACTS/source.schema.json' with { type: 'json' };
 
 export type ContractName =
-  'agent-run' | 'source' | 'report' | 'report-request' | 'report-job' | 'api-error';
+  | 'agent-run'
+  | 'source'
+  | 'report'
+  | 'report-request'
+  | 'report-job'
+  | 'api-error'
+  | 'document-upload-request'
+  | 'document-upload-ticket'
+  | 'case-document'
+  | 'case-document-list';
 
 export interface ContractCheck {
   valid: boolean;
@@ -27,6 +36,10 @@ const SCHEMA_IDS: Record<ContractName, string> = {
   'report-request': `${apiSchema.$id}#/$defs/report_request`,
   'report-job': `${apiSchema.$id}#/$defs/report_job`,
   'api-error': `${apiSchema.$id}#/$defs/error`,
+  'document-upload-request': `${apiSchema.$id}#/$defs/document_upload_request`,
+  'document-upload-ticket': `${apiSchema.$id}#/$defs/document_upload_ticket`,
+  'case-document': `${apiSchema.$id}#/$defs/case_document`,
+  'case-document-list': `${apiSchema.$id}#/$defs/case_document_list`,
 };
 
 export const checkContract = (contract: ContractName, value: unknown): ContractCheck => {

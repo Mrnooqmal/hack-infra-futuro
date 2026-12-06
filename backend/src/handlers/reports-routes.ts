@@ -12,21 +12,11 @@ import {
   type GetReportDeps,
 } from '../services/reports/get-report';
 import type { RouteTable } from './api-router';
+import { pathParameter, readBody } from './request-readers';
 import { jsonResponse } from './responses';
 
 export type ReportRoutesDeps = CreateReportJobDeps &
   GetReportDeps & { allowedSettlementIds: ReadonlySet<string> };
-
-const readBody = (event: APIGatewayProxyEventV2): unknown => {
-  const raw = event.isBase64Encoded
-    ? Buffer.from(event.body ?? '', 'base64').toString('utf-8')
-    : (event.body ?? '');
-  try {
-    return JSON.parse(raw);
-  } catch {
-    throw new AppError(ERRORS.invalidRequest);
-  }
-};
 
 const readReportRequest = (
   event: APIGatewayProxyEventV2,
@@ -54,14 +44,6 @@ const readIdempotencyKey = (event: APIGatewayProxyEventV2): string => {
     throw new AppError(ERRORS.idempotencyKeyRequired);
   }
   return key;
-};
-
-const pathParameter = (event: APIGatewayProxyEventV2, name: string): string => {
-  const value = event.pathParameters?.[name];
-  if (!value) {
-    throw new AppError(ERRORS.invalidResourceId);
-  }
-  return value;
 };
 
 export const buildReportRoutes = (deps: ReportRoutesDeps): RouteTable => ({
