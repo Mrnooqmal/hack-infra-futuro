@@ -49,6 +49,7 @@ export const TEXTS = {
   decision: {
     open: 'Registrar decisión',
     title: 'Acta de decisión',
+    close: 'Cerrar acta y volver al mapa',
     intro:
       'El acta deja registro de la decisión, los pesos y el ranking con que se tomó. Lo firma una persona responsable.',
     mockNotice: 'Modo simulado: el acta no se guarda en el servidor.',
