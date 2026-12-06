@@ -25,6 +25,18 @@ export const weightShare = (weights: Weights, key: WeightKey) => {
   return total === 0 ? 0 : weights[key] / total;
 };
 
+export const criteriaWithoutData = (weights: Weights, withData: ReadonlySet<WeightKey>) =>
+  WEIGHT_KEYS.filter((key) => weights[key] > 0 && !withData.has(key));
+
+export const maxReachableScore = (weights: Weights, withData: ReadonlySet<WeightKey>) =>
+  Math.round(
+    SCORE_SCALE *
+      WEIGHT_KEYS.filter((key) => withData.has(key)).reduce(
+        (sum, key) => sum + weightShare(weights, key),
+        0,
+      ),
+  );
+
 export const scoreFor = (normalized: Partial<Weights>, weights: Weights) => {
   const total = weightTotal(weights);
   if (total === 0) return 0;

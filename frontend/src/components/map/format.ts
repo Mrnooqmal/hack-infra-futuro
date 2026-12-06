@@ -9,3 +9,8 @@ export const fillTemplate = (template: string, values: Record<string, string | n
     (text, [key, value]) => text.replaceAll(`{${key}}`, String(value)),
     template,
   );
+
+const listFormat = new Intl.ListFormat(LOCALE, { style: 'long', type: 'conjunction' });
+
+export const formatList = (items: string[]) =>
+  listFormat.format(items.map((item) => item.toLocaleLowerCase(LOCALE)));

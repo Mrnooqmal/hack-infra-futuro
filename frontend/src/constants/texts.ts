@@ -14,7 +14,7 @@ export const TEXTS = {
     searchLabel: 'Buscar campamento',
     searchPlaceholder: 'Buscar campamento por nombre',
     back: 'Volver a',
-    dataStamp: 'Datos de campamentos: catastro MINVU 2022',
+    dataStamp: 'Datos de campamentos: catastro MINVU 2022, con propiedad y estrategia del 2026',
   },
   user: {
     role: 'Encargado de suelo',
@@ -23,7 +23,7 @@ export const TEXTS = {
   nav: {
     title: 'Módulos',
     unavailable: 'Disponible pronto',
-    dataNote: 'Datos de campamentos: catastro MINVU 2022',
+    dataNote: 'Datos de campamentos: catastro MINVU 2022, con propiedad y estrategia del 2026',
     groups: {
       decide: 'Decidir',
       caseFile: 'Expediente',
@@ -280,7 +280,7 @@ export const TEXTS = {
     gapText: 'de {total} hogares en campamentos',
     balanceAria: 'El suelo fiscal elegible cubre {capacity} de {total} hogares. Faltan {gap}.',
     balanceSource:
-      'Catastro MINVU 2022, Bienes Nacionales y SII. Capacidad estimada con la densidad del plan regulador; cálculo preliminar.',
+      'Catastro MINVU 2022 (propiedad y estrategia actualizadas con el catastro 2026), Bienes Nacionales y SII. Capacidad estimada con la densidad del plan regulador; cálculo preliminar.',
     balanceMissingTitle: 'Resumen de la comuna aún no disponible',
     balanceMissingBody:
       'El cálculo de suelo elegible frente a la demanda se muestra cuando el motor de reglas publique el resumen.',
@@ -329,6 +329,8 @@ export const TEXTS = {
     coverageAria: 'Cubren {covered} de {total} hogares',
     candidatesLabel: 'Terrenos candidatos ordenados por puntaje',
     candidateScore: 'Puntaje {score}',
+    candidatesNoData:
+      'El puntaje se calcula sobre los criterios con dato: {criteria} aún no tienen dato y no suman, así que el máximo posible hoy es {n} de 100.',
     candidateDistance: '{distance} m',
     candidateCapacity: '{n} viviendas',
     candidateNoCapacity: 'Sin capacidad estimada',
@@ -360,7 +362,10 @@ export const TEXTS = {
       profile: 'Perfil',
       custom: 'Personalizado',
       share: '{n} %',
-      noData: 'Sin datos todavía: vale 0 para todos los terrenos.',
+      noData: 'Sin dato todavía: vale 0 para todos los terrenos y no cambia el orden.',
+      shareNoData: '{n} % · sin dato',
+      maxReachable:
+        'Con los datos actuales, el puntaje máximo posible es {n} de 100: {criteria} aún no tienen dato.',
       hardConstraints:
         'Los terrenos descartados por restricciones duras quedan fuera del ranking con cualquier peso.',
       appliesToAll: 'Los pesos se aplican a todos los campamentos de la comuna.',
