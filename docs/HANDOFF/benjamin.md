@@ -84,6 +84,13 @@ Las pruebas están en `backend/test/reports/` (69): idempotencia, transiciones, 
 - Falta: mapa base con color. Hoy es el estilo `positron` (grises) de OpenFreeMap; para tener áreas verdes y agua hay que cambiar `VITE_MAP_STYLE_URL` (por ejemplo al estilo `bright`) y actualizar `knowledge/decisions/frontend-foundation.md`.
 - Falta: el ancho del panel lateral no se guarda al recargar; se probó un tirador para ajustarlo y se descartó.
 
+## T06, candidatos y cobertura por campamento (rama feat/frontend-t06-candidates)
+- `settlementModel.ts` arma `candidates` (rol, dirección, distancia, capacidad, puntaje o motivo de descarte) y `coverage` (cubiertos, faltantes y nota si hay terrenos sin capacidad) desde `evaluations.json` y `lands.geojson`.
+- `CandidateList.tsx` muestra los candidatos en el detalle del campamento: los primeros `VISIBLE_CANDIDATES` y un botón para ver el resto.
+- El mapa destaca los candidatos del campamento elegido (capa `lands-candidates`, también en la leyenda) y encuadra el campamento con sus candidatos.
+- `landModel.ts` usa las restricciones duras del motor: en Viña marca 5 terrenos elegibles, igual que `commune_summary.json`.
+- Probar: `npm run dev` en `frontend/`, buscar "Miraflores Granadillas" (68 de 88 hogares, 1 de 4 elegibles) o "Nueva Constitución" (7 candidatos). Pasan typecheck, lint, prettier y build. Revisado en 360, 768 y 1280 px.
+
 ## T10, esqueleto del agente de expediente (rama feat/frontend-case-file-skeleton)
 - `AgentPanel` ahora monta `components/caseFile/CaseFilePanel.tsx`: encabezado con estado de la ficha y "Volver a ejecutar"; pestañas Agente (pasos del agente en vivo, llamadas, gasto y modelo, conversación), Ficha (resumen, recomendación, cobertura, criterios, capa legal, datos faltantes y fuentes con extracto), Trámites (ruta con estado por paso, base legal, evidencia y borradores con copiar) y Documentos (carga de varios archivos con arrastrar y soltar); compositor fijo abajo con adjuntar, texto y dictado por micrófono (Web Speech API, `es-CL`; deshabilitado si el navegador no lo soporta).
 - Cada número de fuente abre la pestaña Ficha y enfoca la fuente citada.

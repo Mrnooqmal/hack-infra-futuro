@@ -2,7 +2,7 @@ import type { StatusTone } from '../ui';
 import styles from './Swatch.module.css';
 
 type SwatchProps = {
-  kind: 'settlement' | 'landEligible' | 'landDiscarded';
+  kind: 'settlement' | 'landEligible' | 'landDiscarded' | 'landCandidate';
   tone?: StatusTone;
 };
 

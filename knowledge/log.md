@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- T06: el mapa marca los terrenos elegibles con las restricciones duras del motor y coincide con el resumen comunal (5 terrenos y 573 viviendas en Viña). El detalle del campamento muestra la cobertura y los candidatos de `evaluations.json`. Ver [decisions/frontend-foundation](decisions/frontend-foundation.md).
 - T11 (PR #72): fichas de Manuel Bustos (radicar) y Miraflores Granadillas 6 y 5 (trasladar, 68 de 88) en `data/processed/reports/`. Gasto del agente acumulado: USD 1,59 de USD 3 aprobados. Manuel Bustos se vuelve a correr con `stay_fiscal` cuando entre el catastro MINVU 2026.
 - T09: API de fichas (`POST/GET /api/reports`, `GET /api/agent-runs/{id}`), cola y worker implementados y probados con dobles; decisión en [decisions/live-report-worker](decisions/live-report-worker.md), en `draft` hasta aplicar la infraestructura y confirmar el despliegue.
 - [decisions/contract-conventions](decisions/contract-conventions.md): ids `prc` con sector cuando el código de zona se repite, y catastro MINVU 2026 como fuente de propiedad fiscal y estrategia de radicación (consultas de P1).
