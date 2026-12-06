@@ -109,7 +109,7 @@
       "web:serviu-riesgo-incendios-amv"
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:15:33.712Z"
+    "generated_at": "2026-12-06T06:20:59.216Z"
   },
   {
     "commune": "Viña del Mar",
@@ -248,6 +248,6 @@
       "web:serviu-riesgo-incendios-amv"
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T06:15:33.712Z"
+    "generated_at": "2026-12-06T06:20:59.216Z"
   }
 ]

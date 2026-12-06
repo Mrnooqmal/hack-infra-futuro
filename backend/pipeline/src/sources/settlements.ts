@@ -12,7 +12,6 @@ export interface SettlementRecord {
   CUT_C: string | number;
   N_HOG: number | null;
   AN_CAT?: string | null;
-  SUP_M2?: string | null;
 }
 
 export interface RawSettlement {
@@ -71,10 +70,3 @@ export const loadSettlementFeatures = async (): Promise<SettlementFeature[]> =>
       record: f.properties as unknown as SettlementRecord,
       geometry: mercatorGeometryToLonLat(f.geometry),
     }));
-
-const DECIMAL_COMMA = ',';
-
-export const catastroAreaM2 = (record: SettlementRecord): number | null => {
-  const value = Number(String(record.SUP_M2 ?? '').replace(DECIMAL_COMMA, '.'));
-  return Number.isFinite(value) && value > 0 ? value : null;
-};

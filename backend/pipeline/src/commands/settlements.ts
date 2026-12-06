@@ -34,7 +34,7 @@ import {
   loadFiscalParcels,
 } from '../sources/fiscal-lands.ts';
 import { loadPrcZones, PRC_VINA_SOURCE, type PrcZone } from '../sources/prc.ts';
-import { catastroAreaM2, loadSettlementFeatures } from '../sources/settlements.ts';
+import { loadSettlementFeatures } from '../sources/settlements.ts';
 import { TSUNAMI_SOURCE } from '../sources/tsunami.ts';
 import { loadHazardLayers } from '../services/territory-layers.ts';
 import type { SettlementProperties, SourceRecord } from '../types/settlement.ts';
@@ -64,7 +64,7 @@ const catastroExcerptFor = (s: SettlementProperties): string => {
     s.name,
     s.commune,
     s.households,
-    record ? catastroAreaM2(record) : null,
+    s.area_m2 ?? null,
     record?.AN_CAT ?? null,
   );
 };
