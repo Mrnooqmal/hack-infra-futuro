@@ -194,6 +194,11 @@
           "note": "Ninguna norma cargada exige este dato en el documento; sirve para cruzarlo con el terreno."
         },
         {
+          "id": "interesado",
+          "requirement": "Certificado a nombre del interesado en el proyecto, que debe presentarlo; para un terreno del SERVIU, el SERVIU",
+          "source_id": "uploaded_document:oguc-art1.4.5"
+        },
+        {
           "id": "agua_potable",
           "requirement": "Factibilidad de dación del servicio de agua potable",
           "source_id": "uploaded_document:oguc-art5.1.6"
