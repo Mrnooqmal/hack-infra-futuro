@@ -24,3 +24,4 @@
 - [decisions/case-documents](case-documents.md): el encargado sube PDF, Word o texto y el agente los lee y los cita.
 - [decisions/case-documents-api](case-documents-api.md): API de subida de documentos del caso, tabla de metadatos, claves en S3, CORS y lectura del worker.
 - [decisions/case-document-extractor](case-document-extractor.md): Lambda que extrae el texto de los documentos del caso al llegar el original a S3.
+- [decisions/route-risk-rule](route-risk-rule.md): el riesgo medio o alto del terreno deja el paso de riesgo at_risk por código.

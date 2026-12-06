@@ -30,6 +30,7 @@ export interface DeliveryContext {
   registry: SourceRegistry;
   recorder: AgentRunRecorder;
   route: ProcedureRoute | null;
+  lockedStepOrders: number[];
   reportId: string;
   draftFacts: DraftFacts;
   onDelivered: (delivery: CaseFileDelivery) => void;
@@ -103,24 +104,41 @@ const routeProblems = (input: DeliveryInput, route: ProcedureRoute | null): stri
 const citationText = (problem: CitationProblem): string =>
   DELIVERY_MESSAGES.citation(problem.source_id, problem.reason);
 
+type RouteStep = ProcedureRoute['steps'][number];
+
+const lockedStep = (step: RouteStep, review: RouteReview | undefined): RouteStep => ({
+  ...step,
+  evidence_source_ids: [
+    ...new Set([...step.evidence_source_ids, ...(review?.evidence_source_ids ?? [])]),
+  ],
+});
+
+const reviewedStep = (step: RouteStep, review: RouteReview | undefined): RouteStep => ({
+  ...step,
+  status: review?.status ?? step.status,
+  evidence_source_ids: review?.evidence_source_ids ?? step.evidence_source_ids,
+});
+
 const reviewedRoute = (
   route: ProcedureRoute | null,
   reviews: RouteReview[],
+  lockedOrders: number[],
 ): ProcedureRoute | null =>
   route && {
     ...route,
     steps: route.steps.map((step) => {
       const review = reviews.find((item) => item.order === step.order);
-      return {
-        ...step,
-        status: review?.status ?? step.status,
-        evidence_source_ids: review?.evidence_source_ids ?? step.evidence_source_ids,
-      };
+      return lockedOrders.includes(step.order)
+        ? lockedStep(step, review)
+        : reviewedStep(step, review);
     }),
   };
 
-const routeBasisIds = (route: ProcedureRoute | null): string[] =>
-  (route?.steps ?? []).flatMap((step) => step.legal_basis_source_ids);
+const routeSourceIds = (route: ProcedureRoute | null): string[] =>
+  (route?.steps ?? []).flatMap((step) => [
+    ...step.legal_basis_source_ids,
+    ...step.evidence_source_ids,
+  ]);
 
 const deliveredSources = (ids: string[], registry: SourceRegistry): Source[] =>
   [...new Set(ids)]
@@ -135,7 +153,7 @@ const draftsFor = (input: DeliveryInput, context: DeliveryContext): Draft[] => {
 };
 
 const toDelivery = (input: DeliveryInput, context: DeliveryContext): CaseFileDelivery => {
-  const procedureRoute = reviewedRoute(context.route, input.route_review);
+  const procedureRoute = reviewedRoute(context.route, input.route_review, context.lockedStepOrders);
   const drafts = draftsFor(input, context);
   return {
     summary: input.summary,
@@ -146,7 +164,7 @@ const toDelivery = (input: DeliveryInput, context: DeliveryContext): CaseFileDel
     sources: deliveredSources(
       [
         ...citedIds(input),
-        ...routeBasisIds(procedureRoute),
+        ...routeSourceIds(procedureRoute),
         ...drafts.flatMap((draft) => draft.source_ids),
       ],
       context.registry,

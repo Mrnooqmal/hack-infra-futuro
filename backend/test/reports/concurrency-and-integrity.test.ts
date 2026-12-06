@@ -107,7 +107,7 @@ describe('busy messages', () => {
 describe('referential integrity of the report', () => {
   const GHOST = 'ley_chile:0:art404';
   const data = fictionalCase();
-  const { route } = procedureRouteCatalog.build('fiscal_residential');
+  const { route } = procedureRouteCatalog.build('fiscal_residential', []);
 
   const delivery = (ghostOnly: boolean) => ({
     summary: {
@@ -154,7 +154,10 @@ describe('referential integrity of the report', () => {
       delivery: delivery(ghostOnly),
       agentStatus: 'completed',
       agentRunId: 'run-report-x',
-      knownSources: [...procedureRouteCatalog.build('fiscal_residential').sources, ...data.sources],
+      knownSources: [
+        ...procedureRouteCatalog.build('fiscal_residential', []).sources,
+        ...data.sources,
+      ],
       now: WORKER_NOW,
     });
 

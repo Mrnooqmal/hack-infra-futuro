@@ -28,7 +28,7 @@ const AGENT_CONFIG = {
   maxTokens: 16_000,
 };
 
-const plannedRoute = () => procedureRouteCatalog.build('fiscal_residential');
+const plannedRoute = () => procedureRouteCatalog.build('fiscal_residential', []);
 
 const scriptedTurns = (): ScriptedTurn[] => {
   const { route, sources } = plannedRoute();

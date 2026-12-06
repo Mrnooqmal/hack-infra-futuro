@@ -9,7 +9,7 @@ import { WORKER_NOW } from './fixtures/worker';
 
 const base = () => {
   const data = fictionalCase();
-  const { route, sources } = procedureRouteCatalog.build('fiscal_residential');
+  const { route, sources } = procedureRouteCatalog.build('fiscal_residential', []);
   return {
     data,
     route,

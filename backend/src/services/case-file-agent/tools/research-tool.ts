@@ -43,6 +43,9 @@ const recordStep = (
   context.recorder.addStep({ kind: spec.kind, tool: spec.name, input, ...outcome });
 };
 
+const readNow = (fetched: CapturedSource, stored: CapturedSource): CapturedSource =>
+  fetched.excerpt?.trim() ? { ...stored, excerpt: fetched.excerpt } : stored;
+
 export const researchTool = <Schema extends z.ZodObject>(
   spec: ResearchToolSpec<Schema>,
   context: ToolContext,
@@ -61,7 +64,8 @@ export const researchTool = <Schema extends z.ZodObject>(
       }
       context.recorder.countToolCall();
       try {
-        const sources = (await spec.fetchSources(input, context)).map(context.registry.capture);
+        const fetched = await spec.fetchSources(input, context);
+        const sources = fetched.map((source) => readNow(source, context.registry.capture(source)));
         recordStep(context, spec, fields, {
           summary: spec.describe(input, sources.length),
           source_ids: sources.map((source) => source.id),

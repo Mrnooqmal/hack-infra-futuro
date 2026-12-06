@@ -1,4 +1,4 @@
-import type { AgentRun, Source } from '@hif/contracts';
+import type { AgentRun, Settlement, Source } from '@hif/contracts';
 import { ERRORS, type ErrorDefinition } from '../../constants/errors';
 import { AGENT_RUN_ID_PREFIX, JOB_STATUS, MILLISECONDS_PER_SECOND } from '../../constants/reports';
 import { AppError, toApiError } from '../../errors/app-error';
@@ -16,7 +16,10 @@ import { assembleReport, unresolvedSourceIds } from './report-assembler';
 import { selectTemplate, type TemplateId } from './route-selection';
 
 export interface RouteCatalog {
-  build: (templateId: TemplateId) => { route: ProcedureRoute; sources: Source[] };
+  build: (
+    templateId: TemplateId,
+    risks: Settlement['risks'],
+  ) => { route: ProcedureRoute; lockedStepOrders: number[]; sources: Source[] };
 }
 
 export interface ProcessJobDeps {
@@ -56,12 +59,15 @@ const withDeadline = async <Value>(work: Promise<Value>, deadlineMs: number): Pr
 
 const buildInput = (job: StoredJob, data: CaseData, deps: ProcessJobDeps): CaseFileInput => {
   const templateId = selectTemplate(data.evaluation, data.settlement, data.land);
-  const planned = templateId ? deps.routes.build(templateId) : null;
+  const planned = templateId
+    ? deps.routes.build(templateId, (data.land ?? data.settlement).risks)
+    : null;
   return buildCaseInput({
     settlement: data.settlement,
     land: data.land,
     evaluation: data.evaluation,
     route: planned?.route ?? null,
+    lockedStepOrders: planned?.lockedStepOrders ?? [],
     routeSources: planned?.sources ?? [],
     availableNorms: data.norms,
     availableDocuments: data.documents,

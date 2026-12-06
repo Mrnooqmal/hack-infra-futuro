@@ -50,6 +50,18 @@ describe('document reader', () => {
     }
   });
 
+  it('finds the V7 density table in a query that mixes density with other topics', async () => {
+    const passages = await reader(
+      'ordenanza-prc-vina',
+      'zona V7 usos de suelo densidad y áreas de riesgo remoción en masa',
+    );
+    const locations = passages.map((passage) => passage.location);
+    expect(locations[0]).toBe('Artículo 17, Zona V 7');
+    expect(locations[1]).toBe('Artículo 6');
+    expect(passages[1]?.text).toContain('TABLA 2');
+    expect(passages[1]?.text).toContain('Se aplica sobre Zonas V7');
+  });
+
   it('rejects an invalid slug and an unknown slug', async () => {
     await expect(reader('../secrets', 'densidad')).rejects.toThrow('inválido');
     await expect(reader('documento-que-no-existe', 'densidad')).rejects.toThrow(

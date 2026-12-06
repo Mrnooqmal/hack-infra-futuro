@@ -102,6 +102,7 @@ const input = (land: Land = LAND, evaluation: Evaluation | null = EVALUATION) =>
     land,
     evaluation,
     route: FICTIONAL_ROUTE,
+    lockedStepOrders: [],
     routeSources: FICTIONAL_ROUTE_SOURCES,
     availableNorms: [],
     availableDocuments: [{ slug: 'ordenanza-prc-vina', title: 'Ordenanza ficticia' }],

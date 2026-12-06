@@ -237,8 +237,9 @@ describe('case file agent runner', () => {
       expect(excerpt).toContain(text),
     );
     const secondResult = resultText(toolResults(model.requests[2])[0]?.content);
-    expect(secondResult).toContain('Pasaje A uno');
+    expect(secondResult).toContain('Pasaje A dos');
     expect(secondResult).toContain('Pasaje B dos');
+    expect(secondResult).not.toContain('Pasaje A uno');
   });
 
   it('lets a run that used every tool call finish its last turn', async () => {
