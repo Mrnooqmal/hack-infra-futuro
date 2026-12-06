@@ -38,3 +38,5 @@ export const BALANCE_TICKS = {
 export const VISIBLE_CANDIDATES = 4;
 
 export const CANDIDATE_OUTLINE_PX = 3;
+
+export const WEIGHT_SLIDER = { min: 0, max: 1, step: 0.05 } as const;

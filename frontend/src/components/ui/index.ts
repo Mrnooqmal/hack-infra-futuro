@@ -10,6 +10,7 @@ export { IconButton, type IconButtonVariant } from './IconButton';
 export { Input } from './Input';
 export { MenuHeading, MenuItem, Popover } from './Popover';
 export { Select, type SelectOption } from './Select';
+export { Slider } from './Slider';
 export { Spinner } from './Spinner';
 export { StatusPill, type StatusTone } from './StatusPill';
 export { Tabs, type TabOption } from './Tabs';

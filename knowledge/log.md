@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- T21: deslizadores y selector de perfil en el detalle del campamento; el ranking se recalcula en el navegador con la misma fórmula y orden del motor (verificado contra los 94 candidatos elegibles de `evaluations.json`). Ver [decisions/frontend-foundation](decisions/frontend-foundation.md).
 - T11 (PR #77): Manuel Bustos vuelve a correr con `stay_fiscal` tras el catastro 2026. El agente no toma el catastro como prueba de dominio y pide la inscripción del Conservador. Gasto del agente acumulado: unos USD 2,0 de USD 3 aprobados.
 - T06: el mapa marca los terrenos elegibles con las restricciones duras del motor y coincide con el resumen comunal (5 terrenos y 573 viviendas en Viña). El detalle del campamento muestra la cobertura y los candidatos de `evaluations.json`. Ver [decisions/frontend-foundation](decisions/frontend-foundation.md).
 - Se integra el catastro MINVU 2026 ([data/minvu-settlements-2026](data/minvu-settlements-2026.md)) con las reglas de contratos: propiedad fiscal y radicación en curso. Corrección: el PRC de Viña del Mar ya no se aplica a campamentos ni terrenos de Valparaíso cercanos al límite comunal (4 campamentos y 2 terrenos lo tenían).
