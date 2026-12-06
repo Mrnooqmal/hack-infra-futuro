@@ -25,6 +25,29 @@ En orden de ejecución.
 
 Dependencias: P3 y P4 necesitan T03 y T04 de P1. Mientras tanto usan datos de ejemplo que respeten los contratos de docs/CONTRACTS/.
 
+## Etapa: del documento al trámite cumplido (desde 2026-12-06, 08:30)
+
+Orquestador de la etapa: Alonso (@Fewsher). Revisa y mergea los PR de la etapa.
+
+Objetivo: al abrir el expediente se ven primero los trámites y el agente explica qué está listo, qué falta y qué hacer ahora. Al subir un documento, el sistema dice en segundos qué es, a qué trámite corresponde y si cumple punto por punto; el agente lo explica y marca el paso, y el documento queda en el repositorio del expediente con su veredicto. Demo: Miraflores Granadillas 6 y 5 (CIP, dominio vigente y Bienes Nacionales cumplen; un documento ajeno no cumple).
+
+| ID | Tarea | Resp. | Estado | Issue | Depende de |
+|---|---|---|---|---|---|
+| O1 | Contrato del veredicto del documento (`checklist_id`, `step_ids`, `verdict`, `items` en `case_document`) | Alonso | en curso | #115 | — |
+| F1 | Expediente con los trámites primero y la explicación del agente arriba | Alonso | pendiente | #116 | G1 |
+| F2 | Subida por paso y repositorio de documentos con veredicto | Alonso | pendiente | #117 | O1, B1 |
+| O2 | Orquestación y prueba de punta a punta en el sitio publicado | Alonso | en curso | #118 | todas |
+| B1 | Veredicto inmediato al terminar la extracción | Benja S | pendiente | #119 | O1 |
+| B2 | Conectar el veredicto con la actualización del agente y desplegar | Benja S | pendiente | #120 | B1, G2 |
+| G1 | Explicación amigable del agente al abrir el expediente | Adrean | pendiente | #121 | — |
+| G2 | Actualización del paso con el veredicto del documento | Adrean | pendiente | #122 | B1 |
+| G3 | Pitch con el nuevo flujo y nombre del producto (V07) | Adrean | pendiente | #123 | F1, F2, G2 |
+| D1 | Checklists de Bienes Nacionales, dominio vigente, factibilidad y permiso | Benja P | pendiente | #124 | — |
+| D2 | Documentos ficticios para la demo de cumplimiento | Benja P | pendiente | #125 | D1 |
+| D3 | Video de respaldo del flujo | Benja P | pendiente | #126 | F2, G2 |
+
+Orden: primero O1, D1 y G1 en paralelo (F1 puede partir); con O1, B1 y F2; con B1, G2 y B2; al final O2, D3 y G3.
+
 ## Hito 1: base de punta a punta (meta: sábado 23:00)
 
 | ID | Tarea | Resp. | Estado | Terminado cuando |
