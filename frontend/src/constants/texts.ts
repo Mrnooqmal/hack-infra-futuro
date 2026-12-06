@@ -1,7 +1,6 @@
 export const TEXTS = {
   product: {
     short: 'Urbee',
-    name: 'Gestión de suelo',
     homeLabel: 'Ir al inicio',
   },
   header: {

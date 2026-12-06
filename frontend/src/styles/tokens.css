@@ -13,6 +13,7 @@
   --color-danger-hover: #8a2924;
   --color-bar-bg: #172338;
   --color-bar-fg: #eef2f7;
+  --color-bar-brand: #ffffff;
   --color-bar-muted: #aab6c8;
   --color-bar-hover: #22314a;
   --color-bar-active: #2b3b57;
@@ -42,6 +43,10 @@
   --color-drop-bg: #f7f9fc;
 
   --font-sans: 'Source Sans 3', system-ui, sans-serif;
+  --font-brand: 'Unbounded', var(--font-sans);
+  --font-size-brand: 20px;
+  --font-weight-brand: 800;
+  --letter-spacing-brand: 0.04em;
   --font-size-2xs: 10px;
   --font-size-xs: 12px;
   --font-size-sm: 13px;
