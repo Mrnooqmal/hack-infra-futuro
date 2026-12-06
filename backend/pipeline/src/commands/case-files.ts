@@ -13,7 +13,9 @@ import {
   CASE_FILE_SYSTEM_PROMPT,
   REPORT_ID_PREFIX,
 } from '../constants/case-files.ts';
+import { FLAG_PREFIX, USE_CORPUS_FLAG } from '../constants/legal-corpus.ts';
 import { queryCroma } from '../integrations/croma/client.ts';
+import { withLegalCorpus } from '../services/legal-corpus-port.ts';
 import { upsertSources } from '../services/source-registry.ts';
 import {
   buildProcedureRoute,
@@ -67,14 +69,17 @@ const compactTimestamp = (date: Date): string => date.toISOString().replace(/[-:
 
 const cacheDir = (): string => dataPath(...CACHE_DIR);
 
-const legalResearchPort = (sources: Source[]): LegalResearchPort => ({
-  ...createCromaLegalResearch({
+const legalResearchPort = async (sources: Source[]): Promise<LegalResearchPort> => {
+  const croma = createCromaLegalResearch({
     query: queryCroma,
     perPage: MAX_RESULTS_PER_SEARCH,
     leyChileCacheDir: cacheDir(),
-  }),
-  readDocument: createDocumentReader({ documentsDir: dataPath(...DOCUMENTS_DIR), sources }),
-});
+  });
+  return {
+    ...(process.argv.includes(USE_CORPUS_FLAG) ? await withLegalCorpus(croma) : croma),
+    readDocument: createDocumentReader({ documentsDir: dataPath(...DOCUMENTS_DIR), sources }),
+  };
+};
 
 const availableDocuments = (sources: Source[]) =>
   sources
@@ -109,7 +114,7 @@ const runDemoCase = async (demoCase: DemoCase, deps: CaseFileDeps): Promise<void
   mkdirSync(dataPath(...CASE_FILE_DELIVERIES_DIR), { recursive: true });
   const result = await runCaseFileAgent(input, {
     ...deps,
-    port: legalResearchPort(sources),
+    port: await legalResearchPort(sources),
     onRunChange: (run) => writeJson(agentRunPath(run.id), run),
   });
   writeJson(agentRunPath(result.run.id), result.run);
@@ -142,11 +147,11 @@ const main = async (): Promise<void> => {
     client: await createAnthropicClient(agentConfig),
     config: agentConfig,
     systemPrompt: readFileSync(resolve(getRepoRoot(), ...CASE_FILE_SYSTEM_PROMPT), 'utf-8'),
-    port: legalResearchPort([]),
+    port: await legalResearchPort([]),
     now: () => new Date(),
   };
   const { cases } = readJson<{ cases: DemoCase[] }>(configPath(CASE_FILE_DEMO_CONFIG));
-  const onlySettlement = process.argv[2];
+  const onlySettlement = process.argv.slice(2).find((arg) => !arg.startsWith(FLAG_PREFIX));
   const selected = cases.filter(
     (demoCase) => !onlySettlement || demoCase.settlement_id === onlySettlement,
   );

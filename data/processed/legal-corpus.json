@@ -1,0 +1,439 @@
+{
+  "version": 1,
+  "live_queries_used": 16,
+  "searches": [
+    {
+      "kind": "dictamen",
+      "query": "transferencia terrenos fiscales SERVIU Plan de Emergencia Habitacional Ley 21.450",
+      "retrieved_at": "2026-12-06T04:19:05.265Z",
+      "result_count": 1
+    },
+    {
+      "kind": "ruling",
+      "query": "desalojo campamento terreno fiscal Valparaíso",
+      "retrieved_at": "2026-12-06T04:19:06.978Z",
+      "result_count": 5
+    },
+    {
+      "kind": "dictamen",
+      "query": "certificado de informaciones previas área de riesgo uso habitacional plan regulador",
+      "retrieved_at": "2026-12-06T04:19:07.090Z",
+      "result_count": 5
+    },
+    {
+      "kind": "dictamen",
+      "query": "área de riesgo incendio forestal plan regulador vivienda social",
+      "retrieved_at": "2026-12-06T04:19:11.238Z",
+      "result_count": 2
+    },
+    {
+      "kind": "dictamen",
+      "query": "Ley 20.234 saneamiento loteos irregulares urbanización permiso",
+      "retrieved_at": "2026-12-06T04:19:11.433Z",
+      "result_count": 2
+    },
+    {
+      "kind": "ruling",
+      "query": "desalojo campamento terreno fiscal Viña del Mar",
+      "retrieved_at": "2026-12-06T04:18:28.551Z",
+      "result_count": 5
+    },
+    {
+      "kind": "dictamen",
+      "query": "certificado de informaciones previas efectos permiso de edificación vivienda social",
+      "retrieved_at": "2026-12-06T04:18:28.570Z",
+      "result_count": 5
+    },
+    {
+      "kind": "dictamen",
+      "query": "área de riesgo remoción en masa incendio plan regulador permiso edificación Valparaíso",
+      "retrieved_at": "2026-12-06T04:18:33.237Z",
+      "result_count": 0
+    },
+    {
+      "kind": "dictamen",
+      "query": "Bienes Nacionales calificación terreno fiscal apto vivienda social transferencia SERVIU",
+      "retrieved_at": "2026-12-06T04:18:33.291Z",
+      "result_count": 0
+    },
+    {
+      "kind": "dictamen",
+      "query": "certificado de factibilidad agua potable alcantarillado empresa sanitaria permiso de edificación",
+      "retrieved_at": "2026-12-06T04:18:33.334Z",
+      "result_count": 5
+    }
+  ],
+  "dictamenes": [
+    {
+      "topic": "transferencia terrenos fiscales SERVIU Plan de Emergencia Habitacional Ley 21.450",
+      "route": "/cl/contraloria-cl/dictamenes-search/v1",
+      "retrieved_at": "2026-12-06T04:18:28.520Z",
+      "hit": {
+        "id": "E506992N24",
+        "number": "E506992",
+        "year": 2024,
+        "title": "Dictamen E506992/2024 de la Contraloría",
+        "date": "2024-07-01",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/E506992N24/html",
+        "text": "No existe disposición legal que autorice a las municipalidades para dictar o celebrar actos o contratos que tengan por objeto satisfacer el interés de los propios funcionarios del municipio."
+      }
+    },
+    {
+      "topic": "certificado de informaciones previas área de riesgo uso habitacional plan regulador",
+      "route": "/cl/contraloria-cl/dictamenes-search/v1",
+      "retrieved_at": "2026-12-06T04:19:07.090Z",
+      "hit": {
+        "id": "D293N26",
+        "number": "D293",
+        "year": 2026,
+        "title": "Dictamen D293/2026 de la Contraloría",
+        "date": "2026-05-20",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/D293N26/html",
+        "text": "Atiende reclamaciones relativas a la actualización del [destinatario]."
+      }
+    },
+    {
+      "topic": "certificado de informaciones previas área de riesgo uso habitacional plan regulador",
+      "route": "/cl/contraloria-cl/dictamenes-search/v1",
+      "retrieved_at": "2026-12-06T04:18:28.570Z",
+      "hit": {
+        "id": "E10529N25",
+        "number": "E10529",
+        "year": 2025,
+        "title": "Dictamen E10529/2025 de la Contraloría",
+        "date": "2025-01-21",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/E10529N25/html",
+        "text": "No procede exigir la presentación al director de obras municipales de un proyecto de accesibilidad universal respecto de obras de repavimentación en situaciones que indica. El cumplimiento de las normas de accesibilidad universal no es requisito para el otorgamiento de un permiso de edificación ni de su recepción definitiva."
+      }
+    },
+    {
+      "topic": "certificado de informaciones previas área de riesgo uso habitacional plan regulador",
+      "route": "/cl/contraloria-cl/dictamenes-search/v1",
+      "retrieved_at": "2026-12-06T04:19:07.090Z",
+      "hit": {
+        "id": "001884N22",
+        "number": "1884",
+        "year": 2022,
+        "title": "Dictamen 1884/2022 de la Contraloría",
+        "date": "2022-09-02",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/001884N22/html",
+        "text": "Informa sobre la resolución N° 4, de 2022, del [destinatario], que promulga la actualización del plan regulador comunal de Limache."
+      }
+    },
+    {
+      "topic": "certificado de informaciones previas área de riesgo uso habitacional plan regulador",
+      "route": "/cl/contraloria-cl/dictamenes-search/v1",
+      "retrieved_at": "2026-12-06T04:19:07.090Z",
+      "hit": {
+        "id": "020085N17",
+        "number": "20085",
+        "year": 2017,
+        "title": "Dictamen 20085/2017 de la Contraloría",
+        "date": "2017-06-01",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/020085N17/html",
+        "text": "Sobre procedencia de aplicar procedimiento de regularización en conformidad con la ley N° 20.234, a loteo que indica de la comuna de [destinatario]."
+      }
+    },
+    {
+      "topic": "certificado de informaciones previas área de riesgo uso habitacional plan regulador",
+      "route": "/cl/contraloria-cl/dictamenes-search/v1",
+      "retrieved_at": "2026-12-06T04:19:07.090Z",
+      "hit": {
+        "id": "003205N17",
+        "number": "3205",
+        "year": 2017,
+        "title": "Dictamen 3205/2017 de la Contraloría",
+        "date": "2017-01-31",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/003205N17/html",
+        "text": "No procede que el plan regulador comunal reglamente materia ajena a su competencia y que se encuentra normada en el artículo 1.13.7 de la Ordenanza General de Urbanismo y Construcciones."
+      }
+    },
+    {
+      "topic": "área de riesgo incendio forestal plan regulador vivienda social",
+      "route": "/cl/contraloria-cl/dictamenes-search/v1",
+      "retrieved_at": "2026-12-06T04:19:11.238Z",
+      "hit": {
+        "id": "068122N09",
+        "number": "68122",
+        "year": 2009,
+        "title": "Dictamen 68122/2009 de la Contraloría",
+        "date": "2009-12-07",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/068122N09/html",
+        "text": "Informa sobre el Plan Regulador Comunal de Victoria, correspondiente a los Centros Urbanos que indica, aprobada por resolución del [destinatario]."
+      }
+    },
+    {
+      "topic": "área de riesgo incendio forestal plan regulador vivienda social",
+      "route": "/cl/contraloria-cl/dictamenes-search/v1",
+      "retrieved_at": "2026-12-06T04:19:11.238Z",
+      "hit": {
+        "id": "031416N09",
+        "number": "31416",
+        "year": 2009,
+        "title": "Dictamen 31416/2009 de la Contraloría",
+        "date": "2009-06-16",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/031416N09/html",
+        "text": "Se refiere a resolución del [destinatario], por la que se promulga el Plan Regulador Comunal de Loncoche, correspondiente a los centros urbanos de Loncoche, La Paz y Huiscapi."
+      }
+    },
+    {
+      "topic": "Ley 20.234 saneamiento loteos irregulares urbanización permiso",
+      "route": "/cl/contraloria-cl/dictamenes-search/v1",
+      "retrieved_at": "2026-12-06T04:19:11.433Z",
+      "hit": {
+        "id": "D422N26",
+        "number": "D422",
+        "year": 2026,
+        "title": "Dictamen D422/2026 de la Contraloría",
+        "date": "2026-09-28",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/D422N26/html",
+        "text": "No corresponde aplicar a las solicitudes de regularización del decreto ley N° 2.695, de 1979, que se encontraban pendientes a la data de la publicación de la ley N° 21.477, las modificaciones que ésta incorporó, en los términos que se indican."
+      }
+    },
+    {
+      "topic": "Ley 20.234 saneamiento loteos irregulares urbanización permiso",
+      "route": "/cl/contraloria-cl/dictamenes-search/v1",
+      "retrieved_at": "2026-12-06T04:19:11.433Z",
+      "hit": {
+        "id": "0E6848N25",
+        "number": "E6848",
+        "year": 2025,
+        "title": "Dictamen E6848/2025 de la Contraloría",
+        "date": "2025-01-15",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/0E6848N25/html",
+        "text": "Modificaciones incorporadas por la ley N° 21.477 al procedimiento de saneamiento y regularización de loteos, sólo serían aplicables a las solicitudes relativas a asentamientos irregulares en trámite a su publicación, según su artículo primero transitorio, en los términos que se señalan."
+      }
+    },
+    {
+      "topic": "certificado de informaciones previas efectos permiso de edificación vivienda social",
+      "route": "/cl/contraloria-cl/dictamenes-search/v1",
+      "retrieved_at": "2026-12-06T04:18:28.570Z",
+      "hit": {
+        "id": "E111407N25",
+        "number": "E111407",
+        "year": 2025,
+        "title": "Dictamen E111407/2025 de la Contraloría",
+        "date": "2025-07-03",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/E111407N25/html",
+        "text": "Atiende denuncias sobre la actuación de la [destinatario]."
+      }
+    },
+    {
+      "topic": "certificado de informaciones previas efectos permiso de edificación vivienda social",
+      "route": "/cl/contraloria-cl/dictamenes-search/v1",
+      "retrieved_at": "2026-12-06T04:18:28.570Z",
+      "hit": {
+        "id": "00E310N25",
+        "number": "E310",
+        "year": 2025,
+        "title": "Dictamen E310/2025 de la Contraloría",
+        "date": "2025-01-02",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/00E310N25/html",
+        "text": "Las áreas de riesgos de un plan regulador intercomunal deben aplicarse en el territorio de dicho plan. Por ello, los certificados de informaciones previas y permisos de edificación que indica, emitidos por la [destinatario] con posterioridad a su entrada en vigor, sin reconocer esas áreas, no se ajusta a derecho"
+      }
+    },
+    {
+      "topic": "certificado de informaciones previas efectos permiso de edificación vivienda social",
+      "route": "/cl/contraloria-cl/dictamenes-search/v1",
+      "retrieved_at": "2026-12-06T04:18:28.570Z",
+      "hit": {
+        "id": "E357187N23",
+        "number": "E357187",
+        "year": 2023,
+        "title": "Dictamen E357187/2023 de la Contraloría",
+        "date": "2023-06-15",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/E357187N23/html",
+        "text": "Corresponde a la Superintendencia del Medio Ambiente y al [destinatario] determinar, en cada caso, si un proyecto o actividad a ejecutarse en áreas de protección de recursos de valor natural definidas en un instrumento de planificación territorial, debe ingresar al sistema de evaluación de impacto ambiental. La Secretaría Regional Ministerial de Vivienda y Urbanismo debe cautelar el cumplimiento de las normas aplicables a subdivisiones y construcciones en dichas áreas. [destinatario] debe adecuar instrucciones que indica. Complementa dictamen Nº E39766, de 2020."
+      }
+    },
+    {
+      "topic": "certificado de factibilidad agua potable alcantarillado empresa sanitaria permiso de edificación",
+      "route": "/cl/contraloria-cl/dictamenes-search/v1",
+      "retrieved_at": "2026-12-06T04:18:33.334Z",
+      "hit": {
+        "id": "E280428N22",
+        "number": "E280428",
+        "year": 2022,
+        "title": "Dictamen E280428/2022 de la Contraloría",
+        "date": "2022-11-23",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/E280428N22/html",
+        "text": "[destinatario] pueden aprobar proyectos particulares de agua potable y alcantarillado, siempre que se cumpla con las condiciones que exige la normativa. Complementa dictamen N° 102.845, de 2015, de esta Contraloría General. Reconsidera el oficio E208889, de 2022, de la Contraloría Regional de Valparaíso."
+      }
+    },
+    {
+      "topic": "certificado de factibilidad agua potable alcantarillado empresa sanitaria permiso de edificación",
+      "route": "/cl/contraloria-cl/dictamenes-search/v1",
+      "retrieved_at": "2026-12-06T04:18:33.334Z",
+      "hit": {
+        "id": "090563N16",
+        "number": "90563",
+        "year": 2016,
+        "title": "Dictamen 90563/2016 de la Contraloría",
+        "date": "2016-12-19",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/090563N16/html",
+        "text": "No acoge reclamo sobre emisión de permiso de edificación que indica por la Dirección de Obras de la Municipalidad de Santiago."
+      }
+    },
+    {
+      "topic": "certificado de factibilidad agua potable alcantarillado empresa sanitaria permiso de edificación",
+      "route": "/cl/contraloria-cl/dictamenes-search/v1",
+      "retrieved_at": "2026-12-06T04:18:33.334Z",
+      "hit": {
+        "id": "102845N15",
+        "number": "102845",
+        "year": 2015,
+        "title": "Dictamen 102845/2015 de la Contraloría",
+        "date": "2015-12-30",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/102845N15/html",
+        "text": "Las Secretarías Regionales Ministeriales de Salud poseen atribuciones para ponderar la procedencia de los proyectos de agua potable particulares."
+      }
+    },
+    {
+      "topic": "certificado de factibilidad agua potable alcantarillado empresa sanitaria permiso de edificación",
+      "route": "/cl/contraloria-cl/dictamenes-search/v1",
+      "retrieved_at": "2026-12-06T04:18:33.334Z",
+      "hit": {
+        "id": "073004N15",
+        "number": "73004",
+        "year": 2015,
+        "title": "Dictamen 73004/2015 de la Contraloría",
+        "date": "2015-09-11",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/073004N15/html",
+        "text": "Sobre la juridicidad de los permisos de edificación y demás actuaciones que se indican, de la [destinatario]."
+      }
+    },
+    {
+      "topic": "certificado de factibilidad agua potable alcantarillado empresa sanitaria permiso de edificación",
+      "route": "/cl/contraloria-cl/dictamenes-search/v1",
+      "retrieved_at": "2026-12-06T04:18:33.334Z",
+      "hit": {
+        "id": "059370N14",
+        "number": "59370",
+        "year": 2014,
+        "title": "Dictamen 59370/2014 de la Contraloría",
+        "date": "2014-08-05",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/059370N14/html",
+        "text": "Sobre solicitud de reconsideración del oficio N° 9.846, de 2013, de la [destinatario]."
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "topic": "desalojo campamento terreno fiscal Valparaíso",
+      "route": "/cl/pjud/supreme-court-rulings-search/v1",
+      "retrieved_at": "2026-12-06T04:19:06.978Z",
+      "hit": {
+        "court": "Corte Suprema",
+        "rol": "34814-2025",
+        "title": "Fallo de Corte Suprema, rol 34814-2025",
+        "date": "2025-11-19",
+        "url": null,
+        "text": "Recurso: (CIVIL) APELACIÓN PROTECCIÓN. Descriptores: Acto ilegal; Derecho de propiedad; Principio de proporcionalidad; Principio de razonabilidad; Recurso de protección; Derecho a la igualdad ante la ley; Plazo del recurso de protección; Protecciones en contra de particulares; Dignidad de las personas; Plazo razonable; Ocupación irregular de terrenos; Persona adulto mayor; Principio de coordinación de los órganos administrativos; Ocupación de bien inmueble; Migrante, obligación de protección; Alta vulnerabilidad social; Toma o asentamiento irregular; Conservación de los bienes; Alojamiento alternativo; Persona con discapacidad; Delito de usurpación; Protección de niños, niñas y adolescentes; Investigación penal pendiente; Falta de celeridad en tramitación de acciones legales; Uso razonal y proporcional de la fuerza pública; Mujeres jefas de hogar. Normas citadas: CONSTITUCION POLITICA DE LA REPUBLICA DE CHILE ART. 20; AUTO ACORDADO S/N ART. S/N. Resultado: REVOCADA SENTENCIA APELADA."
+      }
+    },
+    {
+      "topic": "desalojo campamento terreno fiscal Valparaíso",
+      "route": "/cl/pjud/appeals-court-rulings-search/v1",
+      "retrieved_at": "2026-12-06T04:18:28.551Z",
+      "hit": {
+        "court": "C.A. de Valparaiso",
+        "rol": "6411-2025",
+        "title": "Fallo de C.A. de Valparaiso, rol 6411-2025",
+        "date": "2026-08-12",
+        "url": null,
+        "text": "Recurso: Protección-Protección. Resultado: RECHAZADA."
+      }
+    },
+    {
+      "topic": "desalojo campamento terreno fiscal Valparaíso",
+      "route": "/cl/pjud/supreme-court-rulings-search/v1",
+      "retrieved_at": "2026-12-06T04:19:06.978Z",
+      "hit": {
+        "court": "Corte Suprema",
+        "rol": "28274-2024",
+        "title": "Fallo de Corte Suprema, rol 28274-2024",
+        "date": "2025-08-18",
+        "url": null,
+        "text": "Recurso: (CIVIL) APELACIÓN PROTECCIÓN. Descriptores: Carabineros de Chile; Derecho de propiedad; Recurso de protección; Derecho a la igualdad ante la ley; Ministerio del Interior y Seguridad Pública; Protecciones en contra de particulares; Desalojo; Plazo de seis meses; Auxilio de la fuerza pública; Notificación por cédula; Ocupación irregular de terrenos; Principio de coordinación de los órganos administrativos; Destrucción de propiedad; Principios de derecho internacional; Campamento; Ocupación de bien inmueble; Demora excesiva en la tramitación; Toma o asentamiento irregular; Alojamiento alternativo; Remite antecedentes al ministerio público; Problema social; Uso racional y proporcional de la fuerza; Comité habitacional; Dignidad de la persona. Normas citadas: CONSTITUCION POLITICA DE LA REPUBLICA DE CHILE ART. 19. Resultado: REVOCADA SENTENCIA APELADA."
+      }
+    },
+    {
+      "topic": "desalojo campamento terreno fiscal Valparaíso",
+      "route": "/cl/pjud/appeals-court-rulings-search/v1",
+      "retrieved_at": "2026-12-06T04:19:06.978Z",
+      "hit": {
+        "court": "C.A. de Valparaiso",
+        "rol": "5868-2025",
+        "title": "Fallo de C.A. de Valparaiso, rol 5868-2025",
+        "date": "2025-12-09",
+        "url": null,
+        "text": "Recurso: Protección-Protección. Resultado: RECHAZADA."
+      }
+    },
+    {
+      "topic": "desalojo campamento terreno fiscal Valparaíso",
+      "route": "/cl/pjud/supreme-court-rulings-search/v1",
+      "retrieved_at": "2026-12-06T04:19:06.978Z",
+      "hit": {
+        "court": "Corte Suprema",
+        "rol": "61205-2024",
+        "title": "Fallo de Corte Suprema, rol 61205-2024",
+        "date": "2025-06-09",
+        "url": null,
+        "text": "Recurso: (CIVIL) APELACIÓN PROTECCIÓN. Resultado: REVOCADA SENTENCIA APELADA."
+      }
+    },
+    {
+      "topic": "desalojo campamento terreno fiscal Viña del Mar",
+      "route": "/cl/pjud/appeals-court-rulings-search/v1",
+      "retrieved_at": "2026-12-06T04:18:28.551Z",
+      "hit": {
+        "court": "C.A. de Valparaiso",
+        "rol": "1290-2025",
+        "title": "Fallo de C.A. de Valparaiso, rol 1290-2025",
+        "date": "2025-06-25",
+        "url": null,
+        "text": "Recurso: Protección-Protección. Resultado: RECHAZADA."
+      }
+    },
+    {
+      "topic": "desalojo campamento terreno fiscal Viña del Mar",
+      "route": "/cl/pjud/appeals-court-rulings-search/v1",
+      "retrieved_at": "2026-12-06T04:18:28.551Z",
+      "hit": {
+        "court": "C.A. de Valparaiso",
+        "rol": "5091-2023",
+        "title": "Fallo de C.A. de Valparaiso, rol 5091-2023",
+        "date": "2023-07-31",
+        "url": null,
+        "text": "Recurso: Protección-Protección. Resultado: ACOGIDA."
+      }
+    },
+    {
+      "topic": "desalojo campamento terreno fiscal Viña del Mar",
+      "route": "/cl/pjud/appeals-court-rulings-search/v1",
+      "retrieved_at": "2026-12-06T04:18:28.551Z",
+      "hit": {
+        "court": "C.A. de Valparaiso",
+        "rol": "1634-2019",
+        "title": "Fallo de C.A. de Valparaiso, rol 1634-2019",
+        "date": "2019-05-15",
+        "url": null,
+        "text": "Recurso: Protección-Protección. Resultado: RECHAZADA."
+      }
+    },
+    {
+      "topic": "desalojo campamento terreno fiscal Viña del Mar",
+      "route": "/cl/pjud/appeals-court-rulings-search/v1",
+      "retrieved_at": "2026-12-06T04:18:28.551Z",
+      "hit": {
+        "court": "C.A. de Valparaiso",
+        "rol": "6439-2016",
+        "title": "Fallo de C.A. de Valparaiso, rol 6439-2016",
+        "date": "2016-11-17",
+        "url": null,
+        "text": "Recurso: Protección-Protección. Resultado: RECHAZADA."
+      }
+    }
+  ]
+}

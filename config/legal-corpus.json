@@ -1,0 +1,27 @@
+{
+  "version": "0.1.0",
+  "decided_by": "propuesta de la rama feat/legal-corpus, pendiente de revisión del orquestador",
+  "search": {
+    "max_results": 5,
+    "min_corpus_results": 3,
+    "min_match_ratio": 0.5,
+    "min_token_length": 3,
+    "stem_length": 6
+  },
+  "quota": {
+    "per_run_limit": 4,
+    "total_limit": 22,
+    "used_before_corpus": 16
+  },
+  "topics": {
+    "dictamenes": [
+      "destinación de terrenos fiscales a vivienda social",
+      "uso residencial en terreno fiscal plan regulador"
+    ],
+    "rulings": ["desalojo en campamentos sobre terreno fiscal"],
+    "settlement_templates": {
+      "dictamenes": [],
+      "rulings": ["campamento {name} {commune} terreno fiscal"]
+    }
+  }
+}

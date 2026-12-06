@@ -77,6 +77,7 @@ Si el domingo a las 08:00 la arquitectura completa no funciona de punta a punta,
 | T22 | Frontend: indicador de robustez con simulación de pesos perturbados | P4 | pendiente | Muestra el porcentaje de escenarios en que el primero se mantiene |
 | T23 | Acta de decisión: `POST/GET /api/decisions`, validación, hash en el servidor y registro en DynamoDB y S3 versionado; descarga en JSON o PDF | P3 + P4 | pendiente | El acta valida, se puede recuperar por id y su hash cambia si se altera |
 | T25 | Endpoint `POST /api/voice/query` para la herramienta de ElevenLabs | P3 | pendiente | Responde en menos de 3 s con texto simple y sin promesas |
+| T29 | Llenar el corpus legal en vivo antes de la demo: correr `npm run legal-corpus -w backend/pipeline` con la llave de Croma y subir el corpus a S3 para el worker | P2 + P1 | pendiente | `data/processed/legal-corpus.json` tiene dictámenes y fallos para los temas y campamentos de la demo, `live_queries_used` no pasa del límite de `config/legal-corpus.json` y una ejecución del agente con `--use-corpus` no gasta consultas de Croma |
 
 ## Verificaciones pendientes (no son código)
 

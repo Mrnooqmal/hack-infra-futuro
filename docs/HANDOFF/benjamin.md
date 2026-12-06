@@ -6,6 +6,13 @@
 ## Herramienta y cuenta en uso
 Claude Code, perfil AWS local `hif`
 
+## Corpus legal local (rama feat/legal-corpus, sin commit)
+- El agente busca primero en `data/processed/legal-corpus.json` (dictámenes y fallos ya depurados, con consulta, ruta de Croma y `retrieved_at`) y solo consulta Croma si el corpus no alcanza y la cuota lo permite. Decisión en `knowledge/decisions/legal-corpus.md` (draft); valores en `config/legal-corpus.json`.
+- El corpus quedó sembrado con `--import-existing` desde `sources.json` y `agent-runs`: 18 dictámenes, 9 fallos y 10 consultas registradas. `live_queries_used` parte en 16.
+- Probar: `npm run legal-corpus -w backend/pipeline -- --dry-run` (no llama a Croma) y `npm test`. Para que el agente use el corpus: `npm run case-files -w backend/pipeline -- --use-corpus`.
+- Toca código de otros en `backend/pipeline/src/commands/case-files.ts` (bandera `--use-corpus`, `legalResearchPort` pasó a async).
+- Falta: llenar el corpus en vivo (T29); conectar el decorador en el worker con `createS3CorpusStore`, las variables `LEGAL_CORPUS_BUCKET` y `LEGAL_CORPUS_OBJECT_KEY`, el bucket y el permiso IAM (no hecho, es de la API); agregar `.env.example` con esas dos claves.
+
 ## T05 y T20, motor de reglas (rama feat/engine-rules, en revisión)
 - `npm run evaluate` en `backend/pipeline` genera `data/processed/evaluations.json` (uno por campamento) y `commune_summary.json` (uno por comuna). Valida con Ajv y revisa que cada `source_id` exista en `sources.json`.
 - Reglas, fórmulas y tabla de riesgo en `knowledge/decisions/engine-rules.md`. Todo sale de `config/rules.json` (versión 0.2.0): se quitaron `weights` de nivel superior y `hard_constraints_not_weightable`; los perfiles suman 1,0 y hay prueba.
