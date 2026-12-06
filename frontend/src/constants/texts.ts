@@ -280,6 +280,8 @@ export const TEXTS = {
     verdict: {
       title: 'Veredicto',
       type: 'Tipo: {type}',
+      classifiedByAgent: 'Clasificado por el agente: {note}',
+      classifiedByAgentNoNote: 'Clasificado por el agente.',
       steps: 'Paso: {steps}',
       unidentified:
         'No se reconoció el tipo de documento. Revisa que sea un documento del trámite.',

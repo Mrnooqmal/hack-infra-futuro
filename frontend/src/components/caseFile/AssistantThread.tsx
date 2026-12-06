@@ -6,6 +6,7 @@ import { fillTemplate } from '../map/format';
 import { Spinner } from '../ui';
 import { buildThread, type ThreadItem } from './assistantThread';
 import { isInProgress, type DocumentEntry } from './documentModel';
+import { agentNote } from './agentNote';
 import { documentsOf } from './AssistantSummary';
 import { SourceRefs } from './SourceRefs';
 import styles from './Conversation.module.css';
@@ -33,6 +34,7 @@ const documentLines = (doc: DocumentEntry, report: Report): string[] => {
   ).length;
   return [
     fillTemplate(T.classified, { name, type: review.title ?? C.evidence.unknownType }),
+    ...(review.identified_by === 'agent' ? [agentNote(review.identification_note)] : []),
     steps.length > 0
       ? fillTemplate(T.goesTo, {
           steps: steps

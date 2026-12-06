@@ -22,7 +22,7 @@ export const DOCUMENT_UPLOAD = {
 export const SPEECH_LANG = 'es-CL';
 
 export const CASE_FILE_FEATURES = {
-  agentChat: false,
+  agentChat: true,
   stepConfirmation: false,
 } as const;
 
