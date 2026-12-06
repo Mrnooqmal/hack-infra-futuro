@@ -13,3 +13,5 @@ export const HTTP_STATUS = {
 export const JSON_CONTENT_TYPE = 'application/json';
 
 export const IDEMPOTENCY_HEADER = 'idempotency-key';
+
+export const TEXT_CONTENT_TYPE = 'text/plain; charset=utf-8';

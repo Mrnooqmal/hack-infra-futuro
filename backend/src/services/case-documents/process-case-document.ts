@@ -1,0 +1,151 @@
+import type { ApiError, CaseDocument } from '@hif/contracts';
+import { EXTRACTION_ERROR_CODES } from '../../constants/case-documents';
+import {
+  EXTRACTION_ERROR_MESSAGES,
+  GENERIC_EXTRACTION_ERROR,
+} from '../../constants/case-document-messages';
+import { DOCUMENT_STATUS } from '../../constants/document-uploads';
+import type { Logger } from '../../logging/logger';
+import {
+  cleanTextObjectKey,
+  originalObjectKey,
+  type DocumentLocation,
+} from '../../repositories/case-document-keys';
+import type { CaseDocumentsRepository } from '../../repositories/case-documents-repository';
+import type { DocumentObjectStore } from '../../repositories/document-object-store';
+import { DocumentExtractionError, extractDocument } from './extract-document';
+
+export interface ProcessDocumentDeps {
+  documents: CaseDocumentsRepository;
+  objects: DocumentObjectStore;
+  readScannedPdf: (bytes: Uint8Array) => Promise<string>;
+  documentsPrefix: string;
+  maxBytes: number;
+  maxReceives: number;
+  now: () => Date;
+  logger: Logger;
+}
+
+export interface ProcessDocumentContext {
+  traceId: string;
+  receiveCount: number;
+}
+
+export type ProcessDocumentOutcome = 'ready' | 'failed' | 'skipped' | 'missing';
+
+const FINISHED_STATUSES: string[] = [DOCUMENT_STATUS.ready, DOCUMENT_STATUS.failed];
+
+const extractAndStore = async (
+  document: CaseDocument,
+  deps: ProcessDocumentDeps,
+): Promise<void> => {
+  const { settlement_id: settlementId, document_id: documentId } = document;
+  const originalKey = originalObjectKey(deps.documentsPrefix, settlementId, documentId);
+  const size = await deps.objects.sizeOf(originalKey);
+  if (size === null) {
+    throw new Error('Original object not found');
+  }
+  if (size > deps.maxBytes) {
+    throw new DocumentExtractionError(EXTRACTION_ERROR_CODES.tooLarge);
+  }
+  const bytes = await deps.objects.readBytes(originalKey);
+  const result = await extractDocument(
+    { bytes, contentType: document.content_type },
+    { maxBytes: deps.maxBytes, readScannedPdf: deps.readScannedPdf },
+  );
+  await deps.objects.writeText(
+    cleanTextObjectKey(deps.documentsPrefix, settlementId, documentId),
+    result.text,
+  );
+  const completed = await deps.documents.complete(settlementId, documentId, {
+    extraction: result.extraction,
+    pages: result.pages,
+    updatedAt: deps.now().toISOString(),
+  });
+  deps.logger.info('document_extracted', {
+    settlement_id: settlementId,
+    document_id: documentId,
+    extraction: result.extraction,
+    pages: result.pages,
+    size_bytes: size,
+    state_updated: completed,
+  });
+};
+
+const markFailed = async (
+  location: DocumentLocation,
+  error: Pick<ApiError, 'code' | 'message'>,
+  context: ProcessDocumentContext,
+  deps: ProcessDocumentDeps,
+): Promise<void> => {
+  await deps.documents.fail(location.settlementId, location.documentId, {
+    error: { ...error, trace_id: context.traceId },
+    updatedAt: deps.now().toISOString(),
+  });
+  deps.logger.error('document_extraction_failed', {
+    settlement_id: location.settlementId,
+    document_id: location.documentId,
+    code: error.code,
+  });
+};
+
+const handleFailure = async (
+  error: unknown,
+  location: DocumentLocation,
+  context: ProcessDocumentContext,
+  deps: ProcessDocumentDeps,
+): Promise<ProcessDocumentOutcome> => {
+  if (error instanceof DocumentExtractionError) {
+    await markFailed(
+      location,
+      { code: error.code, message: EXTRACTION_ERROR_MESSAGES[error.code] },
+      context,
+      deps,
+    );
+    return 'failed';
+  }
+  if (context.receiveCount >= deps.maxReceives) {
+    await markFailed(location, GENERIC_EXTRACTION_ERROR, context, deps);
+    return 'failed';
+  }
+  deps.logger.error('document_extraction_retry', {
+    settlement_id: location.settlementId,
+    document_id: location.documentId,
+    error: error instanceof Error ? error.name : 'unknown',
+    receives: context.receiveCount,
+  });
+  throw error;
+};
+
+export const processCaseDocument = async (
+  location: DocumentLocation,
+  context: ProcessDocumentContext,
+  deps: ProcessDocumentDeps,
+): Promise<ProcessDocumentOutcome> => {
+  const document = await deps.documents.get(location.settlementId, location.documentId);
+  if (!document) {
+    deps.logger.info('document_event_without_record', { document_id: location.documentId });
+    return 'missing';
+  }
+  if (FINISHED_STATUSES.includes(document.status)) {
+    deps.logger.info('document_already_finished', {
+      document_id: location.documentId,
+      status: document.status,
+    });
+    return 'skipped';
+  }
+  const claimed = await deps.documents.markProcessing(
+    location.settlementId,
+    location.documentId,
+    deps.now().toISOString(),
+  );
+  if (!claimed) {
+    return 'skipped';
+  }
+  try {
+    await extractAndStore(document, deps);
+    return 'ready';
+  } catch (error) {
+    return handleFailure(error, location, context, deps);
+  }
+};

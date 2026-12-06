@@ -44,6 +44,46 @@ export const memoryCaseDocuments = (): MemoryCaseDocuments => {
       [...items.values()]
         .filter((document) => document.settlement_id === settlementId)
         .map((document) => structuredClone(document)),
+    markProcessing: async (settlementId, documentId, updatedAt) => {
+      const current = items.get(keyOf(settlementId, documentId));
+      if (!current || !['pending_upload', 'processing'].includes(current.status)) {
+        return false;
+      }
+      items.set(keyOf(settlementId, documentId), {
+        ...current,
+        status: 'processing',
+        updated_at: updatedAt,
+      });
+      return true;
+    },
+    complete: async (settlementId, documentId, completion) => {
+      const current = items.get(keyOf(settlementId, documentId));
+      if (current?.status !== 'processing') {
+        return false;
+      }
+      items.set(keyOf(settlementId, documentId), {
+        ...current,
+        error: undefined,
+        status: 'ready',
+        extraction: completion.extraction,
+        pages: completion.pages,
+        updated_at: completion.updatedAt,
+      });
+      return true;
+    },
+    fail: async (settlementId, documentId, failure) => {
+      const current = items.get(keyOf(settlementId, documentId));
+      if (!current || !['pending_upload', 'processing'].includes(current.status)) {
+        return false;
+      }
+      items.set(keyOf(settlementId, documentId), {
+        ...current,
+        status: 'failed',
+        error: failure.error,
+        updated_at: failure.updatedAt,
+      });
+      return true;
+    },
   };
 };
 

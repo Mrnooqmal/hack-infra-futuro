@@ -85,3 +85,23 @@ variable "artifacts_cors_max_age_seconds" {
     error_message = "artifacts_cors_max_age_seconds must be greater than zero."
   }
 }
+
+variable "case_document_extractor_timeout_seconds" {
+  type    = number
+  default = 300
+
+  validation {
+    condition     = var.case_document_extractor_timeout_seconds > 0 && var.case_document_extractor_timeout_seconds <= 900
+    error_message = "case_document_extractor_timeout_seconds must be between 1 and 900."
+  }
+}
+
+variable "case_document_queue_max_receive_count" {
+  type    = number
+  default = 3
+
+  validation {
+    condition     = var.case_document_queue_max_receive_count >= 1
+    error_message = "case_document_queue_max_receive_count must be at least 1."
+  }
+}

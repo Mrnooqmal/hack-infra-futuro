@@ -119,3 +119,22 @@ variable "api_secret_keys" {
   type    = set(string)
   default = []
 }
+
+variable "case_document_queue_arn" {
+  type = string
+}
+
+variable "document_extractor_secret_keys" {
+  type    = set(string)
+  default = ["anthropic"]
+}
+
+variable "case_document_clean_object" {
+  type    = string
+  default = "clean.txt"
+
+  validation {
+    condition     = can(regex("^[^*?/]+$", var.case_document_clean_object))
+    error_message = "case_document_clean_object must be a plain file name without wildcards or slashes."
+  }
+}

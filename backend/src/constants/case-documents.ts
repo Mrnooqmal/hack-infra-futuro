@@ -19,3 +19,9 @@ export const EXTRACTION_ERROR_CODES = {
   tooManyPages: 'document_too_many_pages',
   empty: 'document_without_text',
 } as const;
+
+export const GENERIC_EXTRACTION_ERROR_CODE = 'document_extraction_failed';
+
+export const S3_OBJECT_CREATED_EVENT_PREFIX = 'ObjectCreated:';
+
+export const SQS_DEFAULT_RECEIVE_COUNT = 1;

@@ -58,6 +58,11 @@ custom:
     busyMaxReceives: 3
     maximumConcurrency: 5
     enabled: ${strToBool(${env:WORKER_ENABLED, 'false'})}
+  documentExtractor:
+    memorySize: 1024
+    batchSize: 1
+    maximumConcurrency: 2
+    enabled: ${strToBool(${env:EXTRACTOR_ENABLED, 'false'})}
   throttling:
     default:
       ThrottlingRateLimit: 20
@@ -173,6 +178,28 @@ functions:
           maximumConcurrency: ${self:custom.worker.maximumConcurrency}
           functionResponseType: ReportBatchItemFailures
           enabled: ${self:custom.worker.enabled}
+  documentExtractor:
+    name: ${self:custom.infra.documentExtractorFunctionName}
+    handler: src/handlers/documentExtractor.handler
+    role: ${self:custom.infra.documentExtractorRoleArn}
+    memorySize: ${self:custom.documentExtractor.memorySize}
+    timeout: ${self:custom.infra.documentExtractorTimeoutSeconds}
+    disableLogs: true
+    environment:
+      CASE_DOCUMENTS_TABLE_NAME: ${self:custom.infra.caseDocumentsTableName}
+      CASE_DOCUMENTS_PREFIX: ${self:custom.infra.caseDocumentsPrefix}
+      DOCUMENT_MAX_BYTES: ${self:custom.infra.documentMaxBytes}
+      DOCUMENT_EXTRACTION_MAX_RECEIVES: ${self:custom.infra.documentExtractionMaxReceives}
+      ANTHROPIC_API_KEY_PARAMETER_NAME: ${self:custom.infra.anthropicKeyParameterName}
+      ANTHROPIC_MODEL_EXTRACT: ${self:custom.infra.anthropicModelExtract}
+      ANTHROPIC_BASE_URL: ${self:custom.infra.anthropicBaseUrl}
+    events:
+      - sqs:
+          arn: ${self:custom.infra.caseDocumentQueueArn}
+          batchSize: ${self:custom.documentExtractor.batchSize}
+          maximumConcurrency: ${self:custom.documentExtractor.maximumConcurrency}
+          functionResponseType: ReportBatchItemFailures
+          enabled: ${self:custom.documentExtractor.enabled}
 
 resources:
   extensions:

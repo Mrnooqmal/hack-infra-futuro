@@ -41,3 +41,13 @@ output "anthropic_secret_key" {
 output "published_data_prefix" {
   value = var.published_data_prefix
 }
+
+output "document_extractor_role_arn" {
+  value = aws_iam_role.document_extractor.arn
+
+  depends_on = [aws_iam_role_policy.document_extractor]
+}
+
+output "document_extractor_function_name" {
+  value = local.document_extractor_function_name
+}

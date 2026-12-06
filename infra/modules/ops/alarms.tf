@@ -4,8 +4,9 @@ locals {
   alarm_actions             = [aws_sns_topic.alerts.arn]
 
   lambda_function_names = {
-    api    = var.api_function_name
-    worker = var.worker_function_name
+    api                = var.api_function_name
+    worker             = var.worker_function_name
+    document_extractor = var.document_extractor_function_name
   }
 }
 
@@ -25,6 +26,25 @@ resource "aws_cloudwatch_metric_alarm" "dead_letter_messages" {
 
   dimensions = {
     QueueName = var.dead_letter_queue_name
+  }
+}
+
+resource "aws_cloudwatch_metric_alarm" "case_document_dead_letter_messages" {
+  alarm_name          = "${var.name}-case-document-dead-letter-messages"
+  alarm_description   = "Messages are visible in the case document dead letter queue."
+  namespace           = "AWS/SQS"
+  metric_name         = "ApproximateNumberOfMessagesVisible"
+  statistic           = "Maximum"
+  comparison_operator = local.alarm_comparison_operator
+  threshold           = var.dead_letter_alarm.threshold
+  period              = var.dead_letter_alarm.period_seconds
+  evaluation_periods  = var.dead_letter_alarm.evaluation_periods
+  treat_missing_data  = local.alarm_missing_data
+  alarm_actions       = local.alarm_actions
+  ok_actions          = local.alarm_actions
+
+  dimensions = {
+    QueueName = var.case_document_dead_letter_queue_name
   }
 }
 

@@ -23,3 +23,4 @@
 - [decisions/legal-base-documents](legal-base-documents.md): LGUC, OGUC y D.L. 1.939 limpias en data/documents y citadas por artículo como uploaded_document.
 - [decisions/case-documents](case-documents.md): el encargado sube PDF, Word o texto y el agente los lee y los cita.
 - [decisions/case-documents-api](case-documents-api.md): API de subida de documentos del caso, tabla de metadatos, claves en S3, CORS y lectura del worker.
+- [decisions/case-document-extractor](case-document-extractor.md): Lambda que extrae el texto de los documentos del caso al llegar el original a S3.

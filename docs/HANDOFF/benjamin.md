@@ -294,3 +294,11 @@ Despliegue:
 5. En `backend/`: `npm run deploy`.
 6. En `infra`: poner `connect_backend = true` y repetir `plan` y `apply`.
 7. Subir el frontend compilado y `data/` al bucket web e invalidar la distribución.
+
+## T29: Lambda de extracción de documentos del caso (rama feat/document-extractor)
+
+- Hecho: Lambda `documentExtractor` (`backend/src/handlers/documentExtractor.ts`), servicio `process-case-document`, configuración `config/document-extractor.ts`, métodos `markProcessing`, `complete` y `fail` en el repositorio, almacén de objetos `document-object-store` y Terraform (cola de eventos con cola de errores, notificación del bucket, rol, política y log group). Concepto: [decisions/case-document-extractor](../../knowledge/decisions/case-document-extractor.md).
+- Falta: `terraform apply` y `serverless deploy` (no se ejecutaron), habilitar con `EXTRACTOR_ENABLED=true` y probar subiendo un PDF, un Word y un escaneado.
+- Claves nuevas para `.env` y `backend/.env.example` (no pude tocarlas): `EXTRACTOR_ENABLED` (por ejemplo `true`). `DOCUMENT_EXTRACTOR_TIMEOUT_SECONDS` y `DOCUMENT_EXTRACTION_MAX_RECEIVES` solo cuentan para `infraSource=local`, con valores por defecto.
+- Antes de aplicar: `terraform plan` debe mostrar solo recursos nuevos (colas, política, notificación del bucket, rol, política del rol, log group y parámetros SSM) y ningún cambio en la notificación existente, porque no había otra.
+- Probar: `npm test` en `backend/` (pruebas sin red) y `serverless package --param=infraSource=local`.

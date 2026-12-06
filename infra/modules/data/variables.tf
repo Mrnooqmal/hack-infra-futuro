@@ -76,3 +76,42 @@ variable "queue_max_receive_count" {
   type    = number
   default = 5
 }
+
+variable "case_documents_prefix" {
+  type = string
+
+  validation {
+    condition     = can(regex("^[^*?]+/$", var.case_documents_prefix))
+    error_message = "case_documents_prefix must end with a slash and contain no wildcards."
+  }
+}
+
+variable "case_document_original_suffix" {
+  type    = string
+  default = "/original"
+}
+
+variable "case_document_extractor_timeout_seconds" {
+  type    = number
+  default = 300
+}
+
+variable "case_document_queue_max_receive_count" {
+  type    = number
+  default = 3
+
+  validation {
+    condition     = var.case_document_queue_max_receive_count >= 1
+    error_message = "case_document_queue_max_receive_count must be at least 1."
+  }
+}
+
+variable "case_document_queue_visibility_multiplier" {
+  type    = number
+  default = 2
+
+  validation {
+    condition     = var.case_document_queue_visibility_multiplier >= 1
+    error_message = "case_document_queue_visibility_multiplier must be at least 1."
+  }
+}

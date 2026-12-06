@@ -50,6 +50,10 @@ output "report_queue_visibility_timeout_seconds" {
   value = aws_sqs_queue.report_jobs.visibility_timeout_seconds
 }
 
+output "case_document_dead_letter_queue_name" {
+  value = aws_sqs_queue.case_document_events_dead_letter.name
+}
+
 output "dead_letter_queue_name" {
   value = aws_sqs_queue.dead_letter.name
 }
@@ -60,4 +64,20 @@ output "secret_parameter_names" {
 
 output "secret_parameter_arns" {
   value = { for key, parameter in aws_ssm_parameter.secret : key => parameter.arn }
+}
+
+output "case_document_queue_url" {
+  value = aws_sqs_queue.case_document_events.url
+}
+
+output "case_document_queue_arn" {
+  value = aws_sqs_queue.case_document_events.arn
+}
+
+output "case_document_queue_max_receive_count" {
+  value = var.case_document_queue_max_receive_count
+}
+
+output "case_document_extractor_timeout_seconds" {
+  value = var.case_document_extractor_timeout_seconds
 }
