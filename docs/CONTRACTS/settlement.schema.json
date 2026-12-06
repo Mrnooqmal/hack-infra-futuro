@@ -44,7 +44,7 @@
         "fiscal",
         "unknown"
       ],
-      "description": "fiscal solo si el polígono cruza un inmueble de Bienes Nacionales. Nunca se infiere privado"
+      "description": "fiscal si el polígono cruza un inmueble de Bienes Nacionales o si el catastro oficial de campamentos 2026 del MINVU lo registra como fiscal, con su fuente. Nunca se infiere privado"
     },
     "fiscal_land_ids": {
       "type": "array",
