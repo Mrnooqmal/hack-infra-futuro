@@ -3,6 +3,7 @@ import styles from './Tabs.module.css';
 export type TabOption<T extends string> = {
   id: T;
   label: string;
+  count?: number;
 };
 
 type TabsProps<T extends string> = {
@@ -35,6 +36,7 @@ export const Tabs = <T extends string>({
         onClick={() => onChange(option.id)}
       >
         {option.label}
+        {option.count !== undefined && <span className={styles.count}>{option.count}</span>}
       </button>
     ))}
   </div>

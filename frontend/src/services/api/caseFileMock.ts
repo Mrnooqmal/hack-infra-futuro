@@ -1,0 +1,297 @@
+import type { AgentRun, Report, ReportJob, Source } from '@hif/contracts';
+import { MOCK_AGENT } from '../../constants/caseFile';
+import type { CaseFileApi } from './caseFile';
+
+const MOCK_MODEL = 'modelo-simulado';
+const MOCK_LIMITS = { max_tool_calls: 20, max_cost_usd: 1 };
+const MOCK_COST_PER_STEP_USD = 0.02;
+const MOCK_TOKENS_PER_STEP = { input: 2400, output: 320 };
+
+type MockStep = Pick<AgentRun['steps'][number], 'kind' | 'summary' | 'tool' | 'source_ids'>;
+
+const MOCK_SOURCES: Source[] = [
+  {
+    id: 'sii_mapas:ficticio-1',
+    type: 'sii_mapas',
+    title: 'SII Mapas, rol ficticio 0000-1',
+    reference: '0000-1',
+    excerpt: 'SITIO ERIAZO',
+    retrieved_at: '2026-12-06T09:00:00-03:00',
+  },
+  {
+    id: 'prc:ficticio:Z1',
+    type: 'prc',
+    title: 'Plan regulador, zona ficticia Z1',
+    reference: 'Z1',
+    excerpt: 'Usos permitidos: residencial, equipamiento.',
+    retrieved_at: '2026-12-06T09:00:00-03:00',
+  },
+  {
+    id: 'ley_chile:ficticio:art1',
+    type: 'ley_chile',
+    title: 'Norma ficticia, artículo 1',
+    reference: 'art. 1',
+    excerpt: 'Texto ficticio del artículo para la demostración.',
+    retrieved_at: '2026-12-06T09:00:00-03:00',
+  },
+  {
+    id: 'contraloria_dictamen:ficticio-1',
+    type: 'contraloria_dictamen',
+    title: 'Dictamen ficticio N 1',
+    reference: 'N 1',
+    excerpt: 'Materia ficticia sobre destinación de inmuebles fiscales.',
+    retrieved_at: '2026-12-06T09:00:00-03:00',
+  },
+  {
+    id: 'uploaded_document:ordenanza-ficticia',
+    type: 'uploaded_document',
+    title: 'Ordenanza del plan regulador (documento ficticio)',
+    reference: 'art. 10',
+    excerpt: 'Densidad máxima ficticia: 400 hab/ha.',
+    retrieved_at: '2026-12-06T09:00:00-03:00',
+  },
+];
+
+const MOCK_STEPS: MockStep[] = [
+  {
+    kind: 'plan',
+    summary: 'Datos ficticios. Terreno fiscal eriazo: busco destinación y requisitos de la ruta.',
+    tool: null,
+    source_ids: [],
+  },
+  {
+    kind: 'tool_call',
+    summary: 'Busco dictámenes sobre destinación de inmuebles fiscales a vivienda.',
+    tool: 'croma_search_dictamenes',
+    source_ids: ['contraloria_dictamen:ficticio-1'],
+  },
+  {
+    kind: 'tool_call',
+    summary: 'Busco artículos de la norma que regula la transferencia al SERVIU.',
+    tool: 'croma_search_ley_chile',
+    source_ids: ['ley_chile:ficticio:art1'],
+  },
+  {
+    kind: 'read_document',
+    summary: 'Leo la ordenanza cargada y extraigo la densidad máxima de la zona.',
+    tool: 'read_document',
+    source_ids: ['uploaded_document:ordenanza-ficticia'],
+  },
+  {
+    kind: 'check_requirement',
+    summary: 'Paso 1: el terreno figura como eriazo en el SII. Cumplido.',
+    tool: null,
+    source_ids: ['sii_mapas:ficticio-1'],
+  },
+  {
+    kind: 'check_requirement',
+    summary: 'Paso 2: no hay constancia de calificación de Bienes Nacionales. Falta.',
+    tool: null,
+    source_ids: [],
+  },
+  {
+    kind: 'draft',
+    summary: 'Preparo el borrador de solicitud de destinación a Bienes Nacionales.',
+    tool: null,
+    source_ids: ['ley_chile:ficticio:art1', 'sii_mapas:ficticio-1'],
+  },
+  {
+    kind: 'validation',
+    summary: 'Todas las afirmaciones tienen fuente con extracto. Ficha aceptada.',
+    tool: null,
+    source_ids: [],
+  },
+];
+
+const buildReport = (settlementId: string, runId: string, at: string): Report => ({
+  id: `report-${settlementId}`,
+  settlement_id: settlementId,
+  land_id: 'ficticio-1',
+  recommendation: 'relocate',
+  summary: {
+    text: 'Datos ficticios. El terreno rol 0000-1 es eriazo y su zona permite vivienda. Falta la calificación de Bienes Nacionales para pedir la transferencia.',
+    source_ids: ['sii_mapas:ficticio-1', 'prc:ficticio:Z1'],
+  },
+  criteria: [
+    {
+      key: 'residential_allowed',
+      label: 'Uso residencial permitido en la zona',
+      value: true,
+      passes: true,
+      source_ids: ['prc:ficticio:Z1'],
+    },
+    {
+      key: 'vacant_land',
+      label: 'Terreno eriazo',
+      value: true,
+      passes: true,
+      source_ids: ['sii_mapas:ficticio-1'],
+    },
+    {
+      key: 'fiscal_ownership',
+      label: 'Dominio fiscal confirmado',
+      value: null,
+      passes: null,
+      source_ids: [],
+    },
+  ],
+  legal_layer: [
+    {
+      kind: 'norm',
+      statement:
+        'El MINVU puede pedir la transferencia de terrenos fiscales calificados como aptos.',
+      source_ids: ['ley_chile:ficticio:art1'],
+    },
+    {
+      kind: 'dictamen',
+      statement: 'La destinación requiere acto administrativo de Bienes Nacionales.',
+      source_ids: ['contraloria_dictamen:ficticio-1'],
+    },
+  ],
+  procedure_route: {
+    template_id: 'fiscal_residential',
+    steps: [
+      {
+        order: 1,
+        title: 'Verificar condición del terreno',
+        requirement: 'El terreno está eriazo y sin ocupación.',
+        responsible: 'SERVIU',
+        legal_term_days: null,
+        legal_basis_source_ids: ['ley_chile:ficticio:art1'],
+        status: 'met',
+        evidence_source_ids: ['sii_mapas:ficticio-1'],
+      },
+      {
+        order: 2,
+        title: 'Calificación de Bienes Nacionales',
+        requirement: 'Bienes Nacionales calificó el terreno como apto para vivienda social.',
+        responsible: 'Bienes Nacionales',
+        legal_term_days: 60,
+        legal_basis_source_ids: ['ley_chile:ficticio:art1'],
+        status: 'missing',
+        evidence_source_ids: [],
+      },
+      {
+        order: 3,
+        title: 'Certificado de informaciones previas',
+        requirement: 'El CIP reconoce las áreas de riesgo vigentes.',
+        responsible: 'DOM',
+        legal_term_days: 7,
+        legal_basis_source_ids: ['contraloria_dictamen:ficticio-1'],
+        status: 'unknown',
+        evidence_source_ids: [],
+      },
+    ],
+  },
+  missing_data: ['Dominio fiscal: la fuente de Bienes Nacionales no tiene texto citable.'],
+  sources: MOCK_SOURCES,
+  rules_version: '0.1.0',
+  generated_at: at,
+  generated_by: 'live',
+  coverage: {
+    households: 120,
+    covered_households: 85,
+    gap_households: 35,
+    candidates_without_capacity: 0,
+    status: 'partial',
+  },
+  drafts: [
+    {
+      id: `draft-${settlementId}`,
+      kind: 'bbnn_destination_request',
+      title: 'Solicitud de destinación a Bienes Nacionales (borrador ficticio)',
+      body: 'Señor Secretario Regional Ministerial de Bienes Nacionales:\n\nTexto ficticio del borrador para la demostración. Se solicita la destinación del inmueble rol 0000-1 para un proyecto de vivienda social.\n\nSaluda atentamente,',
+      source_ids: ['ley_chile:ficticio:art1', 'sii_mapas:ficticio-1'],
+      status: 'draft',
+    },
+  ],
+  agent_run_id: runId,
+});
+
+type MockRun = { runId: string; startedAt: number };
+
+const runs = new Map<string, MockRun>();
+
+const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const stepCount = (run: MockRun) =>
+  Math.min(
+    MOCK_STEPS.length,
+    Math.floor((Date.now() - run.startedAt) / MOCK_AGENT.stepIntervalMs) + 1,
+  );
+
+const isDone = (run: MockRun) => stepCount(run) >= MOCK_STEPS.length;
+
+const toIso = (ms: number) => new Date(ms).toISOString();
+
+const buildRun = (settlementId: string, run: MockRun): AgentRun => {
+  const count = stepCount(run);
+  const steps = MOCK_STEPS.slice(0, count).map((step, index) => ({
+    ...step,
+    order: index + 1,
+    at: toIso(run.startedAt + index * MOCK_AGENT.stepIntervalMs),
+    input: null,
+    result: 'ok' as const,
+  }));
+  const toolCalls = steps.filter((step) => step.tool !== null).length;
+  return {
+    id: run.runId,
+    report_id: `report-${settlementId}`,
+    settlement_id: settlementId,
+    land_id: 'ficticio-1',
+    model: MOCK_MODEL,
+    status: isDone(run) ? 'completed' : 'running',
+    limits: MOCK_LIMITS,
+    usage: {
+      tool_calls: toolCalls,
+      input_tokens: count * MOCK_TOKENS_PER_STEP.input,
+      output_tokens: count * MOCK_TOKENS_PER_STEP.output,
+      cost_usd: count * MOCK_COST_PER_STEP_USD,
+    },
+    steps,
+    started_at: toIso(run.startedAt),
+    finished_at: isDone(run) ? toIso(run.startedAt + count * MOCK_AGENT.stepIntervalMs) : null,
+  };
+};
+
+const buildJob = (settlementId: string, run: MockRun): ReportJob => {
+  const done = isDone(run);
+  const at = toIso(run.startedAt);
+  return {
+    report_id: `report-${settlementId}`,
+    settlement_id: settlementId,
+    status: done ? 'done' : 'running',
+    report: done ? buildReport(settlementId, run.runId, at) : undefined,
+    created_at: at,
+    updated_at: toIso(Date.now()),
+    agent_run_id: run.runId,
+  };
+};
+
+export const mockCaseFileApi: CaseFileApi = {
+  getReportJob: async (settlementId) => {
+    const run = runs.get(settlementId);
+    return run ? buildJob(settlementId, run) : null;
+  },
+  createReport: async ({ settlement_id }) => {
+    const run = { runId: `run-${settlement_id}-${Date.now()}`, startedAt: Date.now() };
+    runs.set(settlement_id, run);
+    return buildJob(settlement_id, run);
+  },
+  getAgentRun: async (runId) => {
+    const entry = [...runs.entries()].find(([, run]) => run.runId === runId);
+    if (!entry) throw new Error(`Unknown run ${runId}`);
+    return buildRun(entry[0], entry[1]);
+  },
+  askAgent: async ({ question }) => {
+    await delay(MOCK_AGENT.answerDelayMs);
+    return {
+      answer: `Respuesta simulada a "${question}". Cuando el servicio esté conectado, el agente responde con fuentes de la ficha.`,
+      source_ids: ['ley_chile:ficticio:art1'],
+    };
+  },
+  uploadDocument: async (_settlementId, file) => {
+    await delay(MOCK_AGENT.uploadDelayMs);
+    return { id: crypto.randomUUID(), name: file.name, sizeBytes: file.size, status: 'uploaded' };
+  },
+};

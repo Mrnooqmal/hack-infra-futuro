@@ -1,0 +1,84 @@
+.steps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: var(--space-3);
+  bottom: 0;
+  left: calc(var(--size-step-dot) / 2 - 0.5px);
+  width: 1px;
+  background: var(--color-border);
+}
+
+.dot {
+  flex: none;
+  width: var(--size-step-dot);
+  height: var(--size-step-dot);
+  margin-top: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-link);
+}
+
+.rejected .dot {
+  background: var(--color-gap);
+}
+
+.error .dot {
+  background: var(--color-danger);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0);
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.kind {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.result {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-danger);
+}
+
+.summary {
+  margin: 0;
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-base);
+}
+
+.tool {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.working {
+  align-items: center;
+  color: var(--color-text-muted);
+}

@@ -1,4 +1,4 @@
-const LOCALE = 'es-CL';
+export const LOCALE = 'es-CL';
 
 const numberFormat = new Intl.NumberFormat(LOCALE);
 
