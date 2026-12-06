@@ -1,7 +1,7 @@
 # Handoff: alonso
 
 ## Última actualización
-2026-12-06 00:30
+2026-12-06 01:20
 
 ## Herramienta y cuenta en uso
 Claude Code, cuenta de Alonso
@@ -20,7 +20,6 @@ Claude Code, cuenta de Alonso
 
 ## Qué falta
 - T12: V7 lista en `config/prc-density.json` (Tabla 2 del D.A. 10.949/2002, según superficie del predio). Capacidad de los 4 eriazos V7 de Viña: 368, 69, 68 y 68 hogares (573 en total). Falta REP-2 (plan seccional, rol 05109-1050-122) y la revisión del agente de Adrean.
-- V05: capas de incendio y remoción.
 - `policy_status` va en `unknown` y `eviction_rulings` vacío: dependen de V02, V06 y T13.
 - Borrar `legacy/python/` cuando se mergeen este PR y el #35.
 
@@ -50,3 +49,5 @@ feat/data-port-scripts / ver git log
 - Viña: 70 campamentos en zona que permite vivienda, 25 en zona que no, 2 sin zona. Es una lectura del texto de usos de la capa del PRC, no de la ordenanza.
 - Terrenos: 15 eriazos (3,7 ha), 79 con otro destino. El 05101-206-42 (Av. Francia, Valparaíso) está en zona de tsunami. El 05109-2184-21 tiene nota por la dirección "EQUIP DEPORTIVO", aunque su zona (V7) permite vivienda.
 - La capacidad usa viviendas por hectárea de la ordenanza, no 2,8 personas por hogar: la ordenanza equivale 1.734 hab/há a 434 viv/há. Hay que alinearlo con el README de contratos (Adrean).
+- V05: incendio desde SERVIU Valparaíso (cubre Viña y Valparaíso) y remoción desde SERNAGEOMIN 2005 (cubre Viña, no la ciudad de Valparaíso: ahí queda `unknown`). `npm run fetch-raw` las baja; la de remoción viene en páginas de 2.000. `settlements` tarda unos 4,5 min y `lands` unos 2,5 min por el cruce con 60.000 polígonos de remoción.
+- 28 campamentos de Viña con incendio alto, incluidos los tres más grandes. Con las reglas actuales eso bloquea la radicación: decisión pendiente de P3 y del orquestador.

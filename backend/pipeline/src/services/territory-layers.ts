@@ -4,9 +4,23 @@ import {
   TSUNAMI_SOURCE_ID,
   UNAVAILABLE_RISK_TYPES,
 } from '../constants/sources.ts';
+import {
+  LANDSLIDE_LEVEL_FIELD,
+  LANDSLIDE_LEVEL_WITHOUT_HAZARD,
+  LANDSLIDE_LEVELS,
+  LANDSLIDE_SOURCE,
+  LANDSLIDE_SOURCE_ID,
+  WILDFIRE_LEVEL_FIELD,
+  WILDFIRE_LEVELS,
+  WILDFIRE_SOURCE,
+  WILDFIRE_SOURCE_ID,
+} from '../constants/risks.ts';
 import { MIN_OVERLAP_M2 } from '../constants/territory.ts';
 import { overlapping, type IndexedGeometry } from '../geo/overlap.ts';
+import { loadHazardLayer, type HazardLayer } from '../sources/hazards.ts';
+import { loadTsunamiAreas } from '../sources/tsunami.ts';
 import type { PrcZone } from '../sources/prc.ts';
+import { hazardLevel } from './hazard-level.ts';
 import type { PrcZoneRef, Risk } from '../types/settlement.ts';
 
 export type CitedPrcZone = PrcZoneRef & { source_id: string };
@@ -31,12 +45,39 @@ export const prcZoneRef = (zone: PrcZone | null, communeCode: string): CitedPrcZ
       }
     : null;
 
-export const risksOf = (geometry: Geometry, tsunamiAreas: IndexedGeometry<unknown>[]): Risk[] => [
+export interface HazardLayers {
+  tsunamiAreas: IndexedGeometry<unknown>[];
+  wildfire: HazardLayer;
+  landslide: HazardLayer;
+}
+
+export const loadHazardLayers = (): HazardLayers => ({
+  tsunamiAreas: loadTsunamiAreas(),
+  wildfire: loadHazardLayer(WILDFIRE_SOURCE, WILDFIRE_LEVEL_FIELD, WILDFIRE_LEVELS),
+  landslide: loadHazardLayer(LANDSLIDE_SOURCE, LANDSLIDE_LEVEL_FIELD, LANDSLIDE_LEVELS),
+});
+
+const sourceFor = (level: Risk['level'], sourceId: string): string =>
+  level === 'unknown' ? MISSING_DATA_SOURCE_ID : sourceId;
+
+const layerRisk = (type: Risk['type'], level: Risk['level'], sourceId: string): Risk => ({
+  type,
+  level,
+  source_id: sourceFor(level, sourceId),
+});
+
+export const risksOf = (geometry: Geometry, hazards: HazardLayers): Risk[] => [
   {
     type: 'tsunami',
-    level: overlapping(geometry, tsunamiAreas, MIN_OVERLAP_M2).length > 0 ? 'high' : 'none',
+    level: overlapping(geometry, hazards.tsunamiAreas, MIN_OVERLAP_M2).length > 0 ? 'high' : 'none',
     source_id: TSUNAMI_SOURCE_ID,
   },
+  layerRisk('wildfire', hazardLevel(geometry, hazards.wildfire, 'unknown'), WILDFIRE_SOURCE_ID),
+  layerRisk(
+    'landslide',
+    hazardLevel(geometry, hazards.landslide, LANDSLIDE_LEVEL_WITHOUT_HAZARD),
+    LANDSLIDE_SOURCE_ID,
+  ),
   ...UNAVAILABLE_RISK_TYPES.map((type): Risk => ({
     type,
     level: 'unknown',

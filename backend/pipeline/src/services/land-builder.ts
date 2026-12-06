@@ -18,11 +18,11 @@ import { siiKey } from '../sources/sii-results.ts';
 import type { LandProperties } from '../types/settlement.ts';
 import { estimatedCapacityHouseholds } from './capacity.ts';
 import type { SiiResult } from './sii-lookup.ts';
-import { dominantZone, prcZoneRef, risksOf } from './territory-layers.ts';
+import { dominantZone, prcZoneRef, risksOf, type HazardLayers } from './territory-layers.ts';
 
 export interface LandLayers {
   prcZones: IndexedGeometry<PrcZone>[];
-  tsunamiAreas: IndexedGeometry<unknown>[];
+  hazards: HazardLayers;
   siiResults: Map<string, SiiResult | null>;
   densities: DensityConfig;
 }
@@ -84,7 +84,7 @@ export const buildLand = (group: FiscalLandFeature[], layers: LandLayers): Built
         density?.maxDensityVivHa ?? null,
         area,
       ),
-      risks: risksOf(geometry, layers.tsunamiAreas),
+      risks: risksOf(geometry, layers.hazards),
       services: { school_m: null, health_center_m: null, transport_m: null, source_ids: [] },
       legal_evidence: [],
       source_ids: [

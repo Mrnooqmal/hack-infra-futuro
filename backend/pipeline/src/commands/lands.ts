@@ -9,6 +9,12 @@ import {
   SII_SOURCE_TITLE_PREFIX,
   TSUNAMI_SOURCE_ID,
 } from '../constants/sources.ts';
+import {
+  LANDSLIDE_SOURCE,
+  LANDSLIDE_SOURCE_ID,
+  WILDFIRE_SOURCE,
+  WILDFIRE_SOURCE_ID,
+} from '../constants/risks.ts';
 import { assertContract } from '../schemas/contracts.ts';
 import {
   buildLand,
@@ -21,12 +27,13 @@ import { FISCAL_LANDS_SOURCE, loadFiscalLandFeatures } from '../sources/fiscal-l
 import { loadPrcZones, PRC_VINA_SOURCE } from '../sources/prc.ts';
 import { loadDensityConfig } from '../sources/prc-density.ts';
 import { loadSiiResults } from '../sources/sii-results.ts';
-import { loadTsunamiAreas, TSUNAMI_SOURCE } from '../sources/tsunami.ts';
+import { TSUNAMI_SOURCE } from '../sources/tsunami.ts';
+import { loadHazardLayers } from '../services/territory-layers.ts';
 import type { LandProperties, SourceRecord } from '../types/settlement.ts';
 
 const layers: LandLayers = {
   prcZones: loadPrcZones(),
-  tsunamiAreas: loadTsunamiAreas(),
+  hazards: loadHazardLayers(),
   siiResults: loadSiiResults(),
   densities: loadDensityConfig(),
 };
@@ -75,6 +82,8 @@ const sources: SourceRecord[] = [
   ...layers.densities.sources,
   ...built.flatMap((b) => [fiscalSource(b.properties), ...siiSource(b), ...prcSource(b)]),
   rawSourceRecord(TSUNAMI_SOURCE, { id: TSUNAMI_SOURCE_ID, type: 'senapred' }),
+  rawSourceRecord(WILDFIRE_SOURCE, { id: WILDFIRE_SOURCE_ID, type: 'web' }),
+  rawSourceRecord(LANDSLIDE_SOURCE, { id: LANDSLIDE_SOURCE_ID, type: 'web' }),
   {
     ...rawSourceRecord(FISCAL_LANDS_SOURCE, { id: MISSING_DATA_SOURCE_ID, type: 'manual' }),
     title: MISSING_DATA_TITLE,
