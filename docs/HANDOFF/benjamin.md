@@ -21,6 +21,7 @@ Claude Code, perfil AWS local `hif`
 - `ANTHROPIC_BASE_URL` y `CROMA_BASE_URL` quedaron en el worker con texto de ejemplo, sin `https://`. La ficha en vivo falla en 3 s con `report_generation_failed` antes de llamar al agente, sin gasto. Hay que poner las URLs reales en `backend/.env` y volver a desplegar.
 - Se decidió no probar la generación en vivo por ahora: la demo usa las fichas pregeneradas de `cnc2022-510930` y `cnc2022-510994`. Si no se va a probar, conviene `WORKER_ENABLED=false` y que la web no ofrezca generar en vivo.
 - Prueba desde un teléfono real: no se hizo.
+- Para republicar los datos (por ejemplo cuando T11 sube una ficha nueva) ejecuta `npm run publish:data` desde la raíz, con `AWS_PROFILE=hif` y `AWS_REGION=us-east-1`. Sube `data/processed/` completo al bucket web, bajo el prefijo de datos publicados, e invalida la caché de CloudFront. Lee el bucket y el prefijo de Parameter Store y el id de la distribución de `terraform output`, o de `DISTRIBUTION_ID`. Es repetible.
 - El log del worker guarda solo el nombre del error, no su mensaje.
 
 ### Cómo probarlo
