@@ -45,8 +45,17 @@ const documentLines = (doc: DocumentEntry, report: Report): string[] => {
         })
       : T.noStepInRoute,
     fillTemplate(T.verdict, { verdict: C.verdict.verdicts[review.verdict].toLowerCase() }),
+    ...review.items
+      .filter((item) => item.result === 'mismatch')
+      .map((item) =>
+        fillTemplate(T.mismatch, {
+          requirement: item.requirement.charAt(0).toLowerCase() + item.requirement.slice(1),
+          expected: String(item.expected ?? ''),
+          found: String(item.found ?? ''),
+        }),
+      ),
     ...steps.map((step) =>
-      fillTemplate(T.stepNow, {
+      fillTemplate(step.status_note?.document_id === doc.documentId ? T.stepNow : T.stepKept, {
         order: step.order,
         status: C.routeStatus[step.status].toLowerCase(),
       }),
