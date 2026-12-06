@@ -2,17 +2,13 @@
   display: flex;
   align-self: stretch;
   flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  gap: var(--space-4);
 }
 
 .sliders {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-1) var(--space-5);
+  gap: var(--space-1);
 }
 
 .alert {
@@ -28,10 +24,4 @@
   margin: 0;
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
-}
-
-@media (min-width: 640px) {
-  .sliders {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }

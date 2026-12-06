@@ -1,12 +1,11 @@
 import { SlidersHorizontal } from 'lucide-react';
-import { useId, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { VISIBLE_CANDIDATES } from '../../constants/map';
 import { TEXTS } from '../../constants/texts';
 import { Button, StatusPill } from '../ui';
 import { fillTemplate } from './format';
 import { rankCandidates } from './ranking';
 import { useRanking } from './rankingContext';
-import { RankingWeights } from './RankingWeights';
 import { RobustnessNote } from './RobustnessNote';
 import type { CandidateView } from './settlementModel';
 import styles from './CandidateList.module.css';
@@ -36,10 +35,13 @@ const CandidateItem = ({ candidate }: { candidate: RankedCandidate }) => (
   </li>
 );
 
-export const CandidateList = ({ candidates }: { candidates: CandidateView[] }) => {
+type CandidateListProps = {
+  candidates: CandidateView[];
+  onTuneWeights?: () => void;
+};
+
+export const CandidateList = ({ candidates, onTuneWeights }: CandidateListProps) => {
   const [expanded, setExpanded] = useState(false);
-  const [tuning, setTuning] = useState(false);
-  const weightsId = useId();
   const { weights } = useRanking();
   const ranked = useMemo(() => rankCandidates(candidates, weights), [candidates, weights]);
   const hidden = ranked.length - VISIBLE_CANDIDATES;
@@ -48,18 +50,11 @@ export const CandidateList = ({ candidates }: { candidates: CandidateView[] }) =
 
   return (
     <div className={styles.wrapper}>
-      {canRank && (
-        <Button
-          size="sm"
-          icon={<SlidersHorizontal aria-hidden />}
-          aria-expanded={tuning}
-          aria-controls={weightsId}
-          onClick={() => setTuning((value) => !value)}
-        >
+      {canRank && onTuneWeights && (
+        <Button size="sm" icon={<SlidersHorizontal aria-hidden />} onClick={onTuneWeights}>
           {TEXTS.map.weights.toggle}
         </Button>
       )}
-      {canRank && tuning && <RankingWeights id={weightsId} />}
       {canRank && <RobustnessNote candidates={candidates} weights={weights} />}
       <ol aria-label={TEXTS.map.candidatesLabel} className={styles.list}>
         {visible.map((candidate) => (
