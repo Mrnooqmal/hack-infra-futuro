@@ -42,6 +42,34 @@
   min-height: 0;
 }
 
+.side {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.slot {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--duration-slide) var(--ease-slide);
+}
+
+.mapAway {
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform var(--duration-slide) var(--ease-slide),
+    visibility 0s linear var(--duration-slide);
+}
+
+.agentAway {
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform var(--duration-slide) var(--ease-slide),
+    visibility 0s linear var(--duration-slide);
+}
+
 @media (max-width: 1023.98px) {
   .inactive {
     display: none;
@@ -65,6 +93,11 @@
   }
 
   .layout {
-    grid-template-columns: minmax(0, 1fr) var(--size-panel);
+    grid-template-columns: minmax(0, 1fr) var(--size-map-panel);
+    transition: grid-template-columns var(--duration-slide) var(--ease-slide);
+  }
+
+  .agentOpen {
+    grid-template-columns: minmax(0, 1fr) var(--size-agent-panel);
   }
 }

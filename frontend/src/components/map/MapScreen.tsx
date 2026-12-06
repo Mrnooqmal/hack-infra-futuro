@@ -11,7 +11,6 @@ type MapScreenProps = {
   commune: string;
   query: string;
   onQueryChange: (value: string) => void;
-  onOpen?: (id: string) => void;
 };
 
 export const MapScreen = ({ state, onRetry, ...viewProps }: MapScreenProps) => {

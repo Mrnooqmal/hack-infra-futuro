@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Card, EmptyState, Tabs, type SelectOption } from '../ui';
 import { TEXTS } from '../../constants/texts';
 import type { MapData } from '../../hooks/useMapData';
+import { AgentPanel } from './AgentPanel';
 import { CoverageBalance } from './CoverageBalance';
 import { fillTemplate } from './format';
 import { buildLandLayer } from './landModel';
@@ -20,7 +21,6 @@ type MapViewProps = {
   commune: string;
   query: string;
   onQueryChange: (value: string) => void;
-  onOpen?: (id: string) => void;
 };
 
 type Pane = 'map' | 'list';
@@ -35,10 +35,11 @@ const buildFilterOptions = (views: SettlementView[]): SelectOption[] => [
   })),
 ];
 
-export const MapView = ({ data, commune, query, onQueryChange, onOpen }: MapViewProps) => {
+export const MapView = ({ data, commune, query, onQueryChange }: MapViewProps) => {
   const [filter, setFilter] = useState(FILTER_ALL);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [pane, setPane] = useState<Pane>('map');
+  const [agentId, setAgentId] = useState<string | null>(null);
 
   const views = useMemo(
     () => buildSettlementViews(data.settlements, data.evaluations, commune),
@@ -50,7 +51,19 @@ export const MapView = ({ data, commune, query, onQueryChange, onOpen }: MapView
     [views, filter, query],
   );
   const visibleIds = useMemo(() => new Set(rows.map((view) => view.id)), [rows]);
+  const agentView = views.find((view) => view.id === agentId) ?? null;
   const summary = data.communeSummaries?.find((item) => item.commune === commune) ?? null;
+
+  const openAgent = (id: string) => {
+    setSelectedId(id);
+    setAgentId(id);
+    setPane('map');
+  };
+  const closeAgent = () => setAgentId(null);
+  const selectSettlement = (id: string) => {
+    setSelectedId(id);
+    if (agentId !== id) setAgentId(null);
+  };
 
   if (views.length === 0) {
     return (
@@ -81,17 +94,7 @@ export const MapView = ({ data, commune, query, onQueryChange, onOpen }: MapView
           { id: 'list', label: fillTemplate(TEXTS.map.tabList, { n: rows.length }) },
         ]}
       />
-      <div className={styles.layout}>
-        <MapPanel
-          className={pane === 'map' ? undefined : styles.inactive}
-          settlements={views}
-          visibleIds={visibleIds}
-          lands={lands}
-          selectedId={selectedId}
-          onSelect={setSelectedId}
-          onShowDetail={() => setPane('list')}
-          onOpen={onOpen}
-        />
+      <div className={[styles.layout, agentView && styles.agentOpen].filter(Boolean).join(' ')}>
         <SettlementList
           className={pane === 'list' ? undefined : styles.inactive}
           rows={rows}
@@ -102,9 +105,29 @@ export const MapView = ({ data, commune, query, onQueryChange, onOpen }: MapView
           filterOptions={buildFilterOptions(views)}
           onFilterChange={setFilter}
           selectedId={selectedId}
-          onSelect={setSelectedId}
-          onOpen={onOpen}
+          onSelect={selectSettlement}
+          onOpen={openAgent}
         />
+        <div
+          className={[styles.side, pane === 'map' ? undefined : styles.inactive]
+            .filter(Boolean)
+            .join(' ')}
+        >
+          <div className={[styles.slot, agentView && styles.mapAway].filter(Boolean).join(' ')}>
+            <MapPanel
+              settlements={views}
+              visibleIds={visibleIds}
+              lands={lands}
+              selectedId={selectedId}
+              onSelect={selectSettlement}
+              onShowDetail={() => setPane('list')}
+              onOpen={openAgent}
+            />
+          </div>
+          <div className={[styles.slot, !agentView && styles.agentAway].filter(Boolean).join(' ')}>
+            <AgentPanel view={agentView} onClose={closeAgent} />
+          </div>
+        </div>
       </div>
     </div>
   );
