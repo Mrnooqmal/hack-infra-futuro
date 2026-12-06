@@ -444,6 +444,22 @@
         "reviewed_at": {
           "type": "string",
           "format": "date-time"
+        },
+        "identified_by": {
+          "type": "string",
+          "enum": [
+            "text",
+            "agent"
+          ],
+          "description": "text: el código reconoció el tipo con identify_by; agent: el modelo lo clasificó porque el texto no calzaba con ninguna checklist. Los cruces y el veredicto siempre los calcula el código. Opcional para documentos anteriores"
+        },
+        "identification_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 300,
+          "description": "Razón breve del modelo cuando identified_by es agent (por ejemplo, por qué el documento no corresponde a un trámite de la ruta). null si lo identificó el código"
         }
       }
     },

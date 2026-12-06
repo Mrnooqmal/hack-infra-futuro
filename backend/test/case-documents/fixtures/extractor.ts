@@ -67,6 +67,7 @@ export interface ExtractorOptions {
   original?: Uint8Array | string;
   status?: 'pending_upload' | 'processing' | 'ready' | 'failed';
   readScannedPdf?: ExtractorDeps['readScannedPdf'];
+  classifyDocument?: ExtractorDeps['classifyDocument'];
   maxBytes?: number;
   seedDocument?: boolean;
   land?: Land | null;
@@ -94,6 +95,8 @@ export const buildExtractor = (options: ExtractorOptions = {}) => {
     typeof original === 'string' ? new TextEncoder().encode(original) : original,
   );
   const readScannedPdf = options.readScannedPdf ?? vi.fn(async () => '');
+  const classifyDocument =
+    options.classifyDocument ?? vi.fn<ExtractorDeps['classifyDocument']>(async () => null);
   const updateReport =
     options.updateReport ??
     vi.fn<ExtractorDeps['updateReport']>(async () => ({ outcome: 'no_report' }));
@@ -101,6 +104,7 @@ export const buildExtractor = (options: ExtractorOptions = {}) => {
     documents,
     objects,
     readScannedPdf,
+    classifyDocument,
     checklists: options.checklists ?? loadDocumentChecklists(),
     loadLand: options.loadLand ?? (async () => options.land ?? null),
     updateReport,
@@ -113,5 +117,14 @@ export const buildExtractor = (options: ExtractorOptions = {}) => {
     bucket: BUCKET,
     documentsPrefix: DOCUMENTS_PREFIX,
   });
-  return { handler, documents, objects, deps, logLines, readScannedPdf, updateReport };
+  return {
+    handler,
+    documents,
+    objects,
+    deps,
+    logLines,
+    readScannedPdf,
+    classifyDocument,
+    updateReport,
+  };
 };
