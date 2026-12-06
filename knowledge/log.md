@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- Se registra [decisions/product-name-urbee](decisions/product-name-urbee.md) (V07): el producto se llama Urbee. Se actualizan el título del navegador y la marca de la cabecera; el prefijo `hif` se mantiene en código y recursos.
 - Se registra [decisions/step-confirmation-backend](decisions/step-confirmation-backend.md) (B3 #153): endpoint de confirmación de pasos por una persona, con registro en S3, `report_changed` y `risk_locked`, y reaplicación de la confirmación en fichas nuevas.
 - Se registra [decisions/document-versioning](decisions/document-versioning.md) (B4 #154): retiro, reemplazo y versiones de documentos. Contrato: `series_id`, `version`, `replaces_document_id`, `retired_at`, `retired_reason` y `replaced_by` en `case_document`; `replaces_document_id` en `document_upload_request`; `previous_status` en `status_note`; rutas `DELETE .../documents/{documentId}` y `GET .../documents/{documentId}/versions`.
 - G4 (#141): `POST /api/voice/query` responde preguntas simples del expediente con Haiku, usando solo la ficha y los veredictos, y con fuentes validadas en código. Se registra [decisions/case-assistant-query](decisions/case-assistant-query.md).

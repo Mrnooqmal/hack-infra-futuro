@@ -7,6 +7,7 @@
 - [decisions/typescript-everywhere](typescript-everywhere.md): un solo lenguaje, TypeScript.
 - [decisions/full-architecture-with-fallback](full-architecture-with-fallback.md): arquitectura completa con versión mínima de respaldo.
 - [decisions/stay-before-relocate](stay-before-relocate.md): evaluar radicar antes que trasladar.
+- [decisions/product-name-urbee](product-name-urbee.md): el producto se llama Urbee; el prefijo hif se mantiene en código y recursos.
 - [decisions/product-name-pending](product-name-pending.md): el nombre del producto se define durante el proceso.
 - [decisions/python-port](python-port.md): port de los scripts de Python a TypeScript.
 - [decisions/contract-conventions](contract-conventions.md): convenciones de los contratos acordadas en T01.

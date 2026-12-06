@@ -1,6 +1,6 @@
 export const TEXTS = {
   product: {
-    short: 'hif',
+    short: 'Urbee',
     name: 'Gestión de suelo',
     homeLabel: 'Ir al inicio',
   },

@@ -117,7 +117,7 @@ Si el domingo a las 08:00 la arquitectura completa no funciona de punta a punta,
 | V04 | Verificar el 41,7% en el PDF de TECHO | Orq. | pendiente |
 | V05 | Buscar capas de riesgo de incendio y remoción en masa | P1 | terminado: incendio (SERVIU Valparaíso) y remoción (SERNAGEOMIN 2005) en settlements y lands; inundación sigue faltante |
 | V06 | Revisar el estado real de los campamentos elegidos para la demo | Orq. | casos elegidos: Manuel Bustos (radicar) y Miraflores Granadillas 6 y 5 (trasladar a 05109-2223-21); falta revisar su estado real |
-| V07 | Definir el nombre del producto (antes del video y la publicación en redes) | Todos | pendiente |
+| V07 | Definir el nombre del producto (antes del video y la publicación en redes) | Todos | terminado: Urbee (knowledge/decisions/product-name-urbee.md) |
 
 ## Hallazgos y errores fuera de alcance
 
