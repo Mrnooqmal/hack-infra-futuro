@@ -7,13 +7,14 @@ import {
   StaleWriteError,
   type VersionedObjectStore,
 } from '../../repositories/versioned-object-store';
+import { isActiveDocument } from '../../repositories/document-lifecycle';
 import { checkContract } from '../../schemas/contracts';
 import { unresolvedSourceIds } from '../report-worker/report-assembler';
 import { reviewedDocuments, type StepChange } from './document-verdicts';
 import { refreshReport } from './finalize-report';
 
 export interface RefreshStoredReportDeps {
-  documents: Pick<CaseDocumentsRepository, 'listBySettlement'>;
+  documents: Pick<CaseDocumentsRepository, 'listAllBySettlement'>;
   store: VersionedObjectStore;
   reportsPrefix: string;
   knownSources: () => Promise<Source[]>;
@@ -32,7 +33,7 @@ export type UpdateOutcome =
 
 const DONE = 'done';
 
-const assertPublishable = (report: Report): void => {
+export const assertPublishable = (report: Report): void => {
   const check = checkContract('report', report);
   if (!check.valid) {
     throw new Error(`Report ${report.id} breaks report.schema.json: ${check.errors.join('; ')}`);
@@ -66,10 +67,13 @@ const attempt = async (
   if (!current) {
     return { outcome: 'no_report' };
   }
-  const documents = reviewedDocuments(await deps.documents.listBySettlement(settlementId));
+  const stored = await deps.documents.listAllBySettlement(settlementId);
   const { report, changes } = refreshReport({
     report: current.value as Report,
-    documents,
+    documents: reviewedDocuments(stored.filter(isActiveDocument)),
+    retiredSourceIds: stored
+      .filter((document) => !isActiveDocument(document))
+      .map((document) => document.source_id),
     knownSources: await deps.knownSources(),
     now: deps.now(),
   });

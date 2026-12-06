@@ -1,7 +1,8 @@
-import type { Report, Source } from '@hif/contracts';
+import type { Report, Source, StepConfirmation } from '@hif/contracts';
 import { buildBriefing } from './briefing';
 import { applyDocumentVerdicts, type ReviewedDocument, type StepChange } from './document-verdicts';
 import { annotateRoute, type RiskLock } from './route-annotations';
+import { applyStepConfirmations } from './step-confirmations';
 
 const FIRST_REVISION = 1;
 
@@ -10,6 +11,7 @@ export interface FinalizeInput {
   stepKeys: string[];
   riskLocks: RiskLock[];
   documents: ReviewedDocument[];
+  confirmations?: StepConfirmation[];
   knownSources: Source[];
   rulesEngineSource: Source | null;
   now: Date;
@@ -18,7 +20,10 @@ export interface FinalizeInput {
 const withSource = (sources: Source[], source: Source | null): Source[] =>
   source && !sources.some((present) => present.id === source.id) ? [...sources, source] : sources;
 
-const withBriefing = (report: Report): Report => ({ ...report, briefing: buildBriefing(report) });
+export const withBriefing = (report: Report): Report => ({
+  ...report,
+  briefing: buildBriefing(report),
+});
 
 export const finalizeReport = (input: FinalizeInput): Report => {
   const annotated: Report = {
@@ -37,12 +42,17 @@ export const finalizeReport = (input: FinalizeInput): Report => {
     knownSources: input.knownSources,
     now: input.now,
   });
-  return withBriefing({ ...report, revision: FIRST_REVISION, updated_at: input.now.toISOString() });
+  return withBriefing({
+    ...applyStepConfirmations(report, input.confirmations ?? []),
+    revision: FIRST_REVISION,
+    updated_at: input.now.toISOString(),
+  });
 };
 
 export interface RefreshInput {
   report: Report;
   documents: ReviewedDocument[];
+  retiredSourceIds?: string[];
   knownSources: Source[];
   now: Date;
 }

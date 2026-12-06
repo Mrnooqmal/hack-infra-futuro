@@ -80,6 +80,7 @@ export const buildWorker = (overrides: Partial<ProcessJobDeps> = {}) => {
     routes,
     documentChecklists: loadDocumentChecklists(),
     caseDocumentReviews: async () => [],
+    stepConfirmations: async () => [],
     stepKeysFor: (templateId) => procedureTemplates.templates[templateId],
     afterReportSaved: async () => undefined,
     runAgent: finishedAgent('completed', null),

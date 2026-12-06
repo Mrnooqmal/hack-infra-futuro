@@ -128,6 +128,7 @@ export interface Report {
         origin: 'agent' | 'risk_rule' | 'document_review' | 'person';
         document_id: string | null;
         updated_at: string;
+        previous_status?: 'met' | 'missing' | 'at_risk' | 'unknown' | null;
       } | null;
       expected_documents?: {
         checklist_id: string;
@@ -179,6 +180,7 @@ export interface DocumentUploadRequest {
     | 'text/plain'
     | 'text/markdown';
   size_bytes: number;
+  replaces_document_id?: string;
 }
 export interface DocumentUploadTicket {
   document_id: string;
@@ -206,6 +208,12 @@ export interface CaseDocument {
   created_at: string;
   updated_at: string;
   review?: DocumentReview | null;
+  series_id: string;
+  version: number;
+  replaces_document_id?: string | null;
+  retired_at?: string | null;
+  retired_reason?: 'removed' | 'replaced' | null;
+  replaced_by?: string | null;
 }
 export interface DocumentReview {
   checklist_id: string | null;

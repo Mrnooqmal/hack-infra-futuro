@@ -25,8 +25,10 @@
 - [decisions/case-documents-api](case-documents-api.md): API de subida de documentos del caso, tabla de metadatos, claves en S3, CORS y lectura del worker.
 - [decisions/case-document-extractor](case-document-extractor.md): Lambda que extrae el texto de los documentos del caso al llegar el original a S3.
 - [decisions/route-risk-rule](route-risk-rule.md): el riesgo medio o alto del terreno deja el paso de riesgo at_risk por código.
+- [decisions/step-confirmation-backend](step-confirmation-backend.md): el endpoint de confirmación de pasos guarda el registro en S3, actualiza la ficha con escritura condicional y las fichas nuevas reaplican la confirmación.
 - [decisions/report-step-updates](report-step-updates.md): vista previa de la ficha y estado de cada paso calculados por código a partir del veredicto del documento.
 - [decisions/document-verdict-report-refresh](document-verdict-report-refresh.md): la Lambda de extracción actualiza la ficha del campamento al quedar listo el veredicto.
 - [decisions/document-verdict](document-verdict.md): el código calcula el veredicto de cada documento al terminar la extracción y lo guarda como review.
 - [decisions/document-checklists](document-checklists.md): checklists del CIP, Bienes Nacionales, dominio vigente, factibilidad sanitaria y permiso de edificación; cada punto cita su norma o explica por qué no.
 - [decisions/case-assistant-query](case-assistant-query.md): el asistente del expediente responde preguntas simples solo con la ficha y sus fuentes.
+- [decisions/document-versioning](document-versioning.md): un documento se puede retirar o reemplazar con historial de versiones, y la ficha se recalcula solo con los documentos vigentes.

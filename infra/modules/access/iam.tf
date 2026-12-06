@@ -34,7 +34,7 @@ data "aws_iam_policy_document" "api" {
 
   statement {
     sid       = "ManageCaseDocuments"
-    actions   = ["dynamodb:PutItem", "dynamodb:Query"]
+    actions   = ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:Query", "dynamodb:UpdateItem"]
     resources = [var.case_documents_table_arn]
   }
 
@@ -57,6 +57,12 @@ data "aws_iam_policy_document" "api" {
   }
 
   statement {
+    sid       = "NotifyCaseDocumentChanges"
+    actions   = ["sqs:SendMessage"]
+    resources = [var.case_document_queue_arn]
+  }
+
+  statement {
     sid       = "ReadArtifacts"
     actions   = ["s3:GetObject"]
     resources = [local.reports_objects_arn, local.decisions_objects_arn]
@@ -72,6 +78,12 @@ data "aws_iam_policy_document" "api" {
     sid       = "WriteDecisionArtifacts"
     actions   = ["s3:PutObject"]
     resources = [local.decisions_objects_arn]
+  }
+
+  statement {
+    sid       = "WriteStepConfirmationsAndReports"
+    actions   = ["s3:PutObject"]
+    resources = [local.reports_objects_arn]
   }
 
   statement {

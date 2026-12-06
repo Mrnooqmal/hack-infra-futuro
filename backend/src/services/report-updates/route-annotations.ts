@@ -17,7 +17,7 @@ export interface RouteAnnotationInput {
   now: Date;
 }
 
-const riskNote = (lock: RiskLock, now: Date): Step['status_note'] => ({
+export const riskNote = (lock: RiskLock, now: Date): Step['status_note'] => ({
   text: STEP_NOTE_TEXTS.riskRule,
   source_ids: lock.sourceIds,
   origin: 'risk_rule',
@@ -26,7 +26,7 @@ const riskNote = (lock: RiskLock, now: Date): Step['status_note'] => ({
 });
 
 const lockFor = (step: Step, locks: RiskLock[]): RiskLock | null =>
-  step.status === 'at_risk'
+  step.status === 'at_risk' && step.status_note?.origin !== 'person'
     ? (locks.find((lock) => lock.order === step.order && lock.sourceIds.length > 0) ?? null)
     : null;
 

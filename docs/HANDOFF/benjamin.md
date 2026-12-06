@@ -2,7 +2,57 @@
 
 ## Última actualización
 
-2026-12-06 (B2, ficha actualizada con el veredicto; D1, checklists de documentos; T29, documentos del caso; T23, actas de decisión)
+2026-12-06 (B3, confirmación de pasos; B2, ficha actualizada con el veredicto; D1, checklists de documentos; T29, documentos del caso; T23, actas de decisión)
+
+## B3, confirmación de un paso por una persona (Benja S, rama feat/backend-step-confirmation)
+
+### Qué hice
+
+- `POST /api/reports/{settlementId}/steps/{stepId}/confirmations` (`handlers/step-confirmations-routes.ts`, `services/step-confirmations/confirm-step.ts`). Errores 404 `report_not_found` y `step_not_found`, 409 `report_changed`, `risk_locked` e `idempotency_key_conflict`.
+- Registro en S3 bajo `reports/step-confirmations/<campamento>/<id>.json` (`repositories/step-confirmations-repository.ts`), con escritura solo si no existe. El hash es SHA-256 del JSON canónico del registro sin `id` ni `content_hash`.
+- Lógica pura en `services/report-updates/step-confirmations.ts`: los veredictos y la regla de riesgo no cambian un paso con `origin` `person`, y `finalizeReport` reaplica la última confirmación de cada paso en las fichas nuevas (el worker lee los registros con `stepConfirmations`).
+- Configuración: `STEP_CONFIRMATIONS_PREFIX` en la API y el worker, armada en `serverless.yml` con el prefijo de fichas. Ruta con límite de solicitudes y `DependsOn` en el stage.
+- Terraform: la API gana `s3:PutObject` sobre `reports/` (`aws_iam_role_policy.api`). El plan solo cambia esa política.
+- Pruebas en `backend/test/step-confirmations/` (35). La nota personal no aparece en la ficha ni en los logs.
+- Decisión en `knowledge/decisions/step-confirmation-backend.md`.
+
+### Qué falta
+
+1. Aplicar Terraform (`terraform -chdir=infra plan` y apply) y desplegar con `npm run deploy` desde `backend/`.
+2. Probar en dev con `curl` contra `POST /api/reports/cnc2022-510994/steps/confirm_residential_use/confirmations` con `Idempotency-Key`, y comprobar con `GET /api/reports/{settlementId}` que el paso cambió y que `revision` subió.
+3. Alonso activa el frontend con `CASE_FILE_FEATURES.stepConfirmation` al desplegar.
+4. Límite conocido: si la función cae entre escribir la ficha y guardar el registro, el reintento con la misma llave vuelve a aplicar el paso (ver la decisión).
+
+### Cómo probarlo
+
+```
+npm run typecheck && npm run lint && npm test && npm run format:check
+cd backend && AWS_REGION=us-east-1 ALLOWED_ORIGINS=http://localhost:5173 npx serverless package --param=infraSource=local
+```
+2026-12-06 (B4, retiro y reemplazo de documentos; B2, ficha actualizada con el veredicto; D1, checklists de documentos; T29, documentos del caso; T23, actas de decisión)
+
+## B4, retiro y reemplazo de documentos con versiones (rama feat/document-removal)
+
+### Qué hice
+
+- Contrato (`docs/CONTRACTS`): campos de versión en `case_document`, `replaces_document_id` en `document_upload_request`, `previous_status` en `status_note`, sección "Retiro, reemplazo y versiones" en el README y tipos regenerados en `shared/contracts`. Requiere visto bueno del orquestador.
+- API: `POST .../documents` acepta `replaces_document_id`; `DELETE .../documents/{documentId}` (borrado lógico, idempotente); `GET .../documents/{documentId}/versions`. CORS del API suma `DELETE`.
+- Extractor: salta documentos retirados, retira la versión anterior al dejar `ready` la nueva (con reconciliación en reintentos) y atiende el mensaje `documents_changed` refrescando la ficha.
+- Ficha: `applyDocumentVerdicts` recalcula desde el estado base de cada paso y los documentos vigentes; restaura pasos y poda fuentes retiradas.
+- Terraform: la política del rol api suma `dynamodb:GetItem`, `dynamodb:UpdateItem` sobre documentos y `sqs:SendMessage` sobre la cola de eventos de documentos.
+- Frontend: solo se agregaron `series_id` y `version` a un mock y a una prueba para que compile con el contrato; la interfaz de retiro y reemplazo es de Alonso.
+- Concepto: [decisions/document-versioning](../../knowledge/decisions/document-versioning.md).
+
+### Qué falta
+
+1. Clave nueva `CASE_DOCUMENT_QUEUE_URL` para `backend/.env.example` y `.env` (no pude tocarlos). En AWS sale de `custom.infra.caseDocumentQueueUrl`, que ya existía.
+2. `terraform apply` (solo cambia la política del rol api) y `npm run deploy` desde `backend/`, con el extractor activo (`EXTRACTOR_ENABLED=true`).
+3. Botones de retirar y reemplazar en el frontend.
+4. Pendientes de la decisión: retención y borrado físico en S3, y carrera de dos reemplazos simultáneos.
+
+### Cómo probarlo
+
+`npm test` en `backend/` (sin red) y `serverless package --param=infraSource=local`. En dev: subir un documento, esperar `ready`, `DELETE` y comprobar con `GET /api/reports/{settlementId}` que el paso volvió a su estado anterior y subió `revision`; subir otro con `replaces_document_id` y ver `GET .../versions`.
 
 ## B2, ficha actualizada al quedar listo el veredicto (Benja S, rama feat/backend-document-verdict-trigger)
 

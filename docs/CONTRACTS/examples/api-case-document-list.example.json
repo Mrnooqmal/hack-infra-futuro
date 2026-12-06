@@ -4,6 +4,8 @@
     {
       "document_id": "cip-ejemplo-01",
       "settlement_id": "cnc2022-5109001",
+      "series_id": "cip-ejemplo-01",
+      "version": 1,
       "file_name": "cip-ejemplo-ficticio.pdf",
       "content_type": "application/pdf",
       "size_bytes": 182340,

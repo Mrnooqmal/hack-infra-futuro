@@ -183,6 +183,11 @@
           "type": "integer",
           "minimum": 1,
           "description": "Máximo según DOCUMENT_MAX_BYTES de la configuración"
+        },
+        "replaces_document_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Documento vigente del mismo campamento que esta subida reemplaza. El anterior sigue vigente hasta que la versión nueva quede ready"
         }
       }
     },
@@ -229,7 +234,9 @@
         "status",
         "source_id",
         "created_at",
-        "updated_at"
+        "updated_at",
+        "series_id",
+        "version"
       ],
       "properties": {
         "document_id": {
@@ -311,6 +318,52 @@
             }
           ],
           "description": "Veredicto que calcula el código al terminar la extracción (B1). null o ausente mientras no se revisa"
+        },
+        "series_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Id del primer documento de la serie de versiones. Igual a document_id en la versión 1"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Número de versión dentro de la serie"
+        },
+        "replaces_document_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Documento al que reemplaza esta versión; null en la versión 1"
+        },
+        "retired_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "Cuándo dejó de ser vigente; null o ausente si sigue vigente"
+        },
+        "retired_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "removed",
+            "replaced",
+            null
+          ],
+          "description": "removed: lo retiró una persona; replaced: lo reemplazó una versión nueva ya revisada"
+        },
+        "replaced_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Documento que lo reemplazó; solo con retired_reason replaced"
         }
       }
     },

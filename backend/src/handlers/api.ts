@@ -12,6 +12,7 @@ import { DOCUMENT_ID_BYTES } from '../constants/document-uploads';
 import { LOG_COMPONENTS } from '../constants/logging';
 import { createAnthropicClient } from '../integrations/anthropic/client';
 import { createCaseAssistantModel } from '../integrations/anthropic/case-assistant';
+import { createDocumentEventsQueue } from '../integrations/queue/document-events-queue';
 import { createReportQueue } from '../integrations/queue/report-queue';
 import { createS3UploadUrlSigner } from '../integrations/storage/upload-url-signer';
 import { createLogger } from '../logging/logger';
@@ -20,6 +21,8 @@ import { createCaseDocumentsRepository } from '../repositories/case-documents-re
 import { createDecisionArtifactsRepository } from '../repositories/decision-artifacts-repository';
 import { createDecisionsRepository } from '../repositories/decisions-repository';
 import { createS3ObjectStore } from '../repositories/object-store';
+import { createStepConfirmationsRepository } from '../repositories/step-confirmations-repository';
+import { createS3VersionedObjectStore } from '../repositories/versioned-object-store';
 import { createReportArtifactsRepository } from '../repositories/report-artifacts-repository';
 import {
   createReportJobsQuery,
@@ -31,6 +34,7 @@ import { buildDocumentRoutes } from './documents-routes';
 import { buildDecisionRoutes } from './decisions-routes';
 import { health } from './health';
 import { buildReportRoutes } from './reports-routes';
+import { buildStepConfirmationRoutes } from './step-confirmations-routes';
 
 const settings = loadReportsApiConfig();
 const documentSettings = loadDocumentsApiConfig();
@@ -88,6 +92,25 @@ export const handler = createApiHandler(
       staleMarginSeconds: settings.staleMarginSeconds,
       logger: createLogger({ component: LOG_COMPONENTS.api }),
     }),
+    ...buildStepConfirmationRoutes({
+      jobs: createReportJobsQuery({
+        client: documents,
+        tableName: settings.reportsTableName,
+        settlementIndexName: settings.settlementIndexName,
+        pageSize: settings.queryPageSize,
+      }),
+      confirmations: createStepConfirmationsRepository({
+        client: new S3Client({}),
+        bucket: settings.artifactsBucketName,
+        prefix: settings.stepConfirmationsPrefix,
+      }),
+      store: createS3VersionedObjectStore({
+        client: new S3Client({}),
+        bucket: settings.artifactsBucketName,
+      }),
+      reportsPrefix: settings.reportsPrefix,
+      now: () => new Date(),
+    }),
     ...buildDocumentRoutes({
       documents: createCaseDocumentsRepository({
         client: documents,
@@ -97,6 +120,10 @@ export const handler = createApiHandler(
         client: new S3Client({ requestChecksumCalculation: 'WHEN_REQUIRED' }),
         bucket: documentSettings.artifactsBucketName,
         kmsKeyArn: documentSettings.dataKeyArn,
+      }),
+      events: createDocumentEventsQueue({
+        client: new SQSClient({}),
+        queueUrl: documentSettings.documentQueueUrl,
       }),
       allowedSettlementIds,
       now: () => new Date(),

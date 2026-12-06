@@ -5,7 +5,8 @@ import {
   EXTRACTION_ERROR_MESSAGES,
   GENERIC_EXTRACTION_ERROR,
 } from '../../constants/case-document-messages';
-import { DOCUMENT_STATUS } from '../../constants/document-uploads';
+import { DOCUMENT_RETIRED_REASON, DOCUMENT_STATUS } from '../../constants/document-uploads';
+import { isActiveDocument } from '../../repositories/document-lifecycle';
 import type { Logger } from '../../logging/logger';
 import {
   cleanTextObjectKey,
@@ -125,6 +126,28 @@ const reviewOrSkip = async (
   }
 };
 
+const retirePrevious = async (document: CaseDocument, deps: ProcessDocumentDeps): Promise<void> => {
+  if (!document.replaces_document_id) {
+    return;
+  }
+  const retired = await deps.documents.retire(
+    document.settlement_id,
+    document.replaces_document_id,
+    {
+      reason: DOCUMENT_RETIRED_REASON.replaced,
+      replacedBy: document.document_id,
+      at: deps.now().toISOString(),
+    },
+  );
+  if (retired) {
+    deps.logger.info('document_version_replaced', {
+      settlement_id: document.settlement_id,
+      document_id: document.replaces_document_id,
+      replaced_by: document.document_id,
+    });
+  }
+};
+
 const extractAndStore = async (
   document: CaseDocument,
   deps: ProcessDocumentDeps,
@@ -154,6 +177,9 @@ const extractAndStore = async (
     review,
     updatedAt: deps.now().toISOString(),
   });
+  if (completed) {
+    await retirePrevious(document, deps);
+  }
   deps.logger.info('document_extracted', {
     settlement_id: settlementId,
     document_id: documentId,
@@ -220,7 +246,14 @@ export const processCaseDocument = async (
     deps.logger.info('document_event_without_record', { document_id: location.documentId });
     return 'missing';
   }
+  if (!isActiveDocument(document)) {
+    deps.logger.info('document_retired_skipped', { document_id: location.documentId });
+    return 'skipped';
+  }
   if (FINISHED_STATUSES.includes(document.status)) {
+    if (document.status === DOCUMENT_STATUS.ready) {
+      await retirePrevious(document, deps);
+    }
     deps.logger.info('document_already_finished', {
       document_id: location.documentId,
       status: document.status,

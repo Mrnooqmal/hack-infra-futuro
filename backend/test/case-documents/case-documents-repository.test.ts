@@ -95,7 +95,9 @@ describe('case documents status updates', () => {
     expect(await repository.markProcessing('campamento', 'doc', 'ahora')).toBe(true);
     const input = sent[0]?.input;
     expect(input?.Key).toEqual({ settlement_id: 'campamento', document_id: 'doc' });
-    expect(input?.ConditionExpression).toBe('#status IN (:pendingUpload, :processing)');
+    expect(input?.ConditionExpression).toBe(
+      '(#status IN (:pendingUpload, :processing)) AND attribute_not_exists(retired_at)',
+    );
     expect(input?.ExpressionAttributeValues).toMatchObject({
       ':processing': 'processing',
       ':pendingUpload': 'pending_upload',
@@ -111,7 +113,9 @@ describe('case documents status updates', () => {
       updatedAt: 'ahora',
     });
     const input = sent[0]?.input;
-    expect(input?.ConditionExpression).toBe('#status = :processing');
+    expect(input?.ConditionExpression).toBe(
+      '(#status = :processing) AND attribute_not_exists(retired_at)',
+    );
     expect(input?.UpdateExpression).toContain('REMOVE #error');
     expect(input?.ExpressionAttributeValues).toMatchObject({
       ':ready': 'ready',
@@ -155,7 +159,9 @@ describe('case documents status updates', () => {
     const error = { code: 'codigo', message: 'mensaje', trace_id: 'traza' };
     await repository.fail('campamento', 'doc', { error, updatedAt: 'ahora' });
     const input = sent[0]?.input;
-    expect(input?.ConditionExpression).toBe('#status IN (:pendingUpload, :processing)');
+    expect(input?.ConditionExpression).toBe(
+      '(#status IN (:pendingUpload, :processing)) AND attribute_not_exists(retired_at)',
+    );
     expect(input?.ExpressionAttributeValues).toMatchObject({
       ':failed': 'failed',
       ':error': error,

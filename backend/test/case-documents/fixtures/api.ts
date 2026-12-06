@@ -5,6 +5,7 @@ import { buildDocumentRoutes } from '../../../src/handlers/documents-routes';
 import { createS3UploadUrlSigner } from '../../../src/integrations/storage/upload-url-signer';
 import { createLogger } from '../../../src/logging/logger';
 import type { CaseDocumentsRepository } from '../../../src/repositories/case-documents-repository';
+import type { DocumentsChangedMessage } from '../../../src/schemas/document-message';
 import { SETTLEMENT_ID } from '../../reports/fixtures/case-data';
 import { FIXED_NOW } from '../../reports/fixtures/api';
 
@@ -40,13 +41,34 @@ export const memoryCaseDocuments = (): MemoryCaseDocuments => {
     },
     get: async (settlementId, documentId) =>
       structuredClone(items.get(keyOf(settlementId, documentId)) ?? null),
-    listBySettlement: async (settlementId) =>
+    listAllBySettlement: async (settlementId) =>
       [...items.values()]
         .filter((document) => document.settlement_id === settlementId)
         .map((document) => structuredClone(document)),
+    listBySettlement: async (settlementId) =>
+      [...items.values()]
+        .filter((document) => document.settlement_id === settlementId && !document.retired_at)
+        .map((document) => structuredClone(document)),
+    retire: async (settlementId, documentId, retirement) => {
+      const current = items.get(keyOf(settlementId, documentId));
+      if (!current || current.retired_at) {
+        return false;
+      }
+      items.set(keyOf(settlementId, documentId), {
+        ...current,
+        retired_at: retirement.at,
+        retired_reason: retirement.reason,
+        replaced_by: retirement.replacedBy,
+      });
+      return true;
+    },
     markProcessing: async (settlementId, documentId, updatedAt) => {
       const current = items.get(keyOf(settlementId, documentId));
-      if (!current || !['pending_upload', 'processing'].includes(current.status)) {
+      if (
+        !current ||
+        current.retired_at ||
+        !['pending_upload', 'processing'].includes(current.status)
+      ) {
         return false;
       }
       items.set(keyOf(settlementId, documentId), {
@@ -58,7 +80,7 @@ export const memoryCaseDocuments = (): MemoryCaseDocuments => {
     },
     complete: async (settlementId, documentId, completion) => {
       const current = items.get(keyOf(settlementId, documentId));
-      if (current?.status !== 'processing') {
+      if (current?.status !== 'processing' || current.retired_at) {
         return false;
       }
       items.set(keyOf(settlementId, documentId), {
@@ -74,7 +96,11 @@ export const memoryCaseDocuments = (): MemoryCaseDocuments => {
     },
     fail: async (settlementId, documentId, failure) => {
       const current = items.get(keyOf(settlementId, documentId));
-      if (!current || !['pending_upload', 'processing'].includes(current.status)) {
+      if (
+        !current ||
+        current.retired_at ||
+        !['pending_upload', 'processing'].includes(current.status)
+      ) {
         return false;
       }
       items.set(keyOf(settlementId, documentId), {
@@ -93,6 +119,8 @@ export const storedDocument = (overrides: Partial<CaseDocument> = {}): CaseDocum
   const settlementId = overrides.settlement_id ?? SETTLEMENT_ID;
   return {
     document_id: documentId,
+    series_id: documentId,
+    version: 1,
     settlement_id: settlementId,
     file_name: FILE_NAME,
     content_type: PDF_TYPE,
@@ -121,11 +149,22 @@ export const buildDocumentsApi = (options: { allowed?: string[]; ids?: string[] 
   const logLines: string[] = [];
   const logger = createLogger({}, (line) => logLines.push(line));
   const ids = [...(options.ids ?? [])];
+  const changes: DocumentsChangedMessage[] = [];
+  const queue = { failures: 0 };
   let counter = 0;
   const clock = { now: FIXED_NOW };
   const handler = createApiHandler(
     buildDocumentRoutes({
       documents,
+      events: {
+        notifyDocumentsChanged: async (message) => {
+          if (queue.failures > 0) {
+            queue.failures -= 1;
+            throw new Error('queue unavailable');
+          }
+          changes.push(message);
+        },
+      },
       signer: testSigner(),
       allowedSettlementIds: new Set(options.allowed ?? [SETTLEMENT_ID]),
       now: () => clock.now,
@@ -139,5 +178,5 @@ export const buildDocumentsApi = (options: { allowed?: string[]; ids?: string[] 
     }),
     logger,
   );
-  return { handler, documents, logLines, clock };
+  return { handler, documents, logLines, clock, changes, queue };
 };

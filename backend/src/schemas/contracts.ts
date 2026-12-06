@@ -19,6 +19,8 @@ export type ContractName =
   | 'document-upload-ticket'
   | 'case-document'
   | 'case-document-list'
+  | 'step-confirmation-request'
+  | 'step-confirmation'
   | 'decision-request'
   | 'decision'
   | 'voice-query-request'
@@ -52,6 +54,8 @@ const SCHEMA_IDS: Record<ContractName, string> = {
   'document-upload-ticket': `${apiSchema.$id}#/$defs/document_upload_ticket`,
   'case-document': `${apiSchema.$id}#/$defs/case_document`,
   'case-document-list': `${apiSchema.$id}#/$defs/case_document_list`,
+  'step-confirmation-request': `${apiSchema.$id}#/$defs/step_confirmation_request`,
+  'step-confirmation': `${apiSchema.$id}#/$defs/step_confirmation`,
   'decision-request': decisionRequestSchema.$id,
   decision: decisionSchema.$id,
   'voice-query-request': `${apiSchema.$id}#/$defs/voice_query_request`,
