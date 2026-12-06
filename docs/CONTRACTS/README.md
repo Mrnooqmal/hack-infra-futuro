@@ -115,7 +115,7 @@ El rol de una causa se repite entre tribunales; por eso el tribunal va en el id.
 
 ### Veredicto del documento
 
-- `case_document.review` lo calcula el código al terminar la extracción (B1), sin el modelo: identifica el tipo con `config/document-checklists.json`, los pasos de la ruta que respalda (`step_ids`, tomados de `step_keys` de la checklist) y revisa cada punto de la checklist (`items`). Para los puntos con `cross_check`, `expected` es el valor del caso y `found` el del documento.
+- `case_document.review` lo calcula el código al terminar la extracción (B1), sin el modelo: identifica el tipo con `config/document-checklists.json`, los pasos de la ruta que respalda (`step_ids`) y revisa cada punto de la checklist (`items`). Para los puntos con `cross_check`, `expected` es el valor del caso y `found` el del documento.
 - `verdict`: `meets` si todos los puntos están `ok`; `meets_with_observations` si no hay `mismatch` pero hay puntos `missing` o `not_checked`; `does_not_meet` si hay al menos un `mismatch` (por ejemplo, el rol del documento no es el del terreno); `unidentified` si el documento no corresponde a ninguna checklist.
 - El agente usa el veredicto para fijar el estado del paso (G2) y lo cita con el `source_id` del documento. El veredicto no reemplaza la revisión de una persona.
 

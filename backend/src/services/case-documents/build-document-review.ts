@@ -86,7 +86,7 @@ export const buildDocumentReview = ({
   return {
     checklist_id: checklistId,
     title: checklist.title,
-    step_ids: checklist.step_keys,
+    step_ids: checklist.step_ids,
     verdict: verdictOf(items),
     items,
     reviewed_at: reviewedAt,

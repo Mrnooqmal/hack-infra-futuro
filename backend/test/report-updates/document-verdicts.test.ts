@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { loadDocumentChecklists } from '../../src/config/document-checklists';
 import { checkContract } from '../../src/schemas/contracts';
 import { reviewedDocuments } from '../../src/services/report-updates/document-verdicts';
 import { refreshReport } from '../../src/services/report-updates/finalize-report';
@@ -92,5 +93,22 @@ describe('document verdicts on the route', () => {
         } as never,
       ]),
     ).toEqual([]);
+  });
+});
+
+describe('document checklists on the route', () => {
+  const checklists = loadDocumentChecklists();
+
+  it('never closes the SERVIU transfer with a Bienes Nacionales document', () => {
+    const stepIds = checklists.bienes_nacionales?.step_ids ?? [];
+    const { report } = refresh([reviewed('bbnn', 'meets', stepIds)]);
+    expect(stepById(report, 'request_serviu_transfer').status).toBe('unknown');
+    expect(stepById(report, OWNERSHIP_STEP).status_note?.document_id).toBe('bbnn');
+  });
+
+  it('moves the Miraflores CIP step with the CIP checklist links', () => {
+    const stepIds = checklists.cip?.step_ids ?? [];
+    const { report } = refresh([reviewed('cip-1', 'meets_with_observations', stepIds)]);
+    expect(stepById(report, CIP_STEP).status).toBe('at_risk');
   });
 });

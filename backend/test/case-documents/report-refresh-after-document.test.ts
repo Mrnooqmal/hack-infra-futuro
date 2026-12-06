@@ -65,8 +65,8 @@ describe('link between checklists and route steps', () => {
   it.each(Object.entries(loadDocumentChecklists()))(
     'points the %s checklist only at steps that exist in the route templates',
     (_id, checklist) => {
-      expect(checklist.step_keys.length).toBeGreaterThan(0);
-      checklist.step_keys.forEach((key) => expect(knownSteps.has(key)).toBe(true));
+      expect(checklist.step_ids.length).toBeGreaterThan(0);
+      checklist.step_ids.forEach((key) => expect(knownSteps.has(key)).toBe(true));
     },
   );
 });

@@ -1,7 +1,7 @@
 ---
 type: decision
 title: "La ficha se actualiza al quedar listo el veredicto de un documento"
-description: "La Lambda de extracción vincula cada checklist con pasos de la ruta y, al dejar el documento listo, actualiza la última ficha terminada del campamento por código."
+description: "Al dejar un documento listo, la Lambda de extracción actualiza por código la última ficha terminada del campamento con el veredicto."
 tags: [documentos, veredicto, ficha, lambda, ruta]
 status: draft
 generated:
@@ -16,10 +16,9 @@ generated:
 
 ## Vínculo entre documento y paso
 
-- Cada checklist de `config/document-checklists.json` declara `step_keys`, las claves de pasos de `config/procedure-templates.json` que su documento respalda. `build-document-review.ts` los copia a `review.step_ids`; sin checklist identificada, `step_ids` queda vacío.
-- Vínculos iniciales: CIP con `confirm_residential_use` y `confirm_current_land_use`; Bienes Nacionales con `confirm_fiscal_ownership`; dominio vigente con `confirm_fiscal_ownership` y `title_study`; factibilidad sanitaria con `sanitary_feasibility`; permiso de edificación con `building_permit` y `stay_building_permit`.
-- Bienes Nacionales no respalda `request_serviu_transfer`: ese paso exige además a la SEREMI de Vivienda, que ningún documento cargado acredita. Los vínculos de dominio vigente y permiso de edificación necesitan el visto bueno de quien lleva la capa legal.
-- Un paso solo cambia si existe en la ruta de la ficha; un vínculo a un paso ausente de esa ruta no hace nada. Una prueba verifica que toda clave exista en las plantillas.
+- El vínculo ya lo definen los issues #134 y #135: cada checklist de `config/document-checklists.json` declara `step_ids` y `build-document-review.ts` los copia a `review.step_ids`. Esta decisión no lo cambia; ver [decisions/document-verdict](document-verdict.md).
+- Una prueba de B2 verifica que toda clave de `step_ids` exista en las plantillas de ruta.
+- Los documentos subidos antes del despliegue quedaron con `step_ids` vacío: hay que volver a subirlos para que actualicen la ficha.
 
 ## Disparo
 

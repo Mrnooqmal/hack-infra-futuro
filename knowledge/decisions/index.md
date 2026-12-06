@@ -26,6 +26,6 @@
 - [decisions/case-document-extractor](case-document-extractor.md): Lambda que extrae el texto de los documentos del caso al llegar el original a S3.
 - [decisions/route-risk-rule](route-risk-rule.md): el riesgo medio o alto del terreno deja el paso de riesgo at_risk por código.
 - [decisions/report-step-updates](report-step-updates.md): vista previa de la ficha y estado de cada paso calculados por código a partir del veredicto del documento.
-- [decisions/document-verdict-report-refresh](document-verdict-report-refresh.md): la Lambda de extracción vincula checklists con pasos y actualiza la ficha al quedar listo el veredicto.
+- [decisions/document-verdict-report-refresh](document-verdict-report-refresh.md): la Lambda de extracción actualiza la ficha del campamento al quedar listo el veredicto.
 - [decisions/document-verdict](document-verdict.md): el código calcula el veredicto de cada documento al terminar la extracción y lo guarda como review.
 - [decisions/document-checklists](document-checklists.md): checklists del CIP, Bienes Nacionales, dominio vigente, factibilidad sanitaria y permiso de edificación; cada punto cita su norma o explica por qué no.
