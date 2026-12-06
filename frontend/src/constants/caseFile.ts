@@ -23,7 +23,7 @@ export const SPEECH_LANG = 'es-CL';
 
 export const CASE_FILE_FEATURES = {
   agentChat: true,
-  stepConfirmation: false,
+  stepConfirmation: true,
 } as const;
 
 export const MOCK_AGENT = {

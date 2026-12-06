@@ -2,16 +2,13 @@ import type { StepConfirmation, StepConfirmationRequest } from '@hif/contracts';
 import { CheckCheck } from 'lucide-react';
 import { useRef, useState, type FormEvent } from 'react';
 import { TEXTS } from '../../constants/texts';
-import { ApiRequestError } from '../../services/api/caseFile';
 import { fillTemplate } from '../map/format';
 import { Button, Input, Select, Textarea } from '../ui';
 import styles from './StepConfirm.module.css';
+import { problemOf, type ConfirmProblem as Problem } from './confirmProblem';
 
 const T = TEXTS.caseFile.confirm;
 const HASH_PREVIEW = 12;
-const HTTP_NOT_FOUND = 404;
-const HTTP_CONFLICT = 409;
-const HTTP_NOT_ALLOWED = 405;
 
 type Decision = StepConfirmationRequest['decision'];
 
@@ -20,18 +17,6 @@ export type ConfirmStep = (
   body: Omit<StepConfirmationRequest, 'report_revision'>,
   idempotencyKey: string,
 ) => Promise<StepConfirmation>;
-
-const RISK_LOCKED_CODE = 'risk_locked';
-
-type Problem = 'role' | 'changed' | 'failed' | 'unavailable' | 'riskLocked';
-
-const problemOf = (error: unknown): Problem => {
-  if (!(error instanceof ApiRequestError)) return 'failed';
-  if (error.status === HTTP_CONFLICT && error.body?.code === RISK_LOCKED_CODE) return 'riskLocked';
-  if (error.status === HTTP_CONFLICT) return 'changed';
-  if (error.status === HTTP_NOT_FOUND || error.status === HTTP_NOT_ALLOWED) return 'unavailable';
-  return 'failed';
-};
 
 type StepConfirmProps = {
   stepId: string;
