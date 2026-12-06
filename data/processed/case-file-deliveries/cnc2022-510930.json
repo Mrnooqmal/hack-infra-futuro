@@ -1,22 +1,22 @@
 {
   "settlement_id": "cnc2022-510930",
   "land_id": null,
-  "agent_run_id": "agent-run-cnc2022-510930-20261206T071823617Z",
+  "agent_run_id": "agent-run-cnc2022-510930-20261206T073332051Z",
   "delivery": {
     "summary": {
-      "text": "El campamento figura vigente en el Catastro 2026, con estrategia de radicación-urbanización y suelo fiscal. Sin embargo, el caso no identifica el predio fiscal ni su rol, por lo que el dominio sigue sin confirmar. La zona V7 del PRC de Viña del Mar permite vivienda según la Ordenanza, pero la DOM todavía no ha emitido el certificado de informaciones previas. El paso de riesgos está en riesgo: la exposición a incendios urbano forestales es alta, la de remociones en masa es media y la de inundación no tiene capa disponible.",
+      "text": "El campamento tiene 1.647 hogares según el catastro MINVU. Figura como vigente, en suelo fiscal y con estrategia de radicación con urbanización. Para radicarlo faltan la confirmación del dominio fiscal en Bienes Nacionales y el SII, el certificado de informaciones previas de la DOM de Viña del Mar y estudios fundados de riesgo, porque el sector tiene riesgo alto de incendio y medio de remoción en masa. La Ordenanza del PRC permite vivienda en la zona V7.",
       "source_ids": [
+        "minvu_catastro:cnc2022-510930",
         "minvu_catastro:cnc2026-510930",
         "uploaded_document:ordenanza-prc-vina",
         "web:serviu-riesgo-incendios-amv",
-        "web:sernageomin-remociones-2005",
-        "manual:dato-faltante"
+        "web:sernageomin-remociones-2005"
       ]
     },
     "legal_layer": [
       {
         "kind": "norm",
-        "statement": "Paso 1: Bienes Nacionales administra y dispone de los bienes fiscales, por lo que la confirmación del dominio fiscal le corresponde a ese ministerio. El catastro MINVU registra el suelo como fiscal, pero eso no reemplaza el registro de Bienes Nacionales.",
+        "statement": "Paso 1: el D.L. 1.939 entrega a Bienes Nacionales la administración y disposición de los bienes fiscales. Por eso el dominio fiscal debe confirmarse ante ese ministerio. El catastro MINVU 2026 solo indica propiedad FISCAL.",
         "source_ids": [
           "uploaded_document:dl-1939-art1",
           "minvu_catastro:cnc2026-510930"
@@ -24,31 +24,26 @@
       },
       {
         "kind": "norm",
-        "statement": "Paso 2: la DOM emite el certificado de informaciones previas con las normas urbanísticas del instrumento de planificación. El predio debe estar inscrito en el Conservador de Bienes Raíces, así que la solicitud depende de tener identificado el predio fiscal.",
+        "statement": "Paso 2: la DOM emite el certificado de informaciones previas a petición de cualquier interesado, en un plazo de 7 días (15 si no tiene catastro del predio). Para pedirlo, el predio debe estar inscrito en el Conservador de Bienes Raíces. El artículo 17 de la Ordenanza del PRC de Viña del Mar permite el uso residencial (vivienda) en la zona V7, con lote mínimo de 240 m2 y densidad según la Tabla 2 del artículo 6.",
         "source_ids": [
-          "uploaded_document:oguc-art1.4.4"
-        ]
-      },
-      {
-        "kind": "norm",
-        "statement": "Paso 2: el artículo 17 de la Ordenanza del PRC de Viña del Mar permite en la zona V7 el uso residencial de vivienda, con subdivisión predial mínima de 240 m2, coeficiente de ocupación de suelo de 0,60 para vivienda y agrupamiento aislado, pareado o escalonado. La densidad neta máxima se remite a la Tabla 2 del artículo 6, que no se pudo revisar.",
-        "source_ids": [
+          "uploaded_document:oguc-art1.4.4",
           "uploaded_document:ordenanza-prc-vina",
           "prc:05109:V7"
         ]
       },
       {
         "kind": "norm",
-        "statement": "Paso 3: si el terreno queda en un área de riesgo del plan regulador, el permiso exige un estudio fundado, elaborado por un especialista y aprobado por el organismo competente. Las capas de incendio (alto) y de remociones en masa (medio) hacen probable esa exigencia.",
+        "statement": "Paso 3: si el terreno queda en un área de riesgo del plan regulador, el permiso de edificación exige un estudio fundado de un profesional especialista, aprobado por el organismo competente. Las capas disponibles marcan riesgo alto de incendio urbano forestal y riesgo medio de remoción en masa. No hay capa de inundación.",
         "source_ids": [
           "uploaded_document:oguc-art2.1.17",
           "web:serviu-riesgo-incendios-amv",
-          "web:sernageomin-remociones-2005"
+          "web:sernageomin-remociones-2005",
+          "manual:dato-faltante"
         ]
       },
       {
         "kind": "norm",
-        "statement": "Paso 4: el MINVU puede pedir la transferencia de terrenos fiscales que Bienes Nacionales haya calificado como aptos para vivienda social, para proyectos del Plan de Emergencia Habitacional. Esta ley rige hasta el 31 de diciembre de 2029.",
+        "statement": "Paso 4: el MINVU puede pedir la transferencia de terrenos fiscales que Bienes Nacionales haya calificado como aptos para vivienda social, para proyectos del Plan de Emergencia Habitacional. Esa ley rige hasta el 31 de diciembre de 2029.",
         "source_ids": [
           "ley_chile:1176603:art14",
           "ley_chile:1176603:artcuarto"
@@ -56,16 +51,10 @@
       },
       {
         "kind": "norm",
-        "statement": "Paso 5: el loteo con urbanización corresponde al caso b) del artículo 65 de la LGUC. La solicitud debe acompañar los planos de urbanización y los certificados de factibilidad de servicios.",
+        "statement": "Pasos 5 y 6: el loteo con urbanización se aprueba conforme al artículo 65 letra b) de la LGUC y al artículo 3.1.5 de la OGUC. Si el campamento está en saneamiento por la Ley 20.234, se pueden otorgar permisos de construcción simultáneos con las obras de urbanización. Las viviendas no pueden habitarse hasta la recepción definitiva de esas obras, salvo que se acrediten soluciones alternativas de servicios básicos.",
         "source_ids": [
           "uploaded_document:lguc-art65",
-          "uploaded_document:oguc-art3.1.5"
-        ]
-      },
-      {
-        "kind": "norm",
-        "statement": "Paso 6: los permisos simultáneos con las obras de urbanización solo proceden si el campamento está en saneamiento conforme a la Ley 20.234. Las viviendas no pueden habitarse antes de la recepción definitiva de la urbanización, salvo que se acrediten soluciones alternativas.",
-        "source_ids": [
+          "uploaded_document:oguc-art3.1.5",
           "ley_chile:1176603:art20"
         ]
       }
@@ -99,7 +88,7 @@
           "status": "missing",
           "evidence_source_ids": [
             "uploaded_document:ordenanza-prc-vina",
-            "uploaded_document:oguc-art1.4.4"
+            "prc:05109:V7"
           ]
         },
         {
@@ -115,8 +104,7 @@
           "evidence_source_ids": [
             "web:serviu-riesgo-incendios-amv",
             "web:sernageomin-remociones-2005",
-            "manual:dato-faltante",
-            "uploaded_document:oguc-art2.1.17"
+            "manual:dato-faltante"
           ]
         },
         {
@@ -129,7 +117,7 @@
             "ley_chile:1176603:artcuarto",
             "ley_chile:1176603:art14"
           ],
-          "status": "unknown",
+          "status": "missing",
           "evidence_source_ids": []
         },
         {
@@ -142,7 +130,7 @@
             "uploaded_document:lguc-art65",
             "uploaded_document:oguc-art3.1.5"
           ],
-          "status": "unknown",
+          "status": "missing",
           "evidence_source_ids": []
         },
         {
@@ -161,37 +149,47 @@
       ]
     },
     "missing_data": [
-      "Identificación del predio fiscal (no hay land_id): inscripción de dominio a nombre del Fisco en el Conservador de Bienes Raíces de Viña del Mar y registro en el catastro de Bienes Nacionales (SEREMI de Bienes Nacionales de Valparaíso), para los pasos 1 y 2.",
-      "Rol de avalúo vigente del predio, emitido por el SII, para el paso 1.",
-      "Certificado de informaciones previas de la DOM de Viña del Mar que confirme la zona V7 con uso residencial, para el paso 2.",
-      "Tabla 2 del artículo 6 de la Ordenanza del PRC de Viña del Mar, con la densidad neta máxima y la constructibilidad de la zona V7 (no se pudo revisar), para los pasos 2 y 5.",
-      "Plano de áreas de riesgo y zonas no edificables del PRC de Viña del Mar, que emite la DOM o la Asesoría Urbana municipal, y su cruce con el polígono del campamento, para el paso 3.",
-      "Estudio fundado de riesgo de incendio urbano forestal y de remociones en masa, elaborado por un especialista y aprobado por el organismo competente, para el paso 3.",
-      "Antecedente de riesgo de inundación o anegamiento (no existe capa pública), por ejemplo un estudio de la DOH o del municipio, para el paso 3.",
-      "Resolución de Bienes Nacionales que califique el terreno como apto para vivienda social y oficio del MINVU que solicite la transferencia, para el paso 4.",
-      "Certificados de factibilidad de agua potable y alcantarillado de la empresa sanitaria y proyecto de loteo con urbanización, para el paso 5.",
-      "Acto que declare el campamento en saneamiento conforme a la Ley 20.234 y certificado de recepción provisoria de las obras de urbanización, para el paso 6."
+      "Certificado de dominio vigente e inscripción fiscal del predio, del Conservador de Bienes Raíces de Viña del Mar, y ficha del catastro de bienes fiscales de la SEREMI de Bienes Nacionales de Valparaíso, para el paso 1. También sirven para pedir el CIP del paso 2.",
+      "Rol de avalúo vigente del predio, del SII, para el paso 1.",
+      "Certificado de informaciones previas de la DOM de Viña del Mar que confirme zona V7 y uso residencial, para el paso 2.",
+      "Valor de densidad neta máxima de la zona V7 según la Tabla 2 del artículo 6 de la Ordenanza del PRC. La búsqueda no devolvió esa tabla, así que la densidad no está confirmada. Se necesita para los pasos 2 y 5.",
+      "Indicación de la DOM de Viña del Mar sobre si el polígono del campamento cae en áreas de riesgo o zonas no edificables del PRC, para el paso 3.",
+      "Estudio fundado de riesgo de remoción en masa y de incendio urbano forestal, elaborado por un especialista y aprobado por el organismo competente (SERNAGEOMIN o el que corresponda), para los pasos 3 y 6.",
+      "Información de amenaza de inundación del sector, de la DOH del MOP o la DOM, porque no hay capa pública, para el paso 3.",
+      "Resolución de Bienes Nacionales que califique el terreno como apto para vivienda social, y solicitud de transferencia del MINVU, para el paso 4.",
+      "Acto que acredite si el campamento está en proceso de saneamiento por la Ley 20.234 (certificado de recepción provisoria de obras de urbanización), para el paso 6.",
+      "Revisión de causas judiciales: el caso no registra fallos de desalojo, y la búsqueda solo devolvió recursos de protección de la Corte de Apelaciones de Valparaíso sin vínculo verificado con este terreno. Corresponde que el SERVIU o el municipio lo confirme, para los pasos 1 y 4."
     ],
     "drafts": [
       {
         "id": "report-cnc2022-510930:dom_inquiry",
         "kind": "dom_inquiry",
         "title": "Borrador de solicitud de certificado de informaciones previas a la DOM",
-        "body": "Borrador para revisión. No se envía sin la revisión y firma de la persona responsable.\n\nDe: [SERVIU de la región o municipio]\nA: Dirección de Obras Municipales de Viña del Mar [Fuentes: minvu_catastro:cnc2022-510930]\nMateria: solicita certificado de informaciones previas del predio donde está el campamento, para evaluar su radicación.\n\nSe solicita emitir el certificado de informaciones previas del predio indicado, con las condiciones que le aplica el Plan Regulador Comunal. [Fuentes: uploaded_document:oguc-art1.4.4]\n\nPredio: [rol de avalúo y dirección del predio, a completar por quien firma]\n\nAntecedentes:\n- Según la capa del Plan Regulador Comunal, el campamento está en la zona V7. [Fuentes: prc:05109:V7]\n- El campamento tiene 1647 hogares según el catastro del MINVU. [Fuentes: minvu_catastro:cnc2022-510930]\n\nFundamentos revisados por el agente:\n- La DOM debe emitir, a petición de cualquier interesado, un certificado de informaciones previas con las normas urbanísticas del instrumento de planificación aplicables al predio, en un plazo de 7 días, o de 15 si no tiene información catastral. [Fuentes: uploaded_document:oguc-art1.4.4]\n- El campamento está vigente en el Catastro 2026 del MINVU, con estrategia de radicación-urbanización y suelo fiscal, sobre un polígono de 668.454 m2. [Fuentes: minvu_catastro:cnc2026-510930, minvu_catastro:cnc2022-510930]\n- La zona V7 del PRC de Viña del Mar permite el uso residencial de vivienda, con lote mínimo de 240 m2 y coeficiente de ocupación de suelo de 0,60. [Fuentes: uploaded_document:ordenanza-prc-vina, prc:05109:V7]\n- La solicitud está en riesgo por dos razones: el predio fiscal no está identificado ni consta su inscripción, y el sector tiene riesgo alto de incendio y medio de remociones en masa, lo que puede llevar a exigir un estudio fundado de riesgo. [Fuentes: uploaded_document:oguc-art1.4.4, web:serviu-riesgo-incendios-amv, web:sernageomin-remociones-2005, uploaded_document:oguc-art2.1.17]\n\nSe solicita, en particular, que el certificado indique los usos de suelo permitidos, la densidad máxima y si el predio está afecto a un área de riesgo o a declaratoria de utilidad pública.\n\n[Nombre, cargo y firma de quien suscribe]",
+        "body": "Borrador para revisión. No se envía sin la revisión y firma de la persona responsable.\n\nDe: [SERVIU de la región o municipio]\nA: Dirección de Obras Municipales de Viña del Mar [Fuentes: minvu_catastro:cnc2022-510930]\nMateria: solicita certificado de informaciones previas del predio donde está el campamento, para evaluar su radicación.\n\nSe solicita emitir el certificado de informaciones previas del predio indicado, con las condiciones que le aplica el Plan Regulador Comunal. [Fuentes: uploaded_document:oguc-art1.4.4]\n\nPredio: [rol de avalúo y dirección del predio, a completar por quien firma]\n\nAntecedentes:\n- Según la capa del Plan Regulador Comunal, el campamento está en la zona V7. [Fuentes: prc:05109:V7]\n- El campamento tiene 1647 hogares según el catastro del MINVU. [Fuentes: minvu_catastro:cnc2022-510930]\n\nFundamentos revisados por el agente:\n- La DOM debe emitir el certificado de informaciones previas a petición de cualquier interesado, con las normas urbanísticas del instrumento de planificación aplicable al predio, en un plazo máximo de 7 días (15 si no tiene catastro del predio). [Fuentes: uploaded_document:oguc-art1.4.4]\n- El campamento está vigente en suelo fiscal, con 1.647 hogares y estrategia de radicación con urbanización. [Fuentes: minvu_catastro:cnc2026-510930, minvu_catastro:cnc2022-510930]\n- El terreno está en la zona V7 del PRC de Viña del Mar, donde la Ordenanza permite vivienda y fija un lote mínimo de 240 m2 para ese uso. [Fuentes: uploaded_document:ordenanza-prc-vina, prc:05109:V7]\n- Dos cosas ponen en riesgo la solicitud y su uso posterior: el certificado exige un predio inscrito en el Conservador de Bienes Raíces, y el sector tiene riesgo alto de incendio y medio de remoción en masa, lo que puede exigir un estudio fundado según el artículo 2.1.17 de la OGUC. [Fuentes: uploaded_document:oguc-art1.4.4, uploaded_document:oguc-art2.1.17, web:serviu-riesgo-incendios-amv, web:sernageomin-remociones-2005]\n\nSe solicita, en particular, que el certificado indique los usos de suelo permitidos, la densidad máxima y si el predio está afecto a un área de riesgo o a declaratoria de utilidad pública.\n\n[Nombre, cargo y firma de quien suscribe]",
         "source_ids": [
           "minvu_catastro:cnc2022-510930",
           "uploaded_document:oguc-art1.4.4",
           "prc:05109:V7",
           "minvu_catastro:cnc2026-510930",
           "uploaded_document:ordenanza-prc-vina",
+          "uploaded_document:oguc-art2.1.17",
           "web:serviu-riesgo-incendios-amv",
-          "web:sernageomin-remociones-2005",
-          "uploaded_document:oguc-art2.1.17"
+          "web:sernageomin-remociones-2005"
         ],
         "status": "draft"
       }
     ],
     "sources": [
+      {
+        "title": "Catastro Nacional de Campamentos 2022, MINVU",
+        "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+        "reference": "510930",
+        "excerpt": "Campamento Manuel Bustos, Viña del Mar: 1647 hogares en el Catastro Nacional de Campamentos 2022 del MINVU (ingreso CATASTRO_2011). Superficie de su polígono: 668.454 m2, calculada como área geodésica.",
+        "data_date": "2022",
+        "retrieved_at": "2026-12-06T00:49:03.128Z",
+        "id": "minvu_catastro:cnc2022-510930",
+        "type": "minvu_catastro"
+      },
       {
         "title": "Catastro Nacional de Campamentos 2026, MINVU (capa CAMPAMENTOS2026)",
         "url": "https://sit-campamentos-minvu.hub.arcgis.com/",
@@ -207,10 +205,10 @@
         "type": "uploaded_document",
         "title": "Ordenanza del Plan Regulador Comunal de Viña del Mar, D.A. 10.949 de 2002, versión limpia (data/documents/ordenanza-prc-vina.md)",
         "url": null,
-        "reference": "Artículo 34, Artículo 3, Artículo 5, Artículo 12, Artículo 17, Zona V6",
-        "excerpt": "[Artículo 17, Zona V 7] 1. Usos del suelo:\n\n1.1. Usos permitidos.\n\n1.1.1. Residencial:\n\n Vivienda.\n\n Hoteles, Hospederías, Residenciales,\n\n Hosterías.\n\n1.1.2. Equipamiento:\n\n Comercio: Restaurant, Bar, Fuente de Soda,\n\n Centro comercial, Pequeño Supermercado,\n\n Pequeña multitienda, Mercado, Feria libre,\n\n Local comercial; Venta de Vehículos Livianos,\n\n Grandes Supermercados; Centro de Servicio\n\n Automotor y Estación de Servicio Automotor.\n\n Culto; Cultura: Museo, Biblioteca, Sala de\n\n Concierto, Teatro, Auditorio, Jardín Botánico,\n\n Casa de la Cultura, Cine.\n\n Deporte: Estadio, Coliseo, Cancha, Piscina,\n\n Centro deportivo y Gimnasio;\n\n Educación;\n\n Esparcimiento Parque de Entretenciones;\n\n Salud: clínica, posta y consultorio;\n\n Seguridad: Bomberos, Comisaría, Tenencia\n\n Servicios: Correo, telégrafo y servicios de\n\n utilidad pública; Servicios Profesionales;\n\n Servicios artesanales inofensivos;\n\n Social;\n\n1.1.3. Actividades Productivas \"inofensivas\":\n\n Talleres;\n\n Establecimientos de Impacto Similar al\n\n Industrial: Exhibición y/o ventas de\n\n maquinaria y vehículos pesados, Exhibición\n\n y/o venta de materiales de construcción.\n\n1.1.4. Infraestructura: Edificio de Estacionamientos.\n\n1.1.5. Espacio Público.\n\n1.1.6. Area Verde\n\n1.2. Usos prohibidos: Todos los no consignados en\n\n los numerales anteriores.\n\n2. Condiciones de subdivisión y edificación:\n\n a) Para vivienda: 240m2\n\n b) Para equipamiento en general 240 m2:\n\n Estaciones de Servicio Automotor y Centros de\n\n Mantención Automotor: 500 m2.\n\n Venta de Vehículos Livianos: 600 m2.\n\n Grandes Supermercados: 1000 m2\n\n Servicios artesanales: 480 m2.\n\n c) Para Actividades Productivas:\n\n Talleres: 480 m2.\n\n Impacto Similar al Uso Industrial, en general\n\n 600 m2;\n\n edificios de estacionamiento: 2.000 m2.\n\n2.2. Frente predial mínimo:\n\n a) Para vivienda : 12 m.\n\n b) Para equipamiento en general: 12 m.\n\n Estaciones de Servicio Automotor y Centros de\n\n Mantención Automotor: 20 m.\n\n Venta de Vehículos Livianos: 20 m.\n\n Grandes Supermercados: 30 m.\n\n Talleres: 20 m.;\n\n2.3. Coeficiente máximo de ocupación del suelo:\n\n a) Para Vivienda: 0,60\n\n b) Para Equipamiento en general: 0,60;\n\n Servicios Artesanales 0,50.\n\n c) Para Actividades Productivas en general:\n\n2.4. Coeficiente máximo de constructibilidad: se\n\n determinará de acuerdo a la Tabla Nº2\n\n incluida en el Artículo 6 de la presente\n\n Ordenanza.\n\n2.5. Tipo de agrupamiento:\n\n a) Para vivienda: Aislado y Pareado\n\n b) Para equipamiento: Aislado y Pareado. Con\n\n excepción de Estaciones de Servicio Automotor\n\n y Centros de Mantención Automotor; Venta de\n\n Vehículos Livianos;\n\n Grandes Supermercados; Servicios Artesanales:\n\n aislado sin adosamientos.\n\n c) Para Actividades Productivas: Aislado sin\n\n adosamiento.\n\n d) Para todos los usos, Escalonado.\n\n2.6. Altura máxima:\n\n a) Para Aislado y Pareado se determinará de\n\n acuerdo a las rasantes establecidas en la\n\n Ordenanza de la Ley General de Urbanismo y\n\n b) Para Escalonado por un plano paralelo a\n\n 12 m. medidos verticalmente desde el suelo\n\n natural.\n\n2.7. Distanciamientos y rasantes: se deberá aplicar\n\n lo establecido en la Ordenanza de la Ley\n\n General de Urbanismo y Construcciones.\n\n2.8. Antejardín:\n\n - de Tipo A con un ancho mínimo de 3 m.\n\n - Para los predios que enfrenten las vías\n\n troncales y colectoras de la Comuna el\n\n antejardín mínimo será de 7 m.\n\n2.9. Densidad neta máxima: se determinará de\n\n acuerdo a la Tabla 2 incluida en el Artículo\n\n 6 de la presente Ordenanza.\n\n2.10. Estacionamientos: Según se establece en\n\n Capítulo V y Tabla Dotaciones Mínimas de\n\n[Artículo 17, Zona E4] 1. Usos del suelo:\n\n1.1. Usos permitidos.\n\n1.1.1. Residencial:\n\n Vivienda.\n\n1.1.2. Equipamiento:\n\n Comercio: Local comercial,\n\n Culto; Cultura;\n\n Salud: Clínica y Consultorio\n\n Seguridad;\n\n Servicios: Oficinas de profesionales. Correo,\n\n Telégrafo, Servicios de utilidad pública.\n\n Social;\n\n1.1.3. Espacio Público;\n\n1.1.4. Area Verde: Parques, Plazas, Jardines y Juegos\n\n Infantiles.\n\n1.2. Usos prohibidos: Todo",
+        "reference": "Artículo 34, Artículo 13, Artículo 14, Artículo 23, Artículo 25",
+        "excerpt": "[Artículo 17, Zona V 7] 1. Usos del suelo:\n\n1.1. Usos permitidos.\n\n1.1.1. Residencial:\n\n Vivienda.\n\n Hoteles, Hospederías, Residenciales,\n\n Hosterías.\n\n1.1.2. Equipamiento:\n\n Comercio: Restaurant, Bar, Fuente de Soda,\n\n Centro comercial, Pequeño Supermercado,\n\n Pequeña multitienda, Mercado, Feria libre,\n\n Local comercial; Venta de Vehículos Livianos,\n\n Grandes Supermercados; Centro de Servicio\n\n Automotor y Estación de Servicio Automotor.\n\n Culto; Cultura: Museo, Biblioteca, Sala de\n\n Concierto, Teatro, Auditorio, Jardín Botánico,\n\n Casa de la Cultura, Cine.\n\n Deporte: Estadio, Coliseo, Cancha, Piscina,\n\n Centro deportivo y Gimnasio;\n\n Educación;\n\n Esparcimiento Parque de Entretenciones;\n\n Salud: clínica, posta y consultorio;\n\n Seguridad: Bomberos, Comisaría, Tenencia\n\n Servicios: Correo, telégrafo y servicios de\n\n utilidad pública; Servicios Profesionales;\n\n Servicios artesanales inofensivos;\n\n Social;\n\n1.1.3. Actividades Productivas \"inofensivas\":\n\n Talleres;\n\n Establecimientos de Impacto Similar al\n\n Industrial: Exhibición y/o ventas de\n\n maquinaria y vehículos pesados, Exhibición\n\n y/o venta de materiales de construcción.\n\n1.1.4. Infraestructura: Edificio de Estacionamientos.\n\n1.1.5. Espacio Público.\n\n1.1.6. Area Verde\n\n1.2. Usos prohibidos: Todos los no consignados en\n\n los numerales anteriores.\n\n2. Condiciones de subdivisión y edificación:\n\n a) Para vivienda: 240m2\n\n b) Para equipamiento en general 240 m2:\n\n Estaciones de Servicio Automotor y Centros de\n\n Mantención Automotor: 500 m2.\n\n Venta de Vehículos Livianos: 600 m2.\n\n Grandes Supermercados: 1000 m2\n\n Servicios artesanales: 480 m2.\n\n c) Para Actividades Productivas:\n\n Talleres: 480 m2.\n\n Impacto Similar al Uso Industrial, en general\n\n 600 m2;\n\n edificios de estacionamiento: 2.000 m2.\n\n2.2. Frente predial mínimo:\n\n a) Para vivienda : 12 m.\n\n b) Para equipamiento en general: 12 m.\n\n Estaciones de Servicio Automotor y Centros de\n\n Mantención Automotor: 20 m.\n\n Venta de Vehículos Livianos: 20 m.\n\n Grandes Supermercados: 30 m.\n\n Talleres: 20 m.;\n\n2.3. Coeficiente máximo de ocupación del suelo:\n\n a) Para Vivienda: 0,60\n\n b) Para Equipamiento en general: 0,60;\n\n Servicios Artesanales 0,50.\n\n c) Para Actividades Productivas en general:\n\n2.4. Coeficiente máximo de constructibilidad: se\n\n determinará de acuerdo a la Tabla Nº2\n\n incluida en el Artículo 6 de la presente\n\n Ordenanza.\n\n2.5. Tipo de agrupamiento:\n\n a) Para vivienda: Aislado y Pareado\n\n b) Para equipamiento: Aislado y Pareado. Con\n\n excepción de Estaciones de Servicio Automotor\n\n y Centros de Mantención Automotor; Venta de\n\n Vehículos Livianos;\n\n Grandes Supermercados; Servicios Artesanales:\n\n aislado sin adosamientos.\n\n c) Para Actividades Productivas: Aislado sin\n\n adosamiento.\n\n d) Para todos los usos, Escalonado.\n\n2.6. Altura máxima:\n\n a) Para Aislado y Pareado se determinará de\n\n acuerdo a las rasantes establecidas en la\n\n Ordenanza de la Ley General de Urbanismo y\n\n b) Para Escalonado por un plano paralelo a\n\n 12 m. medidos verticalmente desde el suelo\n\n natural.\n\n2.7. Distanciamientos y rasantes: se deberá aplicar\n\n lo establecido en la Ordenanza de la Ley\n\n General de Urbanismo y Construcciones.\n\n2.8. Antejardín:\n\n - de Tipo A con un ancho mínimo de 3 m.\n\n - Para los predios que enfrenten las vías\n\n troncales y colectoras de la Comuna el\n\n antejardín mínimo será de 7 m.\n\n2.9. Densidad neta máxima: se determinará de\n\n acuerdo a la Tabla 2 incluida en el Artículo\n\n 6 de la presente Ordenanza.\n\n2.10. Estacionamientos: Según se establece en\n\n Capítulo V y Tabla Dotaciones Mínimas de\n\n[Artículo 16] nza el área urbana de la Comuna de Viña del Mar se divide en las siguientes zonas y áreas, las que se encuentran graficadas en el Plano PR-VM 01\n\nZONIFICACION\n\n URBANA\n\n Seccionales\n\n Comunales\n\n V1 S 14 Seccional AV S1 Las cañitas de\n\n Sector Sur Reñaca\n\n V2 de La Comuna de EE 1 S2 Av. Marina\n\n V3 Viña del Mar EE 2 S3 Coraceros\n\n V4 BC S4 R.M. Recreo\n\n V5 S5 A. Verde\n\n Jardín del\n\n Mar.\n\n V6 N S6 Villanelo\n\n V6-a M ",
         "data_date": null,
-        "retrieved_at": "2026-12-06T07:18:39.953Z"
+        "retrieved_at": "2026-12-06T07:33:46.696Z"
       },
       {
         "title": "Riesgo de incendios urbano forestales, Área Metropolitana de Valparaíso, SERVIU Valparaíso (metodología CONAF 2022)",
@@ -231,16 +229,6 @@
         "retrieved_at": "2026-12-06T02:16:40.949Z",
         "id": "web:sernageomin-remociones-2005",
         "type": "web"
-      },
-      {
-        "title": "Dato faltante: no hay capa disponible para este riesgo",
-        "url": null,
-        "reference": null,
-        "excerpt": "No hay una capa pública disponible para este dato en la comuna; el valor queda como desconocido.",
-        "data_date": null,
-        "retrieved_at": "2026-12-06T00:49:04.498Z",
-        "id": "manual:dato-faltante",
-        "type": "manual"
       },
       {
         "id": "uploaded_document:dl-1939-art1",
@@ -281,6 +269,16 @@
         "excerpt": "Artículo 2.1.17. En los planes reguladores podrán definirse áreas restringidas al desarrollo urbano, por constituir un peligro potencial para los asentamientos humanos. Dichas áreas se denominarán \"zonas no edificables\" o bien, \"áreas de riesgo\", según sea el caso, como se indica a continuación: Por \"zonas no edificables\", se entenderán aquellas que por su especial naturaleza y ubicación no son susceptibles de edificación, en virtud de lo preceptuado en el inciso primero del artículo 60º de la Ley General de Urbanismo y Construcciones. En estas áreas sólo se aceptará la ubicación de actividades transitorias. Por \"áreas de riesgo\", se entenderán aquellos territorios en los cuales, previo estudio fundado, se limite determinado tipo de construcciones por razones de seguridad contra desastres naturales u otros semejantes, que requieran para su utilización la incorporación de obras de ingeniería o de otra índole suficientes para subsanar o mitigar tales efectos. Para autorizar proyectos a emplazarse en áreas de riesgo, se requerirá que se acompañe a la respectiva solicitud de permiso de edificación un estudio fundado, elaborado por profesional especialista y aprobado por el organismo competente, que determine las acciones que deberán ejecutarse para su utilización, incluida la Evaluación de Impacto Ambiental correspondiente conforme a la Ley 19.300 sobre Bases Generales del Medio Ambiente, cuando corresponda. Este tipo de proyectos podrá recibirse parcial o totalmente en la...",
         "data_date": "2026-10-02",
         "retrieved_at": "2026-12-06T03:06:00-03:00"
+      },
+      {
+        "title": "Dato faltante: no hay capa disponible para este riesgo",
+        "url": null,
+        "reference": null,
+        "excerpt": "No hay una capa pública disponible para este dato en la comuna; el valor queda como desconocido.",
+        "data_date": null,
+        "retrieved_at": "2026-12-06T00:49:04.498Z",
+        "id": "manual:dato-faltante",
+        "type": "manual"
       },
       {
         "id": "ley_chile:1176603:art14",
@@ -331,16 +329,6 @@
         "excerpt": "Artículo 20.- En aquellos campamentos o asentamientos irregulares urbanos que se encuentren en proceso de saneamiento conforme a las disposiciones de la ley N° 20.234, excepcionalmente podrán otorgarse permisos para la construcción, regularización y/o ampliación de viviendas, de manera simultánea y compatible con las obras de urbanización que se indiquen en el certificado de recepción provisoria a que se refiere el artículo 4 de la mencionada ley. Las nuevas viviendas que se construyan conforme a lo dispuesto en este artículo no podrán habitarse mientras no se reciban, de manera definitiva, las correspondientes obras de urbanización, salvo que se acredite que tales viviendas contarían con acceso peatonal, alumbrado público, agua potable, tratamiento de aguas servidas y energía eléctrica mediante mecanismos o soluciones alternativas, aprobadas por las autoridades competentes. En tal caso, dichos mecanismos o soluciones alternativas tendrán carácter transitorio y excepcional, por lo que, una vez recibidas las obras de urbanización del campamento o asentamiento irregular, las referidas viviendas deberán conectarse a las nuevas redes de servicios básicos y proceder al cierre, inhabilitación o desinstalación de aquellos mecanismos o soluciones que fueren incompatibles con las referidas redes.",
         "data_date": "2022-05-27",
         "retrieved_at": "2026-12-06T00:40:00-03:00"
-      },
-      {
-        "title": "Catastro Nacional de Campamentos 2022, MINVU",
-        "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
-        "reference": "510930",
-        "excerpt": "Campamento Manuel Bustos, Viña del Mar: 1647 hogares en el Catastro Nacional de Campamentos 2022 del MINVU (ingreso CATASTRO_2011). Superficie de su polígono: 668.454 m2, calculada como área geodésica.",
-        "data_date": "2022",
-        "retrieved_at": "2026-12-06T00:49:03.128Z",
-        "id": "minvu_catastro:cnc2022-510930",
-        "type": "minvu_catastro"
       }
     ]
   }

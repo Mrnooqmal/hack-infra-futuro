@@ -1,9 +1,10 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import type { Land, Settlement, Source } from '@hif/contracts';
+import type { Evaluation, Land, Settlement, Source } from '@hif/contracts';
 import { getConfig, getRepoRoot } from '../config/index.ts';
 import { CACHE_DIR, configPath, dataPath } from '../constants/paths.ts';
 import { DOCUMENTS_DIR } from '../constants/documents.ts';
+import { EVALUATIONS_OUTPUT } from '../constants/engine.ts';
 import { LANDS_OUTPUT, SETTLEMENTS_OUTPUT, SOURCES_OUTPUT } from '../constants/sources.ts';
 import {
   AGENT_RUN_ID_PREFIX,
@@ -95,11 +96,15 @@ const runDemoCase = async (demoCase: DemoCase, deps: CaseFileDeps): Promise<void
   const settlements = byId(featureProperties<Settlement>(SETTLEMENTS_OUTPUT));
   const lands = byId(featureProperties<Land>(LANDS_OUTPUT));
   const sources = readJson<Source[]>(dataPath(...SOURCES_OUTPUT));
+  const evaluation = readJson<Evaluation[]>(dataPath(...EVALUATIONS_OUTPUT)).find(
+    (item) => item.settlement_id === demoCase.settlement_id,
+  );
   const documents = documentSources(sources);
   const route = buildProcedureRoute(demoCase.template_id);
   const input = buildCaseInput({
     settlement: required(settlements.get(demoCase.settlement_id), demoCase.settlement_id),
     land: demoCase.land_id ? required(lands.get(demoCase.land_id), demoCase.land_id) : null,
+    evaluation: required(evaluation, demoCase.settlement_id),
     route,
     routeSources: procedureSources(route),
     availableNorms: await listCachedNorms(cacheDir()),

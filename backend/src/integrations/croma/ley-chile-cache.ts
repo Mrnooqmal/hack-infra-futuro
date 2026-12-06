@@ -1,7 +1,10 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { LEY_CHILE_ARTICLE_KIND, LEY_CHILE_CACHE_PREFIX } from '../../constants/croma-legal';
-import type { ArticleText } from '../../services/case-file-agent/legal-research-port';
+import {
+  ArticleUnavailableError,
+  type ArticleText,
+} from '../../services/case-file-agent/legal-research-port';
 import {
   leyChileArticlesSearchBodySchema,
   leyChileNormBodySchema,
@@ -87,5 +90,5 @@ export const createLeyChileCacheReader =
         return toArticleText(found, number);
       }
     }
-    throw new Error(`Article ${number} of norm ${normId} is not in the Ley Chile cache`);
+    throw new ArticleUnavailableError(normId, number);
   };

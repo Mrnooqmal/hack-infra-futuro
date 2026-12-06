@@ -6,7 +6,13 @@ import {
   MAX_RESULTS_PER_SEARCH,
 } from '../../../constants/case-file-agent';
 import { SOURCE_TITLES, TOOL_STEP_MESSAGES } from '../../../constants/case-file-agent-messages';
-import type { ArticleText, DictamenHit, DocumentPassage, RulingHit } from '../legal-research-port';
+import {
+  ArticleUnavailableError,
+  type ArticleText,
+  type DictamenHit,
+  type DocumentPassage,
+  type RulingHit,
+} from '../legal-research-port';
 import { clipExcerpt, sourceIdFor, type CapturedSource } from '../source-registry';
 import { researchTool, type ToolContext } from './research-tool';
 
@@ -176,6 +182,10 @@ export const buildLegalTools = (context: ToolContext) => {
           TOOL_STEP_MESSAGES.readArticle.done(id_norma, articulo),
         describeFailure: ({ id_norma, articulo }) =>
           TOOL_STEP_MESSAGES.readArticle.failed(id_norma, articulo),
+        describeUnavailable: (error, { id_norma, articulo }) =>
+          error instanceof ArticleUnavailableError
+            ? TOOL_STEP_MESSAGES.readArticle.notCached(id_norma, articulo)
+            : null,
       },
       context,
     ),

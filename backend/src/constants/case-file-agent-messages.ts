@@ -48,6 +48,8 @@ export const TOOL_STEP_MESSAGES = {
       `Leyó el artículo ${article} de la norma ${normId}.`,
     failed: (normId: string, article: string): string =>
       `El artículo ${article} de la norma ${normId} no está disponible. Usa solo las normas de la lista y no repitas esta lectura.`,
+    notCached: (normId: string, article: string): string =>
+      `El artículo ${article} de la norma ${normId} no está disponible en la caché de Ley Chile. No repitas esta lectura: déjalo en missing_data y sigue con el caso.`,
   },
   readDocument: {
     done: (slug: string, query: string, found: number): string =>

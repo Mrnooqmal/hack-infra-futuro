@@ -1,4 +1,4 @@
-import type { Land, Settlement, Source } from '@hif/contracts';
+import type { Evaluation, Land, Settlement, Source } from '@hif/contracts';
 import { buildDraftFacts } from './draft-facts';
 import type { AvailableDocument, AvailableNorm, CaseFileInput } from './run-agent';
 import type { ProcedureRoute } from './tools/deliver-report';
@@ -6,6 +6,7 @@ import type { ProcedureRoute } from './tools/deliver-report';
 export interface CaseSelection {
   settlement: Settlement;
   land: Land | null;
+  evaluation: Evaluation | null;
   route: ProcedureRoute | null;
   routeSources: Source[];
   availableNorms: AvailableNorm[];
@@ -42,6 +43,20 @@ const landContext = (land: Land) => ({
   source_ids: land.source_ids,
 });
 
+const engineContext = (evaluation: Evaluation) => ({
+  recommendation: evaluation.recommendation,
+  rules_version: evaluation.rules_version,
+  coverage: evaluation.coverage && {
+    households: evaluation.coverage.households,
+    covered_households: evaluation.coverage.covered_households,
+    missing_households: evaluation.coverage.households - evaluation.coverage.covered_households,
+    status: evaluation.coverage.status,
+  },
+  eligible_candidates: evaluation.candidates.filter(
+    (candidate) => (candidate.blocking_issues ?? []).length === 0,
+  ).length,
+});
+
 const referencedSourceIds = (value: unknown): string[] => {
   if (Array.isArray(value)) {
     return value.flatMap(referencedSourceIds);
@@ -60,6 +75,7 @@ export const buildCaseInput = (selection: CaseSelection): CaseFileInput => {
   const caseContext = {
     settlement: settlementContext(selection.settlement),
     land: selection.land && landContext(selection.land),
+    engine: selection.evaluation && engineContext(selection.evaluation),
   };
   const referenced = new Set(referencedSourceIds(caseContext));
   return {
@@ -75,6 +91,6 @@ export const buildCaseInput = (selection: CaseSelection): CaseFileInput => {
       ...selection.routeSources,
       ...selection.knownSources.filter((source) => referenced.has(source.id)),
     ],
-    draft_facts: buildDraftFacts(selection.settlement, selection.land),
+    draft_facts: buildDraftFacts(selection.settlement, selection.land, selection.evaluation),
   };
 };

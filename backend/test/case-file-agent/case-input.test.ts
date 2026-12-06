@@ -1,4 +1,4 @@
-import type { Land, Settlement, Source } from '@hif/contracts';
+import type { Evaluation, Land, Settlement, Source } from '@hif/contracts';
 import { describe, expect, it } from 'vitest';
 import { buildCaseInput } from '../../src/services/case-file-agent/case-input';
 import {
@@ -52,6 +52,38 @@ const LAND: Land = {
   source_ids: ['bienes_nacionales:05109-2184-21'],
 };
 
+const candidate = (
+  landId: string,
+  blockingIssues: NonNullable<Evaluation['candidates'][number]['blocking_issues']>,
+): Evaluation['candidates'][number] => ({
+  land_id: landId,
+  score: blockingIssues.length > 0 ? 0 : 50,
+  distance_m: 100,
+  breakdown: [],
+  blocking_issues: blockingIssues,
+});
+
+const EVALUATION: Evaluation = {
+  settlement_id: SETTLEMENT.id,
+  recommendation: 'relocate',
+  criteria: [],
+  candidates: [candidate(LAND.id, []), candidate('05109-0000-1', ['not_vacant'])],
+  rules_version: '0.0.0-ficticia',
+  generated_at: RETRIEVED_AT,
+  coverage: {
+    households: 1647,
+    covered_households: 368,
+    gap_households: 1279,
+    candidates_without_capacity: 0,
+    status: 'partial',
+  },
+};
+
+const LAND_WITH_ZONE_SOURCE: Land = {
+  ...LAND,
+  prc_zone: { code: 'V7', residential_allowed: true, source_id: 'prc:05109:V7' },
+};
+
 const KNOWN = [
   source('minvu_catastro:cnc2022-510930', 'minvu_catastro'),
   source('sii_mapas:05109-2184-21', 'sii_mapas'),
@@ -61,10 +93,11 @@ const KNOWN = [
   source('sii_mapas:otro-terreno', 'sii_mapas'),
 ];
 
-const input = () =>
+const input = (land: Land = LAND, evaluation: Evaluation | null = EVALUATION) =>
   buildCaseInput({
     settlement: SETTLEMENT,
-    land: LAND,
+    land,
+    evaluation,
     route: FICTIONAL_ROUTE,
     routeSources: FICTIONAL_ROUTE_SOURCES,
     availableNorms: [],
@@ -103,5 +136,32 @@ describe('case input', () => {
     expect(JSON.stringify(facts)).not.toContain('DIRECCION FICTICIA');
     const known = new Set(input().known_sources.map((item) => item.id));
     expect(Object.values(facts).every((fact) => known.has(fact.source_id))).toBe(true);
+  });
+
+  it('adds the engine recommendation and coverage as numbers from the evaluation', () => {
+    expect(input().case_context.engine).toEqual({
+      recommendation: 'relocate',
+      rules_version: '0.0.0-ficticia',
+      coverage: {
+        households: 1647,
+        covered_households: 368,
+        missing_households: 1279,
+        status: 'partial',
+      },
+      eligible_candidates: 1,
+    });
+    expect(input(LAND, null).case_context.engine).toBeNull();
+  });
+
+  it('builds coverage facts for the draft with the catastro and the land zone as sources', () => {
+    const facts = input(LAND_WITH_ZONE_SOURCE).draft_facts ?? {};
+    expect(facts).toMatchObject({
+      coverage_households: { value: '1647', source_id: 'minvu_catastro:cnc2022-510930' },
+      coverage_covered: { value: '368', source_id: 'prc:05109:V7' },
+      coverage_missing: { value: '1279', source_id: 'minvu_catastro:cnc2022-510930' },
+    });
+    expect(
+      input(LAND_WITH_ZONE_SOURCE, { ...EVALUATION, coverage: null }).draft_facts,
+    ).not.toHaveProperty('coverage_households');
   });
 });

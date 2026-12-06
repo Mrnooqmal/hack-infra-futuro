@@ -71,6 +71,25 @@ describe('drafts', () => {
     expect(citedLines(draft.body).length).toBeGreaterThanOrEqual(factLines.length);
   });
 
+  it('states the engine coverage in the transfer request with its sources', () => {
+    const template = draftTemplateFor(route('fiscal_residential'));
+    if (!template) throw new Error('missing template');
+    const draft = prepareDraft(
+      template,
+      'report-ficticio',
+      {
+        ...LAND_FACTS,
+        coverage_households: { value: '88', source_id: 'minvu_catastro:cnc2022-0000001' },
+        coverage_covered: { value: '68', source_id: 'prc:05109:V7' },
+        coverage_missing: { value: '20', source_id: 'minvu_catastro:cnc2022-0000001' },
+      },
+      [],
+    );
+    expect(draft.body).toContain(
+      'cubren 68 de 88 hogares; 20 quedan sin solución. [Fuentes: prc:05109:V7, minvu_catastro:cnc2022-0000001]',
+    );
+  });
+
   it('asks the signer to complete a fact without a source instead of stating it', () => {
     const template = draftTemplateFor(route('stay_fiscal'));
     if (!template) throw new Error('missing template');
