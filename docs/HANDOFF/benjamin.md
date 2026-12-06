@@ -2,11 +2,31 @@
 
 ## Última actualización
 
-2026-12-06 (subida de documentos del caso en el frontend)
+2026-12-06 (pesos del ranking en el panel lateral)
 
 ## Herramienta y cuenta en uso
 
 Claude Code, perfil AWS local `hif`
+
+## Pesos del ranking en el panel lateral (rama feat/frontend-weights-side-panel, PR #94)
+
+### Qué hice
+- "Ajustar pesos del ranking" abre `WeightsPanel.tsx` en la columna derecha, igual que el acta de decisión y el expediente. Antes desplegaba los deslizadores dentro de la lista de candidatos.
+- `MapView` suma el tipo de panel `weights`; el manejador pasa por `SettlementList` y `SettlementDetail` hasta `CandidateList`, que ya no guarda estado propio para los pesos.
+- El panel muestra perfil, deslizadores y la nota de robustez del campamento, que se recalcula al mover los pesos. La lista de candidatos de la izquierda también se reordena en vivo.
+- `RankingWeights` ya no tiene borde propio y usa una sola columna para caber en el panel.
+- Texto nuevo `map.weights.close`.
+- `WeightsPanel` reutiliza `decision/DecisionPanel.module.css` para que las cabeceras de los paneles sean iguales. Si se quiere evitar esa dependencia, conviene un estilo de panel lateral compartido.
+
+### Cómo probarlo
+```
+cd frontend && npx tsc -b --noEmit && npx eslint src && npx vitest run && npm run build
+npm run dev
+```
+Elegir un campamento con candidatos elegibles (por ejemplo Nueva Constitución), pulsar "Ajustar pesos del ranking", mover los pesos y cerrar con la X para volver al mapa.
+
+### Qué falta
+- No se revisó en navegador en 360, 768 y 1280 px.
 
 ## Subida de documentos del caso en el frontend (rama feat/frontend-document-upload)
 
