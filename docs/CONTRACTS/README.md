@@ -39,6 +39,7 @@ En `examples/` hay un ejemplo ficticio y válido por esquema. P3 y P4 los usan c
 | `data/processed/sources.json` | Arreglo de fuentes |
 | `data/processed/reports/<settlement_id>.json` | Fichas pre-generadas |
 | `data/processed/agent-runs/<id>.json` | Registros del agente de las fichas pre-generadas, según `agent-run.schema.json` |
+| `data/processed/case-file-deliveries/<settlement_id>.json` | Entrega del agente (capa legal, ruta revisada, borradores y fuentes) antes de unirse con la evaluación de T05 en la ficha |
 
 ## Identificadores de fuentes
 
@@ -70,7 +71,7 @@ El rol de una causa se repite entre tribunales; por eso el tribunal va en el id.
 
 - Las claves de `breakdown[].key` y de `weights` son las de `weights_editable` en `config/rules.json`: `distance`, `capacity_fit`, `risk`, `services`, `legal_clean`. Los perfiles son `default`, `serviu`, `municipio`, `comite` y `custom`.
 - `normalized` va de 0 a 1. `points` = 100 * `weight` * `normalized`. `score` = suma de `points`.
-- Restricciones duras (`blocking_issues`): `risk_high`, `residential_not_allowed`, `not_vacant`. Ningún peso las compensa. Los candidatos bloqueados se incluyen al final del ranking con `score` 0 y el motivo, para que el usuario vea por qué se descartaron.
+- Restricciones duras (`blocking_issues`): `risk_high`, `residential_not_allowed`, `not_vacant`. Ningún peso las compensa. `risk_high` aplica solo a los tipos de `risk_rules.blocking_types` de `config/rules.json` (tsunami y remoción en masa). El incendio alto es advertencia: no bloquea y descuenta en el criterio `risk`. Los candidatos bloqueados se incluyen al final del ranking con `score` 0 y el motivo, para que el usuario vea por qué se descartaron.
 - `estimated_capacity_households` = viviendas por hectárea (viv/ha) de la tabla de densidad de la ordenanza * área (ha), redondeado hacia abajo. La tabla de cada zona está en `config/prc-density.json`, con su fuente. `max_density_hab_ha` guarda el valor en habitantes de la misma fila. No se divide por personas por hogar: la ordenanza ya fija las viviendas (en Viña del Mar, 1.734 hab/ha equivale a 434 viv/ha). Personas por hogar (2,8, Censo 2024) queda en `config/rules.json` solo como dato demográfico. Sin densidad máxima, el campo va en `null`.
 
 ## Cobertura

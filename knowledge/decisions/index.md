@@ -15,3 +15,5 @@
 - [decisions/settlement-layer-rules](settlement-layer-rules.md): reglas de cruce del pipeline para propiedad fiscal, zona PRC, uso residencial y tsunami de cada campamento.
 - [decisions/land-layer-rules](land-layer-rules.md): cómo el pipeline arma cada terreno fiscal (unión por id, vacancia, capacidad).
 - [decisions/frontend-foundation](frontend-foundation.md): tokens del boceto, lucide-react, Source Sans 3 empaquetada y MapLibre con teselas de OpenFreeMap.
+- [decisions/wildfire-warning](wildfire-warning.md): solo tsunami y remoción alta bloquean; el incendio alto es advertencia.
+- [decisions/procedure-templates](procedure-templates.md): plantillas de ruta de trámites en config, con artículos de Ley Chile.

@@ -44,3 +44,9 @@ Para un campamento y el terreno elegido, el agente (modelo con herramientas tipa
 - Usa [data/croma](../data/croma.md) como herramienta principal y los documentos cargados como fuente `uploaded_document`.
 - Extrae la densidad que necesita [decisions/coverage-gap](coverage-gap.md).
 - Respeta [product/principles](../product/principles.md): la IA interpreta y cita, nunca inventa datos ni decide por la persona.
+
+## Implementación (T07)
+
+- El extracto de un fallo usa solo campos estructurados de Croma (tipo de recurso, materias, descriptores, normas citadas y resultado), nunca el texto libre: con datos reales, el texto libre nombra a ocupantes, abogados y domicilios que ningún reemplazo por patrones garantiza quitar. Los títulos de fallos llevan tribunal y rol, nunca la carátula.
+- El extracto de un dictamen es la materia redactada por la Contraloría, con cada nombre reemplazado por su rol mediante código, antes de que lo vea el modelo o el repo.
+- Demo: Manuel Bustos y Simpson, con un gasto real de USD 0,78 (USD 0,32 las dos corridas finales).

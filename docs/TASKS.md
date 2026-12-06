@@ -36,8 +36,8 @@ Dependencias: P3 y P4 necesitan T03 y T04 de P1. Mientras tanto usan datos de ej
 | T04 | Pipeline: `lands.geojson` deduplicado por rol, con área desde polígono, resultado SII, zona PRC y riesgos | P1 | terminado | Sin roles repetidos, valida contra `land.schema.json` |
 | T05 | Motor de reglas en `backend/pipeline`: evaluación de radicación, ranking según `config/rules.json` con `normalized` por criterio, `coverage` por campamento y `commune_summary.json` | P3 | pendiente | `evaluations.json` y `commune_summary.json` validan, y cada puntaje muestra su desglose |
 | T06 | Frontend: mapa con capas estáticas, selección de campamento, lista de candidatos y cobertura (cuántos hogares cubre y cuántos faltan) | P4 | en curso: header, sidebar, mapa con campamentos y terrenos reales, lista con búsqueda y filtro, y barra de cobertura; faltan los candidatos por campamento y la cobertura real, que dependen de T05 | Funciona en 360 px y 1280 px con datos reales |
-| T07 | Agente de expediente: herramientas tipadas sobre Croma (dictámenes, fallos, Ley Chile) y lectura de documentos cargados, prompts versionados; planifica, busca según lo que encuentra y revisa cada paso de la ruta contra la evidencia. Caché de Croma | P2 | pendiente | Para los campamentos de la demo: `sources.json` con extractos y un `agent-run` válido con cada paso |
-| T08 | Plantillas de ruta de trámites para los cuatro casos, con artículos desde Ley Chile | P2 | pendiente | Cada paso tiene `legal_basis_source_ids` |
+| T07 | Agente de expediente: herramientas tipadas sobre Croma (dictámenes, fallos, Ley Chile) y lectura de documentos cargados, prompts versionados; planifica, busca según lo que encuentra y revisa cada paso de la ruta contra la evidencia. Caché de Croma | P2 | terminado | Para los campamentos de la demo: `sources.json` con extractos y un `agent-run` válido con cada paso |
+| T08 | Plantillas de ruta de trámites para los cuatro casos, con artículos desde Ley Chile | P2 | terminado | Cada paso tiene `legal_basis_source_ids` |
 
 ## Hito 2: ficha y demo (meta: domingo 08:00)
 
@@ -93,3 +93,5 @@ Si el domingo a las 08:00 la arquitectura completa no funciona de punta a punta,
 Anotar aquí lo que se encuentre y no corresponda a la tarea en curso.
 
 - 2026-12-05, P1: los 15 terrenos eriazos cercanos a campamentos son chicos. El mayor de Viña mide 0,85 ha (unas 85 viviendas) y entre todos caben unas 370, frente a 8.070 hogares en campamentos de Viña. Resuelto: ver knowledge/decisions/coverage-gap.md.
+- 2026-12-06, orquestador: el dictamen E310/2025 aparece en `sources.json` con dos ids (`contraloria_dictamen:000E310N25` y `contraloria_dictamen:00E310N25`). Hay que normalizar el número del dictamen en el agente (T07).
+- 2026-12-06, T07: todos los pasos de la ruta quedan en `unknown` porque las fuentes de Bienes Nacionales y de riesgos no tienen `excerpt`. P1 debe agregarlo para que el agente pueda citarlas.
