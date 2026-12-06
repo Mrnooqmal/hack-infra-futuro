@@ -22,6 +22,10 @@ import {
 import { createDocumentReaderFrom } from '../integrations/documents/document-reader';
 import { createPublishedDocumentLoader } from '../integrations/documents/published-documents';
 import { createLogger } from '../logging/logger';
+import { procedureTemplates } from '../../pipeline/src/sources/procedure-templates.ts';
+import { reviewedDocuments } from '../services/report-updates/document-verdicts';
+import { refreshStoredReport } from '../services/report-updates/update-report-from-documents';
+import { createS3VersionedObjectStore } from '../repositories/versioned-object-store';
 import { createCaseDocumentsRepository } from '../repositories/case-documents-repository';
 import { createS3ObjectStore } from '../repositories/object-store';
 import { createPublishedData } from '../repositories/published-data-repository';
@@ -55,6 +59,11 @@ const caseDocumentTexts = {
   documentsPrefix: caseDocumentsSettings.documentsPrefix,
 };
 
+const published = createPublishedData({
+  store: createS3ObjectStore({ client: s3, bucket: settings.publishedDataBucketName }),
+  prefix: settings.publishedDataPrefix,
+});
+
 const processBatch = createReportWorkerHandler(
   {
     jobs: createReportJobsRepository({
@@ -67,10 +76,7 @@ const processBatch = createReportWorkerHandler(
       agentRunsPrefix: settings.agentRunsPrefix,
     }),
     caseData: createPublishedCaseDataSource({
-      published: createPublishedData({
-        store: createS3ObjectStore({ client: s3, bucket: settings.publishedDataBucketName }),
-        prefix: settings.publishedDataPrefix,
-      }),
+      published,
       listNorms: () => listCachedNorms(settings.leyChileCacheDir),
       documents: documentSources.map((source) => ({
         slug: documentSlug(source),
@@ -82,6 +88,19 @@ const processBatch = createReportWorkerHandler(
     }),
     routes: procedureRouteCatalog,
     documentChecklists: loadDocumentChecklists(),
+    caseDocumentReviews: async (settlementId) =>
+      reviewedDocuments(await caseDocuments.listBySettlement(settlementId)),
+    stepKeysFor: (templateId) => procedureTemplates.templates[templateId],
+    afterReportSaved: async (reportId, settlementId) => {
+      await refreshStoredReport(reportId, settlementId, {
+        documents: caseDocuments,
+        store: createS3VersionedObjectStore({ client: s3, bucket: settings.artifactsBucketName }),
+        reportsPrefix: settings.reportsPrefix,
+        knownSources: published.sources,
+        now: () => new Date(),
+        logger: createLogger({ component: LOG_COMPONENTS.worker }),
+      });
+    },
     runAgent: createAgentRunner({
       config: settings.agent,
       systemPrompt: readFileSync(resolve(process.cwd(), settings.systemPromptPath), 'utf-8'),

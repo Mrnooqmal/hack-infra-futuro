@@ -57,8 +57,10 @@ export const citedSourceIds = (report: Draft): string[] => [
   ...(report.procedure_route?.steps ?? []).flatMap((step) => [
     ...step.legal_basis_source_ids,
     ...step.evidence_source_ids,
+    ...(step.status_note?.source_ids ?? []),
   ]),
   ...report.drafts.flatMap((draft) => draft.source_ids),
+  ...(report.briefing?.lines ?? []).flatMap((line) => line.source_ids),
 ];
 
 const countDropped = (ids: string[], known: Set<string>): number =>
