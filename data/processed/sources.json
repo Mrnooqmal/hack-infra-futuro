@@ -980,6 +980,16 @@
     "retrieved_at": "2026-12-06T04:19:07.090Z"
   },
   {
+    "id": "contraloria_dictamen:007751N93",
+    "type": "contraloria_dictamen",
+    "title": "Dictamen 7751/1993 de la Contraloría",
+    "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/007751N93/html",
+    "reference": "7751/1993",
+    "excerpt": "dto 466/92 interior, rige respecto de las deudas de que es acreedor el fisco, provenientes de precios o saldos de precios de venta o asignacion de viviendas o infraestructuras sanitarias, adquiridas o construidas con el fondo social y fondo nacional de desarrollo regional, contraidas antes del 31/12/91, y se funda en ley 18382 art/74, que senala que las normas sobre asignacion y subsidio de viviendas basicas y de infraestructuras sanitarias contempladas en ley 18138, podran ser aplicadas por el ministerio del interior y por los intendentes respecto de esa clase de viviendas construidas con tales fondos. asi, esta medida permite a los deudores del fisco acogerse al sistema de renegociacion y subsidio de las obligaciones respectivas, contenido en citado dto 466/92, similar al establecido por dto 955/90 inter para adquirentes de viviendas referidas en ley 18138. como esta franquicia requiere que las obligaciones provengan de la venta de bienes raices realizada por el fisco como titular de los mismos, no procede acoger a ella deudas derivadas de la venta de inmuebles referidos, efectuada por otros organismos publicos o entidades privadas a las que, segun el ordenamiento vigente se les habia transferido en su oportunidad el dominio de esos bienes, pues en tal situacion no es el fisco el acreedor de dichas obligaciones. en este caso estan los inmuebles construidos con el fondo social que por mandato de ley 18196 art/23, precepto cuya aplicacion se reitero por las leyes de presupuesto hasta 1989, quedaron transferidos a entes publicos distintos del fisco, o privados, a los que estaban asignados, como tambien adquiridos o construidos con el fondo nacional de desarrollo regional y que segun ley 18267 art/16, se traspasaron mediante decreto de bienes nacionales, a entes estatales no fiscales o privados a los que se habian igualmente asignado. es acorde esta normativa por la que serviu ha podido adquirir inmuebles construidos con los fondos referidos, pues ella trata del traspaso de ellos a organos estatales no fiscales, caracter que tienen tales servicios, siempre que se hubieran cumplido las exigencias pertinentes, entre ellas, que los bienes hayan estado asignados al organismo pertinente. cabe tambien considerar que la transferencia analizada ha podido fundarse en dl 1939/77, cuyos articulos 83 y 87 regulan la enajenacion de bienes fiscales en general, a titulo oneroso y gratuito. asimismo debe tenerse presente que la enajenacion, entre otros, de bienes inventariables inmuebles adquiridos o construidos con el fndr esta regulada actualmente por ley 19175 art/68 lt/f, y que segun art/5 transitorio de esa ley, esos bienes, cuyo dominio no haya sido transferido conforme ley 18267 art/16, deben entenderse transferidos a entidades publicas no fiscales a las que estan asignados, en los terminos que indica",
+    "data_date": "1993-03-26",
+    "retrieved_at": "2026-12-06T08:04:41.018Z"
+  },
+  {
     "id": "contraloria_dictamen:00E310N25",
     "type": "contraloria_dictamen",
     "title": "Dictamen E310/2025 de la Contraloría",
@@ -4930,6 +4940,16 @@
     "type": "prc"
   },
   {
+    "id": "rules_engine:0.2.0:cnc2022-510994",
+    "type": "rules_engine",
+    "title": "Motor de reglas, versión 0.2.0: evaluación del campamento",
+    "url": null,
+    "reference": "cnc2022-510994",
+    "excerpt": "Recomendación del motor: trasladar. Los terrenos elegibles cubren 68 de 88 hogares; faltan 20. Cobertura parcial. Candidatos elegibles: 1.",
+    "data_date": "2026-12-06",
+    "retrieved_at": "2026-12-06T06:51:36.148Z"
+  },
+  {
     "title": "Amenaza por Tsunami, área a evacuar, SENAPRED",
     "url": "https://geoportal.cl/geoportal/catalog/35413/amenaza-por-tsunami",
     "reference": null,
@@ -5878,6 +5898,26 @@
     "excerpt": "SII Mapas, rol 947-3: destino EDUCACION Y CULTURA; dirección ESPANA; avalúo fiscal total $5.328.137.097.",
     "data_date": null,
     "retrieved_at": "2026-12-05T21:25:06.693Z"
+  },
+  {
+    "id": "uploaded_document:cnc2022-510994-cip-ficticio",
+    "type": "uploaded_document",
+    "title": "Certificado de informaciones previas del rol 2223-21 (documento ficticio de demostración)",
+    "url": null,
+    "reference": "Zona o subzona del Plan Regulador Comunal: Zona V 7",
+    "excerpt": "[Zona o subzona del Plan Regulador Comunal: Zona V 7] a) Usos de suelo permitidos: Residencial (vivienda; hoteles, hospederías, residenciales y hosterías);\nEquipamiento de comercio, culto, cultura, deporte, educación, esparcimiento, salud, seguridad, servicios y\nsocial; Actividades productivas inofensivas (talleres y establecimientos de impacto similar al industrial);\nInfraestructura (edificio de estacionamientos); Espacio público y área verde. Usos prohibidos: todos los no\nconsignados.\nb) Sistema de agrupamiento para vivienda: aislado y pareado; escalonado para todos los usos.\nc) Coeficiente máximo de constructibilidad: según Tabla 2 del artículo 6 de la Ordenanza Local; para\npredios de más de 1.000 m2, 2,00.\nd) Coeficiente máximo de ocupación del suelo para vivienda: 0,60.\ne) Altura máxima: para aislado y pareado, según las rasantes de la Ordenanza General de Urbanismo y\nConstrucciones; para escalonado, por un plano paralelo a 12 m medidos verticalmente desde el suelo\nnatural.\nf) Distanciamientos y rasantes: según la Ordenanza General de Urbanismo y Construcciones. Antejardín\ntipo A de 3 m como mínimo; 7 m en predios que enfrenten vías troncales o colectoras.\ng) Superficie de subdivisión predial mínima para vivienda: 240 m2. Frente predial mínimo para vivienda:\n12 m.\nDOCUMENTO FICTICIO PARA DEMOSTRACIÓN\n\nDOCUMENTO FICTICIO PARA DEMOSTRACIÓN\nh) Densidad neta máxima: según Tabla 2 del artículo 6 de la Ordenanza Local; para predios de más de\n1.000 m2, 1.734 hab/há (434 viv/há).\ni) Alturas y transparencia de cierros: no informadas en este documento ficticio.\nj) Estacionamientos: según el Capítulo V y la Tabla de Dotaciones Mínimas de Estacionamiento Vehicular\nde la Ordenanza Local.\nk) Áreas de riesgo o de protección del Instrumento de Planificación Territorial que afectan al predio: no\ninformadas en este documento ficticio.\nl) Zonas o inmuebles de conservación histórica, zonas típicas o monumentos nacionales: no informados en\neste documento ficticio.\nn) Límite urbano: el predio está dentro del límite urbano del Plan Regulador Comunal.\n5. Otras condiciones que afectan al predio\nDeclaratoria de postergación de permisos y condiciones del Plan Regulador Intercomunal: no informadas\nen este documento ficticio.\nVigencia\nEste certificado mantiene su validez mientras no entren en vigencia modificaciones al instrumento de\nplanificación territorial o a las disposiciones legales o reglamentarias que afecten las normas urbanísticas\naplicables al predio.\n[Director de Obras Municipales]\nDirección de Obras Municipales de Viña del Mar\nDOCUMENTO FICTICIO PARA DEMOSTRACIÓN",
+    "data_date": null,
+    "retrieved_at": "2026-12-06T08:04:26.791Z"
+  },
+  {
+    "id": "uploaded_document:dl-1939",
+    "type": "uploaded_document",
+    "title": "Decreto Ley 1.939 de 1977, normas sobre adquisición, administración y disposición de bienes del Estado, versión limpia",
+    "url": null,
+    "reference": null,
+    "excerpt": "Artículo 87.- El Presidente de la República, por intermedio del Ministerio de Tierras y Colonización, podrá transferir inmuebles fiscales en forma gratuita a las entidades señaladas en el artículo 61 de este LEY 19833 Art. único Nº 6 D.O. 26.10.2002 decreto ley.\n\n Estas transferencias se efectuarán por motivos fundados. El inmueble no podrá enajenarse antes de cinco años contados desde la respectiva inscripción de dominio en favor de la beneficiaria, salvo autorización del Ministerio.\n\n Estas transferencias estarán exentas de toda clase de impuesto.\n\n Si dentro del plazo señalado en este artículo, la adquirente no utilizare el inmueble para sus fines propios, acreditada administrativamente la infracción, el Fisco recuperará el dominio, mediante el procedimiento contemplado en el artículo 80, bastando el decreto que así lo declare para practicar las inscripciones que correspondiere en el Conservador de Bienes Raíces respectivo, cancelándose asimismo la inscripción de dominio de la entidad beneficiaria.\n\n Artículo 88.- Autorízase al Presidente de la República para que a través del Ministerio transfiera gratuitamente inmuebles fiscales rústicos o urbanos, a personas naturales chilenas, siempre que por sus antecedentes socio-económicos se justifique o se trate de casos contemplados en planes nacionales o regionales de este Ministerio.\n\n Podrán concederse también títulos gratuitos a personas jurídicas que no persigan fines de lucro, a fin de satisfacer en esta forma una necesidad de bien público.\n\n Los gastos que demande la aplicación del LEY 19930 Art. 1º Nº 2 D.O. 02.04.2004 procedimiento señalado en el inciso anterior, determinados mediante resolución fundada, serán de costo del beneficiario, quien deberá enterarlos oportunamente en el Ministerio de Bienes Nacionales.\n\n Con todo, las personas que acrediten debidamente no contar con recursos suficientes, conforme lo establezca el reglamento de la presente ley, podrán optar a su financiamiento total o parcial, con cargo a los recursos públicos que se destinen al efecto.\n\n El Ministerio de Bienes Nacionales podrá recibir, de parte de las municipalidades y de entidades de derecho público o privado, los aportes suficientes para el financiamiento, total o parcial, de las acciones de apoyo y complementarias que implique el otorgamiento del título gratuito, y los consecuentes gastos de inscripción que el título ya otorgado requiera. Estos recursos serán empleados para el financiamiento de los casos señalados en el inciso anterior. La transferencia de estos aportes deberá realizarse mediante un convenio celebrado entre el aportante y el Secretario Regional Ministerial de Bienes Nacionales competente, en el marco de lo dispuesto en la legislación vigente.\n\n Artículo 89.- Sólo podrá otorgarse título gratuito de dominio a las personas en cuyo favor se hubiere extendido previamente una Acta de Radicación. En esta acta, junto con su vigencia, se señalarán las obligaciones a las cuales deberá someterse el postulante para obtener su título y el plazo dentro del cual deberá darles cumplimiento.\n\n El Acta de Radicación faculta al interesado para ocupar inmediatamente el inmueble y efectuar los trabajos e inversiones que correspondiere de acuerdo con la naturaleza del terreno.\n\n Una vez que el postulante haya dado oportuno y fiel cumplimiento a las obligaciones impuestas, podrá solicitar el otorgamiento del título gratuito de dominio.\n\n Artículo 90.- No podrán ser radicados ni optar a un título gratuito de dominio, las personas que sean dueñas, ellas o sus cónyuges, de otro bien raíz. Esta circunstancia se acreditará mediante la correspondiente declaración jurada.",
+    "data_date": null,
+    "retrieved_at": "2026-12-06T08:04:35.512Z"
   },
   {
     "id": "uploaded_document:dl-1939-art1",

@@ -6,6 +6,31 @@
 ## Herramienta y cuenta en uso
 Claude Code, cuenta de Adrean
 
+## Documentos del caso y fuente rules_engine
+
+### Qué hice
+- Fuente `rules_engine:<rules_version>:<settlement_id>` (`services/case-file-agent/rules-engine-source.ts`), con extracto del resultado del motor ("cubren 68 de 88 hogares; faltan 20"). La crean `case-input.ts` (también la usa el worker por `buildCaseInput`) y el armador de fichas del pipeline. La línea de cobertura del borrador y el resumen la citan en vez del catastro y la zona.
+- Extracción en `services/case-documents/extract-document.ts`: `extractDocument({ bytes, contentType }, { maxBytes, readScannedPdf })` devuelve `{ text, extraction, pages }`. Los PDF con texto se leen con unpdf 2.2.3 y los .docx con mammoth 1.13.0, ambos con versión exacta. Si el PDF tiene menos de `MIN_TEXT_CHARS_PER_PAGE` caracteres por página, se trata como escaneado y lo lee `integrations/anthropic/scanned-pdf-reader.ts` con `ANTHROPIC_MODEL_EXTRACT` y el prompt `prompts/case-documents/scanned-pdf.json`. Siempre pasa después por `integrations/documents/document-redaction.ts`, la misma limpieza que usa el lector del agente. Límites en `constants/case-documents.ts`; el tamaño máximo lo pasa quien llama (`DOCUMENT_MAX_BYTES` según el contrato).
+- Bundle de esbuild con la configuración de serverless (CJS, minify, node22): 2,0 MB, 0,63 MB con gzip. unpdf ocupa 1,65 MB y mammoth con sus dependencias unos 0,35 MB. No necesita worker ni archivos en runtime: corrí el bundle con Node 24 y `--permission`, leyendo solo su carpeta y escribiendo solo en /tmp, con los tres formatos.
+- El lector de documentos ahora lee como un solo bloque los documentos sin secciones `ARTICULO`/`Zona`, como un CIP. Antes devolvía cero pasajes.
+- CIP ficticio del rol 2223-21: el contenido está en `backend/test/case-documents/fixtures/cip-ficticio.json`, sacado del art. 1.4.4 de la OGUC y de la Zona V 7 de la ordenanza; lo que no tiene dato público dice "no informado". `npm run fixtures:case-documents -w backend` genera el PDF con texto, el .docx y el PDF escaneado. Necesita LibreOffice, pdftoppm e ImageMagick y lo dice si faltan. Los tres archivos van en el repo.
+- Para la demo, `config/case-documents.json` declara el CIP como documento del caso de Miraflores. `case-files` lo extrae, guarda el texto en `data/processed/case-documents/` y se lo ofrece al agente como `uploaded_document:cnc2022-510994-cip-ficticio`.
+- Gasto (aprobado por el usuario): dos lecturas reales del CIP escaneado con `claude-haiku-4-5`, de unos USD 0,009 cada una (3.287 tokens de entrada y 1.160 de salida, a precio de lista; ese precio no está en la configuración). Una corrida de Miraflores: USD 0,235, 7 llamadas, 15 pasos, `completed`. El paso del CIP pasó de `unknown` a `met` citando el CIP. El resumen dice que es un documento ficticio que no reemplaza al real.
+
+### Qué falta
+- Benja S: cablear `extractDocument` en la Lambda disparada por S3, con `DOCUMENT_MAX_BYTES` desde la configuración y `createScannedPdfReader`.
+- Agregar el precio de `claude-haiku-4-5` en `config/model-pricing.json` (anotado en TASKS).
+- En esta corrida el paso 5 de Miraflores quedó en `unknown`; en la anterior estaba `at_risk`. Es variación del modelo.
+
+### Cómo probarlo
+```
+cd backend && npm test -- case-documents case-input && npm run fixtures:case-documents
+cd pipeline && npm test -- case-document-flow report-builder
+```
+
+### Rama
+feat/agent-case-documents
+
 ## Contexto del motor y Ley Chile fuera de caché
 
 ### Qué hice
