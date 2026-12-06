@@ -3,6 +3,7 @@ import { isInProgress, type DocumentEntry } from './documentModel';
 
 export type ThreadItem =
   | { kind: 'message'; key: string; at: number; message: ChatMessage }
+  | { kind: 'upload'; key: string; at: number; doc: DocumentEntry }
   | { kind: 'document'; key: string; at: number; doc: DocumentEntry }
   | { kind: 'batch'; key: string; at: number; docs: DocumentEntry[] };
 
@@ -33,7 +34,10 @@ export const buildThread = (messages: ChatMessage[], docs: DocumentEntry[]): Thr
       at: message.at,
       message,
     })),
-    ...session.map((doc) => ({ kind: 'document' as const, key: doc.key, at: doc.addedAt, doc })),
+    ...session.flatMap((doc) => [
+      { kind: 'upload' as const, key: `upload-${doc.key}`, at: doc.addedAt, doc },
+      { kind: 'document' as const, key: doc.key, at: doc.addedAt, doc },
+    ]),
     ...batchItems(session),
   ].sort((a, b) => a.at - b.at);
 };

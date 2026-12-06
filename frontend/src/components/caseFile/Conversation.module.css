@@ -45,11 +45,27 @@
   border: 1px solid var(--color-border);
 }
 
-.pending {
-  display: inline-flex;
+.pending,
+.working,
+.file {
+  display: flex;
   align-items: center;
   gap: var(--space-2);
+}
+
+.pending {
   color: var(--color-text-muted);
+}
+
+.fileIcon {
+  flex: none;
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+
+.fileName {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .failed {

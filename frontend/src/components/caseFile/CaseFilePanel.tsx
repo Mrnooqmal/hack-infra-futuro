@@ -18,6 +18,7 @@ import {
   Tabs,
   type StatusTone,
 } from '../ui';
+import { AssistantSummaryBar } from './AssistantSummaryBar';
 import { AssistantTab } from './AssistantTab';
 import { Composer } from './Composer';
 import { countUnread } from './documentModel';
@@ -246,6 +247,7 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
               )}
             </span>
           </div>
+          {isFocusLayout && routeView && <AssistantSummaryBar report={routeView.report} />}
           {regenerateAction}
           {!isFocusLayout && (
             <IconButton label={TEXTS.caseFile.close} icon={<X aria-hidden />} onClick={onClose} />

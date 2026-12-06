@@ -38,9 +38,14 @@ const CandidateItem = ({ candidate }: { candidate: RankedCandidate }) => (
 type CandidateListProps = {
   candidates: CandidateView[];
   onTuneWeights?: () => void;
+  showDataNote?: boolean;
 };
 
-export const CandidateList = ({ candidates, onTuneWeights }: CandidateListProps) => {
+export const CandidateList = ({
+  candidates,
+  onTuneWeights,
+  showDataNote = true,
+}: CandidateListProps) => {
   const [expanded, setExpanded] = useState(false);
   const { weights, criteriaWithData } = useRanking();
   const missing = criteriaWithoutData(weights, criteriaWithData);
@@ -57,7 +62,7 @@ export const CandidateList = ({ candidates, onTuneWeights }: CandidateListProps)
         </Button>
       )}
       {canRank && <RobustnessNote candidates={candidates} weights={weights} />}
-      {canRank && missing.length > 0 && (
+      {canRank && showDataNote && missing.length > 0 && (
         <p className={styles.dataNote}>
           {fillTemplate(TEXTS.map.candidatesNoData, {
             criteria: formatList(missing.map((key) => TEXTS.map.weights.labels[key])),
