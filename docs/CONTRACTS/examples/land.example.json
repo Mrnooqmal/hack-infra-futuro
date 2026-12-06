@@ -1,5 +1,5 @@
 {
-  "id": "9999-1",
+  "id": "05109-9999-1",
   "rol": "9999-1",
   "commune": "Viña del Mar",
   "address": null,
@@ -8,13 +8,13 @@
     "value": true,
     "sii_destination": "SITIO ERIAZO",
     "notes": null,
-    "source_id": "sii_mapas:9999-1"
+    "source_id": "sii_mapas:05109-9999-1"
   },
   "prc_zone": {
     "code": "ZONA-EJEMPLO",
     "residential_allowed": true,
     "max_density_hab_ha": null,
-    "source_id": "prc:vina-del-mar:ZONA-EJEMPLO"
+    "source_id": "prc:05109:ZONA-EJEMPLO"
   },
   "estimated_capacity_households": null,
   "risks": [
@@ -40,7 +40,7 @@
   },
   "legal_evidence": [],
   "source_ids": [
-    "bienes_nacionales:9999-1",
-    "sii_mapas:9999-1"
+    "bienes_nacionales:05109-9999-1",
+    "sii_mapas:05109-9999-1"
   ]
 }

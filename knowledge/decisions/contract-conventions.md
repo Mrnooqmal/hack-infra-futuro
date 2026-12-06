@@ -3,7 +3,7 @@ type: decision
 title: "Convenciones de los contratos"
 description: "Reglas acordadas en T01 para ids de fuentes, cálculo geográfico, puntaje, ficha sin datos suficientes, hash del acta, API y clasificación de datos."
 tags: [contratos, api, fuentes, motor, acta]
-status: draft
+status: stable
 generated:
   by: "claude-code"
   at: "2026-12-05T21:10:00-03:00"
@@ -11,7 +11,7 @@ generated:
 
 # Convenciones de los contratos
 
-- Fecha: 2026-12-05, propuestas aprobadas por el orquestador en T01. P2, P3 y P4 confirmaron. Pasa a `stable` cuando confirme P1 (ids y personas por hogar).
+- Fecha: 2026-12-05, propuestas aprobadas por el orquestador en T01. Confirmadas por P1, P2, P3 y P4.
 - Detalle normativo: `docs/CONTRACTS/README.md`. Este concepto resume las decisiones.
 
 Decisiones:
@@ -26,9 +26,10 @@ Decisiones:
 8. Áreas y distancias geodésicas con `@turf/turf`, sin reproyectar.
 9. Un riesgo sin capa se declara `unknown` con `manual:dato-faltante` y va a `missing_data`.
 10. Sin información suficiente, la ficha no tiene ruta de trámites (`procedure_route: null`).
-11. La capacidad estimada usa densidad, área y personas por hogar; este último valor y su fuente están pendientes de P1.
+11. La capacidad estimada usa densidad, área y personas por hogar = 2,8 (promedio nacional, Censo 2024, INE), que P1 deja en `config/rules.json` con su fuente.
 12. Las distancias a servicios llevan sus propias fuentes.
 13. Las fuentes de dictámenes, fallos y normas llevan `excerpt` obligatorio.
+14. Campamento: `cnc2022-<folio>` del catastro MINVU 2022. Terreno: `<código comuna>-<rol>`, porque el rol se repite entre comunas. Las fuentes de SII, Bienes Nacionales y PRC también llevan el código de comuna. Los roles "NO REGISTRADO" quedan fuera y los duplicados de Bienes Nacionales se unen.
 
 ## Relaciones
 

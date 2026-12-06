@@ -42,24 +42,30 @@ En `examples/` hay un ejemplo ficticio y válido por esquema. P3 y P4 los usan c
 
 | Tipo | Formato | Ejemplo |
 |---|---|---|
-| `minvu_catastro` | `minvu_catastro:<id del catastro>` | `minvu_catastro:<id>` |
-| `bienes_nacionales` | `bienes_nacionales:<rol>` | `bienes_nacionales:1502-593` |
-| `sii_mapas` | `sii_mapas:<rol>` | `sii_mapas:1502-593` |
-| `prc` | `prc:<comuna>:<código de zona>` | `prc:vina-del-mar:<zona>` |
+| `minvu_catastro` | `minvu_catastro:cnc2022-<folio>` | `minvu_catastro:cnc2022-5109001` |
+| `bienes_nacionales` | `bienes_nacionales:<código comuna>-<rol>` | `bienes_nacionales:05109-1502-593` |
+| `sii_mapas` | `sii_mapas:<código comuna>-<rol>` | `sii_mapas:05109-1502-593` |
+| `prc` | `prc:<código comuna>:<código de zona>` | `prc:05109:<zona>` |
 | `senapred` | `senapred:<capa>` | `senapred:tsunami` |
 | `contraloria_dictamen` | `contraloria_dictamen:<número>` | `contraloria_dictamen:<número>` |
 | `court_ruling` | `court_ruling:<tribunal>:<rol>` | `court_ruling:<tribunal>:1234-2024` |
 | `ley_chile` | `ley_chile:<idNorma>:art<n>` | `ley_chile:<idNorma>:art<n>` |
 | `manual` | `manual:<slug>` | `manual:dato-faltante` |
 
-El rol de una causa se repite entre tribunales; por eso el tribunal va en el id. Las normas se citan por artículo, no por ley completa. En fuentes de tipo `contraloria_dictamen`, `court_ruling` y `ley_chile`, `excerpt` es obligatorio: toda afirmación legal de la ficha queda respaldada por un texto citable. Los formatos de `minvu_catastro` y los ids de campamentos y terrenos se confirman con P1 (T01).
+El rol de una causa se repite entre tribunales; por eso el tribunal va en el id. Las normas se citan por artículo, no por ley completa. En fuentes de tipo `contraloria_dictamen`, `court_ruling` y `ley_chile`, `excerpt` es obligatorio: toda afirmación legal de la ficha queda respaldada por un texto citable.
+
+## Identificadores de campamentos y terrenos
+
+- Campamento: `id` = `cnc2022-<folio>`, con el folio del catastro MINVU 2022. Ejemplo: `cnc2022-5109001`.
+- Terreno: `id` = `<código comuna>-<rol>`, con el código de comuna de 5 dígitos. Ejemplo: `05109-1502-593` (Viña del Mar). El rol solo se repite entre comunas (en la región, el 163-25 existe en Los Andes y en Petorca), por eso la comuna va en el id. El campo `rol` guarda solo el rol (`1502-593`).
+- Los inmuebles con rol "NO REGISTRADO" quedan fuera de `lands.geojson`. Los duplicados de Bienes Nacionales se unen en un solo terreno por id.
 
 ## Motor de reglas
 
 - Las claves de `breakdown[].key` y de `weights` son las de `weights_editable` en `config/rules.json`: `distance`, `capacity_fit`, `risk`, `services`, `legal_clean`. Los perfiles son `default`, `serviu`, `municipio`, `comite` y `custom`.
 - `normalized` va de 0 a 1. `points` = 100 * `weight` * `normalized`. `score` = suma de `points`.
 - Restricciones duras (`blocking_issues`): `risk_high`, `residential_not_allowed`, `not_vacant`. Ningún peso las compensa. Los candidatos bloqueados se incluyen al final del ranking con `score` 0 y el motivo, para que el usuario vea por qué se descartaron.
-- `estimated_capacity_households` = densidad máxima (hab/ha) * área (ha) / personas por hogar. El valor de personas por hogar y su fuente quedan pendientes de P1; mientras tanto el campo va en `null`.
+- `estimated_capacity_households` = densidad máxima (hab/ha) * área (ha) / personas por hogar. Personas por hogar = 2,8 (promedio nacional, Censo 2024, INE): P1 lo agrega a `config/rules.json` como dato con su fuente. Sin densidad máxima, el campo va en `null`.
 
 ## Ficha
 
