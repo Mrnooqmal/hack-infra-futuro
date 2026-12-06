@@ -67,6 +67,7 @@ export const memoryCaseDocuments = (): MemoryCaseDocuments => {
         status: 'ready',
         extraction: completion.extraction,
         pages: completion.pages,
+        ...(completion.review ? { review: completion.review } : {}),
         updated_at: completion.updatedAt,
       });
       return true;

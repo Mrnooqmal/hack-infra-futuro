@@ -10,6 +10,8 @@ const ENV = {
   ANTHROPIC_MODEL_EXTRACT: 'modelo-de-extraccion',
   ANTHROPIC_BASE_URL: 'https://anthropic.ejemplo.test',
   ANTHROPIC_API_KEY_PARAMETER_NAME: '/hif-dev/anthropic-api-key',
+  PUBLISHED_DATA_BUCKET_NAME: 'publicado',
+  PUBLISHED_DATA_PREFIX: 'data/',
 };
 
 describe('document extractor configuration', () => {
@@ -23,6 +25,8 @@ describe('document extractor configuration', () => {
       extractionModel: 'modelo-de-extraccion',
       anthropicBaseUrl: 'https://anthropic.ejemplo.test',
       anthropicKeyParameterName: '/hif-dev/anthropic-api-key',
+      publishedDataBucketName: 'publicado',
+      publishedDataPrefix: 'data/',
     });
   });
 

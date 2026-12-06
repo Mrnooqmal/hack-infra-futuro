@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- Se registra la decisión [decisions/document-verdict](decisions/document-verdict.md) (B1): la Lambda de extracción calcula el veredicto del documento por código y lo guarda como `review`; un fallo del veredicto no deja el documento en `failed`. Queda en `draft`.
 - D2: documentos ficticios para la demo de cumplimiento en `backend/test/case-documents/fixtures/`: certificado de dominio vigente y ficha del inmueble fiscal del rol 2223-21 a nombre del Fisco, y un CIP del rol 2184-21 que no corresponde al caso. Solo PDF, con marca de ficticio y firmas como cargo. Con el veredicto de B1, los dos primeros dan `meets_with_observations` y el CIP ajeno `does_not_meet` por el rol. `generate-case-document-fixtures.mts` genera varios documentos y acepta sus nombres como argumento.
 - D1: `config/document-checklists.json` suma Bienes Nacionales, dominio vigente, factibilidad sanitaria y permiso de edificación. Los puntos sin norma cargada (todo el dominio vigente) llevan `note` en vez de `source_id`. Fuente nueva OGUC art. 1.4.17. La identificación elige la checklist cuyo término aparece primero en el texto. Ver [decisions/document-checklists](decisions/document-checklists.md).
 - Etapa "del documento al trámite cumplido" (orquestador: Alonso). O1: `case_document.review` agrega el veredicto del documento (`checklist_id`, `step_ids`, `verdict`, `items`); lo calcula el código al terminar la extracción (B1) y el agente lo usa para fijar el paso (G2). Ver la sección "Veredicto del documento" del README de contratos.

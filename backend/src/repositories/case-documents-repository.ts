@@ -6,12 +6,13 @@ import {
   UpdateCommand,
   type DynamoDBDocumentClient,
 } from '@aws-sdk/lib-dynamodb';
-import type { ApiError, CaseDocument } from '@hif/contracts';
+import type { ApiError, CaseDocument, DocumentReview } from '@hif/contracts';
 import { DOCUMENT_STATUS } from '../constants/document-uploads';
 
 export interface DocumentCompletion {
   extraction: 'text' | 'ocr';
   pages: number | null;
+  review?: DocumentReview;
   updatedAt: string;
 }
 
@@ -41,6 +42,11 @@ export interface CaseDocumentsRepositoryOptions {
 const STATUS_NAME = { '#status': 'status' };
 
 const ERROR_NAME = { '#error': 'error' };
+
+const completionExpression = (completion: DocumentCompletion): string =>
+  `SET #status = :ready, extraction = :extraction, pages = :pages, updated_at = :updatedAt${
+    completion.review ? ', review = :review' : ''
+  } REMOVE #error`;
 
 const isConditionFailure = (error: unknown): boolean =>
   error instanceof ConditionalCheckFailedException;
@@ -136,8 +142,7 @@ export const createCaseDocumentsRepository = ({
       }),
     complete: (settlementId, documentId, completion) =>
       update(settlementId, documentId, {
-        UpdateExpression:
-          'SET #status = :ready, extraction = :extraction, pages = :pages, updated_at = :updatedAt REMOVE #error',
+        UpdateExpression: completionExpression(completion),
         ConditionExpression: '#status = :processing',
         ExpressionAttributeNames: { ...STATUS_NAME, ...ERROR_NAME },
         ExpressionAttributeValues: {
@@ -146,6 +151,7 @@ export const createCaseDocumentsRepository = ({
           ':extraction': completion.extraction,
           ':pages': completion.pages,
           ':updatedAt': completion.updatedAt,
+          ...(completion.review ? { ':review': completion.review } : {}),
         },
       }),
     fail: (settlementId, documentId, failure) =>

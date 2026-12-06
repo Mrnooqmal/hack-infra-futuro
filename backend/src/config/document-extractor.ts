@@ -9,6 +9,8 @@ const KEYS = [
   'ANTHROPIC_MODEL_EXTRACT',
   'ANTHROPIC_BASE_URL',
   'ANTHROPIC_API_KEY_PARAMETER_NAME',
+  'PUBLISHED_DATA_BUCKET_NAME',
+  'PUBLISHED_DATA_PREFIX',
 ] as const;
 
 export interface DocumentExtractorConfig {
@@ -20,6 +22,8 @@ export interface DocumentExtractorConfig {
   extractionModel: string;
   anthropicBaseUrl: string;
   anthropicKeyParameterName: string;
+  publishedDataBucketName: string;
+  publishedDataPrefix: string;
 }
 
 export const loadDocumentExtractorConfig = (
@@ -38,5 +42,7 @@ export const loadDocumentExtractorConfig = (
     extractionModel: values.ANTHROPIC_MODEL_EXTRACT,
     anthropicBaseUrl: values.ANTHROPIC_BASE_URL,
     anthropicKeyParameterName: values.ANTHROPIC_API_KEY_PARAMETER_NAME,
+    publishedDataBucketName: values.PUBLISHED_DATA_BUCKET_NAME,
+    publishedDataPrefix: values.PUBLISHED_DATA_PREFIX,
   };
 };
