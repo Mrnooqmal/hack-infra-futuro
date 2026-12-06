@@ -2,7 +2,7 @@ import type { Evaluation, Land, Settlement, Source } from '@hif/contracts';
 import { ERRORS } from '../../constants/errors';
 import { AppError } from '../../errors/app-error';
 import type { PublishedData } from '../../repositories/published-data-repository';
-import type { AvailableNorm } from '../case-file-agent/run-agent';
+import type { AvailableDocument, AvailableNorm } from '../case-file-agent/run-agent';
 
 export interface CaseData {
   settlement: Settlement;
@@ -10,6 +10,7 @@ export interface CaseData {
   evaluation: Evaluation;
   sources: Source[];
   norms: AvailableNorm[];
+  documents: AvailableDocument[];
 }
 
 export interface CaseDataSource {
@@ -19,6 +20,7 @@ export interface CaseDataSource {
 export interface PublishedCaseDataOptions {
   published: PublishedData;
   listNorms: () => Promise<AvailableNorm[]>;
+  documents: AvailableDocument[];
 }
 
 const required = <Item>(item: Item | undefined): Item => {
@@ -31,6 +33,7 @@ const required = <Item>(item: Item | undefined): Item => {
 export const createPublishedCaseDataSource = ({
   published,
   listNorms,
+  documents,
 }: PublishedCaseDataOptions): CaseDataSource => ({
   load: async (settlementId, landId) => {
     const [settlements, lands, evaluations, sources, norms] = await Promise.all([
@@ -46,6 +49,7 @@ export const createPublishedCaseDataSource = ({
       evaluation: required(evaluations.find((item) => item.settlement_id === settlementId)),
       sources,
       norms,
+      documents,
     };
   },
 });
