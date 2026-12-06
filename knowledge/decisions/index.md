@@ -19,3 +19,4 @@
 - [decisions/procedure-templates](procedure-templates.md): plantillas de ruta de trámites en config, con artículos de Ley Chile.
 - [decisions/engine-rules](engine-rules.md): reglas del motor: recomendación, bloqueos, tabla de riesgo, puntaje, cobertura y resumen por comuna.
 - [decisions/title-study-basis](title-study-basis.md): base legal propuesta para el estudio de títulos (Código Civil art. 686), pendiente de validar.
+- [decisions/legal-base-documents](legal-base-documents.md): LGUC, OGUC y D.L. 1.939 limpias en data/documents y citadas por artículo como uploaded_document.

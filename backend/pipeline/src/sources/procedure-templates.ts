@@ -1,5 +1,6 @@
 import type { Report, Source } from '@hif/contracts';
 import templatesConfig from '../../../../config/procedure-templates.json' with { type: 'json' };
+import type { DocumentArticleRef } from '../services/document-articles.ts';
 import type { LegalArticleRef } from '../services/ley-chile-articles.ts';
 
 type ProcedureRoute = NonNullable<Report['procedure_route']>;
@@ -23,6 +24,7 @@ export interface ProcedureTemplatesConfig {
   norm_searches: Record<string, string>;
   legal_articles_retrieved_at: string;
   legal_articles: Record<string, LegalArticleRef>;
+  document_articles: Record<string, DocumentArticleRef>;
   steps: Record<string, StepDefinition>;
   templates: Record<TemplateId, string[]>;
   sources: Source[];
