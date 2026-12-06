@@ -1,0 +1,24 @@
+.route {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.order {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-mark);
+  height: var(--size-mark);
+  border-radius: var(--radius-full);
+  background: var(--color-canvas);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}

@@ -1,38 +1,76 @@
 .tabs {
   display: flex;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  overflow: hidden;
+  gap: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .tab {
-  flex: 1;
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
   min-height: var(--size-touch);
+  padding: 0 var(--space-0);
   border: 0;
   background: transparent;
-  color: var(--color-text);
+  color: var(--color-text-muted);
   font: inherit;
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-medium);
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.tab + .tab {
-  border-left: 1px solid var(--color-border-strong);
+.tab::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: transparent;
 }
 
 .tab:hover {
-  background: var(--color-canvas);
+  color: var(--color-text);
 }
 
-.tab[aria-selected='true'] {
-  background: var(--color-text);
-  color: var(--color-surface);
-  font-weight: var(--font-weight-bold);
+.tab:hover::after {
+  background: var(--color-border-strong);
 }
 
 .tab:focus-visible {
   outline: 2px solid var(--color-focus-on-light);
   outline-offset: -3px;
+}
+
+.tab[aria-selected='true'] {
+  color: var(--color-link);
+  font-weight: var(--font-weight-bold);
+}
+
+.tab[aria-selected='true']::after {
+  background: var(--color-link);
+}
+
+.count {
+  min-width: var(--size-badge);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-canvas);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--size-badge);
+}
+
+.tab[aria-selected='true'] .count {
+  background: var(--color-selected-bg);
+  color: var(--color-link);
 }

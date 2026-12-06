@@ -36,6 +36,10 @@
   --color-badge-bg: #e8b04a;
   --color-badge-fg: #172338;
   --color-selected-bg: #e8f0fa;
+  --color-success: #2e7d4f;
+  --color-success-bg: #d3eedc;
+  --color-danger-bg: #f6dcda;
+  --color-drop-bg: #f7f9fc;
 
   --font-sans: 'Source Sans 3', system-ui, sans-serif;
   --font-size-2xs: 10px;
@@ -101,6 +105,8 @@
   --size-tick: 6px;
   --size-swatch: 12px;
   --size-spinner: 20px;
+  --size-composer-max: 160px;
+  --size-step-dot: 10px;
   --bar-height: 52px;
   --context-height: 44px;
 

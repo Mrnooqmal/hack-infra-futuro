@@ -1,6 +1,6 @@
 export const EXCERPT_TEMPLATES = {
   catastro:
-    'Campamento {name}, {commune}: {households} hogares en el Catastro Nacional de Campamentos 2022 del MINVU (ingreso {entry}).',
+    'Campamento {name}, {commune}: {households} hogares en el Catastro Nacional de Campamentos 2022 del MINVU (ingreso {entry}). Superficie de su polígono: {area} m2, calculada como área geodésica.',
   fiscalLand:
     'Inmueble fiscal administrado por el Ministerio de Bienes Nacionales: rol {rol}, comuna {commune}, condición {condition}{duplicates}.',
   fiscalDuplicates: ', {count} registros con el mismo rol unidos en un terreno',
