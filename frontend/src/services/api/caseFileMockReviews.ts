@@ -120,9 +120,22 @@ const unidentifiedReview = (reviewedAt: string): DocumentReview => ({
   reviewed_at: reviewedAt,
 });
 
+const OTHER_ROL_PATTERN = /otro[-_ ]rol/i;
+const OTHER_ROL = '2184-21';
+
+const withOtherRol = (review: DocumentReview): DocumentReview => ({
+  ...review,
+  verdict: 'does_not_meet',
+  items: review.items.map((item) =>
+    item.id === 'rol' ? { ...item, found: OTHER_ROL, result: 'mismatch' } : item,
+  ),
+});
+
 export const mockReviewFor = (fileName: string | null | undefined, reviewedAt: string) => {
   const checklist = fileName
     ? MOCK_CHECKLISTS.find((item) => item.pattern.test(fileName))
     : undefined;
-  return checklist ? reviewOf(checklist, reviewedAt) : unidentifiedReview(reviewedAt);
+  if (!checklist) return unidentifiedReview(reviewedAt);
+  const review = reviewOf(checklist, reviewedAt);
+  return fileName && OTHER_ROL_PATTERN.test(fileName) ? withOtherRol(review) : review;
 };

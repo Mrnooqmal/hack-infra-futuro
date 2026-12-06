@@ -1,4 +1,5 @@
 import type { Report } from '@hif/contracts';
+import type { ReactNode } from 'react';
 import { TEXTS } from '../../constants/texts';
 import type { ChatMessage } from '../../hooks/useAgentChat';
 import { stepsForDocument, summarize } from '../../services/caseFileAssistant';
@@ -8,6 +9,7 @@ import { buildThread, type ThreadItem } from './assistantThread';
 import { isInProgress, type DocumentEntry } from './documentModel';
 import { agentNote } from './agentNote';
 import { documentsOf } from './AssistantSummary';
+import { DocumentObservations } from './DocumentObservations';
 import { SourceRefs } from './SourceRefs';
 import styles from './Conversation.module.css';
 
@@ -73,7 +75,9 @@ const batchLines = (docs: DocumentEntry[], report: Report): string[] => {
   ];
 };
 
-const AgentBubble = ({ lines, working = false }: { lines: string[]; working?: boolean }) => (
+type AgentBubbleProps = { lines: string[]; working?: boolean; children?: ReactNode };
+
+const AgentBubble = ({ lines, working = false, children }: AgentBubbleProps) => (
   <li className={[styles.message, styles.agent].join(' ')}>
     <span className={styles.author}>{C.agentName}</span>
     <p className={styles.text}>
@@ -84,6 +88,7 @@ const AgentBubble = ({ lines, working = false }: { lines: string[]; working?: bo
       )}
       {lines.join('\n')}
     </p>
+    {children}
   </li>
 );
 
@@ -110,7 +115,11 @@ const MessageItem = ({ message }: { message: ChatMessage }) => (
 const Item = ({ item, report }: { item: ThreadItem; report: Report }) => {
   if (item.kind === 'message') return <MessageItem message={item.message} />;
   if (item.kind === 'batch') return <AgentBubble lines={batchLines(item.docs, report)} />;
-  return <AgentBubble lines={documentLines(item.doc, report)} working={isInProgress(item.doc)} />;
+  return (
+    <AgentBubble lines={documentLines(item.doc, report)} working={isInProgress(item.doc)}>
+      <DocumentObservations doc={item.doc} report={report} />
+    </AgentBubble>
+  );
 };
 
 type AssistantThreadProps = {

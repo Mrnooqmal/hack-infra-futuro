@@ -277,6 +277,21 @@ export const TEXTS = {
       no_verdict: '{name} está cargado; el veredicto aún no está disponible.',
       unknownType: 'no se reconoció el tipo de documento',
     },
+    observations: {
+      title: 'Observaciones',
+      noVerdict: 'El documento está cargado; el veredicto aún no está disponible.',
+      unidentified: 'No se reconoció el tipo de documento: no respalda ningún paso.',
+      meets: 'Cumple: los {n} puntos revisados por el código coinciden.',
+      doesNotMeet:
+        'No cumple: en {requirement} el documento dice {found} y el caso espera {expected}.',
+      withObservations: 'Cumple con observaciones: falta revisar {requirement}.',
+      withObservationsGeneric: 'Cumple con observaciones.',
+      issue: '{requirement}: esperado {expected}, encontrado {found}.',
+      personCheck: 'Para revisión de una persona: {items}.',
+      routeEffect: 'Paso {order}: {status}. {note}',
+      reviewedAt: 'Revisado el {date}',
+      version: 'Versión {n}',
+    },
     verdict: {
       title: 'Veredicto',
       type: 'Tipo: {type}',
