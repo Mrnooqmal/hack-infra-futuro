@@ -224,6 +224,9 @@ export const TEXTS = {
     },
     confirm: {
       open: 'Confirmar o rechazar',
+      openLocked: 'Rechazar paso',
+      riskLockedHint:
+        'La regla de riesgo fija este paso: no se puede confirmar. Se resuelve con evidencia nueva sobre el riesgo.',
       openFor: 'Confirmar o rechazar el paso {order}: {title}',
       decisionLabel: 'Decisión',
       decisions: {
@@ -245,6 +248,7 @@ export const TEXTS = {
       changed: 'La ficha cambió mientras confirmabas. Revisa el paso y vuelve a intentar.',
       failed: 'No se pudo registrar la confirmación. Intenta de nuevo.',
       unavailable: 'El registro de confirmaciones aún no está disponible en el servidor.',
+      riskLocked: 'La regla de riesgo fija este paso: solo se puede rechazar.',
     },
     statusNote: {
       agent: 'Agente',

@@ -38,6 +38,7 @@ describe('statusForVerdict', () => {
     expect(statusForVerdict(step({}), 'meets_with_observations')).toBe('at_risk');
     expect(statusForVerdict(step({}), 'does_not_meet')).toBe('missing');
     expect(statusForVerdict(step({ status: 'met' }), 'does_not_meet')).toBe('met');
+    expect(statusForVerdict(step({ status: 'met' }), 'meets_with_observations')).toBe('met');
   });
 
   it('keeps a risk locked step at risk', () => {

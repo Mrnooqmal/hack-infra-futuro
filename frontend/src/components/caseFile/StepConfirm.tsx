@@ -21,10 +21,13 @@ export type ConfirmStep = (
   idempotencyKey: string,
 ) => Promise<StepConfirmation>;
 
-type Problem = 'role' | 'changed' | 'failed' | 'unavailable';
+const RISK_LOCKED_CODE = 'risk_locked';
+
+type Problem = 'role' | 'changed' | 'failed' | 'unavailable' | 'riskLocked';
 
 const problemOf = (error: unknown): Problem => {
   if (!(error instanceof ApiRequestError)) return 'failed';
+  if (error.status === HTTP_CONFLICT && error.body?.code === RISK_LOCKED_CODE) return 'riskLocked';
   if (error.status === HTTP_CONFLICT) return 'changed';
   if (error.status === HTTP_NOT_FOUND || error.status === HTTP_NOT_ALLOWED) return 'unavailable';
   return 'failed';
@@ -34,12 +37,23 @@ type StepConfirmProps = {
   stepId: string;
   label: string;
   recorded: boolean;
+  riskLocked?: boolean;
   onConfirm: ConfirmStep;
 };
 
-export const StepConfirm = ({ stepId, label, recorded, onConfirm }: StepConfirmProps) => {
+const ALL_DECISIONS: Decision[] = ['confirm', 'reject'];
+const LOCKED_DECISIONS: Decision[] = ['reject'];
+
+export const StepConfirm = ({
+  stepId,
+  label,
+  recorded,
+  riskLocked = false,
+  onConfirm,
+}: StepConfirmProps) => {
+  const decisions = riskLocked ? LOCKED_DECISIONS : ALL_DECISIONS;
   const [open, setOpen] = useState(false);
-  const [decision, setDecision] = useState<Decision>('confirm');
+  const [decision, setDecision] = useState<Decision>(decisions[0] ?? 'reject');
   const [role, setRole] = useState('');
   const [note, setNote] = useState('');
   const [sending, setSending] = useState(false);
@@ -84,9 +98,10 @@ export const StepConfirm = ({ stepId, label, recorded, onConfirm }: StepConfirmP
       )}
       {open ? (
         <form className={styles.form} onSubmit={submit} noValidate>
+          {riskLocked && <p className={styles.hint}>{T.riskLockedHint}</p>}
           <Select
             label={T.decisionLabel}
-            options={(['confirm', 'reject'] as const).map((value) => ({
+            options={decisions.map((value) => ({
               value,
               label: T.decisions[value],
             }))}
@@ -150,7 +165,7 @@ export const StepConfirm = ({ stepId, label, recorded, onConfirm }: StepConfirmP
             aria-label={label}
             onClick={() => setOpen(true)}
           >
-            {T.open}
+            {riskLocked ? T.openLocked : T.open}
           </Button>
         </div>
       )}

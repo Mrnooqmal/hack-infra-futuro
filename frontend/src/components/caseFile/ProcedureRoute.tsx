@@ -6,6 +6,7 @@ import { AgentBrief } from './AgentBrief';
 import type { DocumentEntry } from './documentModel';
 import { Drafts } from './Drafts';
 import { SourceRefs } from './SourceRefs';
+import { isRiskLocked } from '../../services/reportVerdicts';
 import { evidenceForStep } from './stepEvidence';
 import { StepConfirm, type ConfirmStep } from './StepConfirm';
 import { StepEvidenceLine, StepUpload } from './StepEvidenceLine';
@@ -89,6 +90,7 @@ const StepItem = ({ step, documents, onUpload, onConfirm }: StepItemProps) => {
         <StepConfirm
           stepId={stepId}
           recorded={note?.origin === 'person'}
+          riskLocked={isRiskLocked(step)}
           label={fillTemplate(TEXTS.caseFile.confirm.openFor, {
             order: step.order,
             title: step.title,

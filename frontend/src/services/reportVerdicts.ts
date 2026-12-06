@@ -44,9 +44,8 @@ export const bestDocumentFor = (
 
 export const statusForVerdict = (step: Step, verdict: Verdict): Step['status'] => {
   if (isRiskLocked(step)) return 'at_risk';
-  if (verdict === 'meets') return 'met';
-  if (verdict === 'meets_with_observations') return 'at_risk';
-  return step.status === 'met' ? 'met' : 'missing';
+  if (verdict === 'meets' || step.status === 'met') return 'met';
+  return verdict === 'meets_with_observations' ? 'at_risk' : 'missing';
 };
 
 const reviewedStep = (
