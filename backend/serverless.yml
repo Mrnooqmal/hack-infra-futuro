@@ -195,6 +195,8 @@ functions:
       ANTHROPIC_BASE_URL: ${self:custom.infra.anthropicBaseUrl}
       PUBLISHED_DATA_BUCKET_NAME: ${self:custom.infra.publishedDataBucketName}
       PUBLISHED_DATA_PREFIX: ${self:custom.infra.publishedDataPrefix}
+      REPORTS_SETTLEMENT_INDEX_NAME: ${self:custom.infra.reportsSettlementIndex}
+      REPORTS_QUERY_PAGE_SIZE: ${self:custom.api.reportsQueryPageSize}
     events:
       - sqs:
           arn: ${self:custom.infra.caseDocumentQueueArn}

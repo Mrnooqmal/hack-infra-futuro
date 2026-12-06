@@ -6,14 +6,20 @@ import { createdObjectKeys } from '../schemas/s3-event';
 import {
   processCaseDocument,
   type ProcessDocumentDeps,
+  type ProcessDocumentOutcome,
 } from '../services/case-documents/process-case-document';
+import type { UpdateOutcome } from '../services/report-updates/update-report-from-documents';
 
 export interface DocumentExtractorHandlerOptions {
   bucket: string;
   documentsPrefix: string;
 }
 
-export type ExtractorDeps = Omit<ProcessDocumentDeps, 'logger'>;
+export type ExtractorDeps = Omit<ProcessDocumentDeps, 'logger'> & {
+  updateReport: (settlementId: string) => Promise<UpdateOutcome>;
+};
+
+const OUTCOMES_THAT_UPDATE_REPORT: ProcessDocumentOutcome[] = ['ready', 'skipped'];
 
 const receiveCount = (record: SQSRecord): number =>
   Number(record.attributes?.ApproximateReceiveCount ?? SQS_DEFAULT_RECEIVE_COUNT);
@@ -27,8 +33,25 @@ const locationsIn = (
     return location ? [location] : [];
   });
 
+const refreshReport = async (
+  location: DocumentLocation,
+  updateReport: ExtractorDeps['updateReport'],
+  logger: Logger,
+): Promise<void> => {
+  const result = await updateReport(location.settlementId);
+  logger.info('report_refreshed_after_document', {
+    settlement_id: location.settlementId,
+    document_id: location.documentId,
+    outcome: result.outcome,
+  });
+};
+
 export const createDocumentExtractorHandler =
-  (deps: ExtractorDeps, logger: Logger, options: DocumentExtractorHandlerOptions) =>
+  (
+    { updateReport, ...processDeps }: ExtractorDeps,
+    logger: Logger,
+    options: DocumentExtractorHandlerOptions,
+  ) =>
   async (event: SQSEvent): Promise<SQSBatchResponse> => {
     const batchItemFailures: SQSBatchResponse['batchItemFailures'] = [];
     for (const record of event.Records) {
@@ -40,11 +63,14 @@ export const createDocumentExtractorHandler =
       }
       try {
         for (const location of locations) {
-          await processCaseDocument(
+          const outcome = await processCaseDocument(
             location,
             { traceId: record.messageId, receiveCount: receiveCount(record) },
-            { ...deps, logger: recordLogger },
+            { ...processDeps, logger: recordLogger },
           );
+          if (OUTCOMES_THAT_UPDATE_REPORT.includes(outcome)) {
+            await refreshReport(location, updateReport, recordLogger);
+          }
         }
       } catch (error) {
         recordLogger.error('document_extractor_error', {
