@@ -1,11 +1,13 @@
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import agentRunSchema from '../../../docs/CONTRACTS/agent-run.schema.json' with { type: 'json' };
+import apiSchema from '../../../docs/CONTRACTS/api.schema.json' with { type: 'json' };
 import evaluationSchema from '../../../docs/CONTRACTS/evaluation.schema.json' with { type: 'json' };
 import reportSchema from '../../../docs/CONTRACTS/report.schema.json' with { type: 'json' };
 import sourceSchema from '../../../docs/CONTRACTS/source.schema.json' with { type: 'json' };
 
-export type ContractName = 'agent-run' | 'source' | 'report';
+export type ContractName =
+  'agent-run' | 'source' | 'report' | 'report-request' | 'report-job' | 'api-error';
 
 export interface ContractCheck {
   valid: boolean;
@@ -14,7 +16,7 @@ export interface ContractCheck {
 
 const ajv = new Ajv2020({ strict: false, allErrors: true });
 addFormats.default(ajv);
-[agentRunSchema, evaluationSchema, reportSchema, sourceSchema].forEach((schema) =>
+[agentRunSchema, apiSchema, evaluationSchema, reportSchema, sourceSchema].forEach((schema) =>
   ajv.addSchema(schema),
 );
 
@@ -22,6 +24,9 @@ const SCHEMA_IDS: Record<ContractName, string> = {
   'agent-run': agentRunSchema.$id,
   source: sourceSchema.$id,
   report: reportSchema.$id,
+  'report-request': `${apiSchema.$id}#/$defs/report_request`,
+  'report-job': `${apiSchema.$id}#/$defs/report_job`,
+  'api-error': `${apiSchema.$id}#/$defs/error`,
 };
 
 export const checkContract = (contract: ContractName, value: unknown): ContractCheck => {

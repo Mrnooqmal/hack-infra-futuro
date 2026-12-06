@@ -1,0 +1,325 @@
+{
+  "settlement_id": "cnc2022-510994",
+  "land_id": "05109-2223-21",
+  "agent_run_id": "agent-run-cnc2022-510994-20261206T063709084Z",
+  "delivery": {
+    "summary": {
+      "text": "El terreno rol 2223-21 de Viña del Mar está en el catastro de Bienes Nacionales como inmueble fiscal urbano administrado, y en el SII figura como sitio eriazo con avalúo vigente. Con eso se cumple el paso 1. La zona V7 del PRC permite uso residencial. La ordenanza confirma una densidad neta máxima de 1.734 hab/há para predios de más de 1.000 m2 (Tabla 2, art. 6), igual a la declarada. No hay evidencia de que el terreno esté calificado como apto para vivienda social ni de que se haya pedido su transferencia (paso 2), y tampoco hay CIP, factibilidad sanitaria ni permiso. El terreno tiene peligro medio de remoción en masa e incendio, y el riesgo de inundación no se conoce.",
+      "source_ids": [
+        "bienes_nacionales:05109-2223-21",
+        "sii_mapas:05109-2223-21",
+        "prc:05109:V7",
+        "uploaded_document:ordenanza-prc-vina",
+        "ley_chile:1176603:art14",
+        "web:sernageomin-remociones-2005",
+        "web:serviu-riesgo-incendios-amv",
+        "manual:dato-faltante"
+      ]
+    },
+    "legal_layer": [
+      {
+        "kind": "norm",
+        "statement": "Paso 1: Bienes Nacionales administra y dispone de los bienes fiscales. El catastro de Propiedad Fiscal Administrada registra el rol 2223-21 de Viña del Mar como inmueble fiscal urbano, y el SII registra ese rol como sitio eriazo con avalúo fiscal.",
+        "source_ids": [
+          "uploaded_document:dl-1939-art1",
+          "bienes_nacionales:05109-2223-21",
+          "sii_mapas:05109-2223-21"
+        ]
+      },
+      {
+        "kind": "norm",
+        "statement": "Paso 2: el MINVU solo puede pedir la transferencia de terrenos fiscales que Bienes Nacionales haya calificado como aptos para vivienda social, y deben destinarse a proyectos del Plan de Emergencia Habitacional. La ley que lo regula rige hasta el 31 de diciembre de 2029.",
+        "source_ids": [
+          "ley_chile:1176603:art14",
+          "ley_chile:1176603:artcuarto"
+        ]
+      },
+      {
+        "kind": "norm",
+        "statement": "Paso 3: la zona V7 del PRC de Viña del Mar permite uso residencial. Su densidad neta máxima sale de la Tabla 2 del artículo 6, que para predios de más de 1.000 m2 fija 1.734 hab/há y 434 viv/há. Coincide con la densidad declarada para el terreno.",
+        "source_ids": [
+          "prc:05109:V7",
+          "ley_chile:208029:art17",
+          "ley_chile:208029:art6",
+          "uploaded_document:ordenanza-prc-vina"
+        ]
+      },
+      {
+        "kind": "norm",
+        "statement": "Paso 3: el CIP lo emite la DOM a petición de cualquier interesado, en un plazo de 7 días (15 si la DOM no tiene catastro del predio). El predio debe estar inscrito en el Conservador de Bienes Raíces.",
+        "source_ids": [
+          "uploaded_document:oguc-art1.4.4"
+        ]
+      },
+      {
+        "kind": "norm",
+        "statement": "Pasos 4 y 5: para pedir el permiso de edificación hay que presentar el certificado de factibilidad de agua potable y alcantarillado de la empresa sanitaria. Las construcciones fiscales también necesitan permiso de la DOM, que tiene 25 días hábiles para pronunciarse.",
+        "source_ids": [
+          "uploaded_document:oguc-art1.4.5",
+          "uploaded_document:oguc-art5.1.6",
+          "uploaded_document:lguc-art116",
+          "uploaded_document:lguc-art118"
+        ]
+      }
+    ],
+    "procedure_route": {
+      "template_id": "fiscal_residential",
+      "steps": [
+        {
+          "order": 1,
+          "title": "Confirmar el dominio fiscal del terreno",
+          "requirement": "El terreno figura como inmueble fiscal en el catastro de Bienes Nacionales y tiene rol vigente en el SII.",
+          "responsible": "Bienes Nacionales",
+          "legal_term_days": null,
+          "legal_basis_source_ids": [
+            "uploaded_document:dl-1939-art1"
+          ],
+          "status": "met",
+          "evidence_source_ids": [
+            "bienes_nacionales:05109-2223-21",
+            "sii_mapas:05109-2223-21"
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Solicitar la transferencia del terreno fiscal al SERVIU",
+          "requirement": "Bienes Nacionales calificó el terreno como apto para vivienda social y el Ministerio de Vivienda y Urbanismo solicitó su transferencia para un proyecto del Plan de Emergencia Habitacional.",
+          "responsible": "Ministerio de Vivienda y Urbanismo",
+          "legal_term_days": null,
+          "legal_basis_source_ids": [
+            "ley_chile:1176603:artcuarto",
+            "ley_chile:1176603:art14"
+          ],
+          "status": "unknown",
+          "evidence_source_ids": []
+        },
+        {
+          "order": 3,
+          "title": "Obtener el certificado de informaciones previas con uso residencial",
+          "requirement": "La DOM emitió un certificado de informaciones previas que indica uso residencial permitido en la zona del terreno.",
+          "responsible": "Dirección de Obras Municipales",
+          "legal_term_days": null,
+          "legal_basis_source_ids": [
+            "uploaded_document:oguc-art1.4.4"
+          ],
+          "status": "unknown",
+          "evidence_source_ids": [
+            "prc:05109:V7",
+            "uploaded_document:ordenanza-prc-vina"
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Obtener la factibilidad de agua potable y alcantarillado",
+          "requirement": "La empresa sanitaria emitió un certificado de factibilidad de agua potable y alcantarillado para el terreno.",
+          "responsible": "Empresa sanitaria",
+          "legal_term_days": null,
+          "legal_basis_source_ids": [
+            "uploaded_document:oguc-art1.4.5",
+            "uploaded_document:oguc-art5.1.6"
+          ],
+          "status": "unknown",
+          "evidence_source_ids": []
+        },
+        {
+          "order": 5,
+          "title": "Obtener el permiso de edificación",
+          "requirement": "La DOM otorgó el permiso de edificación del proyecto habitacional en el terreno.",
+          "responsible": "Dirección de Obras Municipales",
+          "legal_term_days": null,
+          "legal_basis_source_ids": [
+            "uploaded_document:lguc-art116",
+            "uploaded_document:lguc-art118"
+          ],
+          "status": "unknown",
+          "evidence_source_ids": []
+        }
+      ]
+    },
+    "missing_data": [
+      "Resolución o acto de Bienes Nacionales (SEREMI de Valparaíso) que califique el inmueble rol 2223-21 como apto para vivienda social, para el paso 2.",
+      "Oficio o solicitud de transferencia del MINVU a Bienes Nacionales para un proyecto del Plan de Emergencia Habitacional, para el paso 2.",
+      "Certificado de dominio vigente o inscripción fiscal en el Conservador de Bienes Raíces de Viña del Mar, que respalda el paso 1 y es condición para emitir el CIP del paso 3.",
+      "Certificado de informaciones previas de la DOM de Viña del Mar para el rol 2223-21, que confirme la zona V7, el uso residencial y las demás normas de la zona (superficie predial mínima, ocupación de suelo, agrupamiento), para el paso 3. La lectura de la ordenanza no permitió atribuir con certeza a V7 esas condiciones.",
+      "Certificado de factibilidad de agua potable y alcantarillado de la empresa sanitaria de la zona (ESVAL) para el rol 2223-21, para el paso 4.",
+      "Expediente de permiso de edificación del proyecto ante la DOM de Viña del Mar, para el paso 5.",
+      "Estudio de riesgo o informe que precise el peligro medio de remoción en masa (SERNAGEOMIN 2005) y de incendio urbano forestal (SERVIU Valparaíso) en el predio, y si el PRC lo declara área de riesgo, para los pasos 3 y 5.",
+      "Capa o informe de amenaza de inundación para el sector (por ejemplo, de la DOM, la DOH o SENAPRED), porque hoy ese riesgo figura como desconocido.",
+      "Consulta formal de causas judiciales sobre el rol 2223-21: la búsqueda de fallos no encontró causas de desalojo vinculadas al terreno.",
+      "Antecedente sobre la tenencia del terreno donde está hoy el campamento (zona EE-2, que prohíbe vivienda): figura como desconocida."
+    ],
+    "drafts": [],
+    "sources": [
+      {
+        "title": "Propiedad Fiscal Administrada, Ministerio de Bienes Nacionales",
+        "url": "https://geoportal.cl/geoportal/catalog/42752/propiedad-fiscal-administrada",
+        "reference": "2223-21",
+        "excerpt": "Inmueble fiscal administrado por el Ministerio de Bienes Nacionales: rol 2223-21, comuna VINA DEL MAR, condición URBANO.",
+        "data_date": "2026-10",
+        "retrieved_at": "2026-12-06T00:49:04.498Z",
+        "id": "bienes_nacionales:05109-2223-21",
+        "type": "bienes_nacionales"
+      },
+      {
+        "id": "sii_mapas:05109-2223-21",
+        "type": "sii_mapas",
+        "title": "SII Mapas (vía Croma), rol 2223-21",
+        "url": null,
+        "reference": "2223-21",
+        "excerpt": "SII Mapas, rol 2223-21: destino SITIO ERIAZO; dirección LOS RANUNCULOS S N LOMAS LATORRE; avalúo fiscal total $46.407.277.",
+        "data_date": null,
+        "retrieved_at": "2026-12-05T20:29:04.355Z"
+      },
+      {
+        "title": "Plan Regulador Comunal de Viña del Mar, zonificación",
+        "url": "https://hub.arcgis.com/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0",
+        "reference": "V7",
+        "excerpt": "Zona V7 del Plan Regulador Comunal. Usos permitidos: Residencial. Equipamiento de: comercio, culto, cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, salud. Actividades productivas inofensivas. Infraestructura, espacio público y áreas verdes. Más detalle en Ordena Usos prohibidos: Todos los no mencionados como permitidos.",
+        "data_date": null,
+        "retrieved_at": "2026-12-06T00:49:07.321Z",
+        "id": "prc:05109:V7",
+        "type": "prc"
+      },
+      {
+        "id": "uploaded_document:ordenanza-prc-vina",
+        "type": "uploaded_document",
+        "title": "Ordenanza del Plan Regulador Comunal de Viña del Mar, D.A. 10.949 de 2002, versión limpia (data/documents/ordenanza-prc-vina.md)",
+        "url": null,
+        "reference": "Artículo 17, Zona V1, Artículo 17, Zona V2, Artículo 17, Zona V4, Artículo 17, Zona V5, Artículo 17, Zona V6 - a",
+        "excerpt": "Zona V 7. [...] 2.9. Densidad neta máxima: se determinará de acuerdo a la Tabla 2 incluida en el Artículo 6 de la presente Ordenanza. [...] TABLA 2 [...] Sobre 1.000 | 2,00 | 1.734 | 434. (**) Se aplica sobre Zonas V7, E3, E5, E5E.\n\n[Artículo 6] Para los efectos de la presente Ordenanza la aplicación del coeficiente de constructibilidad y de las densidades habitacionales netas máximas, se realizará en relación con el tamaño del predio a edificar de acuerdo a lo especificado en las siguientes tablas:\n\nSUPERFICIE PREDIAL COEFICIENTE DENSIDAD NETA\n\nSEGÚN RANGOS M2 MÁXIMO (háb/há) MAXIMA\n\n CONSTRUCTIBILIDAD\n\nsobre 0 hasta 500 1 865 216\n\nsobre 500 hasta 700 1,2 1.040 260\n\nsobre 700 hasta 1.000 1,5 1.300 325\n\nsobre 1.000 hasta 1.300 1,8 1.560 390\n\nsobre 1.300 hasta 1.500 2.0 1.645 411\n\nsobre 1.500 2,5 1.734 434\n\n(*) Se aplica sobre Zonas V6a, V6b, E2, E3a, E3b.\n\nArt. 17 para la Zona E1 se aplica sólo Tabla Densidad.\n\n TABLA 2 (**)\n\nSUPERFICIE PREDIAL COEFICIENTE DENSIDAD NETA\n\nSEGÚN RANGOS M2 MÁXIMO (háb/há) MAXIMA\n\n DE (viv/há)\n\n CONSTRUCTIBILIDAD\n\nSobre 0 hasta 500 1,00 955 239\n\nSobre 500 hasta 600 1,25 1.085 271\n\nSobre 600 hasta 700 1,40 1.215 304\n\nSobre 700 hasta 800 1,55 1.345 336\n\nSobre 800 hasta 900 1,70 1.475 369\n\nSobre 900 hasta 1.000 1,85 1.604 401\n\nSobre 1.000 2,00 1.734 434\n\n(**) Se aplica sobre Zonas V7, E3, E5, E5E. Art. 17\n\n[Artículo 17, Zona V 7] 2.9. Densidad neta máxima: se determinará de\n\n acuerdo a la Tabla 2 incluida en el Artículo\n\n 6 de la presente Ordenanza.\n\n2.10. Estacionamientos: Según se establece en\n\n Capítulo V y Tabla Dotaciones Mínimas de\n\n[Artículo 17, Zona V1] 2.9. Densidad neta máxima: 200 habitantes por Há.\n\n Capítulo V y Tabla Dotaciones Mínimas de\n\n[Artículo 17, Zona V2] 2.9. Densidad neta máxima: 525 habitantes por\n\n2.10. Estacionamientos: Según se establece en\n\n Capítulo V y Tabla Dotaciones Mínimas de\n\n1.1. Usos permitidos.\n\n1.1.1. Residencial:\n\n Hotel, Apart hotel, Hostería.\n\n Comercio: Restaurant, Discoteca, Pub, Bar,\n\n Centro comercial, Pequeño Supermercado, Local\n\n Culto; Cultura.\n\n Deporte: Cancha, Piscina, Centro deportivo,\n\n Educación: Sala Cuna, Jardín Infantil, Local\n\n Escolar General Básico.\n\n Seguridad: Tenencia, comisaría, Bombero.\n\n de Utilidad Pública, Servicios artesanales\n\n1.1.3. Espacio Público.\n\n1.1.4. Área Verde.\n\n1.2. Usos prohibidos: Todos los no consignados en\n\n los numerales anteriores.\n\n2. Condiciones de subdivisión y edificación: En\n\n las propiedades localizadas entre la Av.\n\n Edmundo Eluchans (Camino del Alto Reñaca -\n\n Con-Cón) y Calle Las Perlas; y entre ésta\n\n última y Av. Borgoño se establecerán\n\n servidumbres de hasta 6 metros de ancho\n\n para paso de ductos en favor de la I.\n\n Municipalidad de Viña del Mar, vinculando las\n\n tres vías nombradas. Dichas servidumbres\n\n momento de urbanizar y/o construir.\n\n2.1. Superficie predial mínima: 2000 m2\n\n2.2. Frente predial mínimo: 35 m.\n\n2.3. Coeficiente máximo de ocupación del suelo:\n\n a) Para edificaciones aisladas: 0,30\n\n b) Para edificaciones escalonadas: 0,60.\n\n2.4. Coeficiente máximo de constructibilidad: 2,00\n\n2.5. Tipo de agrupamiento: Aislado sin\n\n adosamiento.\n\n Escalonado sin adosamiento obligatorio en\n\n terrenos con pendiente máxima igual o\n\n superior a 29º, para edificaciones de más\n\n de 7 m. de altura.\n\n2.6. Distanciamiento:\n\n a). Para edificaciones aisladas: 7 metros.\n\n Sin embargo, la proyección horizontal del\n\n volumen de la edificación (excluidos\n\n balcones, terrazas o cualquier área cubierta\n\n y lateralmente abierta en voladizo), que\n\n sobresale del deslinde o respecto del frente\n\n predial más alto no podrá superar el 60% de\n\n su largo total, medido perpendicularmente.\n\n b). Para edificaciones escalonadas la\n\n distancia mínima a los deslindes será de\n\n 4 metros. Además, en predios emplazados al\n\n Poniente de las vías existentes o\n\n proyectadas, la proyección horizontal del\n\n volumen de la edificación que sobresalga,\n\n respecto del deslinde con dichas vías o\n\n respecto del frente predial contenido en la\n\n",
+        "data_date": null,
+        "retrieved_at": "2026-12-06T06:37:32.468Z"
+      },
+      {
+        "id": "ley_chile:1176603:art14",
+        "type": "ley_chile",
+        "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 14: transferencia de terrenos fiscales",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+        "reference": "Ley 21.450, art. cuarto, art. 14",
+        "excerpt": "Artículo 14.- El Ministerio de Vivienda y Urbanismo podrá solicitar la transferencia de terrenos fiscales que hubieren sido calificados por el Ministerio de Bienes Nacionales como aptos para la construcción de viviendas sociales. Con el mismo objeto, el Ministerio de Vivienda y Urbanismo podrá solicitar la transferencia de bienes raíces que sean parte del Patrimonio de Afectación Fiscal de las Fuerzas Armadas. Todo lo anterior, con el objeto de destinar tales inmuebles a la ejecución de proyectos habitacionales o urbanos que formen parte del Plan de Emergencia Habitacional. Sin perjuicio de lo señalado en el inciso precedente, el Ministerio de Vivienda y Urbanismo también podrá solicitar la declaración de prescindencia de otros terrenos públicos o fiscales. Una vez declarada la prescindencia de un terreno, éste podrá ser transferido al correspondiente Servicio Regional de Vivienda y Urbanización para la ejecución de un proyecto habitacional o urbano que forme parte del Plan de Emergencia Habitacional. El Ministerio de Vivienda y Urbanismo mediante resolución propondrá un mecanismo para que las referidas declaraciones de prescindencia y transferencias de los terrenos se efectúen de manera expedita, tomando en consideración el tipo de terreno y el órgano que lo transfiere.",
+        "data_date": "2022-05-27",
+        "retrieved_at": "2026-12-06T00:40:00-03:00"
+      },
+      {
+        "title": "Peligro de remociones en masa de Valparaíso, Viña del Mar y Concón, escala 1:10.000, SERNAGEOMIN 2005 (IR-05-29)",
+        "url": "https://services1.arcgis.com/OyjvVdFTl5hfSdX3/arcgis/rest/services/REMOCIONES_EN_MASA_SNGM_2005_IR_05_29/FeatureServer",
+        "reference": null,
+        "excerpt": "Peligro de remociones en masa de Valparaíso, Viña del Mar y Concón, SERNAGEOMIN 2005 (IR-05-29), escala 1:10.000: zonas de peligro Alto, Moderado a Alto y Moderado por deslizamientos, flujos de barro y detritos, reptación y caída de rocas.",
+        "data_date": "2005",
+        "retrieved_at": "2026-12-06T02:16:40.949Z",
+        "id": "web:sernageomin-remociones-2005",
+        "type": "web"
+      },
+      {
+        "title": "Riesgo de incendios urbano forestales, Área Metropolitana de Valparaíso, SERVIU Valparaíso (metodología CONAF 2022)",
+        "url": "https://minvu.maps.arcgis.com/apps/webappviewer/index.html?id=9e29536fa6924b0a9f9e81b5c32b9f4a",
+        "reference": null,
+        "excerpt": "Riesgo de incendios urbano forestales del Área Metropolitana de Valparaíso, SERVIU Valparaíso, con la metodología de CONAF (2022): zonas de riesgo BAJO, MEDIO y ALTO según interfaz urbano forestal, pendiente, vegetación, red vial, servicios y campamentos.",
+        "data_date": null,
+        "retrieved_at": "2026-12-06T02:16:13.994Z",
+        "id": "web:serviu-riesgo-incendios-amv",
+        "type": "web"
+      },
+      {
+        "title": "Dato faltante: no hay capa disponible para este riesgo",
+        "url": null,
+        "reference": null,
+        "excerpt": "No hay una capa pública disponible para este dato en la comuna; el valor queda como desconocido.",
+        "data_date": null,
+        "retrieved_at": "2026-12-06T00:49:03.128Z",
+        "id": "manual:dato-faltante",
+        "type": "manual"
+      },
+      {
+        "id": "uploaded_document:dl-1939-art1",
+        "type": "uploaded_document",
+        "title": "D.L. 1.939 de 1977, artículo 1: adquisición, administración y disposición de los bienes fiscales por el Ministerio (hoy Bienes Nacionales)",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=6778",
+        "reference": "D.L. 1.939/1977, art. 1",
+        "excerpt": "Artículo 1°- Las facultades de adquisición, administración y disposición sobre los bienes del Estado o fiscales que corresponden al Presidente de la República, las ejercerá por intermedio del Ministerio de Tierras y Colonización, sin perjuicio de las excepciones legales. Asimismo, el Ministerio ejercerá las atribuciones que esta ley le confiere respecto de los bienes nacionales de uso público, sobre los cuales tendrá, además, un control superior, sin perjuicio de la competencia que en la materia le asignan leyes especiales a otras entidades. Las dudas que se originen respecto de la competencia en la administración de un bien nacional, serán resueltas por el Ministerio de Tierras y Colonización, sin perjuicio de las facultades que correspondan a la Contraloría General de la República.",
+        "data_date": "2023-12-11",
+        "retrieved_at": "2026-12-06T03:07:00-03:00"
+      },
+      {
+        "id": "ley_chile:1176603:artcuarto",
+        "type": "ley_chile",
+        "title": "Ley 21.450, artículo cuarto: aprueba la Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional y fija su vigencia",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+        "reference": "Ley 21.450, art. cuarto",
+        "excerpt": "Artículo cuarto.- Apruébase, hasta el 31 de diciembre de 2029, la siguiente Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional:",
+        "data_date": "2025-12-31",
+        "retrieved_at": "2026-12-06T00:40:00-03:00"
+      },
+      {
+        "id": "ley_chile:208029:art17",
+        "type": "ley_chile",
+        "title": "Ordenanza del Plan Regulador Comunal de Viña del Mar (D.A. 10.949 de 2002), artículo 17, Zona V7",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=208029",
+        "reference": "D.A. 10.949/2002, art. 17, Zona V7, numeral 2.9",
+        "excerpt": "Zona V 7. [...] 2.9. Densidad neta máxima: se determinará de acuerdo a la Tabla 2 incluida en el Artículo 6 de la presente Ordenanza.",
+        "data_date": "2002-12-13",
+        "retrieved_at": "2026-12-06T00:05:00-03:00"
+      },
+      {
+        "id": "ley_chile:208029:art6",
+        "type": "ley_chile",
+        "title": "Ordenanza del Plan Regulador Comunal de Viña del Mar (D.A. 10.949 de 2002), artículo 6, Tabla 2",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=208029",
+        "reference": "D.A. 10.949/2002, art. 6, Tabla 2",
+        "excerpt": "TABLA 2 (**) SUPERFICIE PREDIAL SEGÚN RANGOS M2 | COEFICIENTE MÁXIMO DE CONSTRUCTIBILIDAD | DENSIDAD NETA MAXIMA (háb/há) | (viv/há) ... Sobre 1.000 | 2,00 | 1.734 | 434. (**) Se aplica sobre Zonas V7, E3, E5, E5E.",
+        "data_date": "2002-12-13",
+        "retrieved_at": "2026-12-06T00:05:00-03:00"
+      },
+      {
+        "id": "uploaded_document:oguc-art1.4.4",
+        "type": "uploaded_document",
+        "title": "OGUC, artículo 1.4.4: Certificado de Informaciones Previas de la Dirección de Obras Municipales",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=8201",
+        "reference": "OGUC (D.S. 47/1992), art. 1.4.4",
+        "excerpt": "Artículo 1.4.4. La Dirección de Obras Municipales o las Secretarías Regionales Ministeriales de Vivienda y Urbanismo cuando una Municipalidad no cuente con la aludida unidad, a petición de cualquier interesado, emitirá, en un plazo máximo de 7 días, un Certificado de Informaciones Previas, que contenga las condiciones aplicables al predio de que se trate, de acuerdo con las normas urbanísticas derivadas del Instrumento de Planificación Territorial respectivo. En caso que la citada Dirección no contare con información catastral sobre el predio, el plazo máximo para emitir el certificado será de 15 días. El predio o lote sobre el cual se solicita la emisión de un Certificado de Informaciones Previas, debe corresponder a un predio inscrito en el Conservador de Bienes Raíces o en condiciones de ser enajenado por estar recibidas o garantizadas las obras de urbanización que le corresponden. El Certificado mantendrá su validez mientras no entren en vigencia modificaciones al correspondiente instrumento de planificación territorial o a las disposiciones legales o reglamentarias pertinentes, que afecten las normas urbanísticas aplicables al predio. Asimismo, el Certificado de Informaciones Previas que se emita para un lote resultante de un proyecto de loteo o división afecta a declaratoria de utilidad pública, que cuente con el certificado de urbanización garantizada conforme a lo establecido en el inciso octavo del artículo 116 de la Ley General de Urbanismo y Construcciones,...",
+        "data_date": "2026-10-02",
+        "retrieved_at": "2026-12-06T03:06:00-03:00"
+      },
+      {
+        "id": "uploaded_document:oguc-art1.4.5",
+        "type": "uploaded_document",
+        "title": "OGUC, artículo 1.4.5: obligación de presentar los certificados de factibilidad de dación de servicios",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=8201",
+        "reference": "OGUC (D.S. 47/1992), art. 1.4.5",
+        "excerpt": "Artículo 1.4.5. Será obligación del interesado presentar los certificados de factibilidad de dación de servicios que en cada caso correspondan de acuerdo a esta Ordenanza.",
+        "data_date": "2026-10-02",
+        "retrieved_at": "2026-12-06T03:06:00-03:00"
+      },
+      {
+        "id": "uploaded_document:oguc-art5.1.6",
+        "type": "uploaded_document",
+        "title": "OGUC, artículo 5.1.6: documentos para el permiso de edificación, incluido el certificado de factibilidad de agua potable y alcantarillado",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=8201",
+        "reference": "OGUC (D.S. 47/1992), art. 5.1.6",
+        "excerpt": "Artículo 5.1.6. [...] Certificado de factibilidad de dación de servicios de agua potable y alcantarillado, emitido por la empresa de servicios sanitarios correspondiente. De no existir empresa de servicios sanitarios en el área se deberá presentar un proyecto de agua potable y alcantarillado, aprobado por la autoridad respectiva. 7. Planos de arquitectura numerados, que deberán contener : a) Ubicación del predio, señalando su posición relativa respecto de los terrenos colindantes y espacios de uso público. Esta información gráfica podrá consultarse dentro del plano de emplazamiento. b) Emplazamiento de el o los edificios, en que aparezca su silueta en sus partes más salientes, debidamente acotada y con indicación de sus distancias hacia los deslindes respectivos o entre edificios, si correspondiera, incluyendo los puntos de aplicación de rasantes y sus cotas con relación al nivel de suelo natural. En este plano se indicarán, además, los accesos peatonales y vehiculares desde la vía pública. c) Planta de todos los pisos, debidamente acotadas, señalando el o los destinos contemplados. Las cotas deberán ser suficientes para permitir calcular la superficie edificada de cada planta. d) Cortes y elevaciones que ilustren los puntos más salientes de la edificación, sus pisos y niveles interiores, la línea de suelo natural y la rectificada del proyecto, las rasantes en sus puntos más críticos con indicación de sus cotas de nivel, salvo que se ilustren en plano anexo, sus distancia-...",
+        "data_date": "2026-10-02",
+        "retrieved_at": "2026-12-06T03:06:00-03:00"
+      },
+      {
+        "id": "uploaded_document:lguc-art116",
+        "type": "uploaded_document",
+        "title": "LGUC, artículo 116: permiso de la Dirección de Obras Municipales para construir",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=13560",
+        "reference": "LGUC (DFL 458/1975), art. 116",
+        "excerpt": "Artículo 116.- La construcción, reconstrucción, reparación, alteración, ampliación y demolición de edificios y obras de urbanización de cualquier naturaleza, sean urbanas o rurales, requerirán permiso de la Dirección de Obras Municipales a solicitud del propietario. Con todo, la Ordenanza General señalará las excepciones que no requieren permiso de la Dirección de Obras Municipales y aquellas en que se habilita su ejecución mediante el uso de otras técnicas, las que en ningún caso podrán implicar una carga administrativa mayor para el propietario que la obtención de los permisos a que se refiere este inciso. Deberán cumplir con esta obligación las urbanizaciones y construcciones fiscales, semifiscales, de corporaciones o empresas autónomas del Estado y de las Fuerzas Armadas, de las Fuerzas de Orden y Seguridad Pública, de Gendarmería de Chile. Las construcciones destinadas a equipamiento de salud, educación, seguridad y culto, cuya carga de ocupación sea inferior a 1.000 personas, se entenderán siempre admitidas cuando se emplacen en el área rural y, en estos casos, para la obtención del permiso de edificación requerirán contar con el informe previo favorable a que se refiere el inciso tercero del artículo 55 de esta ley, el que señalará, además de las condiciones de urbanización, las normas urbanísticas aplicables a la edificación. No requerirán permiso las obras de infraestructura de transporte, sanitaria y energética que ejecute el Estado, sin perjuicio de lo establecido...",
+        "data_date": "2026-02-11",
+        "retrieved_at": "2026-12-06T03:05:00-03:00"
+      },
+      {
+        "id": "uploaded_document:lguc-art118",
+        "type": "uploaded_document",
+        "title": "LGUC, artículo 118: plazo de la Dirección de Obras Municipales para pronunciarse sobre el permiso",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=13560",
+        "reference": "LGUC (DFL 458/1975), art. 118",
+        "excerpt": "Artículo 118.- La Dirección de Obras Municipales dispondrá del plazo de veinticinco días hábiles, contado desde la presentación de la solicitud y sus antecedentes, para pronunciarse sobre los permisos de construcción. Dicho plazo será de quince días hábiles si a la solicitud se acompaña informe favorable de un revisor independiente, con inscripción vigente en el registro a que se refiere el inciso primero del artículo 116 bis. Excepcionalmente, los plazos indicados en el inciso anterior serán de: a) Cincuenta días hábiles en proyectos de edificación cuya carga de ocupación sea igual o superior a 1.000 personas, o de treinta días hábiles si a dicha solicitud se acompaña informe favorable de un revisor independiente. b) Quince días hábiles en el caso de solicitudes de permisos de edificación de obras menores o de autorizaciones de fusión. El Director de Obras Municipales deberá realizar un examen de admisibilidad formal destinado a verificar que se acompañan los antecedentes exigidos para cada tipo de solicitud y que aquéllos corresponden al proyecto respectivo. Si la solicitud no cumple con dichas exigencias declarará su inadmisibilidad mediante resolución, con indicación de la causal que funda el rechazo del ingreso. Lo dispuesto en los artículos 12 y 118 bis será aplicable al caso de las resoluciones que declaren inadmisible una solicitud. La solicitud se entenderá acogida a trámite si el Director de Obras Municipales no emite aquella resolución dentro de los primeros cinco...",
+        "data_date": "2026-02-11",
+        "retrieved_at": "2026-12-06T03:05:00-03:00"
+      }
+    ]
+  }
+}

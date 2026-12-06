@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Land, Settlement, Source } from '@hif/contracts';
 import { getConfig, getRepoRoot } from '../config/index.ts';
@@ -14,7 +14,9 @@ import {
   REPORT_ID_PREFIX,
 } from '../constants/case-files.ts';
 import { queryCroma } from '../integrations/croma/client.ts';
+import { documentSlug, readableDocumentSources } from '../services/readable-documents.ts';
 import { upsertSources } from '../services/source-registry.ts';
+import { cleanDocumentPath, legalDocuments } from '../sources/legal-documents.ts';
 import {
   buildProcedureRoute,
   procedureSources,
@@ -76,11 +78,11 @@ const legalResearchPort = (sources: Source[]): LegalResearchPort => ({
   readDocument: createDocumentReader({ documentsDir: dataPath(...DOCUMENTS_DIR), sources }),
 });
 
-const availableDocuments = (sources: Source[]) =>
-  sources
-    .filter((source) => source.type === 'uploaded_document')
-    .map((source) => ({ slug: source.id.split(':')[1] ?? '', title: source.title }))
-    .filter((document) => document.slug.length > 0);
+const documentSources = (known: Source[]): Source[] =>
+  readableDocumentSources(legalDocuments(), known, (slug) => existsSync(cleanDocumentPath(slug)));
+
+const availableDocuments = (documents: Source[]) =>
+  documents.map((source) => ({ slug: documentSlug(source), title: source.title }));
 
 const agentRunPath = (runId: string): string => join(dataPath(...AGENT_RUNS_DIR), `${runId}.json`);
 
@@ -93,6 +95,7 @@ const runDemoCase = async (demoCase: DemoCase, deps: CaseFileDeps): Promise<void
   const settlements = byId(featureProperties<Settlement>(SETTLEMENTS_OUTPUT));
   const lands = byId(featureProperties<Land>(LANDS_OUTPUT));
   const sources = readJson<Source[]>(dataPath(...SOURCES_OUTPUT));
+  const documents = documentSources(sources);
   const route = buildProcedureRoute(demoCase.template_id);
   const input = buildCaseInput({
     settlement: required(settlements.get(demoCase.settlement_id), demoCase.settlement_id),
@@ -100,7 +103,7 @@ const runDemoCase = async (demoCase: DemoCase, deps: CaseFileDeps): Promise<void
     route,
     routeSources: procedureSources(route),
     availableNorms: await listCachedNorms(cacheDir()),
-    availableDocuments: availableDocuments(sources),
+    availableDocuments: availableDocuments(documents),
     knownSources: sources,
     runId: `${AGENT_RUN_ID_PREFIX}-${demoCase.settlement_id}-${compactTimestamp(deps.now())}`,
     reportId: `${REPORT_ID_PREFIX}-${demoCase.settlement_id}`,
@@ -109,7 +112,7 @@ const runDemoCase = async (demoCase: DemoCase, deps: CaseFileDeps): Promise<void
   mkdirSync(dataPath(...CASE_FILE_DELIVERIES_DIR), { recursive: true });
   const result = await runCaseFileAgent(input, {
     ...deps,
-    port: legalResearchPort(sources),
+    port: legalResearchPort(documents),
     onRunChange: (run) => writeJson(agentRunPath(run.id), run),
   });
   writeJson(agentRunPath(result.run.id), result.run);
