@@ -1,7 +1,7 @@
 # Handoff: alonso
 
 ## Última actualización
-2026-12-06 01:55
+2026-12-06 02:55
 
 ## Herramienta y cuenta en uso
 Claude Code, cuenta de Alonso
@@ -52,3 +52,4 @@ feat/data-port-scripts / ver git log
 - 28 campamentos de Viña con incendio alto, incluidos los tres más grandes. Con las reglas actuales eso bloquea la radicación: decisión pendiente de P3 y del orquestador.
 - T12: `npm run ordinance-document` genera `data/documents/ordenanza-prc-vina.md` desde la caché de Croma (sin consultas nuevas). Reemplaza nombres de firmantes por su cargo con un patrón, sin guardar los nombres en ninguna parte. La respuesta original de Croma (`data/cache/global_extract_*`) queda fuera del repo por `.gitignore`.
 - La herramienta `readDocument` del agente todavía no tiene implementación que lea `data/documents/` (es opcional en `legal-research-port.ts`): la debe conectar P2 o P3.
+- T28: cada fuente del pipeline tiene `excerpt` citable. Las capas (tsunami, incendio, remoción) describen la capa y su clasificación en `config/data-sources.json`; el nivel de cada sitio está en sus `risks`. Después de cambiar datos hay que correr, en orden, `npm run settlements`, `npm run lands` y `npm run evaluate`.

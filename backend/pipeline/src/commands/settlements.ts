@@ -21,8 +21,18 @@ import {
   catastroSourceId,
   type SettlementLayers,
 } from '../services/settlement-builder.ts';
+import {
+  catastroExcerpt,
+  fiscalLandExcerpt,
+  missingDataExcerpt,
+  prcExcerpt,
+} from '../services/excerpts.ts';
 import { rawSourceRecord, upsertSources } from '../services/source-registry.ts';
-import { FISCAL_LANDS_SOURCE, loadFiscalParcels } from '../sources/fiscal-lands.ts';
+import {
+  FISCAL_LANDS_SOURCE,
+  loadFiscalLandInfo,
+  loadFiscalParcels,
+} from '../sources/fiscal-lands.ts';
 import { loadPrcZones, PRC_VINA_SOURCE, type PrcZone } from '../sources/prc.ts';
 import { loadSettlementFeatures } from '../sources/settlements.ts';
 import { TSUNAMI_SOURCE } from '../sources/tsunami.ts';
@@ -44,14 +54,26 @@ const properties = built.map((b) => b.properties);
 
 assertContract('settlement.schema.json', properties, 'settlements');
 
+const entryById = new Map(
+  features.map((f) => [`cnc2022-${Number(f.record.FOLIO_NUM)}`, f.record.AN_CAT ?? null]),
+);
+
 const catastroSources = (items: SettlementProperties[]): SourceRecord[] =>
   items.map((s) =>
     rawSourceRecord(SETTLEMENTS_SOURCE, {
       id: catastroSourceId(s.id),
       type: 'minvu_catastro',
       reference: s.id.replace('cnc2022-', ''),
+      excerpt: catastroExcerpt(s.name, s.commune, s.households, entryById.get(s.id) ?? null),
     }),
   );
+
+const fiscalInfo = loadFiscalLandInfo();
+
+const fiscalExcerptFor = (landId: string): string | null => {
+  const info = fiscalInfo.get(landId);
+  return info ? fiscalLandExcerpt(info.rol, info.communeBn, info.condition, info.records) : null;
+};
 
 const fiscalSources = (items: SettlementProperties[]): SourceRecord[] =>
   [...new Set(items.flatMap((s) => s.fiscal_land_ids ?? []))].map((landId) =>
@@ -59,6 +81,7 @@ const fiscalSources = (items: SettlementProperties[]): SourceRecord[] =>
       id: `bienes_nacionales:${landId}`,
       type: 'bienes_nacionales',
       reference: ROL_IN_LAND_ID.exec(landId)?.[1] ?? landId,
+      excerpt: fiscalExcerptFor(landId),
     }),
   );
 
@@ -70,7 +93,7 @@ const prcSources = (items: { properties: SettlementProperties; zone: PrcZone | n
         id: b.properties.prc_zone?.source_id as string,
         type: 'prc',
         reference: b.zone?.code ?? null,
-        excerpt: b.zone?.permittedUses || null,
+        excerpt: b.zone ? prcExcerpt(b.zone) : null,
       }),
     );
 
@@ -84,6 +107,7 @@ const sources: SourceRecord[] = [
   {
     ...rawSourceRecord(SETTLEMENTS_SOURCE, { id: MISSING_DATA_SOURCE_ID, type: 'manual' }),
     title: MISSING_DATA_TITLE,
+    excerpt: missingDataExcerpt(),
     url: null,
     data_date: null,
   },

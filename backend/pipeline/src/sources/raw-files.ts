@@ -8,6 +8,7 @@ export interface DataSource {
   title?: string;
   page_url?: string;
   data_date?: string | null;
+  excerpt?: string;
   page_size?: number;
   coverage_bbox?: [number, number, number, number];
 }

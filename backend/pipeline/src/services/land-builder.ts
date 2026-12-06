@@ -6,7 +6,6 @@ import {
   SII_NOT_FOUND_NOTE,
   SII_PENDING_NOTE,
   SII_VACANT_DESTINATION,
-  TSUNAMI_SOURCE_ID,
 } from '../constants/sources.ts';
 import { LAND_COMMUNES } from '../constants/territory.ts';
 import { areaM2, type IndexedGeometry } from '../geo/overlap.ts';
@@ -17,6 +16,7 @@ import { densityFor, type DensityConfig } from '../sources/prc-density.ts';
 import { siiKey } from '../sources/sii-results.ts';
 import type { LandProperties } from '../types/settlement.ts';
 import { estimatedCapacityHouseholds } from './capacity.ts';
+import { uniqueIds } from './unique-ids.ts';
 import type { SiiResult } from './sii-lookup.ts';
 import { dominantZone, prcZoneRef, risksOf, type HazardLayers } from './territory-layers.ts';
 
@@ -67,6 +67,7 @@ export const buildLand = (group: FiscalLandFeature[], layers: LandLayers): Built
   const zone = dominantZone(geometry, layers.prcZones);
   const prcRef = prcZoneRef(zone, communeCode);
   const vacant = vacantOf(first.landId, sii);
+  const risks = risksOf(geometry, layers.hazards);
   const density = zone ? densityFor(layers.densities, communeCode, zone.code, area) : null;
   return {
     geometry,
@@ -84,17 +85,16 @@ export const buildLand = (group: FiscalLandFeature[], layers: LandLayers): Built
         density?.maxDensityVivHa ?? null,
         area,
       ),
-      risks: risksOf(geometry, layers.hazards),
+      risks,
       services: { school_m: null, health_center_m: null, transport_m: null, source_ids: [] },
       legal_evidence: [],
-      source_ids: [
+      source_ids: uniqueIds([
         `bienes_nacionales:${first.landId}`,
         ...(sii?.encontrado ? [`sii_mapas:${first.landId}`] : []),
         ...(prcRef ? [prcRef.source_id] : []),
         ...(density?.sourceIds ?? []),
-        TSUNAMI_SOURCE_ID,
-        MISSING_DATA_SOURCE_ID,
-      ],
+        ...risks.map((risk) => risk.source_id),
+      ]),
     },
   };
 };
