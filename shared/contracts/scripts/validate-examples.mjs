@@ -12,6 +12,7 @@ const SPECIAL_TARGETS = {
   'report-insufficient': 'report.schema.json',
   'api-document-upload-ticket': 'api.schema.json#/$defs/document_upload_ticket',
   'api-case-document-list': 'api.schema.json#/$defs/case_document_list',
+  'api-step-confirmation': 'api.schema.json#/$defs/step_confirmation',
 };
 
 const ajv = new Ajv2020({ strict: false, allErrors: true });

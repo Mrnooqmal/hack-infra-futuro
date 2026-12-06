@@ -19,15 +19,18 @@ import {
 
 const PDF = 'application/pdf';
 const AUTOMATED_ITEMS = ['emisor_fecha_numero', 'rol', 'zona_prc'];
+const PERSON_ITEMS = ['subdivision_minima', 'utilidad_publica', 'riesgo'];
 
-const automatedChecklists = () => {
+const checklistWith = (ids: string[]) => {
   const cip = checklistsFile.checklists.cip;
   return loadDocumentChecklists({
     checklists: {
-      cip: { ...cip, items: cip.items.filter((item) => AUTOMATED_ITEMS.includes(item.id)) },
+      cip: { ...cip, items: cip.items.filter((item) => ids.includes(item.id)) },
     },
   });
 };
+
+const automatedChecklists = () => checklistWith(AUTOMATED_ITEMS);
 
 const stored = (extractor: ReturnType<typeof buildExtractor>) =>
   extractor.documents.items.get(`${SETTLEMENT_ID}/${DOCUMENT_ID}`);
@@ -62,16 +65,51 @@ describe('document verdict at the end of the extraction', () => {
     });
   });
 
-  it('meets with observations on the full checklist because some items have no automatic check', async () => {
+  it('meets when the items without a cross-check are left for a person', async () => {
+    const extractor = cipExtractor({
+      checklists: checklistWith([...AUTOMATED_ITEMS, ...PERSON_ITEMS]),
+    });
+    await run(extractor);
+    const review = stored(extractor)?.review;
+    expect(review?.verdict).toBe('meets');
+    const person = review?.items.filter((item) => item.check === 'person') ?? [];
+    expect(person.map((item) => item.id).sort()).toEqual([...PERSON_ITEMS].sort());
+    expect(person.every((item) => item.result === 'not_checked')).toBe(true);
+    expect(
+      review?.items.filter((item) => item.check === 'code').map((item) => item.result),
+    ).toEqual(['ok', 'ok', 'ok']);
+  });
+
+  it('meets on the full checklist when every code check is ok and leaves the rest to a person', async () => {
     const extractor = cipExtractor();
     await run(extractor);
     const review = stored(extractor)?.review;
-    expect(review?.verdict).toBe('meets_with_observations');
+    expect(review?.verdict).toBe('meets');
     expect(review?.items).toHaveLength(10);
     expect(review?.items.some((item) => item.result === 'mismatch')).toBe(false);
-    expect(review?.items.find((item) => item.id === 'subdivision_minima')?.result).toBe(
-      'not_checked',
-    );
+    expect(
+      review?.items.filter((item) => item.check === 'code').every((item) => item.result === 'ok'),
+    ).toBe(true);
+    expect(review?.items.find((item) => item.id === 'subdivision_minima')).toMatchObject({
+      check: 'person',
+      result: 'not_checked',
+    });
+  });
+
+  it('meets with observations when a code check has no value in the document', async () => {
+    const extractor = cipExtractor({
+      land: {
+        ...CIP_LAND,
+        prc_zone: CIP_LAND.prc_zone ? { ...CIP_LAND.prc_zone, max_density_hab_ha: null } : null,
+      },
+    });
+    await run(extractor);
+    const review = stored(extractor)?.review;
+    expect(review?.verdict).toBe('meets_with_observations');
+    expect(review?.items.find((item) => item.id === 'densidad')).toMatchObject({
+      check: 'code',
+      result: 'not_checked',
+    });
   });
 
   it('does not meet when the document rol is not the land rol', async () => {
@@ -183,6 +221,6 @@ describe('GET /documents with the verdict', () => {
       ),
     );
     expect(checkContract('case-document-list', body).valid).toBe(true);
-    expect(JSON.stringify(body)).toContain('meets_with_observations');
+    expect(JSON.stringify(body)).toContain('"verdict":"meets"');
   });
 });

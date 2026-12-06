@@ -297,9 +297,10 @@
                     "enum": [
                       "agent",
                       "risk_rule",
-                      "document_review"
+                      "document_review",
+                      "person"
                     ],
-                    "description": "Quién fijó el estado: el agente al generar la ficha, la regla de riesgo o el veredicto de un documento subido"
+                    "description": "Quién fijó el estado: el agente al generar la ficha, la regla de riesgo, el veredicto de un documento subido o una persona que confirmó o rechazó el paso"
                   },
                   "document_id": {
                     "type": [
@@ -311,6 +312,28 @@
                   "updated_at": {
                     "type": "string",
                     "format": "date-time"
+                  }
+                }
+              },
+              "expected_documents": {
+                "type": "array",
+                "description": "Tipos de documento que respaldan el paso, calculados por código invirtiendo step_ids de config/document-checklists.json. Opcional para fichas anteriores",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "checklist_id",
+                    "title"
+                  ],
+                  "properties": {
+                    "checklist_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    }
                   }
                 }
               }

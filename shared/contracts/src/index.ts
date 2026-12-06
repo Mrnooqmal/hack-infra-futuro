@@ -125,10 +125,14 @@ export interface Report {
       status_note?: {
         text: string;
         source_ids: string[];
-        origin: 'agent' | 'risk_rule' | 'document_review';
+        origin: 'agent' | 'risk_rule' | 'document_review' | 'person';
         document_id: string | null;
         updated_at: string;
       } | null;
+      expected_documents?: {
+        checklist_id: string;
+        title: string;
+      }[];
     }[];
   } | null;
   missing_data: string[];
@@ -218,10 +222,32 @@ export interface DocumentReviewItem {
   found?: string | number | boolean | null;
   result: 'ok' | 'mismatch' | 'missing' | 'not_checked';
   source_id?: string | null;
+  check?: 'code' | 'person';
 }
 export interface CaseDocumentList {
   settlement_id: string;
   documents: CaseDocument[];
+}
+export interface StepConfirmationRequest {
+  decision: 'confirm' | 'reject';
+  confirmed_by_role: string;
+  note?: string | null;
+  report_revision?: number | null;
+}
+export interface StepConfirmation {
+  id: string;
+  settlement_id: string;
+  report_id: string;
+  step_id: string;
+  step_order: number;
+  decision: 'confirm' | 'reject';
+  confirmed_by_role: string;
+  note: string | null;
+  status_before: 'met' | 'missing' | 'at_risk' | 'unknown';
+  status_after: 'met' | 'missing' | 'at_risk' | 'unknown';
+  report_revision: number;
+  confirmed_at: string;
+  content_hash: string;
 }
 export interface CommuneSummary {
   commune: string;

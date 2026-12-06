@@ -4,9 +4,11 @@ import {
   FACT_TO_ITEM_RESULT,
   FOUND_VALUES_SEPARATOR,
   ITEM_RESULT_PRECEDENCE,
+  ITEM_CHECKS,
   ITEM_RESULTS,
   VERDICTS,
 } from '../../constants/document-review';
+import { CROSS_CHECK_FIELDS, DOCUMENT_IDENTITY_ITEM_ID } from '../../constants/document-checklists';
 import {
   reviewCaseDocuments,
   type CaseDocumentText,
@@ -41,6 +43,12 @@ const foundValue = (facts: CrossCheckFact[]): string | null => {
   return declared.length > 0 ? declared.join(FOUND_VALUES_SEPARATOR) : null;
 };
 
+const checkOf = (item: ChecklistItem): NonNullable<DocumentReviewItem['check']> =>
+  item.id === DOCUMENT_IDENTITY_ITEM_ID ||
+  (item.cross_check !== undefined && item.cross_check !== CROSS_CHECK_FIELDS.risks)
+    ? ITEM_CHECKS.code
+    : ITEM_CHECKS.person;
+
 const toItem = (item: ChecklistItem, facts: CrossCheckFact[]): DocumentReviewItem => {
   const own = facts.filter((fact) => fact.item_id === item.id);
   return {
@@ -49,16 +57,17 @@ const toItem = (item: ChecklistItem, facts: CrossCheckFact[]): DocumentReviewIte
     expected: own.length === 1 ? scalar(own[0]?.case_value) : null,
     found: foundValue(own),
     result: itemResult(own),
+    check: checkOf(item),
     source_id: item.source_id,
   };
 };
 
 const verdictOf = (items: DocumentReviewItem[]): DocumentReview['verdict'] => {
-  const results = items.map((item) => item.result);
-  if (results.includes(ITEM_RESULTS.mismatch)) {
+  if (items.some((item) => item.result === ITEM_RESULTS.mismatch)) {
     return VERDICTS.doesNotMeet;
   }
-  return results.every((result) => result === ITEM_RESULTS.ok)
+  const checkedByCode = items.filter((item) => item.check === ITEM_CHECKS.code);
+  return checkedByCode.length > 0 && checkedByCode.every((item) => item.result === ITEM_RESULTS.ok)
     ? VERDICTS.meets
     : VERDICTS.meetsWithObservations;
 };

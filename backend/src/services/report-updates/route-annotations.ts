@@ -1,4 +1,5 @@
 import type { Report } from '@hif/contracts';
+import { expectedDocumentsFor } from '../../../pipeline/src/sources/procedure-templates.ts';
 import { STEP_NOTE_TEXTS } from '../../constants/report-briefing';
 
 type Route = NonNullable<Report['procedure_route']>;
@@ -34,7 +35,7 @@ const annotateStep = (step: Step, input: RouteAnnotationInput): Step => {
   const lock = lockFor(step, input.riskLocks);
   return {
     ...step,
-    ...(stepId ? { step_id: stepId } : {}),
+    ...(stepId ? { step_id: stepId, expected_documents: expectedDocumentsFor(stepId) } : {}),
     ...(lock ? { status_note: riskNote(lock, input.now) } : {}),
   };
 };

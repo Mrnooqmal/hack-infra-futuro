@@ -1,6 +1,7 @@
 import type { Report, Settlement, Source } from '@hif/contracts';
 import rulesConfig from '../../../../config/rules.json' with { type: 'json' };
 import templatesConfig from '../../../../config/procedure-templates.json' with { type: 'json' };
+import checklistsConfig from '../../../../config/document-checklists.json' with { type: 'json' };
 import type { DocumentArticleRef } from '../services/document-articles.ts';
 import type { LegalArticleRef } from '../services/ley-chile-articles.ts';
 
@@ -39,6 +40,35 @@ export interface ProcedureTemplatesConfig {
 
 export const procedureTemplates = templatesConfig as ProcedureTemplatesConfig;
 
+export type ExpectedDocument = NonNullable<ProcedureStep['expected_documents']>[number];
+
+interface ChecklistStepLinks {
+  title: string;
+  step_ids: string[];
+}
+
+export const expectedDocumentsByStep = (
+  checklists: Record<string, ChecklistStepLinks>,
+): Map<string, ExpectedDocument[]> => {
+  const index = new Map<string, ExpectedDocument[]>();
+  Object.entries(checklists).forEach(([checklistId, checklist]) =>
+    checklist.step_ids.forEach((stepId) =>
+      index.set(stepId, [
+        ...(index.get(stepId) ?? []),
+        { checklist_id: checklistId, title: checklist.title },
+      ]),
+    ),
+  );
+  return index;
+};
+
+const EXPECTED_DOCUMENTS = expectedDocumentsByStep(
+  checklistsConfig.checklists as Record<string, ChecklistStepLinks>,
+);
+
+export const expectedDocumentsFor = (stepId: string): ExpectedDocument[] =>
+  EXPECTED_DOCUMENTS.get(stepId) ?? [];
+
 const stepDefinition = (key: string): StepDefinition => {
   const definition = procedureTemplates.steps[key];
   if (!definition) {
@@ -58,6 +88,7 @@ const toRouteStep = (key: string, index: number): ProcedureStep => {
     legal_basis_source_ids: definition.legal_basis_source_ids,
     status: 'unknown',
     evidence_source_ids: [],
+    expected_documents: expectedDocumentsFor(key),
   };
 };
 

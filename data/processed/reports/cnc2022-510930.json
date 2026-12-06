@@ -132,7 +132,17 @@
         "evidence_source_ids": [
           "minvu_catastro:cnc2026-510930"
         ],
-        "step_id": "confirm_fiscal_ownership"
+        "step_id": "confirm_fiscal_ownership",
+        "expected_documents": [
+          {
+            "checklist_id": "bienes_nacionales",
+            "title": "Ficha o calificación del inmueble fiscal de Bienes Nacionales"
+          },
+          {
+            "checklist_id": "dominio_vigente",
+            "title": "Certificado de dominio vigente"
+          }
+        ]
       },
       {
         "order": 2,
@@ -148,7 +158,13 @@
           "prc:05109:V7",
           "uploaded_document:ordenanza-prc-vina"
         ],
-        "step_id": "confirm_residential_use"
+        "step_id": "confirm_residential_use",
+        "expected_documents": [
+          {
+            "checklist_id": "cip",
+            "title": "Certificado de informaciones previas"
+          }
+        ]
       },
       {
         "order": 3,
@@ -166,6 +182,7 @@
           "uploaded_document:oguc-art2.1.17"
         ],
         "step_id": "check_risk_area",
+        "expected_documents": [],
         "status_note": {
           "text": "El terreno tiene riesgo medio o alto según las capas de riesgo; el paso exige un estudio fundado antes de darlo por cumplido.",
           "source_ids": [
@@ -174,7 +191,7 @@
           ],
           "origin": "risk_rule",
           "document_id": null,
-          "updated_at": "2026-12-06T12:14:40.038Z"
+          "updated_at": "2026-12-06T12:45:10.964Z"
         }
       },
       {
@@ -189,7 +206,8 @@
         ],
         "status": "unknown",
         "evidence_source_ids": [],
-        "step_id": "request_serviu_transfer"
+        "step_id": "request_serviu_transfer",
+        "expected_documents": []
       },
       {
         "order": 5,
@@ -203,7 +221,8 @@
         ],
         "status": "unknown",
         "evidence_source_ids": [],
-        "step_id": "approve_subdivision"
+        "step_id": "approve_subdivision",
+        "expected_documents": []
       },
       {
         "order": 6,
@@ -217,7 +236,13 @@
         ],
         "status": "unknown",
         "evidence_source_ids": [],
-        "step_id": "stay_building_permit"
+        "step_id": "stay_building_permit",
+        "expected_documents": [
+          {
+            "checklist_id": "permiso_edificacion",
+            "title": "Permiso de edificación"
+          }
+        ]
       }
     ]
   },
@@ -231,7 +256,7 @@
     "Acto que declare al campamento en saneamiento por la Ley 20.234, emitido por la SEREMI MINVU, para el paso 6."
   ],
   "rules_version": "0.2.0",
-  "generated_at": "2026-12-06T12:14:40.038Z",
+  "generated_at": "2026-12-06T12:45:10.964Z",
   "generated_by": "pregenerated",
   "coverage": null,
   "drafts": [
@@ -428,7 +453,7 @@
     }
   ],
   "revision": 1,
-  "updated_at": "2026-12-06T12:14:40.038Z",
+  "updated_at": "2026-12-06T12:45:10.964Z",
   "briefing": {
     "progress": {
       "met": 0,

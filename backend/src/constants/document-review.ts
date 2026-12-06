@@ -11,6 +11,11 @@ export const ITEM_RESULTS = {
   notChecked: 'not_checked',
 } as const satisfies Record<string, ItemResult>;
 
+export const ITEM_CHECKS = {
+  code: 'code',
+  person: 'person',
+} as const satisfies Record<string, NonNullable<DocumentReviewItem['check']>>;
+
 export const VERDICTS = {
   meets: 'meets',
   meetsWithObservations: 'meets_with_observations',

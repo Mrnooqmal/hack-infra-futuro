@@ -139,7 +139,17 @@
           "bienes_nacionales:05109-2223-21",
           "sii_mapas:05109-2223-21"
         ],
-        "step_id": "confirm_fiscal_ownership"
+        "step_id": "confirm_fiscal_ownership",
+        "expected_documents": [
+          {
+            "checklist_id": "bienes_nacionales",
+            "title": "Ficha o calificación del inmueble fiscal de Bienes Nacionales"
+          },
+          {
+            "checklist_id": "dominio_vigente",
+            "title": "Certificado de dominio vigente"
+          }
+        ]
       },
       {
         "order": 2,
@@ -153,7 +163,8 @@
         ],
         "status": "unknown",
         "evidence_source_ids": [],
-        "step_id": "request_serviu_transfer"
+        "step_id": "request_serviu_transfer",
+        "expected_documents": []
       },
       {
         "order": 3,
@@ -169,7 +180,13 @@
           "prc:05109:V7",
           "uploaded_document:ordenanza-prc-vina"
         ],
-        "step_id": "confirm_residential_use"
+        "step_id": "confirm_residential_use",
+        "expected_documents": [
+          {
+            "checklist_id": "cip",
+            "title": "Certificado de informaciones previas"
+          }
+        ]
       },
       {
         "order": 4,
@@ -183,7 +200,13 @@
         ],
         "status": "unknown",
         "evidence_source_ids": [],
-        "step_id": "sanitary_feasibility"
+        "step_id": "sanitary_feasibility",
+        "expected_documents": [
+          {
+            "checklist_id": "factibilidad_sanitaria",
+            "title": "Certificado de factibilidad de dación de servicios de agua potable y alcantarillado"
+          }
+        ]
       },
       {
         "order": 5,
@@ -202,6 +225,12 @@
           "web:serviu-riesgo-incendios-amv"
         ],
         "step_id": "building_permit",
+        "expected_documents": [
+          {
+            "checklist_id": "permiso_edificacion",
+            "title": "Permiso de edificación"
+          }
+        ],
         "status_note": {
           "text": "El terreno tiene riesgo medio o alto según las capas de riesgo; el paso exige un estudio fundado antes de darlo por cumplido.",
           "source_ids": [
@@ -210,7 +239,7 @@
           ],
           "origin": "risk_rule",
           "document_id": null,
-          "updated_at": "2026-12-06T12:14:40.038Z"
+          "updated_at": "2026-12-06T12:45:10.964Z"
         }
       }
     ]
@@ -225,7 +254,7 @@
     "Solución para los 20 hogares que no cubre este terreno: hace falta otro terreno candidato evaluado por SERVIU Valparaíso."
   ],
   "rules_version": "0.2.0",
-  "generated_at": "2026-12-06T12:14:40.038Z",
+  "generated_at": "2026-12-06T12:45:10.964Z",
   "generated_by": "pregenerated",
   "coverage": {
     "households": 88,
@@ -491,7 +520,7 @@
     }
   ],
   "revision": 1,
-  "updated_at": "2026-12-06T12:14:40.038Z",
+  "updated_at": "2026-12-06T12:45:10.964Z",
   "briefing": {
     "progress": {
       "met": 1,
