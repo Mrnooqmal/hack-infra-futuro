@@ -43,6 +43,7 @@ export const finalizeReport = (input: FinalizeInput): Report => {
 export interface RefreshInput {
   report: Report;
   documents: ReviewedDocument[];
+  retiredSourceIds?: string[];
   knownSources: Source[];
   now: Date;
 }

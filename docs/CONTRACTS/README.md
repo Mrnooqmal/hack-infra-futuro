@@ -109,6 +109,15 @@ El rol de una causa se repite entre tribunales; por eso el tribunal va en el id.
 - El original queda cifrado en el bucket de artefactos, bajo el prefijo de evidencias; el texto limpio, junto a él. El agente y los logs solo ven el texto limpio. La fuente es `uploaded_document:<settlement_id>-<document_id>`, con `excerpt` del pasaje citado.
 - Solo para los campamentos de la demo, igual que `POST /api/reports`. `.doc` antiguo, planillas e imágenes sueltas quedan fuera.
 
+### Retiro, reemplazo y versiones
+
+- Cada versión es un documento con su propio `document_id` y `source_id`. `series_id` es el `document_id` de la primera versión y `version` parte en 1. `replaces_document_id` apunta a la versión anterior.
+- Vigente es todo documento sin `retired_at`. `GET .../documents` devuelve solo los vigentes; `GET .../documents/{documentId}/versions` devuelve toda la serie, ordenada por `version`, con las reemplazadas y retiradas.
+- Reemplazo: `POST .../documents` con `replaces_document_id` registra la versión nueva (`version` = anterior + 1). El documento anterior debe existir en el mismo campamento (404 `document_not_found`), estar vigente (409 `document_not_replaceable`) y no tener otra versión nueva en curso (409 `replacement_in_progress`). El anterior sigue vigente hasta que la versión nueva queda `ready`; en ese momento queda retirado con `retired_reason` `replaced` y `replaced_by`. Si la versión nueva falla, el anterior sigue vigente. El documento reemplazado no cuenta para el máximo por campamento.
+- Retiro: `DELETE .../documents/{documentId}` es un borrado lógico: fija `retired_at` y `retired_reason` `removed`, y no borra el archivo de S3. Repetirlo sobre un documento ya retirado devuelve 200 con el mismo documento. Si el documento ya fue reemplazado responde 409 `document_already_replaced`.
+- La ficha es función de la ficha base del agente y de los documentos vigentes. Al retirar o reemplazar, se recalculan los pasos: un paso fijado por un documento que ya no está vigente vuelve a `status_note.previous_status` (`unknown` en fichas antiguas que no lo traen) y, si otro documento vigente lo respalda, se aplica ese veredicto. Un paso fijado por la regla de riesgo vuelve a `at_risk` con la nota de riesgo. Un paso con `origin` `person` no cambia. Las fuentes de documentos retirados que ningún contenido de la ficha cita se quitan de `sources`.
+- `status_note.previous_status` guarda el estado del paso antes de que un documento lo fijara.
+
 ## Resultados del motor como fuente
 
 - Las cifras que calcula el motor (recomendación, hogares cubiertos y faltantes) se citan como `rules_engine:<rules_version>:<settlement_id>`, con `excerpt` que dice el resultado (por ejemplo, "cubre 68 de 88 hogares; faltan 20"). Así una afirmación sobre cobertura no cita el catastro ni la zona como si fueran su origen.
@@ -156,7 +165,9 @@ El rol de una causa se repite entre tribunales; por eso el tribunal va en el id.
 | `GET /api/agent-runs/{id}` | | 200 `agent-run.schema.json` o 404 `error` |
 | `POST /api/case-files/{settlementId}/documents` | `document_upload_request` | 201 `document_upload_ticket` |
 | `PUT <upload_url>` (S3, directo desde el navegador) | el archivo, con `upload_headers` | 200 de S3 |
-| `GET /api/case-files/{settlementId}/documents` | | 200 `case_document_list` |
+| `GET /api/case-files/{settlementId}/documents` | | 200 `case_document_list` con los documentos vigentes |
+| `DELETE /api/case-files/{settlementId}/documents/{documentId}` | | 200 `case_document` retirado, o 404 `error` (`document_not_found`) o 409 `error` (`document_already_replaced`) |
+| `GET /api/case-files/{settlementId}/documents/{documentId}/versions` | | 200 `case_document_list` con todas las versiones de la serie, o 404 `error` |
 | `POST /api/reports/{settlementId}/steps/{stepId}/confirmations` | `step_confirmation_request` | 201 `step_confirmation`, 404 o 409 `error` (`report_changed`, `risk_locked`) |
 
 - Los nombres sin archivo son `$defs` de `api.schema.json`.

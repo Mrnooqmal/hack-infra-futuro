@@ -5,6 +5,7 @@ const KEYS = [
   'ARTIFACTS_BUCKET_NAME',
   'CASE_DOCUMENTS_PREFIX',
   'DATA_KMS_KEY_ARN',
+  'CASE_DOCUMENT_QUEUE_URL',
   'DOCUMENT_MAX_BYTES',
   'DOCUMENT_MAX_PER_SETTLEMENT',
   'DOCUMENT_UPLOAD_URL_TTL_SECONDS',
@@ -16,6 +17,7 @@ export interface DocumentsApiConfig {
   artifactsBucketName: string;
   documentsPrefix: string;
   dataKeyArn: string;
+  documentQueueUrl: string;
   maxBytes: number;
   maxPerSettlement: number;
   uploadUrlTtlSeconds: number;
@@ -44,6 +46,7 @@ export const loadDocumentsApiConfig = (
     artifactsBucketName: values.ARTIFACTS_BUCKET_NAME,
     documentsPrefix: values.CASE_DOCUMENTS_PREFIX,
     dataKeyArn: values.DATA_KMS_KEY_ARN,
+    documentQueueUrl: values.CASE_DOCUMENT_QUEUE_URL,
     maxBytes: positiveInteger('DOCUMENT_MAX_BYTES', values.DOCUMENT_MAX_BYTES),
     maxPerSettlement: positiveInteger(
       'DOCUMENT_MAX_PER_SETTLEMENT',

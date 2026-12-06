@@ -173,6 +173,9 @@ describe('POST /api/case-files/{settlementId}/documents ticket', () => {
     const stored = api.documents.items.get(`${SETTLEMENT_ID}/abcdef0123456789`);
     expect(stored).toEqual({
       document_id: 'abcdef0123456789',
+      series_id: 'abcdef0123456789',
+      version: 1,
+      replaces_document_id: null,
       settlement_id: SETTLEMENT_ID,
       file_name: FILE_NAME,
       content_type: PDF_TYPE,

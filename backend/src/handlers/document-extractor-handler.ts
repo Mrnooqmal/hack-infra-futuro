@@ -2,6 +2,7 @@ import type { SQSBatchResponse, SQSEvent, SQSRecord } from 'aws-lambda';
 import { SQS_DEFAULT_RECEIVE_COUNT } from '../constants/case-documents';
 import type { Logger } from '../logging/logger';
 import { parseOriginalObjectKey, type DocumentLocation } from '../repositories/case-document-keys';
+import { parseDocumentsChanged } from '../schemas/document-message';
 import { createdObjectKeys } from '../schemas/s3-event';
 import {
   processCaseDocument,
@@ -46,6 +47,18 @@ const refreshReport = async (
   });
 };
 
+const refreshAfterChange = async (
+  settlementId: string,
+  updateReport: ExtractorDeps['updateReport'],
+  logger: Logger,
+): Promise<void> => {
+  const result = await updateReport(settlementId);
+  logger.info('report_refreshed_after_documents_changed', {
+    settlement_id: settlementId,
+    outcome: result.outcome,
+  });
+};
+
 export const createDocumentExtractorHandler =
   (
     { updateReport, ...processDeps }: ExtractorDeps,
@@ -56,12 +69,16 @@ export const createDocumentExtractorHandler =
     const batchItemFailures: SQSBatchResponse['batchItemFailures'] = [];
     for (const record of event.Records) {
       const recordLogger = logger.child({ trace_id: record.messageId });
-      const locations = locationsIn(record, options);
-      if (locations.length === 0) {
+      const changed = parseDocumentsChanged(record.body);
+      const locations = changed ? [] : locationsIn(record, options);
+      if (!changed && locations.length === 0) {
         recordLogger.info('document_event_ignored');
         continue;
       }
       try {
+        if (changed) {
+          await refreshAfterChange(changed.settlement_id, updateReport, recordLogger);
+        }
         for (const location of locations) {
           const outcome = await processCaseDocument(
             location,

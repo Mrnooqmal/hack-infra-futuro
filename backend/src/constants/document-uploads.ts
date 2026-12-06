@@ -35,3 +35,15 @@ export const DOCUMENT_TYPE_LABELS: Record<string, string> = {
   'text/plain': 'texto',
   'text/markdown': 'Markdown',
 };
+
+export const DOCUMENT_RETIRED_REASON = {
+  removed: 'removed',
+  replaced: 'replaced',
+} as const;
+
+export type DocumentRetiredReason =
+  (typeof DOCUMENT_RETIRED_REASON)[keyof typeof DOCUMENT_RETIRED_REASON];
+
+export const FIRST_DOCUMENT_VERSION = 1;
+
+export const DOCUMENTS_CHANGED_MESSAGE_TYPE = 'documents_changed';

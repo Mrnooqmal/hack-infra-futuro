@@ -50,6 +50,8 @@ const job = (status: StoredJob['status']): StoredJob =>
 const cipDocument = (): CaseDocument =>
   ({
     document_id: 'cip-1',
+    series_id: 'cip-1',
+    version: 1,
     settlement_id: SETTLEMENT_ID,
     status: 'ready',
     source_id: `uploaded_document:${SETTLEMENT_ID}-cip-1`,
@@ -62,7 +64,7 @@ const deps = (store: VersionedObjectStore, status: StoredJob['status'] = 'done')
     lines,
     deps: {
       jobs: { latestForSettlement: async () => job(status) },
-      documents: { listBySettlement: async () => [cipDocument()] },
+      documents: { listAllBySettlement: async () => [cipDocument()] },
       store,
       reportsPrefix: PREFIX,
       knownSources: async () => knownSources(),
@@ -114,5 +116,26 @@ describe('updateReportFromDocuments', () => {
     const { deps: d } = deps(memory.store, 'running');
     expect(await updateReportFromDocuments(SETTLEMENT_ID, d)).toEqual({ outcome: 'no_report' });
     expect(memory.writes).toHaveLength(0);
+  });
+
+  it('restores the step and prunes the source once the document is retired, then stays quiet', async () => {
+    const memory = memoryStore({ ...baseReport(), id: REPORT_ID });
+    const { deps: d } = deps(memory.store);
+    await updateReportFromDocuments(SETTLEMENT_ID, d);
+    const retired = {
+      ...cipDocument(),
+      retired_at: LATER.toISOString(),
+      retired_reason: 'removed' as const,
+    };
+    const afterRemoval = { ...d, documents: { listAllBySettlement: async () => [retired] } };
+    const result = await updateReportFromDocuments(SETTLEMENT_ID, afterRemoval);
+    expect(result).toMatchObject({ outcome: 'updated', revision: 3 });
+    const report = memory.current();
+    expect(stepById(report, CIP_STEP).status).toBe(stepById(baseReport(), CIP_STEP).status);
+    expect(report.sources.some((source) => source.id === retired.source_id)).toBe(false);
+    expect((await updateReportFromDocuments(SETTLEMENT_ID, afterRemoval)).outcome).toBe(
+      'unchanged',
+    );
+    expect(memory.writes).toHaveLength(2);
   });
 });

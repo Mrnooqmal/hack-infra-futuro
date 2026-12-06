@@ -312,6 +312,20 @@
                   "updated_at": {
                     "type": "string",
                     "format": "date-time"
+                  },
+                  "previous_status": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "met",
+                      "missing",
+                      "at_risk",
+                      "unknown",
+                      null
+                    ],
+                    "description": "Estado del paso antes de que un documento lo fijara. Permite restaurarlo si el documento se retira o se reemplaza"
                   }
                 }
               },

@@ -12,19 +12,27 @@ import {
 } from '../services/document-uploads/create-upload';
 import {
   listCaseDocuments,
+  listDocumentVersions,
   type ListDocumentsDeps,
 } from '../services/document-uploads/list-documents';
+import {
+  removeDocument,
+  type RemoveDocumentDeps,
+} from '../services/document-uploads/remove-document';
 import type { RouteTable } from './api-router';
 import { pathParameter, readBody } from './request-readers';
 import { jsonResponse } from './responses';
 
 export type DocumentRoutesDeps = CreateUploadDeps &
-  ListDocumentsDeps & {
+  ListDocumentsDeps &
+  RemoveDocumentDeps & {
     allowedSettlementIds: ReadonlySet<string>;
     maxBytes: number;
   };
 
 const SETTLEMENT_PARAMETER = 'settlementId';
+
+const DOCUMENT_PARAMETER = 'documentId';
 
 const MEGABYTE_DECIMALS = 1;
 
@@ -34,6 +42,14 @@ const readSettlementId = (event: APIGatewayProxyEventV2): string => {
     throw new AppError(ERRORS.invalidResourceId);
   }
   return settlementId;
+};
+
+const readDocumentId = (event: APIGatewayProxyEventV2): string => {
+  const documentId = pathParameter(event, DOCUMENT_PARAMETER);
+  if (!RESOURCE_ID_PATTERN.test(documentId)) {
+    throw new AppError(ERRORS.invalidResourceId);
+  }
+  return documentId;
 };
 
 const readUploadRequest = (
@@ -51,6 +67,12 @@ const readUploadRequest = (
     );
   }
   return request;
+};
+
+const assertKnownCase = (settlementId: string, allowed: ReadonlySet<string>): void => {
+  if (!allowed.has(settlementId)) {
+    throw new AppError(ERRORS.caseNotFound);
+  }
 };
 
 const assertAllowed = (settlementId: string, allowed: ReadonlySet<string>): void => {
@@ -72,12 +94,29 @@ export const buildDocumentRoutes = (deps: DocumentRoutesDeps): RouteTable => ({
   },
   'GET /api/case-files/{settlementId}/documents': async (event, context) => {
     const settlementId = readSettlementId(event);
-    if (!deps.allowedSettlementIds.has(settlementId)) {
-      throw new AppError(ERRORS.caseNotFound);
-    }
+    assertKnownCase(settlementId, deps.allowedSettlementIds);
     return jsonResponse(
       HTTP_STATUS.ok,
       await listCaseDocuments(settlementId, context.traceId, deps),
+    );
+  },
+  'DELETE /api/case-files/{settlementId}/documents/{documentId}': async (event, context) => {
+    const settlementId = readSettlementId(event);
+    const documentId = readDocumentId(event);
+    assertKnownCase(settlementId, deps.allowedSettlementIds);
+    const document = await removeDocument(settlementId, documentId, {
+      ...deps,
+      logger: context.logger,
+    });
+    return jsonResponse(HTTP_STATUS.ok, document);
+  },
+  'GET /api/case-files/{settlementId}/documents/{documentId}/versions': async (event, context) => {
+    const settlementId = readSettlementId(event);
+    const documentId = readDocumentId(event);
+    assertKnownCase(settlementId, deps.allowedSettlementIds);
+    return jsonResponse(
+      HTTP_STATUS.ok,
+      await listDocumentVersions(settlementId, documentId, context.traceId, deps),
     );
   },
 });
