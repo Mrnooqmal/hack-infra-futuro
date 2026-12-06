@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { buildBriefing } from '../../src/services/report-updates/briefing';
 import { refreshReport } from '../../src/services/report-updates/finalize-report';
 import { baseReport, CIP_STEP, knownSources, LATER, reviewed } from './fixtures';
 
@@ -35,5 +36,42 @@ describe('briefing', () => {
     expect(report.briefing?.progress.met).toBe(2);
     expect(report.updated_at).toBe(LATER.toISOString());
     expect(report.generated_at).toBe(baseReport().generated_at);
+  });
+});
+
+describe('briefing with expected documents', () => {
+  const withOwnershipPending = () => {
+    const report = baseReport();
+    const route = report.procedure_route;
+    if (!route) {
+      throw new Error('Report without route');
+    }
+    const steps = route.steps.map((step) =>
+      step.order === 1 ? { ...step, status: 'unknown' as const, status_note: null } : step,
+    );
+    return { ...report, procedure_route: { ...route, steps } };
+  };
+
+  it('names the document to upload for each pending step that has one', () => {
+    const pending = baseReport().briefing?.lines.find((line) => line.kind === 'pending');
+    expect(pending?.text).toContain(
+      'Obtener el certificado de informaciones previas con uso residencial (subir «Certificado de informaciones previas»)',
+    );
+    expect(pending?.text).toContain('Solicitar la transferencia del terreno fiscal al SERVIU;');
+  });
+
+  it('tells which documents to upload as the next action when the step has them', () => {
+    const report = withOwnershipPending();
+    const next = buildBriefing(report)?.lines.find((line) => line.kind === 'next_action');
+    expect(next?.text).toBe(
+      'Ahora: confirmar el dominio fiscal del terreno (Bienes Nacionales). Sube «Ficha o calificación del inmueble fiscal de Bienes Nacionales» o «Certificado de dominio vigente».',
+    );
+    expect(next?.step_orders).toEqual([1]);
+    expect(next?.source_ids.length).toBeGreaterThan(0);
+  });
+
+  it('falls back to the missing data request when the step has no expected document', () => {
+    const next = baseReport().briefing?.lines.find((line) => line.kind === 'next_action');
+    expect(next?.text).toContain('Pedir:');
   });
 });
