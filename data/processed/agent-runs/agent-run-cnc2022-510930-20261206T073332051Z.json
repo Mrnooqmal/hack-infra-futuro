@@ -1,5 +1,5 @@
 {
-  "id": "agent-run-cnc2022-510930-20261206T071823617Z",
+  "id": "agent-run-cnc2022-510930-20261206T073332051Z",
   "report_id": "report-cnc2022-510930",
   "settlement_id": "cnc2022-510930",
   "land_id": null,
@@ -11,70 +11,28 @@
   "status": "completed",
   "usage": {
     "tool_calls": 6,
-    "input_tokens": 72029,
-    "output_tokens": 7872,
-    "cost_usd": 0.28294620000000004
+    "input_tokens": 47245,
+    "output_tokens": 4465,
+    "cost_usd": 0.19323859999999998
   },
   "steps": [
     {
       "kind": "plan",
-      "summary": "Plan: voy a revisar la propiedad fiscal del terreno y la falta de un terreno identificado (no hay land_id), el uso residencial y las áreas de riesgo de la zona V7 en la Ordenanza del PRC de Viña del Mar, y si hay jurisprudencia o dictámenes sobre radicación en terreno fiscal o desalojos que afecten la ruta. Con eso asigno un estado a cada paso y armo los fundamentos de la solicitud del certificado de informaciones previas.",
+      "summary": "Voy a revisar cuatro puntos. Primero, qué dice la Ordenanza del PRC de Viña del Mar sobre la zona V7 y sus áreas de riesgo, por los riesgos de incendio y remoción en masa (pasos 2 y 3). Segundo, la jurisprudencia de Contraloría sobre radicación y saneamiento por la Ley 20.234 en terrenos fiscales (pasos 1, 4 y 6). Tercero, si hay fallos de desalojo o de protección sobre campamentos en terreno fiscal en Viña del Mar, porque el caso no registra causas judiciales.",
       "tool": null,
       "input": null,
       "source_ids": [],
       "result": "ok",
       "order": 0,
-      "at": "2026-12-06T07:18:32.521Z"
-    },
-    {
-      "kind": "read_document",
-      "tool": "leer_documento",
-      "input": {
-        "slug": "ordenanza-prc-vina",
-        "consulta": "zona V7 usos de suelo normas de edificación densidad"
-      },
-      "summary": "Leyó el documento ordenanza-prc-vina buscando \"zona V7 usos de suelo normas de edificación densidad\" y encontró pasajes.",
-      "source_ids": [
-        "uploaded_document:ordenanza-prc-vina"
-      ],
-      "result": "ok",
-      "order": 1,
-      "at": "2026-12-06T07:18:32.563Z"
-    },
-    {
-      "kind": "read_document",
-      "tool": "leer_documento",
-      "input": {
-        "slug": "ordenanza-prc-vina",
-        "consulta": "áreas de riesgo remoción en masa quebradas zonas no edificables"
-      },
-      "summary": "Leyó el documento ordenanza-prc-vina buscando \"áreas de riesgo remoción en masa quebradas zonas no edificables\" y encontró pasajes.",
-      "source_ids": [
-        "uploaded_document:ordenanza-prc-vina"
-      ],
-      "result": "ok",
-      "order": 2,
-      "at": "2026-12-06T07:18:32.589Z"
-    },
-    {
-      "kind": "tool_call",
-      "tool": "buscar_dictamenes",
-      "input": {
-        "consulta": "radicación campamento terreno fiscal transferencia SERVIU Ley 21.450"
-      },
-      "summary": "Buscó dictámenes sobre \"radicación campamento terreno fiscal transferencia SERVIU Ley 21.450\": 0 resultados.",
-      "source_ids": [],
-      "result": "ok",
-      "order": 3,
-      "at": "2026-12-06T07:18:33.557Z"
+      "at": "2026-12-06T07:33:39.643Z"
     },
     {
       "kind": "tool_call",
       "tool": "buscar_fallos",
       "input": {
-        "consulta": "desalojo campamento terreno fiscal Viña del Mar"
+        "consulta": "desalojo campamento terreno fiscal Viña del Mar recurso de protección"
       },
-      "summary": "Buscó fallos sobre \"desalojo campamento terreno fiscal Viña del Mar\": 5 resultados.",
+      "summary": "Buscó fallos sobre \"desalojo campamento terreno fiscal Viña del Mar recurso de protección\": 5 resultados.",
       "source_ids": [
         "court_ruling:c-a-de-valparaiso:6411-2025",
         "court_ruling:c-a-de-valparaiso:1290-2025",
@@ -83,36 +41,79 @@
         "court_ruling:c-a-de-valparaiso:6439-2016"
       ],
       "result": "ok",
-      "order": 4,
-      "at": "2026-12-06T07:18:33.570Z"
+      "order": 1,
+      "at": "2026-12-06T07:33:39.653Z"
     },
     {
       "kind": "read_document",
       "tool": "leer_documento",
       "input": {
         "slug": "ordenanza-prc-vina",
-        "consulta": "áreas restringidas al desarrollo urbano peligro pendientes"
+        "consulta": "zona V7 usos de suelo densidad y áreas de riesgo remoción en masa"
       },
-      "summary": "Leyó el documento ordenanza-prc-vina buscando \"áreas restringidas al desarrollo urbano peligro pendientes\" y encontró pasajes.",
+      "summary": "Leyó el documento ordenanza-prc-vina buscando \"zona V7 usos de suelo densidad y áreas de riesgo remoción en masa\" y encontró pasajes.",
       "source_ids": [
         "uploaded_document:ordenanza-prc-vina"
       ],
       "result": "ok",
-      "order": 5,
-      "at": "2026-12-06T07:18:39.953Z"
+      "order": 2,
+      "at": "2026-12-06T07:33:39.697Z"
+    },
+    {
+      "kind": "tool_call",
+      "tool": "buscar_dictamenes",
+      "input": {
+        "consulta": "Ley 20.234 saneamiento loteos irregulares campamento terreno fiscal radicación"
+      },
+      "summary": "Buscó dictámenes sobre \"Ley 20.234 saneamiento loteos irregulares campamento terreno fiscal radicación\": 0 resultados.",
+      "source_ids": [],
+      "result": "ok",
+      "order": 3,
+      "at": "2026-12-06T07:33:40.670Z"
     },
     {
       "kind": "read_document",
       "tool": "leer_documento",
       "input": {
-        "slug": "dl-1939",
-        "consulta": "inscripción de inmuebles fiscales a nombre del Fisco catastro"
+        "slug": "ordenanza-prc-vina",
+        "consulta": "áreas de riesgo quebradas pendientes remoción en masa restricción"
       },
-      "summary": "Leyó el documento dl-1939 buscando \"inscripción de inmuebles fiscales a nombre del Fisco catastro\" y no encontró pasajes.",
-      "source_ids": [],
+      "summary": "Leyó el documento ordenanza-prc-vina buscando \"áreas de riesgo quebradas pendientes remoción en masa restricción\" y encontró pasajes.",
+      "source_ids": [
+        "uploaded_document:ordenanza-prc-vina"
+      ],
+      "result": "ok",
+      "order": 4,
+      "at": "2026-12-06T07:33:46.696Z"
+    },
+    {
+      "kind": "read_document",
+      "tool": "leer_documento",
+      "input": {
+        "slug": "oguc",
+        "consulta": "artículo 2.1.17 estudio fundado áreas de riesgo inundación remoción en masa"
+      },
+      "summary": "Leyó el documento oguc buscando \"artículo 2.1.17 estudio fundado áreas de riesgo inundación remoción en masa\" y encontró pasajes.",
+      "source_ids": [
+        "uploaded_document:oguc"
+      ],
+      "result": "ok",
+      "order": 5,
+      "at": "2026-12-06T07:33:46.783Z"
+    },
+    {
+      "kind": "tool_call",
+      "tool": "buscar_dictamenes",
+      "input": {
+        "consulta": "transferencia terrenos fiscales SERVIU Plan de Emergencia Habitacional Ley 21.450"
+      },
+      "summary": "Buscó dictámenes sobre \"transferencia terrenos fiscales SERVIU Plan de Emergencia Habitacional Ley 21.450\": 1 resultados.",
+      "source_ids": [
+        "contraloria_dictamen:E506992N24"
+      ],
       "result": "ok",
       "order": 6,
-      "at": "2026-12-06T07:18:39.954Z"
+      "at": "2026-12-06T07:33:47.233Z"
     },
     {
       "kind": "check_requirement",
@@ -126,7 +127,7 @@
       ],
       "result": "ok",
       "order": 7,
-      "at": "2026-12-06T07:19:30.929Z"
+      "at": "2026-12-06T07:34:15.058Z"
     },
     {
       "kind": "check_requirement",
@@ -137,11 +138,11 @@
       },
       "source_ids": [
         "uploaded_document:ordenanza-prc-vina",
-        "uploaded_document:oguc-art1.4.4"
+        "prc:05109:V7"
       ],
       "result": "ok",
       "order": 8,
-      "at": "2026-12-06T07:19:30.930Z"
+      "at": "2026-12-06T07:34:15.059Z"
     },
     {
       "kind": "check_requirement",
@@ -153,16 +154,15 @@
       "source_ids": [
         "web:serviu-riesgo-incendios-amv",
         "web:sernageomin-remociones-2005",
-        "manual:dato-faltante",
-        "uploaded_document:oguc-art2.1.17"
+        "manual:dato-faltante"
       ],
       "result": "ok",
       "order": 9,
-      "at": "2026-12-06T07:19:30.930Z"
+      "at": "2026-12-06T07:34:15.064Z"
     },
     {
       "kind": "check_requirement",
-      "summary": "Paso 4, Solicitar la transferencia del terreno fiscal al SERVIU: desconocido.",
+      "summary": "Paso 4, Solicitar la transferencia del terreno fiscal al SERVIU: falta.",
       "tool": "entregar_ficha",
       "input": {
         "order": 4
@@ -170,11 +170,11 @@
       "source_ids": [],
       "result": "ok",
       "order": 10,
-      "at": "2026-12-06T07:19:30.930Z"
+      "at": "2026-12-06T07:34:15.064Z"
     },
     {
       "kind": "check_requirement",
-      "summary": "Paso 5, Aprobar el loteo con urbanización: desconocido.",
+      "summary": "Paso 5, Aprobar el loteo con urbanización: falta.",
       "tool": "entregar_ficha",
       "input": {
         "order": 5
@@ -182,7 +182,7 @@
       "source_ids": [],
       "result": "ok",
       "order": 11,
-      "at": "2026-12-06T07:19:30.930Z"
+      "at": "2026-12-06T07:34:15.064Z"
     },
     {
       "kind": "check_requirement",
@@ -194,7 +194,7 @@
       "source_ids": [],
       "result": "ok",
       "order": 12,
-      "at": "2026-12-06T07:19:30.930Z"
+      "at": "2026-12-06T07:34:15.064Z"
     },
     {
       "kind": "draft",
@@ -209,41 +209,41 @@
         "prc:05109:V7",
         "minvu_catastro:cnc2026-510930",
         "uploaded_document:ordenanza-prc-vina",
+        "uploaded_document:oguc-art2.1.17",
         "web:serviu-riesgo-incendios-amv",
-        "web:sernageomin-remociones-2005",
-        "uploaded_document:oguc-art2.1.17"
+        "web:sernageomin-remociones-2005"
       ],
       "result": "ok",
       "order": 13,
-      "at": "2026-12-06T07:19:30.931Z"
+      "at": "2026-12-06T07:34:15.065Z"
     },
     {
       "kind": "validation",
-      "summary": "Validó la ficha: 7 afirmaciones legales y 6 pasos revisados, todos con fuentes capturadas.",
+      "summary": "Validó la ficha: 5 afirmaciones legales y 6 pasos revisados, todos con fuentes capturadas.",
       "tool": "entregar_ficha",
       "input": null,
       "source_ids": [
+        "minvu_catastro:cnc2022-510930",
         "minvu_catastro:cnc2026-510930",
         "uploaded_document:ordenanza-prc-vina",
         "web:serviu-riesgo-incendios-amv",
         "web:sernageomin-remociones-2005",
-        "manual:dato-faltante",
         "uploaded_document:dl-1939-art1",
         "uploaded_document:oguc-art1.4.4",
         "prc:05109:V7",
         "uploaded_document:oguc-art2.1.17",
+        "manual:dato-faltante",
         "ley_chile:1176603:art14",
         "ley_chile:1176603:artcuarto",
         "uploaded_document:lguc-art65",
         "uploaded_document:oguc-art3.1.5",
-        "ley_chile:1176603:art20",
-        "minvu_catastro:cnc2022-510930"
+        "ley_chile:1176603:art20"
       ],
       "result": "ok",
       "order": 14,
-      "at": "2026-12-06T07:19:30.931Z"
+      "at": "2026-12-06T07:34:15.065Z"
     }
   ],
-  "started_at": "2026-12-06T07:18:23.618Z",
-  "finished_at": "2026-12-06T07:19:30.931Z"
+  "started_at": "2026-12-06T07:33:32.051Z",
+  "finished_at": "2026-12-06T07:34:15.065Z"
 }

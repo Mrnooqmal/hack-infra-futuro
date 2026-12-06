@@ -1,32 +1,32 @@
 {
   "settlement_id": "cnc2022-510994",
   "land_id": "05109-2223-21",
-  "agent_run_id": "agent-run-cnc2022-510994-20261206T071937886Z",
+  "agent_run_id": "agent-run-cnc2022-510994-20261206T073421807Z",
   "delivery": {
     "summary": {
-      "text": "El terreno de rol 2223-21 figura como inmueble fiscal urbano administrado por Bienes Nacionales y en el SII aparece como sitio eriazo. Está en la zona V7 del PRC, que permite uso residencial; la ordenanza confirma una densidad neta máxima de 1.734 hab/há para predios de más de 1.000 m2. El campamento está en la zona EE-2, donde la vivienda está prohibida, y su estrategia vigente es la relocalización. Para solicitar la transferencia falta que Bienes Nacionales califique el terreno como apto para vivienda social, y también faltan el certificado de informaciones previas (CIP), la factibilidad sanitaria y la evaluación del riesgo medio de remoción en masa y de incendio.",
+      "text": "El campamento tiene 88 hogares catastrados con estrategia de relocalización. El único terreno elegible, rol 2223-21 (inmueble fiscal administrado por Bienes Nacionales, sitio eriazo en zona V7 con uso residencial permitido), cubre 68 hogares; 20 hogares quedan sin solución (cobertura parcial). La ordenanza del PRC confirma una densidad neta máxima de 1.734 hab/ha para V7 en predios de más de 1.000 m2. Faltan la calificación de aptitud de Bienes Nacionales, el CIP, la factibilidad sanitaria y la evaluación del peligro medio de remoción en masa y de incendio.",
       "source_ids": [
+        "minvu_catastro:cnc2022-510994",
+        "minvu_catastro:cnc2026-510994",
         "bienes_nacionales:05109-2223-21",
         "sii_mapas:05109-2223-21",
         "prc:05109:V7",
-        "uploaded_document:ordenanza-prc-vina",
-        "prc:05109:EE-2",
-        "minvu_catastro:cnc2026-510994",
-        "ley_chile:1176603:art14"
+        "uploaded_document:ordenanza-prc-vina"
       ]
     },
     "legal_layer": [
       {
         "kind": "norm",
-        "statement": "Paso 1: según el D.L. 1.939, las facultades de adquisición, administración y disposición de los bienes fiscales se ejercen por intermedio del ministerio que hoy es Bienes Nacionales. Ese catastro registra el rol 2223-21 como inmueble fiscal administrado.",
+        "statement": "Paso 1: Bienes Nacionales ejerce la adquisición, administración y disposición de los bienes fiscales; el rol 2223-21 figura como inmueble fiscal urbano administrado por ese ministerio y tiene rol vigente en el SII.",
         "source_ids": [
           "uploaded_document:dl-1939-art1",
-          "bienes_nacionales:05109-2223-21"
+          "bienes_nacionales:05109-2223-21",
+          "sii_mapas:05109-2223-21"
         ]
       },
       {
         "kind": "norm",
-        "statement": "Paso 2: el MINVU puede pedir la transferencia de terrenos fiscales que Bienes Nacionales haya calificado como aptos para vivienda social, para proyectos del Plan de Emergencia Habitacional. Esta ley rige hasta el 31 de diciembre de 2029.",
+        "statement": "Paso 2: el MINVU puede solicitar la transferencia de terrenos fiscales calificados por Bienes Nacionales como aptos para vivienda social, con destino a proyectos del Plan de Emergencia Habitacional, ley vigente hasta el 31 de diciembre de 2029.",
         "source_ids": [
           "ley_chile:1176603:art14",
           "ley_chile:1176603:artcuarto"
@@ -34,7 +34,7 @@
       },
       {
         "kind": "norm",
-        "statement": "Paso 3: la zona V7 del PRC de Viña del Mar permite el uso residencial. Su densidad neta máxima se rige por la Tabla 2 del artículo 6 de la ordenanza, que fija 1.734 hab/há y 434 viv/há para predios de más de 1.000 m2. Ese valor coincide con la densidad declarada para el terreno de 1.567 m2.",
+        "statement": "Paso 3: la zona V7 del PRC de Viña del Mar permite el uso residencial; la ordenanza fija la densidad neta máxima por la Tabla 2 del artículo 6, que para predios sobre 1.000 m2 es 1.734 hab/ha (434 viv/ha). Esto coincide con la densidad declarada para el terreno de 1.567 m2.",
         "source_ids": [
           "prc:05109:V7",
           "ley_chile:208029:art17",
@@ -43,15 +43,16 @@
         ]
       },
       {
-        "kind": "norm",
-        "statement": "Paso 3: la DOM emite el CIP con las normas urbanísticas del instrumento de planificación territorial. El predio debe estar inscrito en el Conservador de Bienes Raíces.",
+        "kind": "dictamen",
+        "statement": "Paso 5: si el terreno queda en un área de riesgo por remoción en masa definida conforme al artículo 2.1.17 de la OGUC, el permiso exige un estudio fundado suscrito por un profesional especialista y aprobado por SERNAGEOMIN. El terreno tiene peligro medio de remoción en masa.",
         "source_ids": [
-          "uploaded_document:oguc-art1.4.4"
+          "contraloria_dictamen:E144502N25",
+          "web:sernageomin-remociones-2005"
         ]
       },
       {
         "kind": "norm",
-        "statement": "Pasos 4 y 5: el permiso de edificación exige el certificado de factibilidad de agua potable y alcantarillado de la empresa sanitaria. Las construcciones fiscales también requieren permiso de la DOM.",
+        "statement": "Pasos 4 y 5: el permiso de edificación de la DOM exige el certificado de factibilidad de agua potable y alcantarillado de la empresa sanitaria. Las construcciones fiscales también requieren permiso.",
         "source_ids": [
           "uploaded_document:oguc-art1.4.5",
           "uploaded_document:oguc-art5.1.6",
@@ -101,7 +102,10 @@
             "uploaded_document:oguc-art1.4.4"
           ],
           "status": "unknown",
-          "evidence_source_ids": []
+          "evidence_source_ids": [
+            "prc:05109:V7",
+            "uploaded_document:ordenanza-prc-vina"
+          ]
         },
         {
           "order": 4,
@@ -126,27 +130,30 @@
             "uploaded_document:lguc-art116",
             "uploaded_document:lguc-art118"
           ],
-          "status": "unknown",
-          "evidence_source_ids": []
+          "status": "at_risk",
+          "evidence_source_ids": [
+            "contraloria_dictamen:E144502N25",
+            "web:sernageomin-remociones-2005",
+            "web:serviu-riesgo-incendios-amv"
+          ]
         }
       ]
     },
     "missing_data": [
-      "Acto de Bienes Nacionales (SEREMI de Valparaíso) que califique el rol 2223-21 como apto para vivienda social, para el paso 2.",
-      "Oficio del MINVU que solicite la transferencia del terreno al SERVIU Valparaíso para un proyecto del Plan de Emergencia Habitacional, para el paso 2.",
-      "Certificado de dominio vigente del Conservador de Bienes Raíces de Viña del Mar a nombre del Fisco, para los pasos 1 y 3 (el CIP exige un predio inscrito).",
-      "Certificado de informaciones previas de la DOM de Viña del Mar para el rol 2223-21, que confirme la zona V7, el uso residencial y si el predio está en áreas de riesgo del PRC, para el paso 3.",
-      "Estudio de riesgo de remoción en masa e incendio forestal del predio, elaborado por un profesional competente, para los pasos 3 y 5. Las capas de SERNAGEOMIN 2005 y del SERVIU (CONAF 2022) indican nivel medio.",
-      "Antecedente sobre inundación del predio, ya que no hay capa pública disponible (DOM o Dirección de Obras Hidráulicas), para los pasos 3 y 5.",
-      "Certificado de factibilidad de agua potable y alcantarillado de la empresa sanitaria de la zona, para el paso 4.",
-      "Situación de la propiedad del suelo del campamento: el catastro 2026 la registra como mixta. Se necesita para definir la ruta de relocalización que respalda la solicitud del paso 2."
+      "Resolución o acto de Bienes Nacionales (Seremi de Bienes Nacionales de Valparaíso) que califique el rol 2223-21 como apto para vivienda social, para el paso 2.",
+      "Certificado de dominio vigente del Conservador de Bienes Raíces de Viña del Mar a nombre del Fisco, que acredite la inscripción exigida para emitir el CIP, para los pasos 1 y 3.",
+      "Certificado de informaciones previas de la DOM de Viña del Mar para el rol 2223-21 que confirme la zona V7, el uso residencial y la eventual afectación por áreas de riesgo del PRC, para el paso 3.",
+      "Certificado de factibilidad de agua potable y alcantarillado de la empresa sanitaria (ESVAL) para el rol 2223-21, para el paso 4.",
+      "Informe que precise si el terreno cae en un área de riesgo por remoción en masa del PRC y, si corresponde, un estudio fundado aprobado por SERNAGEOMIN, para el paso 5.",
+      "Evaluación del riesgo de inundación del terreno: no hay una capa pública disponible. Se requiere un informe técnico (DOM o SERVIU Valparaíso) para los pasos 3 y 5.",
+      "Solución para los 20 hogares que no cubre este terreno: hace falta otro terreno candidato evaluado por SERVIU Valparaíso."
     ],
     "drafts": [
       {
         "id": "report-cnc2022-510994:bbnn_destination_request",
         "kind": "bbnn_destination_request",
         "title": "Borrador de solicitud de transferencia del terreno fiscal al SERVIU",
-        "body": "Borrador para revisión. No se envía sin la revisión y firma de la persona responsable.\n\nDe: Ministerio de Vivienda y Urbanismo, por medio de [SEREMI de Vivienda y Urbanismo o SERVIU de la región]\nA: Ministerio de Bienes Nacionales, [SEREMI de Bienes Nacionales de la región]\nMateria: solicita la transferencia de un terreno fiscal al SERVIU para un proyecto del Plan de Emergencia Habitacional.\n\nSe solicita la transferencia al SERVIU del terreno fiscal rol 2223-21, comuna de Viña del Mar, para destinarlo a un proyecto habitacional del Plan de Emergencia Habitacional. [Fuentes: sii_mapas:05109-2223-21, bienes_nacionales:05109-2223-21]\n\nFundamento legal: el Ministerio de Vivienda y Urbanismo puede solicitar la transferencia de terrenos fiscales calificados por el Ministerio de Bienes Nacionales como aptos para la construcción de viviendas sociales, para proyectos del Plan de Emergencia Habitacional. [Fuentes: ley_chile:1176603:art14, ley_chile:1176603:artcuarto]\n\nAntecedentes del terreno:\n- Figura como inmueble fiscal: sí, en el registro de inmuebles fiscales del Ministerio de Bienes Nacionales. [Fuentes: bienes_nacionales:05109-2223-21]\n- Zona del Plan Regulador Comunal: V7. [Fuentes: prc:05109:V7]\n\nNecesidad habitacional que atiende:\n- El campamento a relocalizar, en la comuna de Viña del Mar, tiene 88 hogares según el catastro del MINVU. [Fuentes: minvu_catastro:cnc2022-510994]\n\nFundamentos revisados por el agente:\n- La Ley 21.450 permite al MINVU solicitar la transferencia de terrenos fiscales calificados por Bienes Nacionales como aptos para vivienda social, para proyectos del Plan de Emergencia Habitacional, con vigencia hasta 2029. [Fuentes: ley_chile:1176603:art14, ley_chile:1176603:artcuarto]\n- El rol 2223-21 es un inmueble fiscal urbano administrado por Bienes Nacionales, eriazo según el SII, de 1.567 m2. Está en la zona V7, que permite uso residencial con densidad neta máxima de 1.734 hab/há según la Tabla 2 de la ordenanza del PRC. [Fuentes: bienes_nacionales:05109-2223-21, sii_mapas:05109-2223-21, prc:05109:V7, uploaded_document:ordenanza-prc-vina]\n- El campamento, con 88 hogares vigentes en el catastro 2026 y estrategia de relocalización, está en la zona EE-2, donde la vivienda está prohibida. Eso justifica buscar suelo residencial para relocalizarlo. [Fuentes: minvu_catastro:cnc2026-510994, prc:05109:EE-2]\n- La solicitud depende de que Bienes Nacionales califique el terreno como apto. Está en riesgo por el peligro medio de remoción en masa y de incendio urbano forestal, y porque no hay información sobre inundación. [Fuentes: ley_chile:1176603:art14, web:sernageomin-remociones-2005, web:serviu-riesgo-incendios-amv, manual:dato-faltante]\n\nSe solicita, en particular, que el Ministerio de Bienes Nacionales confirme si el terreno está calificado como apto para la construcción de viviendas sociales.\n\n[Nombre, cargo y firma de quien suscribe]",
+        "body": "Borrador para revisión. No se envía sin la revisión y firma de la persona responsable.\n\nDe: Ministerio de Vivienda y Urbanismo, por medio de [SEREMI de Vivienda y Urbanismo o SERVIU de la región]\nA: Ministerio de Bienes Nacionales, [SEREMI de Bienes Nacionales de la región]\nMateria: solicita la transferencia de un terreno fiscal al SERVIU para un proyecto del Plan de Emergencia Habitacional.\n\nSe solicita la transferencia al SERVIU del terreno fiscal rol 2223-21, comuna de Viña del Mar, para destinarlo a un proyecto habitacional del Plan de Emergencia Habitacional. [Fuentes: sii_mapas:05109-2223-21, bienes_nacionales:05109-2223-21]\n\nFundamento legal: el Ministerio de Vivienda y Urbanismo puede solicitar la transferencia de terrenos fiscales calificados por el Ministerio de Bienes Nacionales como aptos para la construcción de viviendas sociales, para proyectos del Plan de Emergencia Habitacional. [Fuentes: ley_chile:1176603:art14, ley_chile:1176603:artcuarto]\n\nAntecedentes del terreno:\n- Figura como inmueble fiscal: sí, en el registro de inmuebles fiscales del Ministerio de Bienes Nacionales. [Fuentes: bienes_nacionales:05109-2223-21]\n- Zona del Plan Regulador Comunal: V7. [Fuentes: prc:05109:V7]\n\nNecesidad habitacional que atiende:\n- El campamento a relocalizar, en la comuna de Viña del Mar, tiene 88 hogares según el catastro del MINVU. [Fuentes: minvu_catastro:cnc2022-510994]\n- Según la evaluación del motor de reglas, los terrenos elegibles cubren 68 de 88 hogares; 20 quedan sin solución. [Fuentes: prc:05109:V7, minvu_catastro:cnc2022-510994]\n\nFundamentos revisados por el agente:\n- La Ley 21.450 permite al MINVU solicitar la transferencia de terrenos fiscales calificados por Bienes Nacionales como aptos para vivienda social, para proyectos del Plan de Emergencia Habitacional. [Fuentes: ley_chile:1176603:art14, ley_chile:1176603:artcuarto]\n- El rol 2223-21 es un inmueble fiscal urbano administrado por Bienes Nacionales, registrado en el SII como sitio eriazo. [Fuentes: bienes_nacionales:05109-2223-21, sii_mapas:05109-2223-21]\n- El terreno está en la zona V7 del PRC de Viña del Mar, que permite el uso residencial con una densidad neta máxima de 1.734 hab/ha para predios de más de 1.000 m2. Serviría para relocalizar un campamento vigente de 88 hogares. [Fuentes: prc:05109:V7, uploaded_document:ordenanza-prc-vina, minvu_catastro:cnc2026-510994]\n- Pone en riesgo la solicitud: el terreno tiene peligro medio de remoción en masa y de incendio urbano forestal, y su riesgo de inundación es desconocido. Si se trata de un área de riesgo, se requiere un estudio fundado aprobado por SERNAGEOMIN. [Fuentes: web:sernageomin-remociones-2005, web:serviu-riesgo-incendios-amv, manual:dato-faltante, contraloria_dictamen:E144502N25]\n\nSe solicita, en particular, que el Ministerio de Bienes Nacionales confirme si el terreno está calificado como apto para la construcción de viviendas sociales.\n\n[Nombre, cargo y firma de quien suscribe]",
         "source_ids": [
           "sii_mapas:05109-2223-21",
           "bienes_nacionales:05109-2223-21",
@@ -156,15 +163,35 @@
           "minvu_catastro:cnc2022-510994",
           "uploaded_document:ordenanza-prc-vina",
           "minvu_catastro:cnc2026-510994",
-          "prc:05109:EE-2",
           "web:sernageomin-remociones-2005",
           "web:serviu-riesgo-incendios-amv",
-          "manual:dato-faltante"
+          "manual:dato-faltante",
+          "contraloria_dictamen:E144502N25"
         ],
         "status": "draft"
       }
     ],
     "sources": [
+      {
+        "title": "Catastro Nacional de Campamentos 2022, MINVU",
+        "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+        "reference": "510994",
+        "excerpt": "Campamento Miraflores Granadillas 6 Y 5, Viña del Mar: 88 hogares en el Catastro Nacional de Campamentos 2022 del MINVU (ingreso CATASTRO_2011). Superficie de su polígono: 40.520 m2, calculada como área geodésica.",
+        "data_date": "2022",
+        "retrieved_at": "2026-12-06T00:49:03.128Z",
+        "id": "minvu_catastro:cnc2022-510994",
+        "type": "minvu_catastro"
+      },
+      {
+        "title": "Catastro Nacional de Campamentos 2026, MINVU (capa CAMPAMENTOS2026)",
+        "url": "https://sit-campamentos-minvu.hub.arcgis.com/",
+        "reference": "510994",
+        "excerpt": "Catastro Nacional de Campamentos 2026, MINVU: campamento Miraflores Granadillas 6 Y 5, Viña del Mar; estado VIGENTE; estrategia RELOCALIZACIÓN; propiedad del suelo MIXTO; 88 hogares catastrados.",
+        "data_date": "2026",
+        "retrieved_at": "2026-12-06T06:43:56.070Z",
+        "id": "minvu_catastro:cnc2026-510994",
+        "type": "minvu_catastro"
+      },
       {
         "title": "Propiedad Fiscal Administrada, Ministerio de Bienes Nacionales",
         "url": "https://geoportal.cl/geoportal/catalog/42752/propiedad-fiscal-administrada",
@@ -203,37 +230,7 @@
         "reference": "Artículo 17, Zona V 7, Artículo 6, Artículo 17, Zona V1, Artículo 17, Zona V2, Artículo 17, Zona V4",
         "excerpt": "Zona V 7. [...] 2.9. Densidad neta máxima: se determinará de acuerdo a la Tabla 2 incluida en el Artículo 6 de la presente Ordenanza. [...] TABLA 2 [...] Sobre 1.000 | 2,00 | 1.734 | 434. (**) Se aplica sobre Zonas V7, E3, E5, E5E.\n\n[Artículo 17, Zona V 7] 2.9. Densidad neta máxima: se determinará de\n\n acuerdo a la Tabla 2 incluida en el Artículo\n\n 6 de la presente Ordenanza.\n\n2.10. Estacionamientos: Según se establece en\n\n Capítulo V y Tabla Dotaciones Mínimas de\n\n[Artículo 6] Para los efectos de la presente Ordenanza la aplicación del coeficiente de constructibilidad y de las densidades habitacionales netas máximas, se realizará en relación con el tamaño del predio a edificar de acuerdo a lo especificado en las siguientes tablas:\n\nSUPERFICIE PREDIAL COEFICIENTE DENSIDAD NETA\n\nSEGÚN RANGOS M2 MÁXIMO (háb/há) MAXIMA\n\n CONSTRUCTIBILIDAD\n\nsobre 0 hasta 500 1 865 216\n\nsobre 500 hasta 700 1,2 1.040 260\n\nsobre 700 hasta 1.000 1,5 1.300 325\n\nsobre 1.000 hasta 1.300 1,8 1.560 390\n\nsobre 1.300 hasta 1.500 2.0 1.645 411\n\nsobre 1.500 2,5 1.734 434\n\n(*) Se aplica sobre Zonas V6a, V6b, E2, E3a, E3b.\n\nArt. 17 para la Zona E1 se aplica sólo Tabla Densidad.\n\n TABLA 2 (**)\n\nSUPERFICIE PREDIAL COEFICIENTE DENSIDAD NETA\n\nSEGÚN RANGOS M2 MÁXIMO (háb/há) MAXIMA\n\n DE (viv/há)\n\n CONSTRUCTIBILIDAD\n\nSobre 0 hasta 500 1,00 955 239\n\nSobre 500 hasta 600 1,25 1.085 271\n\nSobre 600 hasta 700 1,40 1.215 304\n\nSobre 700 hasta 800 1,55 1.345 336\n\nSobre 800 hasta 900 1,70 1.475 369\n\nSobre 900 hasta 1.000 1,85 1.604 401\n\nSobre 1.000 2,00 1.734 434\n\n(**) Se aplica sobre Zonas V7, E3, E5, E5E. Art. 17\n\n[Artículo 17, Zona V1] 2.9. Densidad neta máxima: 200 habitantes por Há.\n\n Capítulo V y Tabla Dotaciones Mínimas de\n\n[Artículo 17, Zona V2] 2.9. Densidad neta máxima: 525 habitantes por\n\n2.10. Estacionamientos: Según se establece en\n\n Capítulo V y Tabla Dotaciones Mínimas de\n\n1.1. Usos permitidos.\n\n1.1.1. Residencial:\n\n Hotel, Apart hotel, Hostería.\n\n Comercio: Restaurant, Discoteca, Pub, Bar,\n\n Centro comercial, Pequeño Supermercado, Local\n\n Culto; Cultura.\n\n Deporte: Cancha, Piscina, Centro deportivo,\n\n Educación: Sala Cuna, Jardín Infantil, Local\n\n Escolar General Básico.\n\n Seguridad: Tenencia, comisaría, Bombero.\n\n de Utilidad Pública, Servicios artesanales\n\n1.1.3. Espacio Público.\n\n1.1.4. Área Verde.\n\n1.2. Usos prohibidos: Todos los no consignados en\n\n los numerales anteriores.\n\n2. Condiciones de subdivisión y edificación: En\n\n las propiedades localizadas entre la Av.\n\n Edmundo Eluchans (Camino del Alto Reñaca -\n\n Con-Cón) y Calle Las Perlas; y entre ésta\n\n última y Av. Borgoño se establecerán\n\n servidumbres de hasta 6 metros de ancho\n\n para paso de ductos en favor de la I.\n\n Municipalidad de Viña del Mar, vinculando las\n\n tres vías nombradas. Dichas servidumbres\n\n momento de urbanizar y/o construir.\n\n2.1. Superficie predial mínima: 2000 m2\n\n2.2. Frente predial mínimo: 35 m.\n\n2.3. Coeficiente máximo de ocupación del suelo:\n\n a) Para edificaciones aisladas: 0,30\n\n b) Para edificaciones escalonadas: 0,60.\n\n2.4. Coeficiente máximo de constructibilidad: 2,00\n\n2.5. Tipo de agrupamiento: Aislado sin\n\n adosamiento.\n\n Escalonado sin adosamiento obligatorio en\n\n terrenos con pendiente máxima igual o\n\n superior a 29º, para edificaciones de más\n\n de 7 m. de altura.\n\n2.6. Distanciamiento:\n\n a). Para edificaciones aisladas: 7 metros.\n\n Sin embargo, la proyección horizontal del\n\n volumen de la edificación (excluidos\n\n balcones, terrazas o cualquier área cubierta\n\n y lateralmente abierta en voladizo), que\n\n sobresale del deslinde o respecto del frente\n\n predial más alto no podrá superar el 60% de\n\n su largo total, medido perpendicularmente.\n\n b). Para edificaciones escalonadas la\n\n distancia mínima a los deslindes será de\n\n 4 metros. Además, en predios emplazados al\n\n Poniente de las vías existentes o\n\n proyectadas, la proyección horizontal del\n\n volumen de la edificación que sobresalga,\n\n respecto del deslinde con dichas vías o\n\n respecto del frente predial contenido en la\n\n",
         "data_date": null,
-        "retrieved_at": "2026-12-06T07:19:45.899Z"
-      },
-      {
-        "title": "Plan Regulador Comunal de Viña del Mar, zonificación",
-        "url": "https://hub.arcgis.com/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0",
-        "reference": "EE-2",
-        "excerpt": "Zona EE-2 del Plan Regulador Comunal, sector Viña del Mar. Usos permitidos: Residencial (Hotel). Equipamiento de: comercio, cultura, deporte, esparcimiento, social. Áreas verdes, construcciones complementarias permitidas (caballerizas y cocheras). Más detalle revisar Ordenanza. Usos prohibidos: Todos los no mencionados como permitidos y en especial vivienda, Apart hotel, servicios artesanales y profesionales.",
-        "data_date": null,
-        "retrieved_at": "2026-12-06T00:49:07.321Z",
-        "id": "prc:05109:EE-2",
-        "type": "prc"
-      },
-      {
-        "title": "Catastro Nacional de Campamentos 2026, MINVU (capa CAMPAMENTOS2026)",
-        "url": "https://sit-campamentos-minvu.hub.arcgis.com/",
-        "reference": "510994",
-        "excerpt": "Catastro Nacional de Campamentos 2026, MINVU: campamento Miraflores Granadillas 6 Y 5, Viña del Mar; estado VIGENTE; estrategia RELOCALIZACIÓN; propiedad del suelo MIXTO; 88 hogares catastrados.",
-        "data_date": "2026",
-        "retrieved_at": "2026-12-06T06:43:56.070Z",
-        "id": "minvu_catastro:cnc2026-510994",
-        "type": "minvu_catastro"
-      },
-      {
-        "id": "ley_chile:1176603:art14",
-        "type": "ley_chile",
-        "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 14: transferencia de terrenos fiscales",
-        "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
-        "reference": "Ley 21.450, art. cuarto, art. 14",
-        "excerpt": "Artículo 14.- El Ministerio de Vivienda y Urbanismo podrá solicitar la transferencia de terrenos fiscales que hubieren sido calificados por el Ministerio de Bienes Nacionales como aptos para la construcción de viviendas sociales. Con el mismo objeto, el Ministerio de Vivienda y Urbanismo podrá solicitar la transferencia de bienes raíces que sean parte del Patrimonio de Afectación Fiscal de las Fuerzas Armadas. Todo lo anterior, con el objeto de destinar tales inmuebles a la ejecución de proyectos habitacionales o urbanos que formen parte del Plan de Emergencia Habitacional. Sin perjuicio de lo señalado en el inciso precedente, el Ministerio de Vivienda y Urbanismo también podrá solicitar la declaración de prescindencia de otros terrenos públicos o fiscales. Una vez declarada la prescindencia de un terreno, éste podrá ser transferido al correspondiente Servicio Regional de Vivienda y Urbanización para la ejecución de un proyecto habitacional o urbano que forme parte del Plan de Emergencia Habitacional. El Ministerio de Vivienda y Urbanismo mediante resolución propondrá un mecanismo para que las referidas declaraciones de prescindencia y transferencias de los terrenos se efectúen de manera expedita, tomando en consideración el tipo de terreno y el órgano que lo transfiere.",
-        "data_date": "2022-05-27",
-        "retrieved_at": "2026-12-06T00:40:00-03:00"
+        "retrieved_at": "2026-12-06T07:34:29.695Z"
       },
       {
         "id": "uploaded_document:dl-1939-art1",
@@ -244,6 +241,16 @@
         "excerpt": "Artículo 1°- Las facultades de adquisición, administración y disposición sobre los bienes del Estado o fiscales que corresponden al Presidente de la República, las ejercerá por intermedio del Ministerio de Tierras y Colonización, sin perjuicio de las excepciones legales. Asimismo, el Ministerio ejercerá las atribuciones que esta ley le confiere respecto de los bienes nacionales de uso público, sobre los cuales tendrá, además, un control superior, sin perjuicio de la competencia que en la materia le asignan leyes especiales a otras entidades. Las dudas que se originen respecto de la competencia en la administración de un bien nacional, serán resueltas por el Ministerio de Tierras y Colonización, sin perjuicio de las facultades que correspondan a la Contraloría General de la República.",
         "data_date": "2023-12-11",
         "retrieved_at": "2026-12-06T03:07:00-03:00"
+      },
+      {
+        "id": "ley_chile:1176603:art14",
+        "type": "ley_chile",
+        "title": "Ley 21.450, artículo cuarto (Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional), artículo 14: transferencia de terrenos fiscales",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+        "reference": "Ley 21.450, art. cuarto, art. 14",
+        "excerpt": "Artículo 14.- El Ministerio de Vivienda y Urbanismo podrá solicitar la transferencia de terrenos fiscales que hubieren sido calificados por el Ministerio de Bienes Nacionales como aptos para la construcción de viviendas sociales. Con el mismo objeto, el Ministerio de Vivienda y Urbanismo podrá solicitar la transferencia de bienes raíces que sean parte del Patrimonio de Afectación Fiscal de las Fuerzas Armadas. Todo lo anterior, con el objeto de destinar tales inmuebles a la ejecución de proyectos habitacionales o urbanos que formen parte del Plan de Emergencia Habitacional. Sin perjuicio de lo señalado en el inciso precedente, el Ministerio de Vivienda y Urbanismo también podrá solicitar la declaración de prescindencia de otros terrenos públicos o fiscales. Una vez declarada la prescindencia de un terreno, éste podrá ser transferido al correspondiente Servicio Regional de Vivienda y Urbanización para la ejecución de un proyecto habitacional o urbano que forme parte del Plan de Emergencia Habitacional. El Ministerio de Vivienda y Urbanismo mediante resolución propondrá un mecanismo para que las referidas declaraciones de prescindencia y transferencias de los terrenos se efectúen de manera expedita, tomando en consideración el tipo de terreno y el órgano que lo transfiere.",
+        "data_date": "2022-05-27",
+        "retrieved_at": "2026-12-06T00:40:00-03:00"
       },
       {
         "id": "ley_chile:1176603:artcuarto",
@@ -276,14 +283,24 @@
         "retrieved_at": "2026-12-06T00:05:00-03:00"
       },
       {
-        "id": "uploaded_document:oguc-art1.4.4",
-        "type": "uploaded_document",
-        "title": "OGUC, artículo 1.4.4: Certificado de Informaciones Previas de la Dirección de Obras Municipales",
-        "url": "https://www.bcn.cl/leychile/navegar?idNorma=8201",
-        "reference": "OGUC (D.S. 47/1992), art. 1.4.4",
-        "excerpt": "Artículo 1.4.4. La Dirección de Obras Municipales o las Secretarías Regionales Ministeriales de Vivienda y Urbanismo cuando una Municipalidad no cuente con la aludida unidad, a petición de cualquier interesado, emitirá, en un plazo máximo de 7 días, un Certificado de Informaciones Previas, que contenga las condiciones aplicables al predio de que se trate, de acuerdo con las normas urbanísticas derivadas del Instrumento de Planificación Territorial respectivo. En caso que la citada Dirección no contare con información catastral sobre el predio, el plazo máximo para emitir el certificado será de 15 días. El predio o lote sobre el cual se solicita la emisión de un Certificado de Informaciones Previas, debe corresponder a un predio inscrito en el Conservador de Bienes Raíces o en condiciones de ser enajenado por estar recibidas o garantizadas las obras de urbanización que le corresponden. El Certificado mantendrá su validez mientras no entren en vigencia modificaciones al correspondiente instrumento de planificación territorial o a las disposiciones legales o reglamentarias pertinentes, que afecten las normas urbanísticas aplicables al predio. Asimismo, el Certificado de Informaciones Previas que se emita para un lote resultante de un proyecto de loteo o división afecta a declaratoria de utilidad pública, que cuente con el certificado de urbanización garantizada conforme a lo establecido en el inciso octavo del artículo 116 de la Ley General de Urbanismo y Construcciones,...",
-        "data_date": "2026-10-02",
-        "retrieved_at": "2026-12-06T03:06:00-03:00"
+        "id": "contraloria_dictamen:E144502N25",
+        "type": "contraloria_dictamen",
+        "title": "Dictamen E144502/2025 de la Contraloría",
+        "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/E144502N25/html",
+        "reference": "E144502/2025",
+        "excerpt": "Tratándose de las áreas de riesgo que se indican, el organismo competente para aprobar el estudio fundado a que se refiere el artículo 2.1.17., inciso quinto, de la [destinatario], es el Servicio Nacional de Geología y Minería. Dicho estudio fundado deberá ser suscrito por el pertinente profesional especialista, de acuerdo con el criterio expuesto en el presente oficio.",
+        "data_date": "2025-08-27",
+        "retrieved_at": "2026-12-06T07:34:44.674Z"
+      },
+      {
+        "title": "Peligro de remociones en masa de Valparaíso, Viña del Mar y Concón, escala 1:10.000, SERNAGEOMIN 2005 (IR-05-29)",
+        "url": "https://services1.arcgis.com/OyjvVdFTl5hfSdX3/arcgis/rest/services/REMOCIONES_EN_MASA_SNGM_2005_IR_05_29/FeatureServer",
+        "reference": null,
+        "excerpt": "Peligro de remociones en masa de Valparaíso, Viña del Mar y Concón, SERNAGEOMIN 2005 (IR-05-29), escala 1:10.000: zonas de peligro Alto, Moderado a Alto y Moderado por deslizamientos, flujos de barro y detritos, reptación y caída de rocas.",
+        "data_date": "2005",
+        "retrieved_at": "2026-12-06T02:16:40.949Z",
+        "id": "web:sernageomin-remociones-2005",
+        "type": "web"
       },
       {
         "id": "uploaded_document:oguc-art1.4.5",
@@ -326,16 +343,6 @@
         "retrieved_at": "2026-12-06T03:05:00-03:00"
       },
       {
-        "title": "Peligro de remociones en masa de Valparaíso, Viña del Mar y Concón, escala 1:10.000, SERNAGEOMIN 2005 (IR-05-29)",
-        "url": "https://services1.arcgis.com/OyjvVdFTl5hfSdX3/arcgis/rest/services/REMOCIONES_EN_MASA_SNGM_2005_IR_05_29/FeatureServer",
-        "reference": null,
-        "excerpt": "Peligro de remociones en masa de Valparaíso, Viña del Mar y Concón, SERNAGEOMIN 2005 (IR-05-29), escala 1:10.000: zonas de peligro Alto, Moderado a Alto y Moderado por deslizamientos, flujos de barro y detritos, reptación y caída de rocas.",
-        "data_date": "2005",
-        "retrieved_at": "2026-12-06T02:16:40.949Z",
-        "id": "web:sernageomin-remociones-2005",
-        "type": "web"
-      },
-      {
         "title": "Riesgo de incendios urbano forestales, Área Metropolitana de Valparaíso, SERVIU Valparaíso (metodología CONAF 2022)",
         "url": "https://minvu.maps.arcgis.com/apps/webappviewer/index.html?id=9e29536fa6924b0a9f9e81b5c32b9f4a",
         "reference": null,
@@ -356,14 +363,14 @@
         "type": "manual"
       },
       {
-        "title": "Catastro Nacional de Campamentos 2022, MINVU",
-        "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
-        "reference": "510994",
-        "excerpt": "Campamento Miraflores Granadillas 6 Y 5, Viña del Mar: 88 hogares en el Catastro Nacional de Campamentos 2022 del MINVU (ingreso CATASTRO_2011). Superficie de su polígono: 40.520 m2, calculada como área geodésica.",
-        "data_date": "2022",
-        "retrieved_at": "2026-12-06T00:49:03.128Z",
-        "id": "minvu_catastro:cnc2022-510994",
-        "type": "minvu_catastro"
+        "id": "uploaded_document:oguc-art1.4.4",
+        "type": "uploaded_document",
+        "title": "OGUC, artículo 1.4.4: Certificado de Informaciones Previas de la Dirección de Obras Municipales",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=8201",
+        "reference": "OGUC (D.S. 47/1992), art. 1.4.4",
+        "excerpt": "Artículo 1.4.4. La Dirección de Obras Municipales o las Secretarías Regionales Ministeriales de Vivienda y Urbanismo cuando una Municipalidad no cuente con la aludida unidad, a petición de cualquier interesado, emitirá, en un plazo máximo de 7 días, un Certificado de Informaciones Previas, que contenga las condiciones aplicables al predio de que se trate, de acuerdo con las normas urbanísticas derivadas del Instrumento de Planificación Territorial respectivo. En caso que la citada Dirección no contare con información catastral sobre el predio, el plazo máximo para emitir el certificado será de 15 días. El predio o lote sobre el cual se solicita la emisión de un Certificado de Informaciones Previas, debe corresponder a un predio inscrito en el Conservador de Bienes Raíces o en condiciones de ser enajenado por estar recibidas o garantizadas las obras de urbanización que le corresponden. El Certificado mantendrá su validez mientras no entren en vigencia modificaciones al correspondiente instrumento de planificación territorial o a las disposiciones legales o reglamentarias pertinentes, que afecten las normas urbanísticas aplicables al predio. Asimismo, el Certificado de Informaciones Previas que se emita para un lote resultante de un proyecto de loteo o división afecta a declaratoria de utilidad pública, que cuente con el certificado de urbanización garantizada conforme a lo establecido en el inciso octavo del artículo 116 de la Ley General de Urbanismo y Construcciones,...",
+        "data_date": "2026-10-02",
+        "retrieved_at": "2026-12-06T03:06:00-03:00"
       }
     ]
   }

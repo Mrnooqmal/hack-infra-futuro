@@ -6,6 +6,24 @@
 ## Herramienta y cuenta en uso
 Claude Code, cuenta de Adrean
 
+## Contexto del motor y Ley Chile fuera de caché
+
+### Qué hice
+- `case-input.ts`: la entrada del caso trae `engine` con la recomendación del motor, la versión de reglas, la cobertura de `evaluations.json` (`households`, `covered_households`, `missing_households`, `status`) y el número de candidatos elegibles (sin `blocking_issues`). Lo pone el código. También lo usan el comando `case-files` y el worker (`process-report-job.ts`, con `data.evaluation`).
+- `system.md`: el resumen dice cuántos hogares cubren los terrenos elegibles y cuántos quedan sin solución, con los números del motor tal cual. En radicación (`coverage: null`) no habla de cobertura.
+- Borrador `bbnn_destination_request`: línea "los terrenos elegibles cubren X de Y hogares; Z quedan sin solución", puesta por código. No hay tipo de fuente para la evaluación en `source.schema.json`, así que cita el catastro MINVU (hogares) y la zona PRC del terreno (base de la capacidad). No cambié contratos.
+- `leer_articulo`: si el artículo no está en la caché de Ley Chile (`ArticleUnavailableError`), la herramienta responde al modelo que lo deje en `missing_data` en vez de devolver error. Otros fallos siguen como error.
+- Corridas con el modelo real (tope USD 0,3 cada una, aprobado por el usuario): Manuel Bustos USD 0,193, 6 llamadas, 15 pasos; Miraflores USD 0,222, 8 llamadas, 16 pasos. Ambas `completed`, con borrador.
+
+### Cómo probarlo
+```
+cd backend && npm test -- case-input drafts read-article-unavailable croma-legal-research
+npm run reports -w backend/pipeline && npm test -w backend/pipeline
+```
+
+### Rama
+feat/agent-coverage-context
+
 ## T26: borradores del agente
 
 ### Qué hice

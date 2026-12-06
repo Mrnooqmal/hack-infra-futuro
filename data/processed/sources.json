@@ -1180,6 +1180,16 @@
     "retrieved_at": "2026-12-06T06:31:26.018Z"
   },
   {
+    "id": "contraloria_dictamen:E144502N25",
+    "type": "contraloria_dictamen",
+    "title": "Dictamen E144502/2025 de la Contraloría",
+    "url": "https://www.contraloria.cl/pdfbuscador/dictamenes/E144502N25/html",
+    "reference": "E144502/2025",
+    "excerpt": "Tratándose de las áreas de riesgo que se indican, el organismo competente para aprobar el estudio fundado a que se refiere el artículo 2.1.17., inciso quinto, de la [destinatario], es el Servicio Nacional de Geología y Minería. Dicho estudio fundado deberá ser suscrito por el pertinente profesional especialista, de acuerdo con el criterio expuesto en el presente oficio.",
+    "data_date": "2025-08-27",
+    "retrieved_at": "2026-12-06T07:34:44.674Z"
+  },
+  {
     "id": "contraloria_dictamen:E172004N22",
     "type": "contraloria_dictamen",
     "title": "Dictamen E172004/2022 de la Contraloría",
