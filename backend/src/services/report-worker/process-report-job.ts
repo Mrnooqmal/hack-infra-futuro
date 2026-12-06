@@ -1,4 +1,5 @@
 import type { AgentRun, Settlement, Source } from '@hif/contracts';
+import type { DocumentChecklists } from '../../config/document-checklists';
 import { ERRORS, type ErrorDefinition } from '../../constants/errors';
 import { AGENT_RUN_ID_PREFIX, JOB_STATUS, MILLISECONDS_PER_SECOND } from '../../constants/reports';
 import { AppError, toApiError } from '../../errors/app-error';
@@ -27,6 +28,7 @@ export interface ProcessJobDeps {
   artifacts: ReportArtifactsRepository;
   caseData: CaseDataSource;
   routes: RouteCatalog;
+  documentChecklists: DocumentChecklists;
   runAgent: (input: CaseFileInput, onRunChange: (run: AgentRun) => void) => Promise<CaseFileResult>;
   now: () => Date;
   runStaleSeconds: number;
@@ -72,6 +74,8 @@ const buildInput = (job: StoredJob, data: CaseData, deps: ProcessJobDeps): CaseF
     availableNorms: data.norms,
     availableDocuments: data.documents,
     knownSources: data.sources,
+    caseDocuments: data.caseDocumentTexts,
+    documentChecklists: deps.documentChecklists,
     runId: runIdFor(job.report_id),
     reportId: job.report_id,
   });

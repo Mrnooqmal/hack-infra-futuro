@@ -1,10 +1,30 @@
 # Handoff: adrean
 
 ## Última actualización
-2026-12-06 06:30
+2026-12-06 07:20
 
 ## Herramienta y cuenta en uso
 Claude Code, cuenta de Adrean
+
+## Checklists de documentos en el agente de expediente
+
+Qué se hizo:
+- `config/document-checklists.json` se carga con `src/config/document-checklists.ts` (validado con zod).
+- `services/case-file-agent/document-review.ts`: si el caso tiene documentos subidos, `buildCaseInput` agrega `case_documents` a la entrada del agente con las checklists y, por documento, `checklist_id` (por `identify_by`), `marked_fictional` y `cross_checks`.
+- Los cruces los hace el código. `land.rol` y `land.prc_zone.code` dan `match`, `mismatch`, `not_declared` o `no_case_value`, citando el documento y la fuente del dato del terreno. `land.risks` sale como `reference_only`, con la nota de que no son las áreas de riesgo del PRC. El documento entra a `known_sources` con las líneas comparadas como extracto.
+- Worker: `loadReadyCaseDocumentTexts` lee el texto limpio de los documentos `ready`; `ProcessJobDeps.documentChecklists` trae la configuración.
+- Pipeline: con `--with-case-documents`, `case-files` y `reports` escriben en `data/demo/cip-after/` y no tocan `data/processed/` (tampoco `sources.json`). Ya no hay que mover archivos a mano.
+- Prompt: sección "Revisión de documentos con checklist" en `system.md`.
+- Corrida real de Miraflores con el CIP ficticio (aprobada por el usuario, tope USD 0,3): USD 0,2498, 7 llamadas, `completed`. El paso 3 pasó de `met` a `at_risk`; `missing_data` pide el CIP real, las áreas de riesgo del PRC y, por error del modelo, la fecha y el número (anotado en TASKS).
+
+Cómo probarlo:
+- `npm test -- document-checklists worker-case-documents prompt-rules` en backend.
+- `npm run case-files -w backend/pipeline -- cnc2022-510994 --with-case-documents` y luego `npm run reports -w backend/pipeline -- --with-case-documents` (cuesta una corrida real).
+
+Qué falta:
+- Que el código verifique también fecha y número del CIP (`emisor_fecha_numero`).
+
+Rama: feat/agent-document-checklists
 
 ## Densidad de la zona y paso de riesgo
 
@@ -34,8 +54,8 @@ Qué falta:
 - Bundle de esbuild con la configuración de serverless (CJS, minify, node22): 2,0 MB, 0,63 MB con gzip. unpdf ocupa 1,65 MB y mammoth con sus dependencias unos 0,35 MB. No necesita worker ni archivos en runtime: corrí el bundle con Node 24 y `--permission`, leyendo solo su carpeta y escribiendo solo en /tmp, con los tres formatos.
 - El lector de documentos ahora lee como un solo bloque los documentos sin secciones `ARTICULO`/`Zona`, como un CIP. Antes devolvía cero pasajes.
 - CIP ficticio del rol 2223-21: el contenido está en `backend/test/case-documents/fixtures/cip-ficticio.json`, sacado del art. 1.4.4 de la OGUC y de la Zona V 7 de la ordenanza; lo que no tiene dato público dice "no informado". `npm run fixtures:case-documents -w backend` genera el PDF con texto, el .docx y el PDF escaneado. Necesita LibreOffice, pdftoppm e ImageMagick y lo dice si faltan. Los tres archivos van en el repo.
-- Para la demo, `config/case-documents.json` declara el CIP como documento del caso de Miraflores. Solo con `npm run case-files -w backend/pipeline -- cnc2022-510994 --with-case-documents` se extrae, se guarda en `data/demo/case-documents/` y se le ofrece al agente como `uploaded_document:cnc2022-510994-cip-ficticio`. Sin esa opción la corrida no lo ve.
-- La ficha publicada de Miraflores (`data/processed/`) queda como en main, sin el CIP. La corrida con el CIP es la ficha de demostración del "después" y está en `data/demo/cip-after/` (ficha, entrega, agent-run y texto extraído), que `publish:data` no sube. Si se vuelve a correr con `--with-case-documents`, la entrega y la ficha nuevas se escriben en `data/processed/`: hay que moverlas a `data/demo/cip-after/` antes de publicar.
+- Para la demo, `config/case-documents.json` declara el CIP como documento del caso de Miraflores. Solo con `npm run case-files -w backend/pipeline -- cnc2022-510994 --with-case-documents` se extrae, se guarda en `data/demo/cip-after/case-documents/` y se le ofrece al agente como `uploaded_document:cnc2022-510994-cip-ficticio`. Sin esa opción la corrida no lo ve.
+- La ficha publicada de Miraflores (`data/processed/`) queda como en main, sin el CIP. La corrida con el CIP es la ficha de demostración del "después" y está en `data/demo/cip-after/` (ficha, entrega, agent-run y texto extraído), que `publish:data` no sube. Con `--with-case-documents`, `case-files` y `reports` escriben directo en `data/demo/cip-after/`.
 - Gasto (aprobado por el usuario): dos lecturas reales del CIP escaneado con `claude-haiku-4-5`, de unos USD 0,009 cada una (3.287 tokens de entrada y 1.160 de salida, a precio de lista; ese precio no está en la configuración). Una corrida de Miraflores: USD 0,235, 7 llamadas, 15 pasos, `completed`. El paso del CIP pasó de `unknown` a `met` citando el CIP. El resumen dice que es un documento ficticio que no reemplaza al real.
 
 ### Qué falta

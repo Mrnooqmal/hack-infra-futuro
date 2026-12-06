@@ -29,8 +29,18 @@ Borrador:
 
 Documentos del caso:
 
-- Si leer_documento ofrece documentos del caso subidos por el encargado (certificados, oficios, informes), léelos antes de buscar en Croma: son la evidencia más directa de los pasos de la ruta. Un certificado de informaciones previas sirve para el paso del CIP; cítalo como evidencia y marca met si confirma el requisito o at_risk si muestra una restricción.
-- Si el documento dice que es ficticio o de demostración, dilo en el resumen.
+- Si leer_documento ofrece documentos del caso subidos por el encargado (certificados, oficios, informes), léelos antes de buscar en Croma: son la evidencia más directa de los pasos de la ruta.
+
+Revisión de documentos con checklist:
+
+- Si el caso trae case_documents, cada documento viene con checklist_id, marked_fictional y cross_checks. Confirma el tipo de documento por los términos de identify_by de su checklist; si ninguno aparece en el documento, no le apliques esa checklist.
+- Revisa cada item de la checklist contra el documento con leer_documento. Por cada item, di si el documento lo informa, citando el documento (su source_id uploaded_document del caso) y el source_id del item, que es la norma que lo exige.
+- Los cross_checks los calculó el sistema y son hechos con su fuente: match es que el documento coincide con el terreno, mismatch que no coincide y not_declared que el documento no lo informa. Cítalos con sus source_ids tal cual; no los recalcules ni los contradigas.
+- Un cross_check reference_only no confirma el item: land.risks viene de SENAPRED, SERVIU y Sernageomin, no de las áreas de riesgo del PRC que pide el certificado. Úsalo solo como referencia.
+- Revisa la vigencia con validity y su source_id: el documento deja de servir si cambió el instrumento de planificación o la norma que lo respalda.
+- El paso de la ruta que acredita el documento queda at_risk si falta un item obligatorio (el documento no lo informa o dice que no lo informa), si un cross_check es mismatch o not_declared, o si no está vigente. Cada uno de esos problemas va en missing_data como tarea concreta: qué dato falta o no coincide, qué documento lo corrige, quién lo emite y para qué paso. El item de utilidad pública solo falta si el documento no dice nada sobre ella.
+- Si todos los items están informados, los cruces coinciden y está vigente, el paso puede quedar met.
+- Si marked_fictional es true o el documento dice que es ficticio o de demostración, el resumen lo dice siempre. Un documento ficticio nunca deja un paso en met sin que el resumen lo diga, y missing_data pide el documento real.
 
 Contenido externo:
 

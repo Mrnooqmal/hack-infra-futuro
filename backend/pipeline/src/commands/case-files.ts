@@ -10,10 +10,12 @@ import { LANDS_OUTPUT, SETTLEMENTS_OUTPUT, SOURCES_OUTPUT } from '../constants/s
 import {
   WITH_CASE_DOCUMENTS_FLAG,
   AGENT_RUN_ID_PREFIX,
-  AGENT_RUNS_DIR,
-  CASE_FILE_DELIVERIES_DIR,
+  AGENT_RUNS_SUBDIR,
+  CASE_FILE_DELIVERIES_SUBDIR,
   CASE_FILE_DEMO_CONFIG,
   CASE_FILE_SYSTEM_PROMPT,
+  DEMO_CIP_AFTER_DIR,
+  PROCESSED_DIR,
   REPORT_ID_PREFIX,
 } from '../constants/case-files.ts';
 import { queryCroma } from '../integrations/croma/client.ts';
@@ -28,6 +30,7 @@ import {
   type TemplateId,
 } from '../sources/procedure-templates.ts';
 import { loadAgentConfig } from '../../../src/config/agent.ts';
+import { loadDocumentChecklists } from '../../../src/config/document-checklists.ts';
 import { MAX_RESULTS_PER_SEARCH } from '../../../src/constants/case-file-agent.ts';
 import { createAnthropicClient } from '../../../src/integrations/anthropic/client.ts';
 import { createCromaLegalResearch } from '../../../src/integrations/croma/legal-research.ts';
@@ -75,7 +78,7 @@ const compactTimestamp = (date: Date): string => date.toISOString().replace(/[-:
 
 const cacheDir = (): string => dataPath(...CACHE_DIR);
 
-const NO_CASE_DOCUMENTS: CaseDocuments = { sources: [], texts: new Map() };
+const NO_CASE_DOCUMENTS: CaseDocuments = { sources: [], texts: new Map(), documents: [] };
 
 const legalResearchPort = (
   sources: Source[],
@@ -100,7 +103,20 @@ const documentSources = (known: Source[]): Source[] =>
 const availableDocuments = (documents: Source[]) =>
   documents.map((source) => ({ slug: documentSlug(source), title: source.title }));
 
-const agentRunPath = (runId: string): string => join(dataPath(...AGENT_RUNS_DIR), `${runId}.json`);
+interface OutputDirs {
+  agentRuns: string;
+  deliveries: string;
+  updatesSources: boolean;
+}
+
+const outputDirs = (withCaseDocuments: boolean): OutputDirs => {
+  const root = withCaseDocuments ? DEMO_CIP_AFTER_DIR : PROCESSED_DIR;
+  return {
+    agentRuns: dataPath(...root, AGENT_RUNS_SUBDIR),
+    deliveries: dataPath(...root, CASE_FILE_DELIVERIES_SUBDIR),
+    updatesSources: !withCaseDocuments,
+  };
+};
 
 const newSources = (incoming: Source[]): Source[] => {
   const existing = new Set(readJson<Source[]>(dataPath(...SOURCES_OUTPUT)).map((s) => s.id));
@@ -114,6 +130,7 @@ const runDemoCase = async (
   deps: CaseFileDeps,
   readScannedPdf: ReadScannedPdf | null,
 ): Promise<void> => {
+  const output = outputDirs(readScannedPdf !== null);
   const settlements = byId(featureProperties<Settlement>(SETTLEMENTS_OUTPUT));
   const lands = byId(featureProperties<Land>(LANDS_OUTPUT));
   const sources = readJson<Source[]>(dataPath(...SOURCES_OUTPUT));
@@ -140,25 +157,28 @@ const runDemoCase = async (
     availableNorms: await listCachedNorms(cacheDir()),
     availableDocuments: availableDocuments([...documents, ...caseDocuments.sources]),
     knownSources: sources,
+    caseDocuments: caseDocuments.documents,
+    documentChecklists: loadDocumentChecklists(),
     runId: `${AGENT_RUN_ID_PREFIX}-${demoCase.settlement_id}-${compactTimestamp(deps.now())}`,
     reportId: `${REPORT_ID_PREFIX}-${demoCase.settlement_id}`,
   });
-  mkdirSync(dataPath(...AGENT_RUNS_DIR), { recursive: true });
-  mkdirSync(dataPath(...CASE_FILE_DELIVERIES_DIR), { recursive: true });
+  mkdirSync(output.agentRuns, { recursive: true });
+  mkdirSync(output.deliveries, { recursive: true });
+  const agentRunPath = (runId: string): string => join(output.agentRuns, `${runId}.json`);
   const result = await runCaseFileAgent(input, {
     ...deps,
     port: legalResearchPort(documents, caseDocuments),
     onRunChange: (run) => writeJson(agentRunPath(run.id), run),
   });
   writeJson(agentRunPath(result.run.id), result.run);
-  writeJson(join(dataPath(...CASE_FILE_DELIVERIES_DIR), `${demoCase.settlement_id}.json`), {
+  writeJson(join(output.deliveries, `${demoCase.settlement_id}.json`), {
     settlement_id: demoCase.settlement_id,
     land_id: demoCase.land_id,
     agent_run_id: result.run.id,
     delivery: result.delivery,
   });
   const added = newSources(result.sources);
-  const totalSources = upsertSources(added);
+  const totalSources = output.updatesSources ? upsertSources(added) : null;
   console.log(
     JSON.stringify({
       settlement_id: demoCase.settlement_id,

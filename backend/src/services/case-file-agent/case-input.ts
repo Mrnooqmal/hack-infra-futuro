@@ -1,5 +1,7 @@
 import type { Evaluation, Land, Settlement, Source } from '@hif/contracts';
+import type { DocumentChecklists } from '../../config/document-checklists';
 import { buildDraftFacts } from './draft-facts';
+import { reviewCaseDocuments, type CaseDocumentText } from './document-review';
 import {
   eligibleCandidateCount,
   rulesEngineSource,
@@ -18,6 +20,8 @@ export interface CaseSelection {
   availableNorms: AvailableNorm[];
   availableDocuments: AvailableDocument[];
   knownSources: Source[];
+  caseDocuments?: CaseDocumentText[];
+  documentChecklists?: DocumentChecklists;
   runId: string;
   reportId: string;
 }
@@ -77,10 +81,21 @@ const referencedSourceIds = (value: unknown): string[] => {
 };
 
 export const buildCaseInput = (selection: CaseSelection): CaseFileInput => {
+  const documentsReview = reviewCaseDocuments(
+    selection.caseDocuments ?? [],
+    selection.documentChecklists ?? {},
+    selection.land,
+  );
   const caseContext = {
     settlement: settlementContext(selection.settlement),
     land: selection.land && landContext(selection.land),
     engine: selection.evaluation && engineContext(selection.evaluation),
+    ...(documentsReview && {
+      case_documents: {
+        checklists: documentsReview.checklists,
+        documents: documentsReview.documents,
+      },
+    }),
   };
   const referenced = new Set(referencedSourceIds(caseContext));
   return {
@@ -97,6 +112,7 @@ export const buildCaseInput = (selection: CaseSelection): CaseFileInput => {
       ...selection.routeSources,
       ...(selection.evaluation ? [rulesEngineSource(selection.evaluation)] : []),
       ...selection.knownSources.filter((source) => referenced.has(source.id)),
+      ...(documentsReview?.sources ?? []),
     ],
     draft_facts: buildDraftFacts(selection.settlement, selection.land, selection.evaluation),
   };
