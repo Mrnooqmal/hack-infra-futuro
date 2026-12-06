@@ -17,9 +17,13 @@ export const MAX_RESULTS_PER_SEARCH = 5;
 
 export const MAX_STEP_SUMMARY_CHARS = 500;
 
+export const MAX_DELIVERY_ATTEMPTS = 3;
+
 export const AGENT_EFFORT_LEVELS = ['low', 'medium', 'high', 'xhigh', 'max'] as const;
 
 export const EXTERNAL_CONTENT_TAG = 'contenido_externo';
+
+export const STATUSES_REQUIRING_EVIDENCE: readonly string[] = ['met', 'at_risk'];
 
 export const CASE_FILE_TOOL_NAMES = {
   searchDictamenes: 'buscar_dictamenes',

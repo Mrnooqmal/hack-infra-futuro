@@ -2,14 +2,19 @@ import Anthropic from '@anthropic-ai/sdk';
 import type { BetaMessage } from '@anthropic-ai/sdk/resources/beta/messages/messages';
 import type { AgentRun, Source } from '@hif/contracts';
 import type { AgentConfig } from '../../config/agent';
-import { MAX_STEP_SUMMARY_CHARS } from '../../constants/case-file-agent';
+import { MAX_DELIVERY_ATTEMPTS, MAX_STEP_SUMMARY_CHARS } from '../../constants/case-file-agent';
 import { RUN_MESSAGES } from '../../constants/case-file-agent-messages';
 import { checkContract } from '../../schemas/contracts';
 import { createAgentRunRecorder, type AgentRunRecorder } from './agent-run-recorder';
-import type { LegalResearchPort } from './legal-research-port';
 import { checkCitations } from './citation-validator';
+import type { LegalResearchPort } from './legal-research-port';
 import { createSourceRegistry, type SourceRegistry } from './source-registry';
 import { stopOutcome, type StopOutcome } from './stop-handling';
+import {
+  deliverReportTool,
+  type CaseFileDelivery,
+  type ProcedureRoute,
+} from './tools/deliver-report';
 import { buildLegalTools } from './tools/legal-tools';
 import { priceFor, usageDelta, type ModelPrice } from './usage-cost';
 
@@ -21,6 +26,8 @@ export interface CaseFileInput {
   settlement_id: string;
   land_id: string | null;
   case_context: Record<string, CaseContextValue>;
+  route: ProcedureRoute | null;
+  route_sources: Source[];
 }
 
 export interface CaseFileDeps {
@@ -34,7 +41,17 @@ export interface CaseFileDeps {
 
 export interface CaseFileResult {
   run: AgentRun;
+  delivery: CaseFileDelivery | null;
   sources: Source[];
+}
+
+interface Session {
+  input: CaseFileInput;
+  deps: CaseFileDeps;
+  registry: SourceRegistry;
+  recorder: AgentRunRecorder;
+  price: ModelPrice;
+  delivery: CaseFileDelivery | null;
 }
 
 const NO_DELIVERY: StopOutcome = { status: 'failed', summary: RUN_MESSAGES.noDelivery };
@@ -46,29 +63,48 @@ const UNEXPECTED_FAILURE: StopOutcome = {
   summary: RUN_MESSAGES.unexpectedFailure,
 };
 
+const routeForModel = (route: ProcedureRoute | null) =>
+  route && {
+    template_id: route.template_id,
+    steps: route.steps.map(
+      ({ order, title, requirement, responsible, legal_basis_source_ids }) => ({
+        order,
+        title,
+        requirement,
+        responsible,
+        legal_basis_source_ids,
+      }),
+    ),
+  };
+
 const userMessage = (input: CaseFileInput): string =>
   [
     RUN_MESSAGES.caseIntro,
     JSON.stringify(
-      { settlement_id: input.settlement_id, land_id: input.land_id, ...input.case_context },
+      {
+        settlement_id: input.settlement_id,
+        land_id: input.land_id,
+        ...input.case_context,
+        procedure_route: routeForModel(input.route),
+      },
       null,
       2,
     ),
   ].join('\n');
 
 const recordPlanText = (message: BetaMessage, recorder: AgentRunRecorder): void => {
-  message.content
-    .filter((block) => block.type === 'text' && block.text.trim())
-    .forEach((block) =>
+  message.content.forEach((block) => {
+    if (block.type === 'text' && block.text.trim()) {
       recorder.addStep({
         kind: 'plan',
-        summary: block.type === 'text' ? block.text.trim().slice(0, MAX_STEP_SUMMARY_CHARS) : '',
+        summary: block.text.trim().slice(0, MAX_STEP_SUMMARY_CHARS),
         tool: null,
         input: null,
         source_ids: [],
         result: 'ok',
-      }),
-    );
+      });
+    }
+  });
 };
 
 const recordOutcome = (recorder: AgentRunRecorder, outcome: StopOutcome): AgentRun => {
@@ -94,51 +130,57 @@ const assertValidRun = (run: AgentRun): AgentRun => {
   return run;
 };
 
-const toolRunnerParams = (
-  input: CaseFileInput,
-  deps: CaseFileDeps,
-  registry: SourceRegistry,
-  recorder: AgentRunRecorder,
-) => ({
-  model: deps.config.reportModel,
-  max_tokens: deps.config.maxTokens,
-  max_iterations: deps.config.maxToolCalls + 1,
+const tools = (session: Session) => [
+  ...buildLegalTools({
+    port: session.deps.port,
+    registry: session.registry,
+    recorder: session.recorder,
+    now: session.deps.now,
+  }),
+  deliverReportTool({
+    registry: session.registry,
+    recorder: session.recorder,
+    route: session.input.route,
+    onDelivered: (delivery) => {
+      session.delivery = delivery;
+    },
+  }),
+];
+
+const toolRunnerParams = (session: Session) => ({
+  model: session.deps.config.reportModel,
+  max_tokens: session.deps.config.maxTokens,
+  max_iterations: session.deps.config.maxToolCalls + MAX_DELIVERY_ATTEMPTS + 1,
   thread: false as const,
   thinking: { type: 'adaptive' as const },
-  output_config: { effort: deps.config.effort },
+  output_config: { effort: session.deps.config.effort },
   cache_control: { type: 'ephemeral' as const },
-  system: deps.systemPrompt,
-  tools: buildLegalTools({ port: deps.port, registry, recorder, now: deps.now }),
-  messages: [{ role: 'user' as const, content: userMessage(input) }],
+  system: session.deps.systemPrompt,
+  tools: tools(session),
+  messages: [{ role: 'user' as const, content: userMessage(session.input) }],
 });
 
-const drive = async (
-  input: CaseFileInput,
-  deps: CaseFileDeps,
-  registry: SourceRegistry,
-  recorder: AgentRunRecorder,
-  price: ModelPrice,
-): Promise<AgentRun> => {
-  const runner = deps.client.beta.messages.toolRunner(
-    toolRunnerParams(input, deps, registry, recorder),
-  );
+const drive = async (session: Session): Promise<AgentRun> => {
+  const runner = session.deps.client.beta.messages.toolRunner(toolRunnerParams(session));
   for await (const message of runner) {
-    recorder.addUsage(usageDelta(message.usage, price));
-    recordPlanText(message, recorder);
-    const outcome = stopOutcome(message, recorder, deps.config.maxToolCalls);
+    session.recorder.addUsage(usageDelta(message.usage, session.price));
+    if (session.delivery) {
+      return session.recorder.finish('completed');
+    }
+    recordPlanText(message, session.recorder);
+    const outcome = stopOutcome(message, session.recorder, session.deps.config.maxToolCalls);
     if (outcome) {
-      return recordOutcome(recorder, outcome);
+      return recordOutcome(session.recorder, outcome);
     }
   }
-  return recordOutcome(recorder, NO_DELIVERY);
+  return session.delivery
+    ? session.recorder.finish('completed')
+    : recordOutcome(session.recorder, NO_DELIVERY);
 };
 
-export const runCaseFileAgent = async (
-  input: CaseFileInput,
-  deps: CaseFileDeps,
-): Promise<CaseFileResult> => {
-  const price = priceFor(deps.config.reportModel);
+const startSession = (input: CaseFileInput, deps: CaseFileDeps): Session => {
   const registry = createSourceRegistry();
+  input.route_sources.forEach(registry.capture);
   const recorder = createAgentRunRecorder(
     {
       id: input.run_id,
@@ -150,12 +192,32 @@ export const runCaseFileAgent = async (
     },
     { now: deps.now, onChange: deps.onRunChange },
   );
-  const run = await drive(input, deps, registry, recorder, price).catch((error: unknown) => {
+  return {
+    input,
+    deps,
+    registry,
+    recorder,
+    price: priceFor(deps.config.reportModel),
+    delivery: null,
+  };
+};
+
+export const runCaseFileAgent = async (
+  input: CaseFileInput,
+  deps: CaseFileDeps,
+): Promise<CaseFileResult> => {
+  const session = startSession(input, deps);
+  const run = await drive(session).catch((error: unknown) => {
     if (error instanceof Anthropic.APIError) {
-      return recordOutcome(recorder, API_FAILURE);
+      return recordOutcome(session.recorder, API_FAILURE);
     }
-    recordOutcome(recorder, UNEXPECTED_FAILURE);
+    recordOutcome(session.recorder, UNEXPECTED_FAILURE);
     throw error;
   });
-  return { run: assertValidRun(run), sources: citableSources(registry) };
+  const delivered = run.status === 'completed' ? session.delivery : null;
+  return {
+    run: assertValidRun(run),
+    delivery: delivered,
+    sources: delivered?.sources ?? citableSources(session.registry),
+  };
 };

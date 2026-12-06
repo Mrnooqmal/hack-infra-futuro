@@ -39,11 +39,11 @@ const slug = (value: string): string =>
     .replace(/^-|-$/g, '');
 
 const dictamenSource = (hit: DictamenHit, retrievedAt: string): CapturedSource => ({
-  id: sourceIdFor('contraloria_dictamen', hit.number),
+  id: sourceIdFor('contraloria_dictamen', hit.id),
   type: 'contraloria_dictamen',
   title: hit.title,
   url: hit.url,
-  reference: hit.number,
+  reference: SOURCE_TITLES.dictamenReference(hit.number, hit.year),
   excerpt: clipExcerpt(hit.text),
   data_date: hit.date,
   retrieved_at: retrievedAt,

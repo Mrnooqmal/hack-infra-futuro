@@ -20,5 +20,14 @@
       "slug": "Identificador del documento cargado",
       "consulta": "Qué buscar dentro del documento"
     }
+  },
+  "entregar_ficha": {
+    "description": "Entrega el resultado final: resumen, capa legal, revisión de cada paso de la ruta y datos faltantes. Solo puedes citar source_id devueltos por las herramientas en esta ejecución o los de la base legal de la ruta. El título, el requisito y el responsable de cada paso los pone el sistema: tú entregas solo status y evidence_source_ids por order.",
+    "fields": {
+      "summary": "Resumen para el encargado de suelo, en dos a cuatro frases, con sus fuentes",
+      "legal_layer": "Afirmaciones legales: dictámenes, fallos y normas que afectan el caso, cada una con sus fuentes",
+      "route_review": "Un elemento por cada paso de la ruta, con su order. Los status met y at_risk exigen evidence_source_ids",
+      "missing_data": "Datos que faltan para decidir, en texto para el usuario"
+    }
   }
 }

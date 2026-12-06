@@ -1,5 +1,7 @@
 export interface DictamenHit {
+  id: string;
   number: string;
+  year: number;
   title: string;
   date: string | null;
   url: string | null;
@@ -29,6 +31,8 @@ export interface DocumentPassage {
   location: string | null;
   text: string;
 }
+
+export type CromaLegalResearch = Omit<LegalResearchPort, 'readDocument'>;
 
 export interface LegalResearchPort {
   searchDictamenes: (query: string) => Promise<DictamenHit[]>;

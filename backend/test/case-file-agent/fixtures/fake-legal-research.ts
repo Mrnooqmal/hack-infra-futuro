@@ -7,7 +7,9 @@ export const fakeLegalResearch = (
 ): LegalResearchPort => ({
   searchDictamenes: async () => [
     {
-      number: 'E000001N26',
+      id: 'E000001N26',
+      number: 'E1',
+      year: 2026,
       title: 'Dictamen ficticio sobre destinación de inmuebles fiscales',
       date: '2026-01-15',
       url: null,

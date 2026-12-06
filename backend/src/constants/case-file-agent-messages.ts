@@ -45,7 +45,46 @@ export const TOOL_STEP_MESSAGES = {
 } as const;
 
 export const SOURCE_TITLES = {
+  dictamen: (number: string, year: number): string =>
+    `Dictamen ${number}/${year} de la Contraloría`,
+  dictamenReference: (number: string, year: number): string => `${number}/${year}`,
+  ruling: (court: string, rol: string | null): string =>
+    rol ? `Fallo de ${court}, rol ${rol}` : `Fallo de ${court}`,
   article: (normTitle: string, article: string): string => `${normTitle}, artículo ${article}`,
   articleReference: (article: string): string => `art. ${article}`,
   rulingReference: (court: string, rol: string): string => `${court} rol ${rol}`,
+  rulingOutcome: (outcome: string): string => `Resultado: ${outcome}.`,
+} as const;
+
+const STATUS_LABELS: Record<string, string> = {
+  met: 'cumplido',
+  missing: 'falta',
+  at_risk: 'en riesgo',
+  unknown: 'desconocido',
+};
+
+const CITATION_REASONS: Record<string, string> = {
+  not_captured: 'no fue devuelta por ninguna herramienta en esta ejecución',
+  missing_excerpt: 'no tiene texto que respalde la afirmación',
+  out_of_contract: 'no cumple el formato de fuente',
+};
+
+export const DELIVERY_MESSAGES = {
+  citation: (sourceId: string, reason: string): string =>
+    `La fuente ${sourceId} ${CITATION_REASONS[reason] ?? reason}.`,
+  routeOrders: (expected: number[]): string =>
+    expected.length > 0
+      ? `route_review debe revisar exactamente una vez los pasos ${expected.join(', ')}.`
+      : 'route_review debe ir vacío porque este caso no tiene ruta de trámites.',
+  statusWithoutEvidence: (order: number, status: string): string =>
+    `El paso ${order} quedó como ${status} sin evidence_source_ids.`,
+  rejected: (count: number): string =>
+    `Rechazó la entrega de la ficha: ${count} ${count === 1 ? 'problema' : 'problemas'} de citas o de ruta.`,
+  rejectionForModel: (problems: string[]): string =>
+    ['La ficha no se aceptó. Corrige esto y vuelve a entregar:', ...problems].join('\n- '),
+  accepted: (statements: number, steps: number): string =>
+    `Validó la ficha: ${statements} afirmaciones legales y ${steps} pasos revisados, todos con fuentes capturadas.`,
+  acceptedForModel: 'Ficha recibida y validada. Termina sin llamar más herramientas.',
+  stepReviewed: (order: number, title: string, status: string): string =>
+    `Paso ${order}, ${title}: ${STATUS_LABELS[status] ?? status}.`,
 } as const;

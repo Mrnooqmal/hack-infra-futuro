@@ -1,4 +1,5 @@
 import type { BetaMessage } from '@anthropic-ai/sdk/resources/beta/messages/messages';
+import { CASE_FILE_TOOL_NAMES } from '../../constants/case-file-agent';
 import { RUN_MESSAGES } from '../../constants/case-file-agent-messages';
 import type { AgentRunRecorder, AgentRunStatus } from './agent-run-recorder';
 
@@ -7,8 +8,10 @@ export interface StopOutcome {
   summary: string;
 }
 
-const toolCallsIn = (message: BetaMessage): number =>
-  message.content.filter((block) => block.type === 'tool_use').length;
+const researchCallsIn = (message: BetaMessage): number =>
+  message.content.filter(
+    (block) => block.type === 'tool_use' && block.name !== CASE_FILE_TOOL_NAMES.deliverReport,
+  ).length;
 
 const exceedsLimits = (
   message: BetaMessage,
@@ -16,7 +19,7 @@ const exceedsLimits = (
   maxToolCalls: number,
 ): boolean => {
   const { usage, limits } = recorder.snapshot();
-  const pending = toolCallsIn(message);
+  const pending = researchCallsIn(message);
   return (
     usage.cost_usd >= limits.max_cost_usd ||
     (pending > 0 && usage.tool_calls + pending > maxToolCalls)

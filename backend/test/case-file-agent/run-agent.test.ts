@@ -5,6 +5,11 @@ import { runCaseFileAgent, type CaseFileDeps } from '../../src/services/case-fil
 import type { LegalResearchPort } from '../../src/services/case-file-agent/legal-research-port';
 import { checkContract } from '../../src/schemas/contracts';
 import { fakeLegalResearch } from './fixtures/fake-legal-research';
+import {
+  FICTIONAL_ROUTE,
+  FICTIONAL_ROUTE_SOURCES,
+  ROUTE_BASIS_ID,
+} from './fixtures/fictional-route';
 import { scriptedModel, toolUse, type ScriptedTurn } from './fixtures/scripted-model';
 
 const SYSTEM_PROMPT = readFileSync(
@@ -17,7 +22,9 @@ const INPUT = {
   report_id: 'report-ficticio-1',
   settlement_id: 'cnc2022-5109001',
   land_id: '05109-1502-593',
-  case_context: { commune_code: '05109', template_id: 'fiscal_non_residential' },
+  case_context: { commune_code: '05109' },
+  route: FICTIONAL_ROUTE,
+  route_sources: FICTIONAL_ROUTE_SOURCES,
 };
 
 const CONFIG = {
@@ -87,6 +94,7 @@ describe('case file agent runner', () => {
       ['validation', null, 'error'],
     ]);
     expect(sources.map((source) => source.id)).toEqual([
+      ROUTE_BASIS_ID,
       'contraloria_dictamen:E000001N26',
       'court_ruling:corte-de-apelaciones-de-valparaiso:1234-2025',
       'ley_chile:13560:art55',
@@ -216,8 +224,9 @@ describe('case file agent runner', () => {
       { port: fakeLegalResearch({ readDocument }) },
     );
     const { sources } = await result;
-    expect(sources).toHaveLength(1);
-    const excerpt = sources[0]?.excerpt ?? '';
+    const documents = sources.filter((source) => source.type === 'uploaded_document');
+    expect(documents).toHaveLength(1);
+    const excerpt = documents[0]?.excerpt ?? '';
     ['Pasaje A uno', 'Pasaje B uno', 'Pasaje A dos', 'Pasaje B dos'].forEach((text) =>
       expect(excerpt).toContain(text),
     );
