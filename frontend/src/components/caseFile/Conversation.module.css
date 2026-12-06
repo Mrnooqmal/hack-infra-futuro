@@ -1,0 +1,57 @@
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0);
+  max-width: 90%;
+}
+
+.user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.agent {
+  align-self: flex-start;
+}
+
+.author {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.text {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-base);
+  white-space: pre-wrap;
+}
+
+.user .text {
+  background: var(--color-selected-bg);
+}
+
+.agent .text {
+  border: 1px solid var(--color-border);
+}
+
+.pending {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.failed {
+  color: var(--color-danger);
+}

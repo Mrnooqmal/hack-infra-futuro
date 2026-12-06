@@ -54,9 +54,20 @@ const properties = built.map((b) => b.properties);
 
 assertContract('settlement.schema.json', properties, 'settlements');
 
-const entryById = new Map(
-  features.map((f) => [`cnc2022-${Number(f.record.FOLIO_NUM)}`, f.record.AN_CAT ?? null]),
+const recordById = new Map(
+  features.map((f) => [`cnc2022-${Number(f.record.FOLIO_NUM)}`, f.record]),
 );
+
+const catastroExcerptFor = (s: SettlementProperties): string => {
+  const record = recordById.get(s.id);
+  return catastroExcerpt(
+    s.name,
+    s.commune,
+    s.households,
+    s.area_m2 ?? null,
+    record?.AN_CAT ?? null,
+  );
+};
 
 const catastroSources = (items: SettlementProperties[]): SourceRecord[] =>
   items.map((s) =>
@@ -64,7 +75,7 @@ const catastroSources = (items: SettlementProperties[]): SourceRecord[] =>
       id: catastroSourceId(s.id),
       type: 'minvu_catastro',
       reference: s.id.replace('cnc2022-', ''),
-      excerpt: catastroExcerpt(s.name, s.commune, s.households, entryById.get(s.id) ?? null),
+      excerpt: catastroExcerptFor(s),
     }),
   );
 
