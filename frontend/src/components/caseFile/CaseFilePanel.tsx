@@ -9,6 +9,7 @@ import type { SettlementView } from '../map/settlementModel';
 import { Button, Card, IconButton, StatusPill, Tabs, type StatusTone } from '../ui';
 import { AgentTab } from './AgentTab';
 import { Composer } from './Composer';
+import { countUnread } from './documentModel';
 import { DocumentsPane } from './DocumentsPane';
 import { ProcedureRoute } from './ProcedureRoute';
 import { ReportSummary } from './ReportSummary';
@@ -70,6 +71,19 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
   });
 
   const generate = () => caseFile.generate(report?.land_id ?? null);
+  const unread = countUnread(docs.documents, report?.generated_at ?? null);
+  const rerun =
+    caseFile.state.status === 'job' && unread > 0
+      ? {
+          count: unread,
+          loading: caseFile.starting,
+          disabled: busy,
+          onRerun: () => {
+            setTab('agent');
+            generate();
+          },
+        }
+      : null;
   const send = (text: string) => {
     setTab('agent');
     chat.send(text);
@@ -153,7 +167,14 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
               <p className={section.hint}>{TEXTS.caseFile.reportPending}</p>
             ))}
           {tab === 'documents' && (
-            <DocumentsPane documents={docs.documents} onFiles={addFiles} onRemove={docs.remove} />
+            <DocumentsPane
+              documents={docs.documents}
+              loadFailed={docs.loadFailed}
+              rerun={rerun}
+              onFiles={addFiles}
+              onRemove={docs.remove}
+              onReload={docs.refresh}
+            />
           )}
         </div>
         <Composer sending={chat.sending} onSend={send} onFiles={addFiles} />

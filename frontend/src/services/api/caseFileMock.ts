@@ -1,4 +1,14 @@
-import type { AgentRun, Report, ReportJob, Source } from '@hif/contracts';
+import type {
+  AgentRun,
+  CaseDocument,
+  CaseDocumentList,
+  DocumentUploadTicket,
+  Report,
+  ReportJob,
+  Source,
+} from '@hif/contracts';
+import documentListExample from '../../../../docs/CONTRACTS/examples/api-case-document-list.example.json';
+import uploadTicketExample from '../../../../docs/CONTRACTS/examples/api-document-upload-ticket.example.json';
 import { MOCK_AGENT } from '../../constants/caseFile';
 import type { CaseFileApi } from './caseFile';
 
@@ -210,6 +220,24 @@ const buildReport = (settlementId: string, runId: string, at: string): Report =>
 
 type MockRun = { runId: string; startedAt: number };
 
+type MockDocument = CaseDocument & { uploadedAt: number | null };
+
+const exampleDocuments = documentListExample as CaseDocumentList;
+
+const mockDocuments = new Map<string, MockDocument[]>([
+  [
+    exampleDocuments.settlement_id,
+    exampleDocuments.documents.map((doc) => ({ ...doc, uploadedAt: null })),
+  ],
+]);
+
+const withProgress = ({ uploadedAt, ...doc }: MockDocument): CaseDocument => {
+  if (uploadedAt === null) return doc;
+  const readyAt = uploadedAt + MOCK_AGENT.documentProcessingMs;
+  if (Date.now() < readyAt) return { ...doc, status: 'processing', updated_at: toIso(uploadedAt) };
+  return { ...doc, status: 'ready', extraction: 'text', updated_at: toIso(readyAt) };
+};
+
 const runs = new Map<string, MockRun>();
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -290,8 +318,36 @@ export const mockCaseFileApi: CaseFileApi = {
       source_ids: ['ley_chile:ficticio:art1'],
     };
   },
-  uploadDocument: async (_settlementId, file) => {
+  listDocuments: async (settlementId) => (mockDocuments.get(settlementId) ?? []).map(withProgress),
+  registerDocument: async (settlementId, body) => {
+    const now = Date.now();
+    const documentId = crypto.randomUUID();
+    const doc: MockDocument = {
+      ...body,
+      document_id: documentId,
+      settlement_id: settlementId,
+      status: 'pending_upload',
+      extraction: null,
+      pages: null,
+      source_id: `uploaded_document:${settlementId}-${documentId}`,
+      created_at: toIso(now),
+      updated_at: toIso(now),
+      uploadedAt: null,
+    };
+    mockDocuments.set(settlementId, [...(mockDocuments.get(settlementId) ?? []), doc]);
+    return {
+      ...(uploadTicketExample as DocumentUploadTicket),
+      document_id: documentId,
+      upload_headers: { 'Content-Type': body.content_type },
+      expires_at: toIso(now + MOCK_AGENT.uploadTicketTtlMs),
+    };
+  },
+  putDocument: async (ticket) => {
     await delay(MOCK_AGENT.uploadDelayMs);
-    return { id: crypto.randomUUID(), name: file.name, sizeBytes: file.size, status: 'uploaded' };
+    const doc = [...mockDocuments.values()]
+      .flat()
+      .find((item) => item.document_id === ticket.document_id);
+    if (!doc) throw new Error(`Unknown document ${ticket.document_id}`);
+    doc.uploadedAt = Date.now();
   },
 };
