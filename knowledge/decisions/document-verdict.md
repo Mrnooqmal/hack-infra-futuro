@@ -20,7 +20,7 @@ generated:
 - Cada punto de la checklist produce un `document_review_item`. Resultado por punto: `ok` si coincide o está presente; `mismatch` si no coincide con el caso; `missing` si el documento no lo informa; `not_checked` si no hay valor del caso, es solo referencia (riesgos) o el punto no tiene revisión automática. Si un punto reúne varios hechos, gana el peor.
 - Veredicto: `does_not_meet` si hay un `mismatch`; `meets` si todos están `ok`; `meets_with_observations` en otro caso; `unidentified` si no hay checklist (con `items` vacío).
 - Con la checklist actual del CIP, varios puntos no tienen revisión automática (subdivisión, utilidad pública, urbanización, límite urbano, usos, densidad), así que un CIP real queda en `meets_with_observations`. `meets` solo aparece cuando cada punto de la checklist tiene revisión automática y resulta `ok`.
-- `step_ids` queda vacío: `config/document-checklists.json` y `config/procedure-templates.json` no vinculan el tipo de documento con pasos de la ruta, y no se infiere. Falta definir el vínculo (pendiente de decisión).
+- `step_ids` sale de `step_keys` de la checklist (ver [decisions/document-verdict-report-refresh](document-verdict-report-refresh.md)); sin checklist identificada queda vacío.
 
 ## Terreno
 

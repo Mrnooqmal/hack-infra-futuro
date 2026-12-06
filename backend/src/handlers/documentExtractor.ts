@@ -13,12 +13,22 @@ import { createCaseDocumentsRepository } from '../repositories/case-documents-re
 import { createS3DocumentObjectStore } from '../repositories/document-object-store';
 import { createS3ObjectStore } from '../repositories/object-store';
 import { createPublishedData } from '../repositories/published-data-repository';
+import { createReportJobsQuery } from '../repositories/report-jobs-repository';
+import { createS3VersionedObjectStore } from '../repositories/versioned-object-store';
 import { createCaseLandLoader } from '../services/case-documents/case-land';
+import { updateReportFromDocuments } from '../services/report-updates/update-report-from-documents';
 import { lazy } from '../services/report-worker/lazy';
 import { createDocumentExtractorHandler } from './document-extractor-handler';
 
 const settings = loadDocumentExtractorConfig();
 const logger = createLogger({ component: LOG_COMPONENTS.documentExtractor });
+const s3 = new S3Client({});
+const dynamo = DynamoDBDocumentClient.from(new DynamoDBClient({}));
+const documents = createCaseDocumentsRepository({ client: dynamo, tableName: settings.tableName });
+const published = createPublishedData({
+  store: createS3ObjectStore({ client: s3, bucket: settings.publishedDataBucketName }),
+  prefix: settings.publishedDataPrefix,
+});
 
 const scannedPdfReader = lazy(async () =>
   createScannedPdfReader({
@@ -33,25 +43,25 @@ const scannedPdfReader = lazy(async () =>
 export const handler: (event: SQSEvent) => Promise<SQSBatchResponse> =
   createDocumentExtractorHandler(
     {
-      documents: createCaseDocumentsRepository({
-        client: DynamoDBDocumentClient.from(new DynamoDBClient({})),
-        tableName: settings.tableName,
-      }),
-      objects: createS3DocumentObjectStore({
-        client: new S3Client({}),
-        bucket: settings.artifactsBucketName,
-      }),
+      documents,
+      objects: createS3DocumentObjectStore({ client: s3, bucket: settings.artifactsBucketName }),
       checklists: loadDocumentChecklists(),
-      loadLand: createCaseLandLoader({
-        published: createPublishedData({
-          store: createS3ObjectStore({
-            client: new S3Client({}),
-            bucket: settings.publishedDataBucketName,
+      loadLand: createCaseLandLoader({ published, landIds: loadDemoLandIds() }),
+      updateReport: (settlementId) =>
+        updateReportFromDocuments(settlementId, {
+          jobs: createReportJobsQuery({
+            client: dynamo,
+            tableName: settings.reportsTableName,
+            settlementIndexName: settings.reportsSettlementIndexName,
+            pageSize: settings.reportsQueryPageSize,
           }),
-          prefix: settings.publishedDataPrefix,
+          documents,
+          store: createS3VersionedObjectStore({ client: s3, bucket: settings.artifactsBucketName }),
+          reportsPrefix: settings.reportsPrefix,
+          knownSources: published.sources,
+          now: () => new Date(),
+          logger,
         }),
-        landIds: loadDemoLandIds(),
-      }),
       readScannedPdf: async (bytes) => (await scannedPdfReader())(bytes),
       documentsPrefix: settings.documentsPrefix,
       maxBytes: settings.maxBytes,

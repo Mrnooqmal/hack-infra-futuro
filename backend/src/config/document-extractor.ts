@@ -11,6 +11,10 @@ const KEYS = [
   'ANTHROPIC_API_KEY_PARAMETER_NAME',
   'PUBLISHED_DATA_BUCKET_NAME',
   'PUBLISHED_DATA_PREFIX',
+  'REPORTS_TABLE_NAME',
+  'REPORTS_SETTLEMENT_INDEX_NAME',
+  'REPORTS_QUERY_PAGE_SIZE',
+  'REPORTS_PREFIX',
 ] as const;
 
 export interface DocumentExtractorConfig {
@@ -24,6 +28,10 @@ export interface DocumentExtractorConfig {
   anthropicKeyParameterName: string;
   publishedDataBucketName: string;
   publishedDataPrefix: string;
+  reportsTableName: string;
+  reportsSettlementIndexName: string;
+  reportsQueryPageSize: number;
+  reportsPrefix: string;
 }
 
 export const loadDocumentExtractorConfig = (
@@ -44,5 +52,12 @@ export const loadDocumentExtractorConfig = (
     anthropicKeyParameterName: values.ANTHROPIC_API_KEY_PARAMETER_NAME,
     publishedDataBucketName: values.PUBLISHED_DATA_BUCKET_NAME,
     publishedDataPrefix: values.PUBLISHED_DATA_PREFIX,
+    reportsTableName: values.REPORTS_TABLE_NAME,
+    reportsSettlementIndexName: values.REPORTS_SETTLEMENT_INDEX_NAME,
+    reportsQueryPageSize: positiveInteger(
+      'REPORTS_QUERY_PAGE_SIZE',
+      values.REPORTS_QUERY_PAGE_SIZE,
+    ),
+    reportsPrefix: values.REPORTS_PREFIX,
   };
 };

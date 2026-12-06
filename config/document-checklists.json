@@ -6,6 +6,7 @@
       "title": "Certificado de informaciones previas",
       "issuer": "Dirección de Obras Municipales (o SEREMI de Vivienda y Urbanismo si la municipalidad no tiene DOM)",
       "identify_by": ["certificado de informaciones previas", "C.I.P.", "formulario 5.2"],
+      "step_keys": ["confirm_residential_use", "confirm_current_land_use"],
       "validity": {
         "rule": "Mantiene su validez mientras no entren en vigencia modificaciones al instrumento de planificación territorial o a las disposiciones legales o reglamentarias que afecten las normas urbanísticas aplicables al predio.",
         "source_id": "uploaded_document:oguc-art1.4.4"
@@ -76,6 +77,7 @@
         "ficha catastral",
         "calificación del inmueble fiscal"
       ],
+      "step_keys": ["confirm_fiscal_ownership"],
       "validity": {
         "rule": "La ley no fija plazo de vigencia para la calificación. Habilita al MINVU para solicitar la transferencia del terreno mientras siga siendo fiscal, lo que se confirma con el certificado de dominio vigente.",
         "source_id": "ley_chile:1176603:art14"
@@ -125,6 +127,7 @@
       "title": "Certificado de dominio vigente",
       "issuer": "Conservador de Bienes Raíces de la comuna",
       "identify_by": ["certificado de dominio vigente", "dominio vigente"],
+      "step_keys": ["confirm_fiscal_ownership", "title_study"],
       "validity": {
         "rule": "Ninguna norma cargada fija su vigencia. Certifica el dominio a la fecha de emisión; cada trámite que lo pide fija la antigüedad máxima que acepta.",
         "note": "Sin norma cargada: el Reglamento del Registro Conservatorio de Bienes Raíces no está en data/documents. Punto de práctica registral, sin fuente citada."
@@ -177,6 +180,7 @@
         "factibilidad de dación de servicios",
         "factibilidad de agua potable"
       ],
+      "step_keys": ["sanitary_feasibility"],
       "validity": {
         "rule": "La OGUC lo exige junto a la solicitud del permiso de edificación de obra nueva. Ninguna norma cargada fija su vigencia; se revisa el plazo que indique el propio certificado.",
         "source_id": "uploaded_document:oguc-art5.1.6"
@@ -225,6 +229,7 @@
       "title": "Permiso de edificación",
       "issuer": "Dirección de Obras Municipales",
       "identify_by": ["permiso de edificación", "permiso de obra nueva"],
+      "step_keys": ["building_permit", "stay_building_permit"],
       "validity": {
         "rule": "Caduca automáticamente a los tres años de concedido si las obras no se iniciaron o permanecieron paralizadas durante ese lapso.",
         "source_id": "uploaded_document:oguc-art1.4.17"
