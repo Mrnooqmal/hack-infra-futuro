@@ -80,8 +80,29 @@ describe('document verdict at the end of the extraction', () => {
     ).toEqual(['ok', 'ok', 'ok']);
   });
 
-  it('meets with observations on the full checklist because some cross-checks are not implemented yet', async () => {
+  it('meets on the full checklist when every code check is ok and leaves the rest to a person', async () => {
     const extractor = cipExtractor();
+    await run(extractor);
+    const review = stored(extractor)?.review;
+    expect(review?.verdict).toBe('meets');
+    expect(review?.items).toHaveLength(10);
+    expect(review?.items.some((item) => item.result === 'mismatch')).toBe(false);
+    expect(
+      review?.items.filter((item) => item.check === 'code').every((item) => item.result === 'ok'),
+    ).toBe(true);
+    expect(review?.items.find((item) => item.id === 'subdivision_minima')).toMatchObject({
+      check: 'person',
+      result: 'not_checked',
+    });
+  });
+
+  it('meets with observations when a code check has no value in the document', async () => {
+    const extractor = cipExtractor({
+      land: {
+        ...CIP_LAND,
+        prc_zone: CIP_LAND.prc_zone ? { ...CIP_LAND.prc_zone, max_density_hab_ha: null } : null,
+      },
+    });
     await run(extractor);
     const review = stored(extractor)?.review;
     expect(review?.verdict).toBe('meets_with_observations');
@@ -89,11 +110,6 @@ describe('document verdict at the end of the extraction', () => {
       check: 'code',
       result: 'not_checked',
     });
-    expect(review?.items).toHaveLength(10);
-    expect(review?.items.some((item) => item.result === 'mismatch')).toBe(false);
-    expect(review?.items.find((item) => item.id === 'subdivision_minima')?.result).toBe(
-      'not_checked',
-    );
   });
 
   it('does not meet when the document rol is not the land rol', async () => {
@@ -205,6 +221,6 @@ describe('GET /documents with the verdict', () => {
       ),
     );
     expect(checkContract('case-document-list', body).valid).toBe(true);
-    expect(JSON.stringify(body)).toContain('meets_with_observations');
+    expect(JSON.stringify(body)).toContain('"verdict":"meets"');
   });
 });
