@@ -36,6 +36,7 @@ Decisiones:
 18. Los textos oficiales completos (ordenanzas, decretos) se suben con cada nombre de persona reemplazado por su cargo, también el de quienes firman.
 19. Si un código de zona del PRC se repite en sectores distintos, el id de la fuente lleva el sector: `prc:<comuna>:<zona>.<sector>`.
 20. El catastro MINVU 2026 se cruza con los ids de 2022 y puede fijar `land_ownership: fiscal` y `policy_status: radicacion_in_progress`, siempre con su fuente.
+21. Las cifras del motor se citan como `rules_engine:<rules_version>:<settlement_id>`, con el resultado en `excerpt`.
 
 ## Relaciones
 

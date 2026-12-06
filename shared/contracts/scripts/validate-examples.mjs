@@ -10,6 +10,8 @@ const SPECIAL_TARGETS = {
   'api-error': 'api.schema.json#/$defs/error',
   'api-report-job': 'api.schema.json#/$defs/report_job',
   'report-insufficient': 'report.schema.json',
+  'api-document-upload-ticket': 'api.schema.json#/$defs/document_upload_ticket',
+  'api-case-document-list': 'api.schema.json#/$defs/case_document_list',
 };
 
 const ajv = new Ajv2020({ strict: false, allErrors: true });

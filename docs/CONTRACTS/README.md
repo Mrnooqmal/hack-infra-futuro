@@ -58,6 +58,7 @@ En `examples/` hay un ejemplo ficticio y válido por esquema. P3 y P4 los usan c
 | `uploaded_document` | `uploaded_document:<slug>` | `uploaded_document:ordenanza-prc-vina` |
 | `web` | `web:<organismo>-<conjunto>`, en minúsculas y con guiones | `web:serviu-riesgo-incendios-amv` |
 | `manual` | `manual:<slug>` | `manual:dato-faltante` |
+| `rules_engine` | `rules_engine:<rules_version>:<settlement_id>` | `rules_engine:0.2.0:cnc2022-5109001` |
 
 El rol de una causa se repite entre tribunales; por eso el tribunal va en el id. Las normas se citan por artículo, no por ley completa. Si Ley Chile nombra el artículo con palabras (artículos transitorios o de leyes misceláneas), `<n>` es ese nombre en minúsculas: `ley_chile:1176603:artcuarto`. En fuentes de tipo `contraloria_dictamen`, `court_ruling`, `ley_chile` y `uploaded_document`, `excerpt` es obligatorio: toda afirmación legal de la ficha queda respaldada por un texto citable.
 
@@ -100,6 +101,18 @@ El rol de una causa se repite entre tribunales; por eso el tribunal va en el id.
 - Una norma o documento oficial que llega como texto completo (por ejemplo, la ordenanza del PRC extraída con Croma) se sube al repo solo en versión limpia: cada nombre de persona, incluidos quienes firman, se reemplaza por su cargo (`[alcalde]`, `[secretario municipal]`). La respuesta original de Croma queda fuera del repo.
 - Los documentos que carga el equipo (ordenanza, oficios, informes) se guardan en el bucket de artefactos, bajo el prefijo de evidencias, y se registran como fuente `uploaded_document:<slug>`.
 
+## Documentos del caso
+
+- El encargado sube documentos del caso (certificados, oficios, informes) para que el agente los lea y los cite. Formatos: PDF (con texto o escaneado), Word `.docx`, texto y Markdown. El tamaño máximo sale de la configuración.
+- Flujo: `POST .../documents` registra el documento y devuelve una URL firmada; el navegador sube el archivo directo a S3 con un `PUT`; la llegada del archivo dispara la extracción; `GET .../documents` muestra el estado (`pending_upload`, `processing`, `ready`, `failed`). Con `ready`, "Volver a ejecutar" la ficha hace que el agente lo lea.
+- Extracción: el texto del PDF y del Word se extrae con código. Si el PDF es una imagen, lo lee el modelo de extracción (`ANTHROPIC_MODEL_EXTRACT`) con la instrucción de devolver solo el texto y reemplazar cada nombre de persona y RUT por su rol. En los dos casos, el texto pasa por la misma limpieza de nombres y RUT del agente antes de guardarse.
+- El original queda cifrado en el bucket de artefactos, bajo el prefijo de evidencias; el texto limpio, junto a él. El agente y los logs solo ven el texto limpio. La fuente es `uploaded_document:<settlement_id>-<document_id>`, con `excerpt` del pasaje citado.
+- Solo para los campamentos de la demo, igual que `POST /api/reports`. `.doc` antiguo, planillas e imágenes sueltas quedan fuera.
+
+## Resultados del motor como fuente
+
+- Las cifras que calcula el motor (recomendación, hogares cubiertos y faltantes) se citan como `rules_engine:<rules_version>:<settlement_id>`, con `excerpt` que dice el resultado (por ejemplo, "cubre 68 de 88 hogares; faltan 20"). Así una afirmación sobre cobertura no cita el catastro ni la zona como si fueran su origen.
+
 ## Acta de decisión y hash
 
 - El frontend envía `decision-request`. El servidor asigna `id`, calcula `content_hash` y guarda `decision`.
@@ -115,6 +128,9 @@ El rol de una causa se repite entre tribunales; por eso el tribunal va en el id.
 | `GET /api/decisions/{id}` | | 200 `decision.schema.json` o 404 `error` |
 | `POST /api/voice/query` | `voice_query_request` | 200 `voice_query_response` |
 | `GET /api/agent-runs/{id}` | | 200 `agent-run.schema.json` o 404 `error` |
+| `POST /api/case-files/{settlementId}/documents` | `document_upload_request` | 201 `document_upload_ticket` |
+| `PUT <upload_url>` (S3, directo desde el navegador) | el archivo, con `upload_headers` | 200 de S3 |
+| `GET /api/case-files/{settlementId}/documents` | | 200 `case_document_list` |
 
 - Los nombres sin archivo son `$defs` de `api.schema.json`.
 - Todo error responde con `error`: código estable, mensaje para el usuario y `trace_id`. Nunca trazas internas.
@@ -128,6 +144,8 @@ Todos los campos son `public`, salvo:
 |---|---|---|---|
 | `settlement` | `eviction_rulings[].confirmed_by` | `personal` | Guarda el rol de quien confirmó, nunca su nombre |
 | `decision-request`, `decision` | `decision.justification` | `personal` | Texto libre: no debe incluir nombres ni RUT. No se envía al modelo ni a los logs |
+| `api` | `document_upload_request.file_name`, `case_document.file_name` | `personal` | Puede traer nombres. No se envía al modelo ni a los logs; la fuente usa el id del documento |
+| documentos subidos | contenido original | `personal` | Cifrado en el bucket de artefactos. Al agente solo llega el texto limpio |
 | `api` | `voice_query_request.question` | `personal` | Puede traer datos de quien pregunta. No se guarda en logs; al modelo se envía solo lo necesario |
 
 `households` y los datos de campamentos son agregados y no identifican personas. Ningún esquema guarda RUT, nombres ni datos sensibles.
