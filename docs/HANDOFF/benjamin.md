@@ -6,6 +6,12 @@
 ## Herramienta y cuenta en uso
 Claude Code, perfil AWS local `hif`
 
+## T05 y T20, motor de reglas (rama feat/engine-rules, en revisión)
+- `npm run evaluate` en `backend/pipeline` genera `data/processed/evaluations.json` (uno por campamento) y `commune_summary.json` (uno por comuna). Valida con Ajv y revisa que cada `source_id` exista en `sources.json`.
+- Reglas, fórmulas y tabla de riesgo en `knowledge/decisions/engine-rules.md`. Todo sale de `config/rules.json` (versión 0.2.0): se quitaron `weights` de nivel superior y `hard_constraints_not_weightable`; los perfiles suman 1,0 y hay prueba.
+- Probar: `npm run evaluate` y `npm test` en `backend/pipeline` (pruebas en `test/engine.test.ts`).
+- Falta: `services` y `legal_clean` quedan en 0 sin dato hasta que haya capa de servicios y regla legal; robustez (T22) en el navegador; el frontend (`landModel.ts`) usa `candidate_filters` y excluye cualquier riesgo alto y uso residencial no confirmado, distinto del motor; `docs/CONTRACTS/README.md` aún describe `weights_editable` como fuente de las claves de pesos, que se mantiene.
+
 ## T06, shell y mapa (PR #48, en main)
 - Se llevaron al código los componentes del boceto de diseño: `Header` y `Sidebar` (expandido, íconos y panel en celular) en `frontend/src/components/shell/`, `AppLayout` en `layouts/` y la vista de mapa en `components/map/` (barra de cobertura, mapa con capas y leyenda, lista con búsqueda y filtro, detalle del campamento y hoja de selección en celular).
 - Componentes base nuevos en `components/ui/`: Button, IconButton, Card, Tabs, Select, Input, Checkbox, StatusPill, Breadcrumbs, Drawer, Popover con MenuItem, EmptyState, ErrorState y Spinner.

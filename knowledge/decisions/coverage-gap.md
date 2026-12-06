@@ -13,7 +13,7 @@ generated:
 
 - Decisión: para cada campamento, el producto responde si hay suelo fiscal elegible, cuántos hogares cubre y cuántos faltan. Para cada comuna, suma el suelo elegible una sola vez y lo compara con la demanda total.
 - Fecha: 2026-12-05, aprobada por el orquestador.
-- Motivo: P1 calculó que los 15 terrenos eriazos cercanos a campamentos suman capacidad para unas 370 viviendas, frente a 8.070 hogares en campamentos de Viña del Mar. El mayor de Viña mide 0,85 ha. Con la promesa anterior ("qué terreno puede recibirlas"), la respuesta honesta para casi todos los campamentos sería "ninguno alcanza".
+- Motivo: P1 calculó que los 15 terrenos eriazos cercanos a campamentos suman capacidad para unas 370 viviendas, frente a 8.070 hogares en campamentos de Viña del Mar. El mayor de Viña mide 0,85 ha. Aclaración de cifras al 2026-12-06: los 15 eriazos son 5 de Viña y 10 de Valparaíso, y con las viviendas por hectárea de la ordenanza los 5 de Viña suman 573 viviendas (ver [decisions/engine-rules](engine-rules.md)). Con la promesa anterior ("qué terreno puede recibirlas"), la respuesta honesta para casi todos los campamentos sería "ninguno alcanza".
 - Valor: el faltante es el dato que necesita el encargado de suelo para justificar comprar o pedir terrenos, y confirma con datos el hallazgo de la Contraloría.
 - Regla: sin densidad máxima de la zona no se estima capacidad. Por eso la extracción de densidad desde la ordenanza es crítica.
 - Contrato: `coverage` en `docs/CONTRACTS/evaluation.schema.json` y `commune-summary.schema.json`.

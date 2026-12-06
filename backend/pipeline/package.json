@@ -11,6 +11,7 @@
     "settlements": "tsx src/commands/settlements.ts",
     "lands": "tsx src/commands/lands.ts",
     "case-files": "tsx src/commands/case-files.ts",
+    "evaluate": "tsx src/commands/evaluate.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
