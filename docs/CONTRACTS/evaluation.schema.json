@@ -76,7 +76,8 @@
           "score": {
             "type": "number",
             "minimum": 0,
-            "maximum": 100
+            "maximum": 100,
+            "description": "100 por la suma de weight * normalized de cada elemento de breakdown. 0 si blocking_issues no está vacío"
           },
           "distance_m": {
             "type": "number"
@@ -96,7 +97,14 @@
               ],
               "properties": {
                 "key": {
-                  "type": "string"
+                  "type": "string",
+                  "enum": [
+                    "distance",
+                    "capacity_fit",
+                    "risk",
+                    "services",
+                    "legal_clean"
+                  ]
                 },
                 "raw_value": {},
                 "normalized": {
@@ -108,7 +116,8 @@
                   "type": "number"
                 },
                 "points": {
-                  "type": "number"
+                  "type": "number",
+                  "description": "Aporte del criterio al score: 100 * weight * normalized"
                 },
                 "source_ids": {
                   "type": "array",
@@ -122,15 +131,22 @@
           "blocking_issues": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "risk_high",
+                "residential_not_allowed",
+                "not_vacant"
+              ]
             },
             "description": "Restricciones duras (riesgo alto, uso no residencial). No se compensan con pesos"
           }
-        }
+        },
+        "description": "Los candidatos con restricciones duras se incluyen al final, con score 0 y blocking_issues con el motivo"
       }
     },
     "rules_version": {
-      "type": "string"
+      "type": "string",
+      "description": "version de config/rules.json"
     },
     "generated_at": {
       "type": "string",

@@ -1,0 +1,39 @@
+{
+  "settlement_id": "ejemplo-001",
+  "decision": {
+    "type": "relocate",
+    "land_id": "9999-1",
+    "justification": null
+  },
+  "profile": "default",
+  "weights": {
+    "distance": 0.3,
+    "capacity_fit": 0.25,
+    "risk": 0.2,
+    "services": 0.15,
+    "legal_clean": 0.1
+  },
+  "weights_deviate_from_default": false,
+  "ranking_snapshot": [
+    {
+      "land_id": "9999-1",
+      "score": 75.5,
+      "rank": 1
+    },
+    {
+      "land_id": "9999-2",
+      "score": 0,
+      "rank": 2
+    }
+  ],
+  "robustness": {
+    "top_candidate_share": 0.82,
+    "simulations": 500
+  },
+  "source_ids": [
+    "sii_mapas:9999-1"
+  ],
+  "rules_version": "0.1.0",
+  "decided_by_role": "Encargado de suelo (ejemplo)",
+  "decided_at": "2026-12-05T21:00:00-03:00"
+}

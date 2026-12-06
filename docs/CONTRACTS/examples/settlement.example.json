@@ -1,0 +1,31 @@
+{
+  "id": "ejemplo-001",
+  "name": "Campamento de ejemplo",
+  "commune": "Viña del Mar",
+  "households": 120,
+  "area_m2": 15000.5,
+  "land_ownership": "unknown",
+  "fiscal_land_ids": [],
+  "prc_zone": {
+    "code": "ZONA-EJEMPLO",
+    "residential_allowed": null,
+    "source_id": "prc:vina-del-mar:ZONA-EJEMPLO"
+  },
+  "risks": [
+    {
+      "type": "tsunami",
+      "level": "none",
+      "source_id": "senapred:tsunami"
+    },
+    {
+      "type": "wildfire",
+      "level": "unknown",
+      "source_id": "manual:dato-faltante"
+    }
+  ],
+  "eviction_rulings": [],
+  "policy_status": "unknown",
+  "source_ids": [
+    "minvu_catastro:ejemplo-001"
+  ]
+}

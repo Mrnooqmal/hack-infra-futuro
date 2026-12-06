@@ -1,0 +1,5 @@
+{
+  "code": "report_not_found",
+  "message": "No hay ficha para este campamento.",
+  "trace_id": "trace-ejemplo"
+}
