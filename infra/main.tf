@@ -27,17 +27,18 @@ module "edge" {
 module "access" {
   source = "./modules/access"
 
-  name                     = local.name
-  kms_key_arn              = module.data.kms_key_arn
-  artifacts_bucket_arn     = module.data.artifacts_bucket_arn
-  reports_table_arn        = module.data.reports_table_arn
-  reports_settlement_index = module.data.reports_settlement_index
-  decisions_table_arn      = module.data.decisions_table_arn
-  report_queue_arn         = module.data.report_queue_arn
-  secret_parameter_arns    = module.data.secret_parameter_arns
-  enable_bedrock           = var.enable_bedrock
-  bedrock_model_arns       = var.bedrock_model_arns
-  log_retention_days       = var.log_retention_days
+  name                      = local.name
+  kms_key_arn               = module.data.kms_key_arn
+  artifacts_bucket_arn      = module.data.artifacts_bucket_arn
+  reports_table_arn         = module.data.reports_table_arn
+  reports_settlement_index  = module.data.reports_settlement_index
+  decisions_table_arn       = module.data.decisions_table_arn
+  report_queue_arn          = module.data.report_queue_arn
+  secret_parameter_arns     = module.data.secret_parameter_arns
+  published_data_bucket_arn = module.edge.web_bucket_arn
+  enable_bedrock            = var.enable_bedrock
+  bedrock_model_arns        = var.bedrock_model_arns
+  log_retention_days        = var.log_retention_days
 }
 
 module "ops" {

@@ -82,6 +82,25 @@ variable "anthropic_secret_key" {
   default = "anthropic"
 }
 
+variable "worker_secret_keys" {
+  type    = set(string)
+  default = ["anthropic", "croma"]
+}
+
+variable "published_data_bucket_arn" {
+  type = string
+}
+
+variable "published_data_prefix" {
+  type    = string
+  default = "data/"
+
+  validation {
+    condition     = can(regex("^[^*?]+/$", var.published_data_prefix))
+    error_message = "published_data_prefix must end with a slash and contain no wildcards."
+  }
+}
+
 variable "api_secret_keys" {
   type    = set(string)
   default = []
