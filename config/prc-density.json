@@ -45,7 +45,8 @@
   "zones": {
     "05109:V7": {
       "table": "05109:tabla_2",
-      "source_id": "ley_chile:208029:art17"
+      "source_id": "ley_chile:208029:art17",
+      "document_source_id": "uploaded_document:ordenanza-prc-vina"
     }
   },
   "sources": [

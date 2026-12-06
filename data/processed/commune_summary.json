@@ -105,10 +105,11 @@
       "sii_mapas:05101-6129-15",
       "sii_mapas:05101-7100-3",
       "sii_mapas:05101-7278-2",
-      "sii_mapas:05101-8055-5"
+      "sii_mapas:05101-8055-5",
+      "web:serviu-riesgo-incendios-amv"
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T04:49:48.303Z"
+    "generated_at": "2026-12-06T05:53:59.620Z"
   },
   {
     "commune": "Viña del Mar",
@@ -241,9 +242,12 @@
       "sii_mapas:05109-1502-593",
       "sii_mapas:05109-2184-21",
       "sii_mapas:05109-2223-21",
-      "sii_mapas:05109-2462-440"
+      "sii_mapas:05109-2462-440",
+      "uploaded_document:ordenanza-prc-vina",
+      "web:sernageomin-remociones-2005",
+      "web:serviu-riesgo-incendios-amv"
     ],
     "rules_version": "0.2.0",
-    "generated_at": "2026-12-06T04:49:48.303Z"
+    "generated_at": "2026-12-06T05:53:59.620Z"
   }
 ]

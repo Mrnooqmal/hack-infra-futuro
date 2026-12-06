@@ -1,6 +1,6 @@
 {
   "version": "0.2.0",
-  "description": "Plantillas fijas de ruta de trámites. Cada plantilla lista sus pasos en orden; cada paso se define una vez en steps. La base legal sale de Ley Chile vía Croma: legal_articles dice qué artículos se citan y sources se genera desde la caché con npm run procedure-sources, sin consultas nuevas. Un paso con legal_basis_status pending no tiene base legal verificada: legal_basis_source_ids va vacío y legal_basis_search guarda la hipótesis de búsqueda. legal_term_days en null con legal_term_status pending significa plazo no verificado, no ausencia de plazo.",
+  "description": "Plantillas fijas de ruta de trámites. Cada plantilla lista sus pasos en orden; cada paso se define una vez en steps. La base legal sale de Ley Chile: legal_articles cita artículos de normas que Croma indexa (fuentes ley_chile, desde la caché de Croma) y document_articles cita artículos de normas que Croma no indexa (LGUC, OGUC, D.L. 1.939), leídos de su versión limpia en data/documents (fuentes uploaded_document). sources se genera con npm run procedure-sources, sin consultas nuevas. Un paso con legal_basis_status pending no tiene base legal verificada: legal_basis_source_ids va vacío y legal_basis_search guarda la hipótesis de búsqueda. legal_term_days en null con legal_term_status pending significa plazo no verificado, no ausencia de plazo.",
   "norm_searches": {
     "lguc": "Ley General de Urbanismo y Construcciones",
     "oguc": "Ordenanza General de Urbanismo y Construcciones",
@@ -41,17 +41,64 @@
       "reference": "Ley 21.450, art. cuarto"
     }
   },
+  "document_articles": {
+    "uploaded_document:dl-1939-art1": {
+      "document": "dl-1939",
+      "article": "1",
+      "title": "D.L. 1.939 de 1977, artículo 1: adquisición, administración y disposición de los bienes fiscales por el Ministerio (hoy Bienes Nacionales)"
+    },
+    "uploaded_document:oguc-art1.4.4": {
+      "document": "oguc",
+      "article": "1.4.4",
+      "title": "OGUC, artículo 1.4.4: Certificado de Informaciones Previas de la Dirección de Obras Municipales"
+    },
+    "uploaded_document:oguc-art2.1.17": {
+      "document": "oguc",
+      "article": "2.1.17",
+      "title": "OGUC, artículo 2.1.17: zonas no edificables y áreas de riesgo en los planes reguladores"
+    },
+    "uploaded_document:oguc-art1.4.5": {
+      "document": "oguc",
+      "article": "1.4.5",
+      "title": "OGUC, artículo 1.4.5: obligación de presentar los certificados de factibilidad de dación de servicios"
+    },
+    "uploaded_document:oguc-art5.1.6": {
+      "document": "oguc",
+      "article": "5.1.6",
+      "title": "OGUC, artículo 5.1.6: documentos para el permiso de edificación, incluido el certificado de factibilidad de agua potable y alcantarillado",
+      "fragment": "Certificado de factibilidad de dación de servicios de agua potable y alcantarillado"
+    },
+    "uploaded_document:lguc-art65": {
+      "document": "lguc",
+      "article": "65",
+      "title": "LGUC, artículo 65: casos de subdivisión y urbanización del suelo, incluidos los loteos con urbanización"
+    },
+    "uploaded_document:oguc-art3.1.5": {
+      "document": "oguc",
+      "article": "3.1.5",
+      "title": "OGUC, artículo 3.1.5: antecedentes de la solicitud de permiso de loteo y de sus obras de urbanización"
+    },
+    "uploaded_document:lguc-art116": {
+      "document": "lguc",
+      "article": "116",
+      "title": "LGUC, artículo 116: permiso de la Dirección de Obras Municipales para construir"
+    },
+    "uploaded_document:lguc-art118": {
+      "document": "lguc",
+      "article": "118",
+      "title": "LGUC, artículo 118: plazo de la Dirección de Obras Municipales para pronunciarse sobre el permiso"
+    }
+  },
   "steps": {
     "confirm_fiscal_ownership": {
       "title": "Confirmar el dominio fiscal del terreno",
       "requirement": "El terreno figura como inmueble fiscal en el catastro de Bienes Nacionales y tiene rol vigente en el SII.",
       "responsible": "Bienes Nacionales",
-      "legal_basis_search": {
-        "norm": "dl_1939",
-        "topic": "administración de los bienes inmuebles fiscales"
-      },
-      "legal_basis_status": "pending",
-      "legal_basis_source_ids": [],
+      "legal_basis_search": null,
+      "legal_basis_status": "confirmed",
+      "legal_basis_source_ids": [
+        "uploaded_document:dl-1939-art1"
+      ],
       "legal_term_status": "pending",
       "legal_term_days": null
     },
@@ -61,7 +108,10 @@
       "responsible": "Ministerio de Vivienda y Urbanismo",
       "legal_basis_search": null,
       "legal_basis_status": "confirmed",
-      "legal_basis_source_ids": ["ley_chile:1176603:artcuarto", "ley_chile:1176603:art14"],
+      "legal_basis_source_ids": [
+        "ley_chile:1176603:artcuarto",
+        "ley_chile:1176603:art14"
+      ],
       "legal_term_status": "pending",
       "legal_term_days": null
     },
@@ -69,12 +119,11 @@
       "title": "Obtener el certificado de informaciones previas con uso residencial",
       "requirement": "La DOM emitió un certificado de informaciones previas que indica uso residencial permitido en la zona del terreno.",
       "responsible": "Dirección de Obras Municipales",
-      "legal_basis_search": {
-        "norm": "lguc",
-        "topic": "certificado de informaciones previas"
-      },
-      "legal_basis_status": "pending",
-      "legal_basis_source_ids": [],
+      "legal_basis_search": null,
+      "legal_basis_status": "confirmed",
+      "legal_basis_source_ids": [
+        "uploaded_document:oguc-art1.4.4"
+      ],
       "legal_term_status": "pending",
       "legal_term_days": null
     },
@@ -82,12 +131,11 @@
       "title": "Obtener el certificado de informaciones previas con los usos actuales",
       "requirement": "La DOM emitió un certificado de informaciones previas que indica los usos de suelo permitidos hoy en la zona del terreno.",
       "responsible": "Dirección de Obras Municipales",
-      "legal_basis_search": {
-        "norm": "lguc",
-        "topic": "certificado de informaciones previas"
-      },
-      "legal_basis_status": "pending",
-      "legal_basis_source_ids": [],
+      "legal_basis_search": null,
+      "legal_basis_status": "confirmed",
+      "legal_basis_source_ids": [
+        "uploaded_document:oguc-art1.4.4"
+      ],
       "legal_term_status": "pending",
       "legal_term_days": null
     },
@@ -111,12 +159,11 @@
       "title": "Verificar que el terreno no esté en un área de riesgo que impida habitarlo",
       "requirement": "El plan regulador y los estudios de riesgo vigentes no declaran el terreno como área de riesgo que impida el uso habitacional.",
       "responsible": "Dirección de Obras Municipales",
-      "legal_basis_search": {
-        "norm": "oguc",
-        "topic": "áreas de riesgo en los instrumentos de planificación territorial"
-      },
-      "legal_basis_status": "pending",
-      "legal_basis_source_ids": [],
+      "legal_basis_search": null,
+      "legal_basis_status": "confirmed",
+      "legal_basis_source_ids": [
+        "uploaded_document:oguc-art2.1.17"
+      ],
       "legal_term_status": "pending",
       "legal_term_days": null
     },
@@ -136,7 +183,10 @@
       "responsible": "SERVIU",
       "legal_basis_search": null,
       "legal_basis_status": "confirmed",
-      "legal_basis_source_ids": ["ley_chile:1176603:artcuarto", "ley_chile:1176603:art1"],
+      "legal_basis_source_ids": [
+        "ley_chile:1176603:artcuarto",
+        "ley_chile:1176603:art1"
+      ],
       "legal_term_status": "pending",
       "legal_term_days": null
     },
@@ -144,12 +194,12 @@
       "title": "Obtener la factibilidad de agua potable y alcantarillado",
       "requirement": "La empresa sanitaria emitió un certificado de factibilidad de agua potable y alcantarillado para el terreno.",
       "responsible": "Empresa sanitaria",
-      "legal_basis_search": {
-        "norm": "oguc",
-        "topic": "factibilidad de dotación de servicios de agua potable y alcantarillado"
-      },
-      "legal_basis_status": "pending",
-      "legal_basis_source_ids": [],
+      "legal_basis_search": null,
+      "legal_basis_status": "confirmed",
+      "legal_basis_source_ids": [
+        "uploaded_document:oguc-art1.4.5",
+        "uploaded_document:oguc-art5.1.6"
+      ],
       "legal_term_status": "pending",
       "legal_term_days": null
     },
@@ -157,12 +207,12 @@
       "title": "Aprobar el loteo con urbanización",
       "requirement": "La DOM aprobó el proyecto de loteo con urbanización del terreno.",
       "responsible": "Dirección de Obras Municipales",
-      "legal_basis_search": {
-        "norm": "lguc",
-        "topic": "aprobación de loteos con urbanización"
-      },
-      "legal_basis_status": "pending",
-      "legal_basis_source_ids": [],
+      "legal_basis_search": null,
+      "legal_basis_status": "confirmed",
+      "legal_basis_source_ids": [
+        "uploaded_document:lguc-art65",
+        "uploaded_document:oguc-art3.1.5"
+      ],
       "legal_term_status": "pending",
       "legal_term_days": null
     },
@@ -170,12 +220,12 @@
       "title": "Obtener el permiso de edificación",
       "requirement": "La DOM otorgó el permiso de edificación del proyecto habitacional en el terreno.",
       "responsible": "Dirección de Obras Municipales",
-      "legal_basis_search": {
-        "norm": "lguc",
-        "topic": "permiso de edificación y plazo de la Dirección de Obras"
-      },
-      "legal_basis_status": "pending",
-      "legal_basis_source_ids": [],
+      "legal_basis_search": null,
+      "legal_basis_status": "confirmed",
+      "legal_basis_source_ids": [
+        "uploaded_document:lguc-art116",
+        "uploaded_document:lguc-art118"
+      ],
       "legal_term_status": "pending",
       "legal_term_days": null
     },
@@ -185,7 +235,10 @@
       "responsible": "Dirección de Obras Municipales",
       "legal_basis_search": null,
       "legal_basis_status": "confirmed",
-      "legal_basis_source_ids": ["ley_chile:1176603:artcuarto", "ley_chile:1176603:art20"],
+      "legal_basis_source_ids": [
+        "ley_chile:1176603:artcuarto",
+        "ley_chile:1176603:art20"
+      ],
       "legal_term_status": "pending",
       "legal_term_days": null
     }
@@ -303,6 +356,96 @@
       "excerpt": "Artículo cuarto.- Apruébase, hasta el 31 de diciembre de 2029, la siguiente Ley sobre Gestión de Suelo para la Integración Social y Urbana y Plan de Emergencia Habitacional:",
       "data_date": "2025-12-31",
       "retrieved_at": "2026-12-06T00:40:00-03:00"
+    },
+    {
+      "id": "uploaded_document:dl-1939-art1",
+      "type": "uploaded_document",
+      "title": "D.L. 1.939 de 1977, artículo 1: adquisición, administración y disposición de los bienes fiscales por el Ministerio (hoy Bienes Nacionales)",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=6778",
+      "reference": "D.L. 1.939/1977, art. 1",
+      "excerpt": "Artículo 1°- Las facultades de adquisición, administración y disposición sobre los bienes del Estado o fiscales que corresponden al Presidente de la República, las ejercerá por intermedio del Ministerio de Tierras y Colonización, sin perjuicio de las excepciones legales. Asimismo, el Ministerio ejercerá las atribuciones que esta ley le confiere respecto de los bienes nacionales de uso público, sobre los cuales tendrá, además, un control superior, sin perjuicio de la competencia que en la materia le asignan leyes especiales a otras entidades. Las dudas que se originen respecto de la competencia en la administración de un bien nacional, serán resueltas por el Ministerio de Tierras y Colonización, sin perjuicio de las facultades que correspondan a la Contraloría General de la República.",
+      "data_date": "2023-12-11",
+      "retrieved_at": "2026-12-06T03:07:00-03:00"
+    },
+    {
+      "id": "uploaded_document:oguc-art1.4.4",
+      "type": "uploaded_document",
+      "title": "OGUC, artículo 1.4.4: Certificado de Informaciones Previas de la Dirección de Obras Municipales",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=8201",
+      "reference": "OGUC (D.S. 47/1992), art. 1.4.4",
+      "excerpt": "Artículo 1.4.4. La Dirección de Obras Municipales o las Secretarías Regionales Ministeriales de Vivienda y Urbanismo cuando una Municipalidad no cuente con la aludida unidad, a petición de cualquier interesado, emitirá, en un plazo máximo de 7 días, un Certificado de Informaciones Previas, que contenga las condiciones aplicables al predio de que se trate, de acuerdo con las normas urbanísticas derivadas del Instrumento de Planificación Territorial respectivo. En caso que la citada Dirección no contare con información catastral sobre el predio, el plazo máximo para emitir el certificado será de 15 días. El predio o lote sobre el cual se solicita la emisión de un Certificado de Informaciones Previas, debe corresponder a un predio inscrito en el Conservador de Bienes Raíces o en condiciones de ser enajenado por estar recibidas o garantizadas las obras de urbanización que le corresponden. El Certificado mantendrá su validez mientras no entren en vigencia modificaciones al correspondiente instrumento de planificación territorial o a las disposiciones legales o reglamentarias pertinentes, que afecten las normas urbanísticas aplicables al predio. Asimismo, el Certificado de Informaciones Previas que se emita para un lote resultante de un proyecto de loteo o división afecta a declaratoria de utilidad pública, que cuente con el certificado de urbanización garantizada conforme a lo establecido en el inciso octavo del artículo 116 de la Ley General de Urbanismo y Construcciones,...",
+      "data_date": "2026-10-02",
+      "retrieved_at": "2026-12-06T03:06:00-03:00"
+    },
+    {
+      "id": "uploaded_document:oguc-art2.1.17",
+      "type": "uploaded_document",
+      "title": "OGUC, artículo 2.1.17: zonas no edificables y áreas de riesgo en los planes reguladores",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=8201",
+      "reference": "OGUC (D.S. 47/1992), art. 2.1.17",
+      "excerpt": "Artículo 2.1.17. En los planes reguladores podrán definirse áreas restringidas al desarrollo urbano, por constituir un peligro potencial para los asentamientos humanos. Dichas áreas se denominarán \"zonas no edificables\" o bien, \"áreas de riesgo\", según sea el caso, como se indica a continuación: Por \"zonas no edificables\", se entenderán aquellas que por su especial naturaleza y ubicación no son susceptibles de edificación, en virtud de lo preceptuado en el inciso primero del artículo 60º de la Ley General de Urbanismo y Construcciones. En estas áreas sólo se aceptará la ubicación de actividades transitorias. Por \"áreas de riesgo\", se entenderán aquellos territorios en los cuales, previo estudio fundado, se limite determinado tipo de construcciones por razones de seguridad contra desastres naturales u otros semejantes, que requieran para su utilización la incorporación de obras de ingeniería o de otra índole suficientes para subsanar o mitigar tales efectos. Para autorizar proyectos a emplazarse en áreas de riesgo, se requerirá que se acompañe a la respectiva solicitud de permiso de edificación un estudio fundado, elaborado por profesional especialista y aprobado por el organismo competente, que determine las acciones que deberán ejecutarse para su utilización, incluida la Evaluación de Impacto Ambiental correspondiente conforme a la Ley 19.300 sobre Bases Generales del Medio Ambiente, cuando corresponda. Este tipo de proyectos podrá recibirse parcial o totalmente en la...",
+      "data_date": "2026-10-02",
+      "retrieved_at": "2026-12-06T03:06:00-03:00"
+    },
+    {
+      "id": "uploaded_document:oguc-art1.4.5",
+      "type": "uploaded_document",
+      "title": "OGUC, artículo 1.4.5: obligación de presentar los certificados de factibilidad de dación de servicios",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=8201",
+      "reference": "OGUC (D.S. 47/1992), art. 1.4.5",
+      "excerpt": "Artículo 1.4.5. Será obligación del interesado presentar los certificados de factibilidad de dación de servicios que en cada caso correspondan de acuerdo a esta Ordenanza.",
+      "data_date": "2026-10-02",
+      "retrieved_at": "2026-12-06T03:06:00-03:00"
+    },
+    {
+      "id": "uploaded_document:oguc-art5.1.6",
+      "type": "uploaded_document",
+      "title": "OGUC, artículo 5.1.6: documentos para el permiso de edificación, incluido el certificado de factibilidad de agua potable y alcantarillado",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=8201",
+      "reference": "OGUC (D.S. 47/1992), art. 5.1.6",
+      "excerpt": "Artículo 5.1.6. [...] Certificado de factibilidad de dación de servicios de agua potable y alcantarillado, emitido por la empresa de servicios sanitarios correspondiente. De no existir empresa de servicios sanitarios en el área se deberá presentar un proyecto de agua potable y alcantarillado, aprobado por la autoridad respectiva. 7. Planos de arquitectura numerados, que deberán contener : a) Ubicación del predio, señalando su posición relativa respecto de los terrenos colindantes y espacios de uso público. Esta información gráfica podrá consultarse dentro del plano de emplazamiento. b) Emplazamiento de el o los edificios, en que aparezca su silueta en sus partes más salientes, debidamente acotada y con indicación de sus distancias hacia los deslindes respectivos o entre edificios, si correspondiera, incluyendo los puntos de aplicación de rasantes y sus cotas con relación al nivel de suelo natural. En este plano se indicarán, además, los accesos peatonales y vehiculares desde la vía pública. c) Planta de todos los pisos, debidamente acotadas, señalando el o los destinos contemplados. Las cotas deberán ser suficientes para permitir calcular la superficie edificada de cada planta. d) Cortes y elevaciones que ilustren los puntos más salientes de la edificación, sus pisos y niveles interiores, la línea de suelo natural y la rectificada del proyecto, las rasantes en sus puntos más críticos con indicación de sus cotas de nivel, salvo que se ilustren en plano anexo, sus distancia-...",
+      "data_date": "2026-10-02",
+      "retrieved_at": "2026-12-06T03:06:00-03:00"
+    },
+    {
+      "id": "uploaded_document:lguc-art65",
+      "type": "uploaded_document",
+      "title": "LGUC, artículo 65: casos de subdivisión y urbanización del suelo, incluidos los loteos con urbanización",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=13560",
+      "reference": "LGUC (DFL 458/1975), art. 65",
+      "excerpt": "Artículo 65°.- El proceso de subdivisión y urbanización del suelo comprende cuatro casos: a) Subdivisión de terrenos, sin que se requiera la ejecución de obras de urbanización, por ser suficientes las existentes; b) Loteos de terrenos, condicionados a la ejecución de obras de urbanización, incluyendo como tales la apertura de calles y formación de nuevos barrios o poblaciones; c) Urbanización de loteos existentes, cuyas obras de infraestructura sanitaria y energética y de pavimentación no fueron realizadas oportunamente. El proceso de transferencia de los terrenos estará sujeto a que el propietario de los mismos cumpla con los requisitos que se determinan en el Párrafo 4°, Capítulo II, del Título III de esta ley, y en su Ordenanza General. d) Urbani zaciones voluntarias ejecutadas en el espacio público o al interior de un predio por parte de su propietario, desvinculadas del proceso de división del suelo, sujetas siempre a aprobación previa de la municipalidad respectiva.",
+      "data_date": "2026-02-11",
+      "retrieved_at": "2026-12-06T03:05:00-03:00"
+    },
+    {
+      "id": "uploaded_document:oguc-art3.1.5",
+      "type": "uploaded_document",
+      "title": "OGUC, artículo 3.1.5: antecedentes de la solicitud de permiso de loteo y de sus obras de urbanización",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=8201",
+      "reference": "OGUC (D.S. 47/1992), art. 3.1.5",
+      "excerpt": "Artículo 3.1.5. El legajo de antecedentes anexo a la solicitud de permiso de loteo o división de predios afectos a declaratoria de utilidad pública y de la ejecución de sus obras de urbanización estará constituido por los siguientes documentos: 1. Los antecedentes señalados en el artículo 3.1.4., con excepción de los correspondientes al número 5. Cuando se trate de una solicitud de permiso de loteo y se hubiese aprobado un anteproyecto de loteo, bastará con presentar la resolución de aprobación mientras se encuentre vigente. 2. Plano de loteo o división afecta con las características del número 5 del artículo 3.1.4. 3. Planos de los pr oyectos de urbanización, debidamente firmados por los profesionales competentes, incluyendo, cuando el proyecto consulte tales instalaciones, los correspondientes a redes de agua potable y alcantarillado de aguas servidas y aguas lluvias, aguas grises, redes de electrificación, alumbrado público, gas, pavimentación y sus obras complementarias, plantaciones y obras de ornato, y obras de defensa del terreno, todos ellos con sus respectivas especificaciones técnicas. Tratándose de proyectos de loteo o de loteo con construcción simultánea que deban registrarse en el Registro de Proyectos Inmobiliarios, se presentará el proyecto de telecomunicaciones junto con sus pl anos y respectivas especificaciones técnicas, suscritos por el proyectista de telecomunicaciones. 4. Certificado de factibilidad de dación de servicios de agua potable y...",
+      "data_date": "2026-10-02",
+      "retrieved_at": "2026-12-06T03:06:00-03:00"
+    },
+    {
+      "id": "uploaded_document:lguc-art116",
+      "type": "uploaded_document",
+      "title": "LGUC, artículo 116: permiso de la Dirección de Obras Municipales para construir",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=13560",
+      "reference": "LGUC (DFL 458/1975), art. 116",
+      "excerpt": "Artículo 116.- La construcción, reconstrucción, reparación, alteración, ampliación y demolición de edificios y obras de urbanización de cualquier naturaleza, sean urbanas o rurales, requerirán permiso de la Dirección de Obras Municipales a solicitud del propietario. Con todo, la Ordenanza General señalará las excepciones que no requieren permiso de la Dirección de Obras Municipales y aquellas en que se habilita su ejecución mediante el uso de otras técnicas, las que en ningún caso podrán implicar una carga administrativa mayor para el propietario que la obtención de los permisos a que se refiere este inciso. Deberán cumplir con esta obligación las urbanizaciones y construcciones fiscales, semifiscales, de corporaciones o empresas autónomas del Estado y de las Fuerzas Armadas, de las Fuerzas de Orden y Seguridad Pública, de Gendarmería de Chile. Las construcciones destinadas a equipamiento de salud, educación, seguridad y culto, cuya carga de ocupación sea inferior a 1.000 personas, se entenderán siempre admitidas cuando se emplacen en el área rural y, en estos casos, para la obtención del permiso de edificación requerirán contar con el informe previo favorable a que se refiere el inciso tercero del artículo 55 de esta ley, el que señalará, además de las condiciones de urbanización, las normas urbanísticas aplicables a la edificación. No requerirán permiso las obras de infraestructura de transporte, sanitaria y energética que ejecute el Estado, sin perjuicio de lo establecido...",
+      "data_date": "2026-02-11",
+      "retrieved_at": "2026-12-06T03:05:00-03:00"
+    },
+    {
+      "id": "uploaded_document:lguc-art118",
+      "type": "uploaded_document",
+      "title": "LGUC, artículo 118: plazo de la Dirección de Obras Municipales para pronunciarse sobre el permiso",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=13560",
+      "reference": "LGUC (DFL 458/1975), art. 118",
+      "excerpt": "Artículo 118.- La Dirección de Obras Municipales dispondrá del plazo de veinticinco días hábiles, contado desde la presentación de la solicitud y sus antecedentes, para pronunciarse sobre los permisos de construcción. Dicho plazo será de quince días hábiles si a la solicitud se acompaña informe favorable de un revisor independiente, con inscripción vigente en el registro a que se refiere el inciso primero del artículo 116 bis. Excepcionalmente, los plazos indicados en el inciso anterior serán de: a) Cincuenta días hábiles en proyectos de edificación cuya carga de ocupación sea igual o superior a 1.000 personas, o de treinta días hábiles si a dicha solicitud se acompaña informe favorable de un revisor independiente. b) Quince días hábiles en el caso de solicitudes de permisos de edificación de obras menores o de autorizaciones de fusión. El Director de Obras Municipales deberá realizar un examen de admisibilidad formal destinado a verificar que se acompañan los antecedentes exigidos para cada tipo de solicitud y que aquéllos corresponden al proyecto respectivo. Si la solicitud no cumple con dichas exigencias declarará su inadmisibilidad mediante resolución, con indicación de la causal que funda el rechazo del ingreso. Lo dispuesto en los artículos 12 y 118 bis será aplicable al caso de las resoluciones que declaren inadmisible una solicitud. La solicitud se entenderá acogida a trámite si el Director de Obras Municipales no emite aquella resolución dentro de los primeros cinco...",
+      "data_date": "2026-02-11",
+      "retrieved_at": "2026-12-06T03:05:00-03:00"
     }
   ]
 }

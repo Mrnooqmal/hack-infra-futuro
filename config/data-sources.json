@@ -25,14 +25,16 @@
     "file": "senapred_tsunami_valparaiso.geojson",
     "title": "Amenaza por Tsunami, área a evacuar, SENAPRED",
     "page_url": "https://geoportal.cl/geoportal/catalog/35413/amenaza-por-tsunami",
-    "data_date": "2024-05-01"
+    "data_date": "2024-05-01",
+    "excerpt": "Amenaza por Tsunami 2024, SENAPRED: área a evacuar ante tsunami según los planes de evacuación municipales, con línea segura y cota de 30 m. Un sitio que comparte al menos 50 m2 con el área a evacuar se considera en riesgo alto."
   },
   "serviu_wildfire_risk_amv": {
     "url": "https://services3.arcgis.com/cTnMkBRk4HWkUCRo/arcgis/rest/services/Riesgo_Incendios_AMV/FeatureServer/0/query?where=1%3D1&outFields=RIESGO&outSR=4326&maxAllowableOffset=0.00003&f=geojson",
     "file": "serviu_riesgo_incendios_amv.geojson",
     "title": "Riesgo de incendios urbano forestales, Área Metropolitana de Valparaíso, SERVIU Valparaíso (metodología CONAF 2022)",
     "page_url": "https://minvu.maps.arcgis.com/apps/webappviewer/index.html?id=9e29536fa6924b0a9f9e81b5c32b9f4a",
-    "data_date": null
+    "data_date": null,
+    "excerpt": "Riesgo de incendios urbano forestales del Área Metropolitana de Valparaíso, SERVIU Valparaíso, con la metodología de CONAF (2022): zonas de riesgo BAJO, MEDIO y ALTO según interfaz urbano forestal, pendiente, vegetación, red vial, servicios y campamentos."
   },
   "sernageomin_landslide_valparaiso": {
     "url": "https://services1.arcgis.com/OyjvVdFTl5hfSdX3/arcgis/rest/services/REMOCIONES_EN_MASA_SNGM_2005_IR_05_29/FeatureServer/0/query?where=1%3D1&outFields=Peligro&outSR=4326&maxAllowableOffset=0.00002&f=geojson",
@@ -46,6 +48,7 @@
     ],
     "title": "Peligro de remociones en masa de Valparaíso, Viña del Mar y Concón, escala 1:10.000, SERNAGEOMIN 2005 (IR-05-29)",
     "page_url": "https://services1.arcgis.com/OyjvVdFTl5hfSdX3/arcgis/rest/services/REMOCIONES_EN_MASA_SNGM_2005_IR_05_29/FeatureServer",
-    "data_date": "2005"
+    "data_date": "2005",
+    "excerpt": "Peligro de remociones en masa de Valparaíso, Viña del Mar y Concón, SERNAGEOMIN 2005 (IR-05-29), escala 1:10.000: zonas de peligro Alto, Moderado a Alto y Moderado por deslizamientos, flujos de barro y detritos, reptación y caída de rocas."
   }
 }
