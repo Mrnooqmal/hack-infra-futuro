@@ -1,0 +1,82 @@
+{
+  "version": "1.0.0",
+  "by_route_template": {
+    "fiscal_residential": "serviu_transfer_request",
+    "fiscal_non_residential": "serviu_transfer_request",
+    "stay_fiscal": "dom_prior_information_request",
+    "stay_unknown_ownership": "dom_prior_information_request"
+  },
+  "texts": {
+    "citation": "[Fuentes: {ids}]",
+    "missing_facts": "[Completar: {labels}]",
+    "no_grounds": "- Sin fundamentos adicionales del agente."
+  },
+  "fact_labels": {
+    "settlement_commune": "comuna del campamento",
+    "settlement_households": "hogares del campamento",
+    "settlement_zone": "zona del Plan Regulador Comunal donde está el campamento",
+    "land_rol": "rol de avalúo del terreno",
+    "land_commune": "comuna del terreno",
+    "land_fiscal": "registro del terreno como inmueble fiscal",
+    "land_zone": "zona del Plan Regulador Comunal del terreno"
+  },
+  "templates": {
+    "serviu_transfer_request": {
+      "kind": "bbnn_destination_request",
+      "title": "Borrador de solicitud de transferencia del terreno fiscal al SERVIU",
+      "legal_basis_source_ids": ["ley_chile:1176603:art14", "ley_chile:1176603:artcuarto"],
+      "body": [
+        "Borrador para revisión. No se envía sin la revisión y firma de la persona responsable.",
+        "",
+        "De: Ministerio de Vivienda y Urbanismo, por medio de [SEREMI de Vivienda y Urbanismo o SERVIU de la región]",
+        "A: Ministerio de Bienes Nacionales, [SEREMI de Bienes Nacionales de la región]",
+        "Materia: solicita la transferencia de un terreno fiscal al SERVIU para un proyecto del Plan de Emergencia Habitacional.",
+        "",
+        "Se solicita la transferencia al SERVIU del terreno fiscal rol {{land_rol}}, comuna de {{land_commune}}, para destinarlo a un proyecto habitacional del Plan de Emergencia Habitacional.",
+        "",
+        "Fundamento legal: el Ministerio de Vivienda y Urbanismo puede solicitar la transferencia de terrenos fiscales calificados por el Ministerio de Bienes Nacionales como aptos para la construcción de viviendas sociales, para proyectos del Plan de Emergencia Habitacional. {{legal_basis}}",
+        "",
+        "Antecedentes del terreno:",
+        "- Figura como inmueble fiscal: {{land_fiscal}}.",
+        "- Zona del Plan Regulador Comunal: {{land_zone}}.",
+        "",
+        "Necesidad habitacional que atiende:",
+        "- El campamento a relocalizar, en la comuna de {{settlement_commune}}, tiene {{settlement_households}} hogares según el catastro del MINVU.",
+        "",
+        "Fundamentos revisados por el agente:",
+        "{{grounds}}",
+        "",
+        "Se solicita, en particular, que el Ministerio de Bienes Nacionales confirme si el terreno está calificado como apto para la construcción de viviendas sociales.",
+        "",
+        "[Nombre, cargo y firma de quien suscribe]"
+      ]
+    },
+    "dom_prior_information_request": {
+      "kind": "dom_inquiry",
+      "title": "Borrador de solicitud de certificado de informaciones previas a la DOM",
+      "legal_basis_source_ids": ["uploaded_document:oguc-art1.4.4"],
+      "body": [
+        "Borrador para revisión. No se envía sin la revisión y firma de la persona responsable.",
+        "",
+        "De: [SERVIU de la región o municipio]",
+        "A: Dirección de Obras Municipales de {{settlement_commune}}",
+        "Materia: solicita certificado de informaciones previas del predio donde está el campamento, para evaluar su radicación.",
+        "",
+        "Se solicita emitir el certificado de informaciones previas del predio indicado, con las condiciones que le aplica el Plan Regulador Comunal. {{legal_basis}}",
+        "",
+        "Predio: [rol de avalúo y dirección del predio, a completar por quien firma]",
+        "",
+        "Antecedentes:",
+        "- Según la capa del Plan Regulador Comunal, el campamento está en la zona {{settlement_zone}}.",
+        "- El campamento tiene {{settlement_households}} hogares según el catastro del MINVU.",
+        "",
+        "Fundamentos revisados por el agente:",
+        "{{grounds}}",
+        "",
+        "Se solicita, en particular, que el certificado indique los usos de suelo permitidos, la densidad máxima y si el predio está afecto a un área de riesgo o a declaratoria de utilidad pública.",
+        "",
+        "[Nombre, cargo y firma de quien suscribe]"
+      ]
+    }
+  }
+}

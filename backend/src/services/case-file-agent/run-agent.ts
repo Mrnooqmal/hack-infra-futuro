@@ -7,10 +7,12 @@ import {
   MAX_DELIVERY_ATTEMPTS,
   MAX_STEP_SUMMARY_CHARS,
 } from '../../constants/case-file-agent';
-import { RUN_MESSAGES } from '../../constants/case-file-agent-messages';
+import { DRAFT_MESSAGES, RUN_MESSAGES } from '../../constants/case-file-agent-messages';
 import { checkContract } from '../../schemas/contracts';
 import { createAgentRunRecorder, type AgentRunRecorder } from './agent-run-recorder';
 import { checkCitations } from './citation-validator';
+import type { DraftFacts } from './draft-facts';
+import { draftTemplateFor } from './drafts';
 import { renderSources } from './external-content';
 import type { LegalResearchPort } from './legal-research-port';
 import { createSourceRegistry, type SourceRegistry } from './source-registry';
@@ -45,6 +47,7 @@ export interface CaseFileInput {
   known_sources: Source[];
   available_norms: AvailableNorm[];
   available_documents: AvailableDocument[];
+  draft_facts?: DraftFacts;
 }
 
 export interface CaseFileDeps {
@@ -99,6 +102,11 @@ const routeForModel = (route: ProcedureRoute | null) =>
     ),
   };
 
+const draftNotice = (route: ProcedureRoute | null): string => {
+  const template = draftTemplateFor(route);
+  return template ? DRAFT_MESSAGES.notice(template.title) : DRAFT_MESSAGES.noDraft;
+};
+
 const userMessage = (input: CaseFileInput, maxToolCalls: number): string =>
   [
     RUN_MESSAGES.researchBudget(maxToolCalls),
@@ -117,6 +125,7 @@ const userMessage = (input: CaseFileInput, maxToolCalls: number): string =>
     renderSources(input.known_sources),
     RUN_MESSAGES.availableNorms(input.available_norms),
     RUN_MESSAGES.availableDocuments(input.available_documents),
+    draftNotice(input.route),
   ].join('\n');
 
 const recordPlanText = (message: BetaMessage, recorder: AgentRunRecorder): void => {
@@ -168,6 +177,8 @@ const tools = (session: Session) => [
     registry: session.registry,
     recorder: session.recorder,
     route: session.input.route,
+    reportId: session.input.report_id,
+    draftFacts: session.input.draft_facts ?? {},
     onDelivered: (delivery) => {
       session.delivery = delivery;
     },

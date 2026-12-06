@@ -5,11 +5,14 @@ import { z } from 'zod/v4';
 import toolPrompts from '../../../../prompts/case-file-agent/tools.json' with { type: 'json' };
 import {
   CASE_FILE_TOOL_NAMES,
+  MAX_DRAFT_GROUNDS,
   STATUSES_REQUIRING_EVIDENCE,
 } from '../../../constants/case-file-agent';
-import { DELIVERY_MESSAGES } from '../../../constants/case-file-agent-messages';
+import { DELIVERY_MESSAGES, DRAFT_MESSAGES } from '../../../constants/case-file-agent-messages';
 import type { AgentRunRecorder } from '../agent-run-recorder';
 import { checkCitations, type CitationProblem } from '../citation-validator';
+import type { DraftFacts } from '../draft-facts';
+import { draftTemplateFor, prepareDraft, type Draft } from '../drafts';
 import type { SourceRegistry } from '../source-registry';
 
 export type ProcedureRoute = NonNullable<Report['procedure_route']>;
@@ -27,6 +30,8 @@ export interface DeliveryContext {
   registry: SourceRegistry;
   recorder: AgentRunRecorder;
   route: ProcedureRoute | null;
+  reportId: string;
+  draftFacts: DraftFacts;
   onDelivered: (delivery: CaseFileDelivery) => void;
 }
 
@@ -58,6 +63,16 @@ const DELIVERY_SCHEMA = z.object({
     )
     .describe(PROMPT.fields.route_review),
   missing_data: z.array(z.string().min(1)).describe(PROMPT.fields.missing_data),
+  draft_grounds: z
+    .array(
+      z.object({
+        statement: z.string().min(1),
+        source_ids: sourceIds.min(1),
+      }),
+    )
+    .max(MAX_DRAFT_GROUNDS)
+    .default([])
+    .describe(PROMPT.fields.draft_grounds),
 });
 
 type DeliveryInput = z.infer<typeof DELIVERY_SCHEMA>;
@@ -67,6 +82,7 @@ const citedIds = (input: DeliveryInput): string[] => [
   ...input.summary.source_ids,
   ...input.legal_layer.flatMap((item) => item.source_ids),
   ...input.route_review.flatMap((review) => review.evidence_source_ids),
+  ...input.draft_grounds.flatMap((ground) => ground.source_ids),
 ];
 
 const routeProblems = (input: DeliveryInput, route: ProcedureRoute | null): string[] => {
@@ -111,16 +127,28 @@ const deliveredSources = (ids: string[], registry: SourceRegistry): Source[] =>
     .map((id) => registry.find(id))
     .filter((source): source is Source => source !== undefined);
 
+const draftsFor = (input: DeliveryInput, context: DeliveryContext): Draft[] => {
+  const template = draftTemplateFor(context.route);
+  return template
+    ? [prepareDraft(template, context.reportId, context.draftFacts, input.draft_grounds)]
+    : [];
+};
+
 const toDelivery = (input: DeliveryInput, context: DeliveryContext): CaseFileDelivery => {
   const procedureRoute = reviewedRoute(context.route, input.route_review);
+  const drafts = draftsFor(input, context);
   return {
     summary: input.summary,
     legal_layer: input.legal_layer,
     procedure_route: procedureRoute,
     missing_data: input.missing_data,
-    drafts: [],
+    drafts,
     sources: deliveredSources(
-      [...citedIds(input), ...routeBasisIds(procedureRoute)],
+      [
+        ...citedIds(input),
+        ...routeBasisIds(procedureRoute),
+        ...drafts.flatMap((draft) => draft.source_ids),
+      ],
       context.registry,
     ),
   };
@@ -134,6 +162,19 @@ const recordReviewedSteps = (recorder: AgentRunRecorder, route: ProcedureRoute |
       tool: CASE_FILE_TOOL_NAMES.deliverReport,
       input: { order: step.order },
       source_ids: step.evidence_source_ids,
+      result: 'ok',
+    }),
+  );
+};
+
+const recordDrafts = (recorder: AgentRunRecorder, drafts: Draft[], grounds: number): void => {
+  drafts.forEach((draft) =>
+    recorder.addStep({
+      kind: 'draft',
+      summary: DRAFT_MESSAGES.prepared(draft.title, grounds),
+      tool: CASE_FILE_TOOL_NAMES.deliverReport,
+      input: { kind: draft.kind },
+      source_ids: draft.source_ids,
       result: 'ok',
     }),
   );
@@ -171,6 +212,7 @@ export const deliverReportTool = (context: DeliveryContext) =>
       }
       const delivery = toDelivery(input, context);
       recordReviewedSteps(context.recorder, delivery.procedure_route);
+      recordDrafts(context.recorder, delivery.drafts, input.draft_grounds.length);
       context.recorder.addStep({
         kind: 'validation',
         summary: DELIVERY_MESSAGES.accepted(input.legal_layer.length, input.route_review.length),
