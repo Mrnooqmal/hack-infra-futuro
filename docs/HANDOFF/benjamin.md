@@ -6,6 +6,13 @@
 ## Herramienta y cuenta en uso
 Claude Code, perfil AWS local `hif`
 
+## T00, monorepo (rama chore/monorepo-workspaces)
+- npm workspaces con un solo lockfile en la raíz; `packages/pipeline/` se movió a `backend/pipeline/`.
+- Tipos generados en `shared/contracts/` (`@hif/contracts`).
+- Probar: en la raíz `npm install`, `npm run build`, `npm test`. En `backend/`: `npm run package:local` y `npm run dev`.
+- No se probó `npm run deploy` con workspaces.
+- Alonso: después del merge, borrar `node_modules` locales, ejecutar `npm install` en la raíz y trabajar en `backend/pipeline/`.
+
 ## Qué hice
 - Terraform en `infra/` y backend con Serverless conectado a esa infraestructura, rama `feat/infra-terraform`.
 - Pasan `fmt`, `validate` y `tflint`, una prueba de Terraform con AWS simulado, `typecheck`, lint y formato del backend, el empaquetado local y `GET /api/health` en local. No se ha ejecutado `plan` contra AWS, `apply` ni `deploy`.

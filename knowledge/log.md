@@ -2,6 +2,7 @@
 
 ## 2026-12-05
 
+- Se registra la decisión [decisions/monorepo-workspaces](decisions/monorepo-workspaces.md) en T00.
 - [decisions/case-file-agent](decisions/case-file-agent.md): la ficha en vivo muestra los pasos del agente mientras trabaja, en vez de exigir que termine en 45 s.
 - Se registran las decisiones [decisions/coverage-gap](decisions/coverage-gap.md) y [decisions/case-file-agent](decisions/case-file-agent.md). Los contratos agregan cobertura, resumen por comuna, revisión de cada paso de la ruta, borradores y registro del agente.
 - Resuelto el pendiente sobre el mensaje del producto: pasa a "si hay suelo, cuánto cubre y cuánto falta".
