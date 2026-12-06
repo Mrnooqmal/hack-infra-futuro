@@ -34,7 +34,7 @@ Objetivo: al abrir el expediente se ven primero los trámites y el agente explic
 | ID | Tarea | Resp. | Estado | Issue | Depende de |
 |---|---|---|---|---|---|
 | O1 | Contrato del veredicto del documento (`checklist_id`, `step_ids`, `verdict`, `items` en `case_document`) | Alonso | terminado | #115 | — |
-| F1 | Expediente con los trámites primero y la explicación del agente arriba | Alonso | pendiente | #116 | G1 |
+| F1 | Expediente con los trámites primero y la explicación del agente arriba | Alonso | en revisión | #116 | G1 |
 | F2 | Subida por paso y repositorio de documentos con veredicto | Alonso | pendiente | #117 | O1, B1 |
 | O2 | Orquestación y prueba de punta a punta en el sitio publicado | Alonso | en curso | #118 | todas |
 | B1 | Veredicto inmediato al terminar la extracción | Benja S | pendiente | #119 | O1 |

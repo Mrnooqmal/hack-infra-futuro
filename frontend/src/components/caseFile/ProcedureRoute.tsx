@@ -2,6 +2,7 @@ import type { Report } from '@hif/contracts';
 import { TEXTS } from '../../constants/texts';
 import { fillTemplate } from '../map/format';
 import { StatusPill } from '../ui';
+import { AgentBrief } from './AgentBrief';
 import { Drafts } from './Drafts';
 import { SourceRefs } from './SourceRefs';
 import { ROUTE_TONES } from './tones';
@@ -40,6 +41,7 @@ const StepItem = ({ step }: { step: RouteStep }) => (
 
 export const ProcedureRoute = ({ report }: { report: Report }) => (
   <div className={styles.route}>
+    <AgentBrief report={report} />
     <section className={section.section}>
       <h3 className={section.heading}>{TEXTS.caseFile.routeTitle}</h3>
       {report.procedure_route ? (
