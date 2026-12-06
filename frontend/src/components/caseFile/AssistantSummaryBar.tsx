@@ -34,7 +34,6 @@ export const AssistantSummaryBar = ({ report }: { report: Report }) => {
             <span className={styles.track} aria-hidden>
               <span className={styles.fill} style={{ width: `${percent}%` }} />
             </span>
-            <StatusPill tone="neutral" label={TEXTS.map.recs[report.recommendation]} />
           </div>
           <p className={styles.next}>
             {next
