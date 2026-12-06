@@ -1,0 +1,1872 @@
+[
+  {
+    "title": "Propiedad Fiscal Administrada, Ministerio de Bienes Nacionales",
+    "url": "https://geoportal.cl/geoportal/catalog/42752/propiedad-fiscal-administrada",
+    "reference": "5131-1",
+    "excerpt": null,
+    "data_date": "2026-10",
+    "retrieved_at": "2026-12-06T00:49:04.498Z",
+    "id": "bienes_nacionales:05101-5131-1",
+    "type": "bienes_nacionales"
+  },
+  {
+    "title": "Propiedad Fiscal Administrada, Ministerio de Bienes Nacionales",
+    "url": "https://geoportal.cl/geoportal/catalog/42752/propiedad-fiscal-administrada",
+    "reference": "7278-2",
+    "excerpt": null,
+    "data_date": "2026-10",
+    "retrieved_at": "2026-12-06T00:49:04.498Z",
+    "id": "bienes_nacionales:05101-7278-2",
+    "type": "bienes_nacionales"
+  },
+  {
+    "title": "Dato faltante: no hay capa disponible para este riesgo",
+    "url": null,
+    "reference": null,
+    "excerpt": null,
+    "data_date": null,
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "manual:dato-faltante",
+    "type": "manual"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510101",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510101",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510103",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510103",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510105",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510105",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510106",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510106",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510107",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510107",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510108",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510108",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510109",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510109",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510110",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510110",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5101101",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5101101",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5101102",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5101102",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5101103",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5101103",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5101104",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5101104",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5101105",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5101105",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5101107",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5101107",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5101108",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5101108",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510111",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510111",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510112",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510112",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510113",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510113",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510115",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510115",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510116",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510116",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510117",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510117",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510118",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510118",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510119",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510119",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510120",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510120",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510121",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510121",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510122",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510122",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510123",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510123",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510124",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510124",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510125",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510125",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510126",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510126",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510127",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510127",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510128",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510128",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510129",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510129",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510130",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510130",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510131",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510131",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510132",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510132",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510133",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510133",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510134",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510134",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510135",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510135",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510136",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510136",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510137",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510137",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510138",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510138",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510139",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510139",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510140",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510140",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510141",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510141",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510142",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510142",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510143",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510143",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510144",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510144",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510145",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510145",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510146",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510146",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510147",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510147",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510148",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510148",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510149",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510149",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510150",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510150",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510153",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510153",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510154",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510154",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510155",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510155",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510156",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510156",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510157",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510157",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510158",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510158",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510159",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510159",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510160",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510160",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510161",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510161",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510162",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510162",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510163",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510163",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510164",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510164",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510166",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510166",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510175",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510175",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510181",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510181",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510183",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510183",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510195",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510195",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510196",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510196",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510197",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510197",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510199",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510199",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510901",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510901",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510902",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510902",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510903",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510903",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510904",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510904",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510905",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510905",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510906",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510906",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510907",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510907",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510908",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510908",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510909",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510909",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510910",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510910",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109101",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109101",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109102",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109102",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109103",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109103",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109104",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109104",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109106",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109106",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109107",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109107",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109108",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109108",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109109",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109109",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510911",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510911",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109110",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109110",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109111",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109111",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109112",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109112",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109114",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109114",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109115",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109115",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109116",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109116",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109117",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109117",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109118",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109118",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109119",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109119",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510912",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510912",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109120",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109120",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109121",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109121",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109124",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109124",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109125",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109125",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "5109126",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-5109126",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510913",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510913",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510914",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510914",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510915",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510915",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510916",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510916",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510917",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510917",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510918",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510918",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510919",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510919",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510920",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510920",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510921",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510921",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510922",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510922",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510923",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510923",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510924",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510924",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510927",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510927",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510928",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510928",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510930",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510930",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510931",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510931",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510932",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510932",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510933",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510933",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510934",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510934",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510935",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510935",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510936",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510936",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510937",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510937",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510938",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510938",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510939",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510939",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510940",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510940",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510941",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510941",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510942",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510942",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510943",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510943",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510944",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510944",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510945",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510945",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510946",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510946",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510947",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510947",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510948",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510948",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510949",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510949",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510950",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510950",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510951",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510951",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510952",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510952",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510953",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510953",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510954",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510954",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510955",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510955",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510956",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510956",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510957",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510957",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510958",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510958",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510959",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510959",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510960",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510960",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510961",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510961",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510962",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510962",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510963",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510963",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510964",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510964",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510965",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510965",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510966",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510966",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510972",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510972",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510973",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510973",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510975",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510975",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510988",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510988",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510991",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510991",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510992",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510992",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510993",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510993",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510994",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510994",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510995",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510995",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510996",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510996",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510997",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510997",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Catastro Nacional de Campamentos 2022, MINVU",
+    "url": "https://www.minvu.gob.cl/catastro-campamentos-2022/",
+    "reference": "510998",
+    "excerpt": null,
+    "data_date": "2022",
+    "retrieved_at": "2026-12-06T00:49:03.128Z",
+    "id": "minvu_catastro:cnc2022-510998",
+    "type": "minvu_catastro"
+  },
+  {
+    "title": "Plan Regulador Comunal de Viña del Mar, zonificación",
+    "url": "https://hub.arcgis.com/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0",
+    "reference": "RE",
+    "excerpt": "Zona de restricción de esteros.",
+    "data_date": null,
+    "retrieved_at": "2026-12-06T00:49:07.321Z",
+    "id": "prc:05101:RE",
+    "type": "prc"
+  },
+  {
+    "title": "Plan Regulador Comunal de Viña del Mar, zonificación",
+    "url": "https://hub.arcgis.com/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0",
+    "reference": "V7",
+    "excerpt": "Residencial. Equipamiento de: comercio, culto, cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, salud. Actividades productivas inofensivas. Infraestructura, espacio público y áreas verdes. Más detalle en Ordena",
+    "data_date": null,
+    "retrieved_at": "2026-12-06T00:49:07.321Z",
+    "id": "prc:05101:V7",
+    "type": "prc"
+  },
+  {
+    "title": "Plan Regulador Comunal de Viña del Mar, zonificación",
+    "url": "https://hub.arcgis.com/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0",
+    "reference": "B-14b",
+    "excerpt": "Residencial, Equipamiento, Espacio Público, mayor detalle en Ordenanza",
+    "data_date": null,
+    "retrieved_at": "2026-12-06T00:49:07.321Z",
+    "id": "prc:05109:B-14b",
+    "type": "prc"
+  },
+  {
+    "title": "Plan Regulador Comunal de Viña del Mar, zonificación",
+    "url": "https://hub.arcgis.com/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0",
+    "reference": "E5",
+    "excerpt": "Residencial. Equipamiento de: comercio, culto, cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social. Actividades productivas inofensivas, infraestructura de transporte. Espacio público y áreas verdes.",
+    "data_date": null,
+    "retrieved_at": "2026-12-06T00:49:07.321Z",
+    "id": "prc:05109:E5",
+    "type": "prc"
+  },
+  {
+    "title": "Plan Regulador Comunal de Viña del Mar, zonificación",
+    "url": "https://hub.arcgis.com/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0",
+    "reference": "EE-1",
+    "excerpt": "Residencial (Hotel). Equipamiento de: cultura, deporte, social, comercio. Área verde. Más detalle revisar Ordenanza.",
+    "data_date": null,
+    "retrieved_at": "2026-12-06T00:49:07.321Z",
+    "id": "prc:05109:EE-1",
+    "type": "prc"
+  },
+  {
+    "title": "Plan Regulador Comunal de Viña del Mar, zonificación",
+    "url": "https://hub.arcgis.com/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0",
+    "reference": "EE-2",
+    "excerpt": "Residencial (Hotel). Equipamiento de: comercio, cultura, deporte, esparcimiento, social. Áreas verdes, construcciones complementarias permitidas (caballerizas y cocheras). Más detalle revisar Ordenanza.",
+    "data_date": null,
+    "retrieved_at": "2026-12-06T00:49:07.321Z",
+    "id": "prc:05109:EE-2",
+    "type": "prc"
+  },
+  {
+    "title": "Plan Regulador Comunal de Viña del Mar, zonificación",
+    "url": "https://hub.arcgis.com/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0",
+    "reference": "I",
+    "excerpt": "Residencial (vivienda del cuidador). Equipamiento de: comercio, culto, cultura, deporte, seguridad, servicios. Actividades productivas inofensivas y/o molestas. Infraestructura, espacio público y áreas verdes. Más detalle en Ordenanza.",
+    "data_date": null,
+    "retrieved_at": "2026-12-06T00:49:07.321Z",
+    "id": "prc:05109:I",
+    "type": "prc"
+  },
+  {
+    "title": "Plan Regulador Comunal de Viña del Mar, zonificación",
+    "url": "https://hub.arcgis.com/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0",
+    "reference": "RE",
+    "excerpt": "Zona de restricción de esteros.",
+    "data_date": null,
+    "retrieved_at": "2026-12-06T00:49:07.321Z",
+    "id": "prc:05109:RE",
+    "type": "prc"
+  },
+  {
+    "title": "Plan Regulador Comunal de Viña del Mar, zonificación",
+    "url": "https://hub.arcgis.com/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0",
+    "reference": "V11-C",
+    "excerpt": "Residencial, Equipamiento, Espacio Público, mayor detalle en Ordenanza",
+    "data_date": null,
+    "retrieved_at": "2026-12-06T00:49:07.321Z",
+    "id": "prc:05109:V11-C",
+    "type": "prc"
+  },
+  {
+    "title": "Plan Regulador Comunal de Viña del Mar, zonificación",
+    "url": "https://hub.arcgis.com/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0",
+    "reference": "V4a",
+    "excerpt": "Residencial. Equipamiento de: comercio, culto, cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social. Espacio público y áreas verdes. Más detalle revisar Ordenanza.",
+    "data_date": null,
+    "retrieved_at": "2026-12-06T00:49:07.321Z",
+    "id": "prc:05109:V4a",
+    "type": "prc"
+  },
+  {
+    "title": "Plan Regulador Comunal de Viña del Mar, zonificación",
+    "url": "https://hub.arcgis.com/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0",
+    "reference": "V7",
+    "excerpt": "Residencial. Equipamiento de: comercio, culto, cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, salud. Actividades productivas inofensivas. Infraestructura, espacio público y áreas verdes. Más detalle en Ordena",
+    "data_date": null,
+    "retrieved_at": "2026-12-06T00:49:07.321Z",
+    "id": "prc:05109:V7",
+    "type": "prc"
+  },
+  {
+    "title": "Plan Regulador Comunal de Viña del Mar, zonificación",
+    "url": "https://hub.arcgis.com/datasets/4ee4b4699c524aef8f9f64f5450c29c2_0",
+    "reference": "ZR",
+    "excerpt": "Áreas verdes, equipamiento deportivo comunal.",
+    "data_date": null,
+    "retrieved_at": "2026-12-06T00:49:07.321Z",
+    "id": "prc:05109:ZR",
+    "type": "prc"
+  },
+  {
+    "title": "Amenaza por Tsunami, área a evacuar, SENAPRED",
+    "url": "https://geoportal.cl/geoportal/catalog/35413/amenaza-por-tsunami",
+    "reference": null,
+    "excerpt": null,
+    "data_date": "2024-05-01",
+    "retrieved_at": "2026-12-06T01:41:08.583Z",
+    "id": "senapred:tsunami",
+    "type": "senapred"
+  }
+]

@@ -1,9 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { unzipSync } from 'fflate';
 import { read } from 'shapefile';
-import type { Geometry } from 'geojson';
-import { configPath, dataPath, RAW_DIR } from '../constants/paths.ts';
-import { bboxCenter, type MercatorPoint } from '../geo/web-mercator.ts';
+import type { Feature, Geometry } from 'geojson';
+import { bboxCenter, mercatorGeometryToLonLat, type MercatorPoint } from '../geo/web-mercator.ts';
+import { rawFilePath } from './raw-files.ts';
+
+export interface SettlementRecord {
+  FOLIO_NUM: string | number;
+  NOMBRE: string;
+  COMUNA: string;
+  CUT_C: string | number;
+  N_HOG: number | null;
+}
 
 export interface RawSettlement {
   name: string;
@@ -12,21 +20,14 @@ export interface RawSettlement {
   center: MercatorPoint;
 }
 
-interface SettlementProperties {
-  NOMBRE: string;
-  COMUNA: string;
-  N_HOG: number | null;
+export interface SettlementFeature {
+  record: SettlementRecord;
+  geometry: Geometry;
 }
 
+const SETTLEMENTS_SOURCE = 'settlements_shapefile_zip';
 const SHAPE_ENTRY = /\.shp$/i;
 const DBF_ENTRY = /\.dbf$/i;
-
-const rawZipPath = (): string => {
-  const sources = JSON.parse(readFileSync(configPath('data-sources.json'), 'utf-8')) as {
-    settlements_shapefile_zip: { file: string };
-  };
-  return dataPath(...RAW_DIR, sources.settlements_shapefile_zip.file);
-};
 
 const findEntry = (files: Record<string, Uint8Array>, pattern: RegExp): Uint8Array => {
   const name = Object.keys(files).find((entry) => pattern.test(entry));
@@ -36,30 +37,35 @@ const findEntry = (files: Record<string, Uint8Array>, pattern: RegExp): Uint8Arr
   return files[name] as Uint8Array;
 };
 
-const toRawSettlement = (
-  properties: SettlementProperties,
-  geometry: Geometry | null,
-): RawSettlement | null => {
-  const center = geometry ? bboxCenter(geometry) : null;
-  if (!center) {
-    return null;
-  }
-  return {
-    name: properties.NOMBRE,
-    commune: properties.COMUNA,
-    households: Math.trunc(Number(properties.N_HOG ?? 0)),
-    center,
-  };
-};
-
-export const loadSettlements = async (): Promise<RawSettlement[]> => {
-  const files = unzipSync(readFileSync(rawZipPath()));
+const readMercatorFeatures = async (): Promise<Feature<Geometry | null>[]> => {
+  const files = unzipSync(readFileSync(rawFilePath(SETTLEMENTS_SOURCE)));
   const collection = await read(
     findEntry(files, SHAPE_ENTRY).slice().buffer,
     findEntry(files, DBF_ENTRY).slice().buffer,
     { encoding: 'utf-8' },
   );
-  return collection.features
-    .map((f) => toRawSettlement(f.properties as unknown as SettlementProperties, f.geometry))
-    .filter((s): s is RawSettlement => s !== null);
+  return collection.features;
 };
+
+export const householdsOf = (record: SettlementRecord): number =>
+  Math.trunc(Number(record.N_HOG ?? 0));
+
+const toRawSettlement = (feature: Feature<Geometry | null>): RawSettlement | null => {
+  const record = feature.properties as unknown as SettlementRecord;
+  const center = feature.geometry ? bboxCenter(feature.geometry) : null;
+  if (!center) {
+    return null;
+  }
+  return { name: record.NOMBRE, commune: record.COMUNA, households: householdsOf(record), center };
+};
+
+export const loadSettlements = async (): Promise<RawSettlement[]> =>
+  (await readMercatorFeatures()).map(toRawSettlement).filter((s): s is RawSettlement => s !== null);
+
+export const loadSettlementFeatures = async (): Promise<SettlementFeature[]> =>
+  (await readMercatorFeatures())
+    .filter((f): f is Feature<Geometry> => f.geometry !== null)
+    .map((f) => ({
+      record: f.properties as unknown as SettlementRecord,
+      geometry: mercatorGeometryToLonLat(f.geometry),
+    }));

@@ -12,3 +12,4 @@
 - [decisions/contract-conventions](contract-conventions.md): convenciones de los contratos acordadas en T01.
 - [decisions/coverage-gap](coverage-gap.md): el producto dice si hay suelo, cuánto cubre y cuánto falta.
 - [decisions/case-file-agent](case-file-agent.md): agente que investiga la capa legal, lee documentos, revisa la ruta de trámites y prepara borradores.
+- [decisions/settlement-layer-rules](settlement-layer-rules.md): reglas de cruce del pipeline para propiedad fiscal, zona PRC, uso residencial y tsunami de cada campamento.
