@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "api.schema.json",
+  "title": "Api",
+  "description": "Cuerpos de solicitud y respuesta de la API. Las rutas están en README",
+  "$defs": {
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "trace_id"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Código estable en snake_case"
+        },
+        "message": {
+          "type": "string",
+          "description": "Mensaje para el usuario, en español"
+        },
+        "trace_id": {
+          "type": "string"
+        }
+      }
+    },
+    "report_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "settlement_id"
+      ],
+      "properties": {
+        "settlement_id": {
+          "type": "string"
+        },
+        "land_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Terreno elegido; null para radicación o sin candidato"
+        }
+      }
+    },
+    "report_job": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "report_id",
+        "settlement_id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": {
+        "report_id": {
+          "type": "string"
+        },
+        "settlement_id": {
+          "type": "string"
+        },
+        "land_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "running",
+            "done",
+            "failed"
+          ]
+        },
+        "report": {
+          "$ref": "report.schema.json",
+          "description": "Solo cuando status es done"
+        },
+        "error": {
+          "$ref": "#/$defs/error",
+          "description": "Solo cuando status es failed"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "decision_created": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "content_hash"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "content_hash": {
+          "type": "string"
+        }
+      }
+    },
+    "voice_query_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "settlement_id",
+        "question"
+      ],
+      "properties": {
+        "settlement_id": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "voice_query_response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "answer",
+        "source_ids"
+      ],
+      "properties": {
+        "answer": {
+          "type": "string",
+          "description": "Texto simple, sin promesas de asignación"
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

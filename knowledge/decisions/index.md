@@ -8,3 +8,4 @@
 - [decisions/stay-before-relocate](stay-before-relocate.md): evaluar radicar antes que trasladar.
 - [decisions/product-name-pending](product-name-pending.md): el nombre del producto se define durante el proceso.
 - [decisions/python-port](python-port.md): port de los scripts de Python a TypeScript.
+- [decisions/contract-conventions](contract-conventions.md): convenciones de los contratos acordadas en T01.
