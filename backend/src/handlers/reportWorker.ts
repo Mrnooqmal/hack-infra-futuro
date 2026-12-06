@@ -5,6 +5,7 @@ import { S3Client } from '@aws-sdk/client-s3';
 import { DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
 import type { Context, SQSBatchResponse, SQSEvent } from 'aws-lambda';
 import { loadCaseDocumentsReaderConfig } from '../config/case-documents-reader';
+import { loadDocumentChecklists } from '../config/document-checklists';
 import { loadDocumentSources } from '../config/legal-documents';
 import { loadReportWorkerConfig } from '../config/report-worker';
 import { MAX_RESULTS_PER_SEARCH } from '../constants/case-file-agent';
@@ -30,7 +31,10 @@ import { createReportJobsRepository } from '../repositories/report-jobs-reposito
 import { createAgentRunner } from '../services/report-worker/agent-runner';
 import { documentSlug } from '../../pipeline/src/services/readable-documents.ts';
 import { createPublishedCaseDataSource } from '../services/report-worker/case-data';
-import { listReadyCaseDocuments } from '../services/report-worker/case-documents';
+import {
+  listReadyCaseDocuments,
+  loadReadyCaseDocumentTexts,
+} from '../services/report-worker/case-documents';
 import { lazy } from '../services/report-worker/lazy';
 import { procedureRouteCatalog } from '../services/report-worker/route-catalog';
 import { createReportWorkerHandler } from './report-worker-handler';
@@ -45,6 +49,11 @@ const caseDocuments = createCaseDocumentsRepository({
 const logger = createLogger({ component: LOG_COMPONENTS.worker });
 const now = (): Date => new Date();
 const documentSources = loadDocumentSources();
+const caseDocumentTexts = {
+  documents: caseDocuments,
+  store: createS3TextStore({ client: s3, bucket: caseDocumentsSettings.artifactsBucketName }),
+  documentsPrefix: caseDocumentsSettings.documentsPrefix,
+};
 
 const processBatch = createReportWorkerHandler(
   {
@@ -68,8 +77,11 @@ const processBatch = createReportWorkerHandler(
         title: source.title,
       })),
       listCaseDocuments: (settlementId) => listReadyCaseDocuments(caseDocuments, settlementId),
+      loadCaseDocumentTexts: (settlementId) =>
+        loadReadyCaseDocumentTexts(caseDocumentTexts, settlementId),
     }),
     routes: procedureRouteCatalog,
+    documentChecklists: loadDocumentChecklists(),
     runAgent: createAgentRunner({
       config: settings.agent,
       systemPrompt: readFileSync(resolve(process.cwd(), settings.systemPromptPath), 'utf-8'),
@@ -91,14 +103,7 @@ const processBatch = createReportWorkerHandler(
             }),
             sources: documentSources,
           }),
-          caseDocuments: createCaseDocumentReader({
-            documents: caseDocuments,
-            store: createS3TextStore({
-              client: s3,
-              bucket: caseDocumentsSettings.artifactsBucketName,
-            }),
-            documentsPrefix: caseDocumentsSettings.documentsPrefix,
-          }),
+          caseDocuments: createCaseDocumentReader(caseDocumentTexts),
           generalSlugs: new Set(documentSources.map(documentSlug)),
         }),
       })),

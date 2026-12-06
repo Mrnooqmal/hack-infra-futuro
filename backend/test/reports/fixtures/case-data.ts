@@ -15,6 +15,7 @@ export const fictionalCase = (overrides: Partial<CaseData> = {}): CaseData => ({
   sources: (reportExample as unknown as Report).sources,
   norms: [],
   documents: [],
+  caseDocumentTexts: [],
   ...overrides,
 });
 

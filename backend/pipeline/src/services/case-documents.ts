@@ -6,6 +6,7 @@ import { CASE_DOCUMENTS_CONFIG, CASE_DOCUMENTS_DIR } from '../constants/case-fil
 import { configPath, dataPath } from '../constants/paths.ts';
 import { MAX_EXCERPT_CHARS } from '../../../src/constants/case-file-agent.ts';
 import { extractDocument } from '../../../src/services/case-documents/extract-document.ts';
+import type { CaseDocumentText } from '../../../src/services/case-file-agent/document-review.ts';
 
 interface CaseDocumentEntry {
   settlement_id: string;
@@ -23,6 +24,7 @@ interface CaseDocumentsConfig {
 export interface CaseDocuments {
   sources: Source[];
   texts: Map<string, string>;
+  documents: CaseDocumentText[];
 }
 
 const caseDocumentSlug = (entry: CaseDocumentEntry): string =>
@@ -68,5 +70,12 @@ export const loadCaseDocuments = async (
   return {
     sources: loaded.map((item) => item.source),
     texts: new Map(loaded.map((item) => [item.slug, item.text])),
+    documents: loaded.map(({ slug, text, source }) => ({
+      slug,
+      source_id: source.id,
+      title: source.title,
+      text,
+      retrieved_at: source.retrieved_at,
+    })),
   };
 };

@@ -1,3 +1,4 @@
+import { loadDocumentChecklists } from '../../../src/config/document-checklists';
 import type { AgentRun } from '@hif/contracts';
 import { JOB_STATUS } from '../../../src/constants/reports';
 import { createLogger } from '../../../src/logging/logger';
@@ -76,6 +77,7 @@ export const buildWorker = (overrides: Partial<ProcessJobDeps> = {}) => {
     artifacts,
     caseData: fixedCaseData(),
     routes,
+    documentChecklists: loadDocumentChecklists(),
     runAgent: finishedAgent('completed', null),
     now: () => WORKER_NOW,
     runStaleSeconds: 900,

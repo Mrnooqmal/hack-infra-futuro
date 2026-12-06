@@ -12,7 +12,10 @@ import type { TextStore } from '../../src/repositories/text-store';
 import type { CaseFileInput } from '../../src/services/case-file-agent/run-agent';
 import { documentSlug as legalSlug } from '../../pipeline/src/services/readable-documents.ts';
 import { createPublishedCaseDataSource } from '../../src/services/report-worker/case-data';
-import { listReadyCaseDocuments } from '../../src/services/report-worker/case-documents';
+import {
+  listReadyCaseDocuments,
+  loadReadyCaseDocumentTexts,
+} from '../../src/services/report-worker/case-documents';
 import { processReportJob } from '../../src/services/report-worker/process-report-job';
 import { SETTLEMENT_ID, fictionalCase } from '../reports/fixtures/case-data';
 import {
@@ -149,6 +152,15 @@ describe('available documents of the case', () => {
       listNorms: async () => [],
       documents: [{ slug: 'lguc', title: 'Ley General de Urbanismo y Construcciones' }],
       listCaseDocuments: (settlementId) => listReadyCaseDocuments(documents, settlementId),
+      loadCaseDocumentTexts: (settlementId) =>
+        loadReadyCaseDocumentTexts(
+          {
+            documents,
+            store: artifactsStore({ [cleanKey]: CLEAN_TEXT }),
+            documentsPrefix: DOCUMENTS_PREFIX,
+          },
+          settlementId,
+        ),
     });
   };
 
@@ -181,5 +193,27 @@ describe('available documents of the case', () => {
       readySlug,
     ]);
     expect(JSON.stringify(input)).not.toContain(FILE_NAME);
+  });
+
+  it('adds the checklists and identifies the ready case document', async () => {
+    const loaded = await (await sourceFor()).load(SETTLEMENT_ID, null);
+    expect(loaded.caseDocumentTexts.map((document) => document.slug)).toEqual([readySlug]);
+    let received: CaseFileInput | null = null;
+    const worker = buildWorker({
+      caseData: await sourceFor(),
+      runAgent: async (input, onChange) => {
+        received = input;
+        return finishedAgent('completed', null)(input, onChange);
+      },
+    });
+    await worker.jobs.create(pendingJob({ land_id: null }));
+    await processReportJob({ report_id: REPORT_ID }, CONTEXT, worker.deps);
+    const context = (received as CaseFileInput | null)?.case_context as {
+      case_documents?: { checklists: Record<string, unknown>; documents: unknown[] };
+    };
+    expect(Object.keys(context.case_documents?.checklists ?? {})).toContain('cip');
+    expect(context.case_documents?.documents).toEqual([
+      expect.objectContaining({ slug: readySlug, checklist_id: 'cip', cross_checks: [] }),
+    ]);
   });
 });

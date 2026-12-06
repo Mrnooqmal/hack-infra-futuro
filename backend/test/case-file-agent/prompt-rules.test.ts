@@ -23,4 +23,12 @@ describe('system prompt rules', () => {
     expect(SYSTEM_PROMPT).toContain('densidad neta máxima');
     expect(SYSTEM_PROMPT).toContain('uploaded_document');
   });
+
+  it('asks to review uploaded documents item by item against their checklist', () => {
+    expect(SYSTEM_PROMPT).toContain('identify_by');
+    expect(SYSTEM_PROMPT).toContain('el source_id del item');
+    expect(SYSTEM_PROMPT).toContain('queda at_risk si falta un item obligatorio');
+    expect(SYSTEM_PROMPT).toContain('reference_only no confirma el item');
+    expect(SYSTEM_PROMPT).toContain('Un documento ficticio nunca deja un paso en met');
+  });
 });
