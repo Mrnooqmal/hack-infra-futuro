@@ -65,7 +65,7 @@ const toItem = (item: ChecklistItem, facts: CrossCheckFact[]): DocumentReviewIte
     found: foundValue(own),
     result: itemResult(own),
     check: checkOf(item),
-    source_id: item.source_id,
+    source_id: item.source_id ?? null,
   };
 };
 

@@ -191,7 +191,7 @@
           ],
           "origin": "risk_rule",
           "document_id": null,
-          "updated_at": "2026-12-06T12:45:10.964Z"
+          "updated_at": "2026-12-06T12:58:49.448Z"
         }
       },
       {
@@ -256,7 +256,7 @@
     "Acto que declare al campamento en saneamiento por la Ley 20.234, emitido por la SEREMI MINVU, para el paso 6."
   ],
   "rules_version": "0.2.0",
-  "generated_at": "2026-12-06T12:45:10.964Z",
+  "generated_at": "2026-12-06T12:58:49.448Z",
   "generated_by": "pregenerated",
   "coverage": null,
   "drafts": [
@@ -453,7 +453,7 @@
     }
   ],
   "revision": 1,
-  "updated_at": "2026-12-06T12:45:10.964Z",
+  "updated_at": "2026-12-06T12:58:49.448Z",
   "briefing": {
     "progress": {
       "met": 0,
@@ -477,7 +477,7 @@
       },
       {
         "kind": "pending",
-        "text": "Faltan 5 trámites: Confirmar el dominio fiscal del terreno; Obtener el certificado de informaciones previas con uso residencial; Solicitar la transferencia del terreno fiscal al SERVIU y 2 más.",
+        "text": "Faltan 5 trámites: Confirmar el dominio fiscal del terreno (subir «Ficha o calificación del inmueble fiscal de Bienes Nacionales» o «Certificado de dominio vigente»); Obtener el certificado de informaciones previas con uso residencial (subir «Certificado de informaciones previas»); Solicitar la transferencia del terreno fiscal al SERVIU y 2 más.",
         "source_ids": [
           "uploaded_document:dl-1939-art1",
           "uploaded_document:oguc-art1.4.4",
@@ -496,7 +496,7 @@
       },
       {
         "kind": "next_action",
-        "text": "Ahora: confirmar el dominio fiscal del terreno (Bienes Nacionales). Pedir: certificado de dominio vigente y ficha del catastro de bienes fiscales del Ministerio de Bienes Nacionales, con el rol de avalúo del SII, para el paso 1.",
+        "text": "Ahora: confirmar el dominio fiscal del terreno (Bienes Nacionales). Sube «Ficha o calificación del inmueble fiscal de Bienes Nacionales» o «Certificado de dominio vigente».",
         "source_ids": [
           "uploaded_document:dl-1939-art1"
         ],
