@@ -2,6 +2,7 @@ import type { DocumentReview, DocumentReviewItem } from '@hif/contracts';
 import { TEXTS } from '../../constants/texts';
 import { fillTemplate, formatNumber } from '../map/format';
 import { StatusPill } from '../ui';
+import { agentNote } from './agentNote';
 import { REVIEW_RESULT_TONES, VERDICT_TONES } from './tones';
 import section from './section.module.css';
 import styles from './DocumentVerdict.module.css';
@@ -56,6 +57,9 @@ export const DocumentVerdict = ({
         <>
           {review.title && (
             <p className={section.meta}>{fillTemplate(T.type, { type: review.title })}</p>
+          )}
+          {review.identified_by === 'agent' && (
+            <p className={section.meta}>{agentNote(review.identification_note)}</p>
           )}
           {steps.length > 0 && (
             <p className={section.meta}>{fillTemplate(T.steps, { steps: steps.join(' · ') })}</p>
