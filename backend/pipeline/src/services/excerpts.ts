@@ -1,4 +1,5 @@
 import { EXCERPT_TEMPLATES, UNKNOWN_TEXT } from '../constants/excerpts.ts';
+import type { Catastro2026Record } from '../sources/catastro-2026.ts';
 import type { PrcZone } from '../sources/prc.ts';
 import type { SiiResult } from './sii-lookup.ts';
 
@@ -47,8 +48,21 @@ export const siiExcerpt = (rol: string, sii: SiiResult): string =>
 export const prcExcerpt = (zone: PrcZone): string =>
   fill(EXCERPT_TEMPLATES.prc, {
     zone: zone.code,
+    sector: zone.sector || null,
     permitted: zone.permittedUses.trim() || null,
     prohibited: zone.prohibitedUses.trim() || null,
   });
 
 export const missingDataExcerpt = (): string => EXCERPT_TEMPLATES.missingData;
+
+export const catastro2026Excerpt = (record: Catastro2026Record): string =>
+  fill(EXCERPT_TEMPLATES.catastro2026, {
+    name: record.NOM,
+    commune: record.COM,
+    status: record.EST,
+    strategy: record.ESTRATEGIA,
+    ownership: record.PROPIEDADD,
+    households: record.HOGARESCAT,
+  });
+
+export const missingIn2026Note = (): string => EXCERPT_TEMPLATES.missingIn2026;

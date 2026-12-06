@@ -1,7 +1,7 @@
 # Handoff: alonso
 
 ## Última actualización
-2026-12-06 02:55
+2026-12-06 04:15
 
 ## Herramienta y cuenta en uso
 Claude Code, cuenta de Alonso
@@ -62,3 +62,5 @@ feat/data-port-scripts / ver git log
 - `document_articles` en `config/procedure-templates.json`; `npm run procedure-sources` arma los extractos desde `data/documents` y los agrega a `sources.json`.
 - Citas: confirm_fiscal_ownership → DL 1.939 art. 1; confirm_residential_use y confirm_current_land_use → OGUC 1.4.4; check_risk_area → OGUC 2.1.17; sanitary_feasibility → OGUC 1.4.5 y 5.1.6 (fragmento del certificado de factibilidad); approve_subdivision → LGUC 65 y OGUC 3.1.5; building_permit → LGUC 116 y 118.
 - Pendiente: `title_study` (sin hipótesis de norma) y los plazos (`legal_term_days`): la LGUC 118 fija 25 días hábiles, pero el campo no distingue hábiles de corridos.
+- Catastro MINVU 2026: `fetch-raw` lo baja (sin el campo PROPIETARI). `settlements` cruza por folio: propiedad fiscal y `policy_status` `radicacion_in_progress` según las reglas del README. Fuente `minvu_catastro:cnc2026-<folio>`; si no aparece en 2026, el extracto del catastro 2022 lo dice.
+- Ids de zona PRC con sector para los cinco códigos repetidos con usos distintos (AV, RE, V2, VE, ZR). El PRC de Viña ya no se aplica a sitios de Valparaíso.
