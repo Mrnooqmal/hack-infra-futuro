@@ -95,11 +95,14 @@ const withFallback = async <T>(
 
 export const caseFileApi: CaseFileApi = {
   ...primaryApi,
-  getReportJob: (settlementId) =>
-    withFallback(
+  getReportJob: async (settlementId) => {
+    const job = await withFallback(
       () => primaryApi.getReportJob(settlementId),
       () => pregeneratedJob(settlementId),
-    ),
+    );
+    if (job?.status !== 'failed') return job;
+    return (await pregeneratedJob(settlementId)) ?? job;
+  },
   getAgentRun: async (runId) => {
     const run = await withFallback(
       () => primaryApi.getAgentRun(runId),
