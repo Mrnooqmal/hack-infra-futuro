@@ -75,6 +75,12 @@ data "aws_iam_policy_document" "api" {
   }
 
   statement {
+    sid       = "WriteStepConfirmationsAndReports"
+    actions   = ["s3:PutObject"]
+    resources = [local.reports_objects_arn]
+  }
+
+  statement {
     sid       = "UploadCaseDocuments"
     actions   = ["s3:PutObject"]
     resources = [local.case_documents_objects_arn]

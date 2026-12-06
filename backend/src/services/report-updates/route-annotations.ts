@@ -26,7 +26,7 @@ const riskNote = (lock: RiskLock, now: Date): Step['status_note'] => ({
 });
 
 const lockFor = (step: Step, locks: RiskLock[]): RiskLock | null =>
-  step.status === 'at_risk'
+  step.status === 'at_risk' && step.status_note?.origin !== 'person'
     ? (locks.find((lock) => lock.order === step.order && lock.sourceIds.length > 0) ?? null)
     : null;
 
