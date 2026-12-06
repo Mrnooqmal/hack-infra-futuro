@@ -1,28 +1,39 @@
 import { z } from 'zod/v4';
-import { CASE_FILE_TOOL_NAMES, MAX_RESULTS_PER_SEARCH } from '../../../constants/case-file-agent';
-import { clipExcerpt } from '../external-content';
+import toolPrompts from '../../../../prompts/case-file-agent/tools.json' with { type: 'json' };
+import {
+  CASE_FILE_TOOL_NAMES,
+  EXCERPT_SEPARATOR,
+  MAX_RESULTS_PER_SEARCH,
+} from '../../../constants/case-file-agent';
+import { SOURCE_TITLES, TOOL_STEP_MESSAGES } from '../../../constants/case-file-agent-messages';
 import type { ArticleText, DictamenHit, DocumentPassage, RulingHit } from '../legal-research-port';
-import { sourceIdFor, type CapturedSource } from '../source-registry';
+import { clipExcerpt, sourceIdFor, type CapturedSource } from '../source-registry';
 import { researchTool, type ToolContext } from './research-tool';
 
-const QUERY_SCHEMA = z.object({
-  consulta: z.string().min(1).describe('Términos de búsqueda, sin datos personales'),
-});
+const PROMPTS = {
+  searchDictamenes: toolPrompts[CASE_FILE_TOOL_NAMES.searchDictamenes],
+  searchRulings: toolPrompts[CASE_FILE_TOOL_NAMES.searchRulings],
+  readArticle: toolPrompts[CASE_FILE_TOOL_NAMES.readArticle],
+  readDocument: toolPrompts[CASE_FILE_TOOL_NAMES.readDocument],
+};
+
+const querySchema = (fields: { consulta: string }) =>
+  z.object({ consulta: z.string().min(1).describe(fields.consulta) });
 
 const ARTICLE_SCHEMA = z.object({
-  id_norma: z.string().min(1).describe('idNorma de Ley Chile, por ejemplo el de la LGUC'),
-  articulo: z.string().min(1).describe('Número del artículo, por ejemplo 55'),
+  id_norma: z.string().min(1).describe(PROMPTS.readArticle.fields.id_norma),
+  articulo: z.string().min(1).describe(PROMPTS.readArticle.fields.articulo),
 });
 
 const DOCUMENT_SCHEMA = z.object({
-  slug: z.string().min(1).describe('Identificador del documento cargado'),
-  consulta: z.string().min(1).describe('Qué buscar dentro del documento'),
+  slug: z.string().min(1).describe(PROMPTS.readDocument.fields.slug),
+  consulta: z.string().min(1).describe(PROMPTS.readDocument.fields.consulta),
 });
 
 const slug = (value: string): string =>
   value
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/\p{Diacritic}/gu, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
@@ -43,7 +54,7 @@ const rulingSource = (hit: RulingHit, retrievedAt: string): CapturedSource => ({
   type: 'court_ruling',
   title: hit.title,
   url: hit.url,
-  reference: `${hit.court} rol ${hit.rol}`,
+  reference: SOURCE_TITLES.rulingReference(hit.court, hit.rol),
   excerpt: clipExcerpt(hit.text),
   data_date: hit.date,
   retrieved_at: retrievedAt,
@@ -52,24 +63,43 @@ const rulingSource = (hit: RulingHit, retrievedAt: string): CapturedSource => ({
 const articleSource = (article: ArticleText, retrievedAt: string): CapturedSource => ({
   id: sourceIdFor('ley_chile', `${article.norm_id}:art${article.article}`),
   type: 'ley_chile',
-  title: `${article.norm_title}, artículo ${article.article}`,
+  title: SOURCE_TITLES.article(article.norm_title, article.article),
   url: article.url,
-  reference: `art. ${article.article}`,
+  reference: SOURCE_TITLES.articleReference(article.article),
   excerpt: clipExcerpt(article.text),
   data_date: null,
   retrieved_at: retrievedAt,
 });
 
-const documentSource = (passage: DocumentPassage, retrievedAt: string): CapturedSource => ({
-  id: sourceIdFor('uploaded_document', passage.slug),
-  type: 'uploaded_document',
-  title: passage.title,
-  url: null,
-  reference: passage.location,
-  excerpt: clipExcerpt(passage.text),
-  data_date: null,
-  retrieved_at: retrievedAt,
-});
+const passageText = (passage: DocumentPassage): string =>
+  passage.location ? `[${passage.location}] ${passage.text}` : passage.text;
+
+const documentSource = (
+  documentSlug: string,
+  passages: DocumentPassage[],
+  retrievedAt: string,
+): CapturedSource[] => {
+  const first = passages[0];
+  if (!first) {
+    return [];
+  }
+  return [
+    {
+      id: sourceIdFor('uploaded_document', documentSlug),
+      type: 'uploaded_document',
+      title: first.title,
+      url: null,
+      reference:
+        passages
+          .map((passage) => passage.location)
+          .filter(Boolean)
+          .join(', ') || null,
+      excerpt: clipExcerpt(passages.map(passageText).join(EXCERPT_SEPARATOR)),
+      data_date: null,
+      retrieved_at: retrievedAt,
+    },
+  ];
+};
 
 const firstResults = <T>(items: T[]): T[] => items.slice(0, MAX_RESULTS_PER_SEARCH);
 
@@ -79,68 +109,66 @@ export const buildLegalTools = (context: ToolContext) => {
     researchTool(
       {
         name: CASE_FILE_TOOL_NAMES.searchDictamenes,
-        description:
-          'Busca dictámenes de la Contraloría General de la República. Devuelve cada dictamen con su source_id y su texto.',
-        inputSchema: QUERY_SCHEMA,
+        description: PROMPTS.searchDictamenes.description,
+        inputSchema: querySchema(PROMPTS.searchDictamenes.fields),
         kind: 'tool_call',
         fetchSources: async ({ consulta }) =>
           firstResults(await context.port.searchDictamenes(consulta)).map((hit) =>
             dictamenSource(hit, retrievedAt()),
           ),
         describe: ({ consulta }, found) =>
-          `Buscó dictámenes sobre "${consulta}": ${found} resultados.`,
-        describeFailure: ({ consulta }) => `No se pudo buscar dictámenes sobre "${consulta}".`,
+          TOOL_STEP_MESSAGES.searchDictamenes.done(consulta, found),
+        describeFailure: ({ consulta }) => TOOL_STEP_MESSAGES.searchDictamenes.failed(consulta),
       },
       context,
     ),
     researchTool(
       {
         name: CASE_FILE_TOOL_NAMES.searchRulings,
-        description:
-          'Busca fallos de la Corte Suprema y de las Cortes de Apelaciones. Devuelve cada fallo con su source_id y su texto.',
-        inputSchema: QUERY_SCHEMA,
+        description: PROMPTS.searchRulings.description,
+        inputSchema: querySchema(PROMPTS.searchRulings.fields),
         kind: 'tool_call',
         fetchSources: async ({ consulta }) =>
           firstResults(await context.port.searchRulings(consulta)).map((hit) =>
             rulingSource(hit, retrievedAt()),
           ),
-        describe: ({ consulta }, found) => `Buscó fallos sobre "${consulta}": ${found} resultados.`,
-        describeFailure: ({ consulta }) => `No se pudo buscar fallos sobre "${consulta}".`,
+        describe: ({ consulta }, found) => TOOL_STEP_MESSAGES.searchRulings.done(consulta, found),
+        describeFailure: ({ consulta }) => TOOL_STEP_MESSAGES.searchRulings.failed(consulta),
       },
       context,
     ),
     researchTool(
       {
         name: CASE_FILE_TOOL_NAMES.readArticle,
-        description:
-          'Lee el texto vigente de un artículo de una norma en Ley Chile. Devuelve el artículo con su source_id.',
+        description: PROMPTS.readArticle.description,
         inputSchema: ARTICLE_SCHEMA,
         kind: 'tool_call',
         fetchSources: async ({ id_norma, articulo }) => [
           articleSource(await context.port.readArticle(id_norma, articulo), retrievedAt()),
         ],
         describe: ({ id_norma, articulo }) =>
-          `Leyó el artículo ${articulo} de la norma ${id_norma}.`,
+          TOOL_STEP_MESSAGES.readArticle.done(id_norma, articulo),
         describeFailure: ({ id_norma, articulo }) =>
-          `No se pudo leer el artículo ${articulo} de la norma ${id_norma}.`,
+          TOOL_STEP_MESSAGES.readArticle.failed(id_norma, articulo),
       },
       context,
     ),
     researchTool(
       {
         name: CASE_FILE_TOOL_NAMES.readDocument,
-        description:
-          'Busca un pasaje dentro de un documento cargado por el equipo (ordenanza, oficio, informe). Devuelve los pasajes con su source_id.',
+        description: PROMPTS.readDocument.description,
         inputSchema: DOCUMENT_SCHEMA,
         kind: 'read_document',
         fetchSources: async ({ slug: documentSlug, consulta }) =>
-          firstResults(await context.port.readDocument(documentSlug, consulta)).map((passage) =>
-            documentSource(passage, retrievedAt()),
+          documentSource(
+            documentSlug,
+            firstResults(await context.port.readDocument(documentSlug, consulta)),
+            retrievedAt(),
           ),
         describe: ({ slug: documentSlug, consulta }, found) =>
-          `Leyó el documento ${documentSlug} buscando "${consulta}": ${found} pasajes.`,
+          TOOL_STEP_MESSAGES.readDocument.done(documentSlug, consulta, found),
         describeFailure: ({ slug: documentSlug }) =>
-          `No se pudo leer el documento ${documentSlug}.`,
+          TOOL_STEP_MESSAGES.readDocument.failed(documentSlug),
       },
       context,
     ),

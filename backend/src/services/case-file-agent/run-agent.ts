@@ -3,9 +3,11 @@ import type { BetaMessage } from '@anthropic-ai/sdk/resources/beta/messages/mess
 import type { AgentRun, Source } from '@hif/contracts';
 import type { AgentConfig } from '../../config/agent';
 import { MAX_STEP_SUMMARY_CHARS } from '../../constants/case-file-agent';
+import { RUN_MESSAGES } from '../../constants/case-file-agent-messages';
 import { checkContract } from '../../schemas/contracts';
 import { createAgentRunRecorder, type AgentRunRecorder } from './agent-run-recorder';
 import type { LegalResearchPort } from './legal-research-port';
+import { checkCitations } from './citation-validator';
 import { createSourceRegistry, type SourceRegistry } from './source-registry';
 import { stopOutcome, type StopOutcome } from './stop-handling';
 import { buildLegalTools } from './tools/legal-tools';
@@ -35,19 +37,18 @@ export interface CaseFileResult {
   sources: Source[];
 }
 
-const NO_DELIVERY: StopOutcome = {
-  status: 'failed',
-  summary: 'El agente terminó sin entregar la ficha.',
-};
+const NO_DELIVERY: StopOutcome = { status: 'failed', summary: RUN_MESSAGES.noDelivery };
 
-const API_FAILURE: StopOutcome = {
+const API_FAILURE: StopOutcome = { status: 'failed', summary: RUN_MESSAGES.apiFailure };
+
+const UNEXPECTED_FAILURE: StopOutcome = {
   status: 'failed',
-  summary: 'No se pudo completar la consulta al modelo de lenguaje.',
+  summary: RUN_MESSAGES.unexpectedFailure,
 };
 
 const userMessage = (input: CaseFileInput): string =>
   [
-    'Caso a revisar, solo con identificadores internos y datos públicos:',
+    RUN_MESSAGES.caseIntro,
     JSON.stringify(
       { settlement_id: input.settlement_id, land_id: input.land_id, ...input.case_context },
       null,
@@ -83,7 +84,15 @@ const recordOutcome = (recorder: AgentRunRecorder, outcome: StopOutcome): AgentR
 };
 
 const citableSources = (registry: SourceRegistry): Source[] =>
-  registry.all().filter((source) => checkContract('source', source).valid);
+  registry.all().filter((source) => checkCitations([source.id], registry).valid);
+
+const assertValidRun = (run: AgentRun): AgentRun => {
+  const check = checkContract('agent-run', run);
+  if (!check.valid) {
+    throw new Error(`Agent run ${run.id} breaks agent-run.schema.json: ${check.errors.join('; ')}`);
+  }
+  return run;
+};
 
 const toolRunnerParams = (
   input: CaseFileInput,
@@ -145,7 +154,8 @@ export const runCaseFileAgent = async (
     if (error instanceof Anthropic.APIError) {
       return recordOutcome(recorder, API_FAILURE);
     }
+    recordOutcome(recorder, UNEXPECTED_FAILURE);
     throw error;
   });
-  return { run, sources: citableSources(registry) };
+  return { run: assertValidRun(run), sources: citableSources(registry) };
 };

@@ -192,6 +192,56 @@ describe('case file agent runner', () => {
     expect(checkContract('agent-run', agentRun).valid).toBe(true);
   });
 
+  it('cites one document excerpt that holds every passage the model saw', async () => {
+    const readDocument = async (slug: string, query: string) => [
+      { slug, title: 'Ordenanza ficticia', location: `p. 1 ${query}`, text: `Pasaje A ${query}.` },
+      { slug, title: 'Ordenanza ficticia', location: `p. 2 ${query}`, text: `Pasaje B ${query}.` },
+    ];
+    const { model, result } = run(
+      [
+        {
+          content: [
+            toolUse('t1', 'leer_documento', { slug: 'ordenanza-ficticia', consulta: 'uno' }),
+          ],
+          stop_reason: 'tool_use',
+        },
+        {
+          content: [
+            toolUse('t2', 'leer_documento', { slug: 'ordenanza-ficticia', consulta: 'dos' }),
+          ],
+          stop_reason: 'tool_use',
+        },
+        { content: [{ type: 'text', text: 'Listo.' }], stop_reason: 'end_turn' },
+      ],
+      { port: fakeLegalResearch({ readDocument }) },
+    );
+    const { sources } = await result;
+    expect(sources).toHaveLength(1);
+    const excerpt = sources[0]?.excerpt ?? '';
+    ['Pasaje A uno', 'Pasaje B uno', 'Pasaje A dos', 'Pasaje B dos'].forEach((text) =>
+      expect(excerpt).toContain(text),
+    );
+    const secondResult = resultText(toolResults(model.requests[2])[0]?.content);
+    expect(secondResult).toContain('Pasaje A uno');
+    expect(secondResult).toContain('Pasaje B dos');
+  });
+
+  it('lets a run that used every tool call finish its last turn', async () => {
+    const { result } = run(
+      [
+        {
+          content: [toolUse('t1', 'buscar_dictamenes', { consulta: 'x' })],
+          stop_reason: 'tool_use',
+        },
+        { content: [{ type: 'text', text: 'Listo.' }], stop_reason: 'end_turn' },
+      ],
+      { config: { ...CONFIG, maxToolCalls: 1 } },
+    );
+    const { run: agentRun } = await result;
+    expect(agentRun.status).not.toBe('stopped_by_limit');
+    expect(agentRun.steps.at(-1)?.summary).toBe('El agente terminó sin entregar la ficha.');
+  });
+
   it('marks the run failed when the model API cannot be reached', async () => {
     const { result } = run([]);
     const { run: agentRun } = await result;

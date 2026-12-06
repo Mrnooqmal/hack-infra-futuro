@@ -11,6 +11,8 @@ export const TOKENS_PER_MILLION = 1_000_000;
 
 export const MAX_EXCERPT_CHARS = 4_000;
 
+export const EXCERPT_SEPARATOR = '\n\n';
+
 export const MAX_RESULTS_PER_SEARCH = 5;
 
 export const MAX_STEP_SUMMARY_CHARS = 500;

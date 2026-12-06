@@ -1,4 +1,5 @@
 import type { BetaMessage } from '@anthropic-ai/sdk/resources/beta/messages/messages';
+import { RUN_MESSAGES } from '../../constants/case-file-agent-messages';
 import type { AgentRunRecorder, AgentRunStatus } from './agent-run-recorder';
 
 export interface StopOutcome {
@@ -9,20 +10,17 @@ export interface StopOutcome {
 const toolCallsIn = (message: BetaMessage): number =>
   message.content.filter((block) => block.type === 'tool_use').length;
 
-const refusalSummary = (message: BetaMessage): string => {
-  const category = message.stop_details?.category;
-  const detail = category ? ` (categoría ${category})` : '';
-  return `El modelo rechazó continuar${detail}. La ficha queda sin capa legal del agente.`;
-};
-
 const exceedsLimits = (
   message: BetaMessage,
   recorder: AgentRunRecorder,
   maxToolCalls: number,
 ): boolean => {
-  const run = recorder.snapshot();
+  const { usage, limits } = recorder.snapshot();
   const pending = toolCallsIn(message);
-  return recorder.limitReached() || (pending > 0 && run.usage.tool_calls + pending > maxToolCalls);
+  return (
+    usage.cost_usd >= limits.max_cost_usd ||
+    (pending > 0 && usage.tool_calls + pending > maxToolCalls)
+  );
 };
 
 export const stopOutcome = (
@@ -33,18 +31,19 @@ export const stopOutcome = (
   if (message.stop_reason === 'max_tokens') {
     return {
       status: 'failed',
-      summary:
-        'La respuesta del modelo se cortó por llegar al máximo de tokens. No se ejecutaron sus herramientas.',
+      summary: RUN_MESSAGES.maxTokens,
     };
   }
   if (message.stop_reason === 'refusal') {
-    return { status: 'failed', summary: refusalSummary(message) };
+    return {
+      status: 'failed',
+      summary: RUN_MESSAGES.refusal(message.stop_details?.category ?? null),
+    };
   }
   if (exceedsLimits(message, recorder, maxToolCalls)) {
     return {
       status: 'stopped_by_limit',
-      summary:
-        'Se alcanzó el límite de llamadas o de gasto. El agente se detuvo antes de terminar.',
+      summary: RUN_MESSAGES.limitReached,
     };
   }
   return null;

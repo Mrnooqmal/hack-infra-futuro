@@ -1,6 +1,7 @@
+import { checkContract } from '../../schemas/contracts';
 import { requiresExcerpt, type SourceRegistry } from './source-registry';
 
-export type CitationProblemReason = 'not_captured' | 'missing_excerpt';
+export type CitationProblemReason = 'not_captured' | 'missing_excerpt' | 'out_of_contract';
 
 export interface CitationProblem {
   source_id: string;
@@ -19,6 +20,9 @@ const problemFor = (sourceId: string, registry: SourceRegistry): CitationProblem
   }
   if (requiresExcerpt(source.type) && !source.excerpt?.trim()) {
     return { source_id: sourceId, reason: 'missing_excerpt' };
+  }
+  if (!checkContract('source', source).valid) {
+    return { source_id: sourceId, reason: 'out_of_contract' };
   }
   return null;
 };

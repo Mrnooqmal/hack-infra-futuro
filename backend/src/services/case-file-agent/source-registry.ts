@@ -1,5 +1,9 @@
 import type { Source } from '@hif/contracts';
-import { EXCERPT_REQUIRED_SOURCE_TYPES } from '../../constants/case-file-agent';
+import {
+  EXCERPT_REQUIRED_SOURCE_TYPES,
+  EXCERPT_SEPARATOR,
+  MAX_EXCERPT_CHARS,
+} from '../../constants/case-file-agent';
 
 export type CapturedSource = Source;
 
@@ -21,8 +25,23 @@ const assertWellFormed = (source: CapturedSource): void => {
   }
 };
 
+export const clipExcerpt = (text: string | null): string | null =>
+  text === null ? null : text.slice(0, MAX_EXCERPT_CHARS);
+
+const mergedExcerpt = (current: string | null, next: string | null): string | null => {
+  if (!current?.trim()) {
+    return next;
+  }
+  if (!next?.trim() || current.includes(next)) {
+    return current;
+  }
+  return clipExcerpt(`${current}${EXCERPT_SEPARATOR}${next}`);
+};
+
 const withExcerpt = (current: CapturedSource | undefined, next: CapturedSource): CapturedSource =>
-  next.excerpt?.trim() || !current ? next : { ...next, excerpt: current.excerpt ?? null };
+  current
+    ? { ...next, excerpt: mergedExcerpt(current.excerpt ?? null, next.excerpt ?? null) }
+    : next;
 
 export const createSourceRegistry = (): SourceRegistry => {
   const sources = new Map<string, CapturedSource>();

@@ -1,6 +1,7 @@
 import { betaZodTool } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { ToolError } from '@anthropic-ai/sdk/lib/tools/ToolError';
 import type { z } from 'zod/v4';
+import { RUN_MESSAGES } from '../../../constants/case-file-agent-messages';
 import type { AgentRunRecorder, AgentRunStep } from '../agent-run-recorder';
 import { renderSources } from '../external-content';
 import type { LegalResearchPort } from '../legal-research-port';
@@ -23,8 +24,6 @@ export interface ResearchToolSpec<Schema extends z.ZodObject> {
   describeFailure: (input: z.infer<Schema>) => string;
 }
 
-const LIMIT_MESSAGE = 'Se alcanzó el límite de llamadas o de gasto de esta ejecución.';
-
 const recordStep = (
   context: ToolContext,
   spec: { name: string; kind: AgentRunStep['kind'] },
@@ -43,11 +42,13 @@ export const researchTool = <Schema extends z.ZodObject>(
     description: spec.description,
     inputSchema: spec.inputSchema,
     run: async (input) => {
+      const fields = input as Record<string, unknown>;
       if (context.recorder.limitReached()) {
-        throw new ToolError(LIMIT_MESSAGE);
+        const summary = RUN_MESSAGES.toolLimitReached;
+        recordStep(context, spec, fields, { summary, source_ids: [], result: 'error' });
+        throw new ToolError(summary);
       }
       context.recorder.countToolCall();
-      const fields = input as Record<string, unknown>;
       try {
         const sources = (await spec.fetchSources(input, context)).map(context.registry.capture);
         recordStep(context, spec, fields, {
