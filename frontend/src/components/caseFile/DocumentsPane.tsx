@@ -1,5 +1,5 @@
 import { FileText, Replace, RotateCw, Trash2, X } from 'lucide-react';
-import type { CaseDocument } from '@hif/contracts';
+import type { CaseDocument, Report } from '@hif/contracts';
 import { useRef, useState } from 'react';
 import { isFocusLayout } from '../../config';
 import { DOCUMENT_UPLOAD } from '../../constants/caseFile';
@@ -7,6 +7,7 @@ import { TEXTS } from '../../constants/texts';
 import { fillTemplate, formatNumber } from '../map/format';
 import { Button, FileUpload, IconButton, Spinner, StatusPill, type StatusTone } from '../ui';
 import { isInProgress, type DocumentEntry, type DocumentStatus } from './documentModel';
+import { DocumentObservations } from './DocumentObservations';
 import { DocumentVerdict, type StepLabel } from './DocumentVerdict';
 import section from './section.module.css';
 import styles from './DocumentsPane.module.css';
@@ -52,6 +53,7 @@ type DocumentsPaneProps = {
   loadFailed: boolean;
   rerun: RerunOffer | null;
   stepLabel: StepLabel;
+  report?: Report | null;
   onFiles: (files: FileList) => void;
   onRemove: (key: string) => void;
   onReload: () => void;
@@ -188,11 +190,13 @@ const DocumentActions = ({
 const DocumentRow = ({
   doc,
   stepLabel,
+  report,
   onRemove,
   handlers,
 }: {
   doc: DocumentEntry;
   stepLabel: StepLabel;
+  report: Report | null;
   onRemove: (key: string) => void;
   handlers: DocumentHandlers;
 }) => {
@@ -223,6 +227,7 @@ const DocumentRow = ({
         )}
       </div>
       {doc.review && <DocumentVerdict review={doc.review} stepLabel={stepLabel} />}
+      <DocumentObservations doc={doc} report={report} />
       {manageable && <DocumentActions doc={doc} name={name} handlers={handlers} />}
     </li>
   );
@@ -251,6 +256,7 @@ export const DocumentsPane = ({
   loadFailed,
   rerun,
   stepLabel,
+  report = null,
   onFiles,
   onRemove,
   onReload,
@@ -293,6 +299,7 @@ export const DocumentsPane = ({
             key={doc.key}
             doc={doc}
             stepLabel={stepLabel}
+            report={report}
             onRemove={onRemove}
             handlers={handlers}
           />

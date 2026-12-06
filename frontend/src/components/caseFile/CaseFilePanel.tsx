@@ -299,6 +299,7 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
               loadFailed={docs.loadFailed}
               rerun={rerun}
               stepLabel={stepLabel}
+              report={routeView?.report ?? null}
               onFiles={addFiles}
               onRemove={docs.remove}
               onReload={docs.refresh}
