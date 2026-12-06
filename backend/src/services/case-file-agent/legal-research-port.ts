@@ -1,3 +1,13 @@
+export class ArticleUnavailableError extends Error {
+  constructor(
+    readonly normId: string,
+    readonly article: string,
+  ) {
+    super(`Article ${article} of norm ${normId} is not in the Ley Chile cache`);
+    this.name = 'ArticleUnavailableError';
+  }
+}
+
 export interface DictamenHit {
   id: string;
   number: string;

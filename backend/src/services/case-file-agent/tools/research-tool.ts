@@ -31,6 +31,7 @@ export interface ResearchToolSpec<Schema extends z.ZodObject> {
   fetchSources: (input: z.infer<Schema>, context: ToolContext) => Promise<CapturedSource[]>;
   describe: (input: z.infer<Schema>, found: number) => string;
   describeFailure: (input: z.infer<Schema>) => string;
+  describeUnavailable?: (error: unknown, input: z.infer<Schema>) => string | null;
 }
 
 const recordStep = (
@@ -68,6 +69,15 @@ export const researchTool = <Schema extends z.ZodObject>(
         });
         return renderSources(sources);
       } catch (error) {
+        const unavailable = spec.describeUnavailable?.(error, input) ?? null;
+        if (unavailable) {
+          recordStep(context, spec, fields, {
+            summary: unavailable,
+            source_ids: [],
+            result: 'error',
+          });
+          return unavailable;
+        }
         logToolFailure(spec.name, error);
         const summary = spec.describeFailure(input);
         recordStep(context, spec, fields, { summary, source_ids: [], result: 'error' });

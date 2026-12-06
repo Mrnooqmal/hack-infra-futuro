@@ -9,6 +9,7 @@ import {
 } from '../../src/integrations/croma/legal-research';
 import { listCachedNorms } from '../../src/integrations/croma/ley-chile-cache';
 import { redactNames, caseTitleParties } from '../../src/integrations/croma/name-redaction';
+import { ArticleUnavailableError } from '../../src/services/case-file-agent/legal-research-port';
 
 const FICTIONAL_RULING = {
   id: '1000001',
@@ -197,6 +198,9 @@ describe('Croma legal research', () => {
     expect(article).toMatchObject({ norm_id: '9999999', text: 'Texto ficticio art 55.' });
     await expect(research().readArticle('9999999', '56')).rejects.toThrow(
       'not in the Ley Chile cache',
+    );
+    await expect(research().readArticle('9999999', '56')).rejects.toBeInstanceOf(
+      ArticleUnavailableError,
     );
   });
 
