@@ -12,6 +12,7 @@ import { DOCUMENT_ID_BYTES } from '../constants/document-uploads';
 import { LOG_COMPONENTS } from '../constants/logging';
 import { createAnthropicClient } from '../integrations/anthropic/client';
 import { createCaseAssistantModel } from '../integrations/anthropic/case-assistant';
+import { createDocumentEventsQueue } from '../integrations/queue/document-events-queue';
 import { createReportQueue } from '../integrations/queue/report-queue';
 import { createS3UploadUrlSigner } from '../integrations/storage/upload-url-signer';
 import { createLogger } from '../logging/logger';
@@ -119,6 +120,10 @@ export const handler = createApiHandler(
         client: new S3Client({ requestChecksumCalculation: 'WHEN_REQUIRED' }),
         bucket: documentSettings.artifactsBucketName,
         kmsKeyArn: documentSettings.dataKeyArn,
+      }),
+      events: createDocumentEventsQueue({
+        client: new SQSClient({}),
+        queueUrl: documentSettings.documentQueueUrl,
       }),
       allowedSettlementIds,
       now: () => new Date(),

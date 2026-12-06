@@ -20,6 +20,7 @@ provider:
       allowedMethods:
         - GET
         - POST
+        - DELETE
         - OPTIONS
       allowedHeaders:
         - content-type
@@ -130,6 +131,7 @@ functions:
       REPORT_QUEUE_URL: ${self:custom.infra.reportQueueUrl}
       CASE_DOCUMENTS_TABLE_NAME: ${self:custom.infra.caseDocumentsTableName}
       CASE_DOCUMENTS_PREFIX: ${self:custom.infra.caseDocumentsPrefix}
+      CASE_DOCUMENT_QUEUE_URL: ${self:custom.infra.caseDocumentQueueUrl}
       DATA_KMS_KEY_ARN: ${self:custom.infra.dataKeyArn}
       DOCUMENT_MAX_BYTES: ${self:custom.infra.documentMaxBytes}
       DOCUMENT_MAX_PER_SETTLEMENT: ${self:custom.infra.documentMaxPerSettlement}
@@ -148,6 +150,8 @@ functions:
       - httpApi: 'POST /api/voice/query'
       - httpApi: 'POST /api/case-files/{settlementId}/documents'
       - httpApi: 'GET /api/case-files/{settlementId}/documents'
+      - httpApi: 'DELETE /api/case-files/{settlementId}/documents/{documentId}'
+      - httpApi: 'GET /api/case-files/{settlementId}/documents/{documentId}/versions'
       - httpApi: 'POST /api/reports/{settlementId}/steps/{stepId}/confirmations'
   reportWorker:
     name: ${self:custom.infra.workerFunctionName}

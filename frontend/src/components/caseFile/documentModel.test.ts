@@ -12,6 +12,8 @@ import {
 
 const serverDoc = (overrides: Partial<CaseDocument> = {}): CaseDocument => ({
   document_id: 'doc-1',
+  series_id: 'doc-1',
+  version: 1,
   settlement_id: 'cnc2022-5109001',
   file_name: 'documento-ficticio.pdf',
   content_type: 'application/pdf',

@@ -7,7 +7,12 @@ import {
   type DynamoDBDocumentClient,
 } from '@aws-sdk/lib-dynamodb';
 import type { ApiError, CaseDocument, DocumentReview } from '@hif/contracts';
-import { DOCUMENT_STATUS } from '../constants/document-uploads';
+import {
+  DOCUMENT_STATUS,
+  FIRST_DOCUMENT_VERSION,
+  type DocumentRetiredReason,
+} from '../constants/document-uploads';
+import { isActiveDocument } from './document-lifecycle';
 
 export interface DocumentCompletion {
   extraction: 'text' | 'ocr';
@@ -21,10 +26,22 @@ export interface DocumentFailure {
   updatedAt: string;
 }
 
+export interface DocumentRetirement {
+  reason: DocumentRetiredReason;
+  replacedBy: string | null;
+  at: string;
+}
+
 export interface CaseDocumentsRepository {
   create: (document: CaseDocument) => Promise<boolean>;
   get: (settlementId: string, documentId: string) => Promise<CaseDocument | null>;
   listBySettlement: (settlementId: string) => Promise<CaseDocument[]>;
+  listAllBySettlement: (settlementId: string) => Promise<CaseDocument[]>;
+  retire: (
+    settlementId: string,
+    documentId: string,
+    retirement: DocumentRetirement,
+  ) => Promise<boolean>;
   markProcessing: (settlementId: string, documentId: string, updatedAt: string) => Promise<boolean>;
   complete: (
     settlementId: string,
@@ -47,6 +64,16 @@ const completionExpression = (completion: DocumentCompletion): string =>
   `SET #status = :ready, extraction = :extraction, pages = :pages, updated_at = :updatedAt${
     completion.review ? ', review = :review' : ''
   } REMOVE #error`;
+
+const NOT_RETIRED = 'attribute_not_exists(retired_at)';
+
+const withNotRetired = (condition: string): string => `(${condition}) AND ${NOT_RETIRED}`;
+
+const normalized = (item: CaseDocument): CaseDocument => ({
+  ...item,
+  series_id: item.series_id ?? item.document_id,
+  version: item.version ?? FIRST_DOCUMENT_VERSION,
+});
 
 const isConditionFailure = (error: unknown): boolean =>
   error instanceof ConditionalCheckFailedException;
@@ -83,6 +110,25 @@ export const createCaseDocumentsRepository = ({
     }
   };
 
+  const listAllBySettlement = async (settlementId: string): Promise<CaseDocument[]> => {
+    const documents: CaseDocument[] = [];
+    let startKey: Record<string, unknown> | undefined;
+    do {
+      const page = await client.send(
+        new QueryCommand({
+          TableName: tableName,
+          KeyConditionExpression: 'settlement_id = :settlement',
+          ExpressionAttributeValues: { ':settlement': settlementId },
+          ConsistentRead: true,
+          ExclusiveStartKey: startKey,
+        }),
+      );
+      documents.push(...((page.Items as CaseDocument[] | undefined) ?? []).map(normalized));
+      startKey = page.LastEvaluatedKey;
+    } while (startKey);
+    return documents;
+  };
+
   return {
     create: async (document) => {
       try {
@@ -109,30 +155,26 @@ export const createCaseDocumentsRepository = ({
           ConsistentRead: true,
         }),
       );
-      return (Item as CaseDocument | undefined) ?? null;
+      return Item ? normalized(Item as CaseDocument) : null;
     },
-    listBySettlement: async (settlementId) => {
-      const documents: CaseDocument[] = [];
-      let startKey: Record<string, unknown> | undefined;
-      do {
-        const page = await client.send(
-          new QueryCommand({
-            TableName: tableName,
-            KeyConditionExpression: 'settlement_id = :settlement',
-            ExpressionAttributeValues: { ':settlement': settlementId },
-            ConsistentRead: true,
-            ExclusiveStartKey: startKey,
-          }),
-        );
-        documents.push(...((page.Items as CaseDocument[] | undefined) ?? []));
-        startKey = page.LastEvaluatedKey;
-      } while (startKey);
-      return documents;
-    },
+    listAllBySettlement,
+    listBySettlement: async (settlementId) =>
+      (await listAllBySettlement(settlementId)).filter(isActiveDocument),
+    retire: (settlementId, documentId, retirement) =>
+      update(settlementId, documentId, {
+        UpdateExpression:
+          'SET retired_at = :retiredAt, retired_reason = :reason, replaced_by = :replacedBy',
+        ConditionExpression: `attribute_exists(document_id) AND ${NOT_RETIRED}`,
+        ExpressionAttributeValues: {
+          ':retiredAt': retirement.at,
+          ':reason': retirement.reason,
+          ':replacedBy': retirement.replacedBy,
+        },
+      }),
     markProcessing: (settlementId, documentId, updatedAt) =>
       update(settlementId, documentId, {
         UpdateExpression: 'SET #status = :processing, updated_at = :updatedAt',
-        ConditionExpression: '#status IN (:pendingUpload, :processing)',
+        ConditionExpression: withNotRetired('#status IN (:pendingUpload, :processing)'),
         ExpressionAttributeNames: STATUS_NAME,
         ExpressionAttributeValues: {
           ':processing': DOCUMENT_STATUS.processing,
@@ -143,7 +185,7 @@ export const createCaseDocumentsRepository = ({
     complete: (settlementId, documentId, completion) =>
       update(settlementId, documentId, {
         UpdateExpression: completionExpression(completion),
-        ConditionExpression: '#status = :processing',
+        ConditionExpression: withNotRetired('#status = :processing'),
         ExpressionAttributeNames: { ...STATUS_NAME, ...ERROR_NAME },
         ExpressionAttributeValues: {
           ':ready': DOCUMENT_STATUS.ready,
@@ -157,7 +199,7 @@ export const createCaseDocumentsRepository = ({
     fail: (settlementId, documentId, failure) =>
       update(settlementId, documentId, {
         UpdateExpression: 'SET #status = :failed, #error = :error, updated_at = :updatedAt',
-        ConditionExpression: '#status IN (:pendingUpload, :processing)',
+        ConditionExpression: withNotRetired('#status IN (:pendingUpload, :processing)'),
         ExpressionAttributeNames: { ...STATUS_NAME, ...ERROR_NAME },
         ExpressionAttributeValues: {
           ':failed': DOCUMENT_STATUS.failed,

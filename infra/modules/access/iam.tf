@@ -34,7 +34,7 @@ data "aws_iam_policy_document" "api" {
 
   statement {
     sid       = "ManageCaseDocuments"
-    actions   = ["dynamodb:PutItem", "dynamodb:Query"]
+    actions   = ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:Query", "dynamodb:UpdateItem"]
     resources = [var.case_documents_table_arn]
   }
 
@@ -54,6 +54,12 @@ data "aws_iam_policy_document" "api" {
     sid       = "EnqueueReportJobs"
     actions   = ["sqs:SendMessage"]
     resources = [var.report_queue_arn]
+  }
+
+  statement {
+    sid       = "NotifyCaseDocumentChanges"
+    actions   = ["sqs:SendMessage"]
+    resources = [var.case_document_queue_arn]
   }
 
   statement {

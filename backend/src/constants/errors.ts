@@ -93,6 +93,26 @@ export const ERRORS = {
     message: 'Este campamento ya tiene el máximo de documentos permitidos.',
     status: HTTP_STATUS.conflict,
   },
+  documentNotFound: {
+    code: 'document_not_found',
+    message: 'El documento indicado no existe en este campamento.',
+    status: HTTP_STATUS.notFound,
+  },
+  documentNotReplaceable: {
+    code: 'document_not_replaceable',
+    message: 'Este documento ya no está vigente, así que no se puede reemplazar.',
+    status: HTTP_STATUS.conflict,
+  },
+  replacementInProgress: {
+    code: 'replacement_in_progress',
+    message: 'Este documento ya tiene una versión nueva en proceso. Espera a que termine.',
+    status: HTTP_STATUS.conflict,
+  },
+  documentAlreadyReplaced: {
+    code: 'document_already_replaced',
+    message: 'Este documento ya fue reemplazado por una versión más reciente.',
+    status: HTTP_STATUS.conflict,
+  },
   stepNotFound: {
     code: 'step_not_found',
     message: 'La ficha no tiene un paso con este identificador.',

@@ -536,6 +536,8 @@ export const mockCaseFileApi: CaseFileApi = {
     const doc: MockDocument = {
       ...body,
       document_id: documentId,
+      series_id: documentId,
+      version: 1,
       settlement_id: settlementId,
       status: 'pending_upload',
       extraction: null,

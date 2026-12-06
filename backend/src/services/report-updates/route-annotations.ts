@@ -17,7 +17,7 @@ export interface RouteAnnotationInput {
   now: Date;
 }
 
-const riskNote = (lock: RiskLock, now: Date): Step['status_note'] => ({
+export const riskNote = (lock: RiskLock, now: Date): Step['status_note'] => ({
   text: STEP_NOTE_TEXTS.riskRule,
   source_ids: lock.sourceIds,
   origin: 'risk_rule',

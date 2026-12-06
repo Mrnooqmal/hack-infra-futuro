@@ -31,3 +31,4 @@
 - [decisions/document-verdict](document-verdict.md): el código calcula el veredicto de cada documento al terminar la extracción y lo guarda como review.
 - [decisions/document-checklists](document-checklists.md): checklists del CIP, Bienes Nacionales, dominio vigente, factibilidad sanitaria y permiso de edificación; cada punto cita su norma o explica por qué no.
 - [decisions/case-assistant-query](case-assistant-query.md): el asistente del expediente responde preguntas simples solo con la ficha y sus fuentes.
+- [decisions/document-versioning](document-versioning.md): un documento se puede retirar o reemplazar con historial de versiones, y la ficha se recalcula solo con los documentos vigentes.
