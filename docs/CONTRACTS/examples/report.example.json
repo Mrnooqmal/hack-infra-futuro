@@ -35,6 +35,7 @@
       {
         "order": 1,
         "title": "Paso de ejemplo",
+        "requirement": "Requisito de ejemplo (ficticio)",
         "responsible": "SERVIU",
         "legal_term_days": null,
         "legal_basis_source_ids": [

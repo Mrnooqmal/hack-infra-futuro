@@ -26,10 +26,12 @@ Decisiones:
 8. Áreas y distancias geodésicas con `@turf/turf`, sin reproyectar.
 9. Un riesgo sin capa se declara `unknown` con `manual:dato-faltante` y va a `missing_data`.
 10. Sin información suficiente, la ficha no tiene ruta de trámites (`procedure_route: null`).
-11. La capacidad estimada usa densidad, área y personas por hogar = 2,8 (promedio nacional, Censo 2024, INE), que P1 deja en `config/rules.json` con su fuente.
+11. La capacidad estimada usa las viviendas por hectárea de la tabla de densidad de la ordenanza por el área, sin dividir por personas por hogar (cambio de T12, ver [decisions/land-layer-rules](land-layer-rules.md)). Personas por hogar = 2,8 (Censo 2024, INE) queda en `config/rules.json` solo como dato demográfico.
 12. Las distancias a servicios llevan sus propias fuentes.
 13. Las fuentes de dictámenes, fallos y normas llevan `excerpt` obligatorio.
 14. Campamento: `cnc2022-<folio>` del catastro MINVU 2022. Terreno: `<código comuna>-<rol>`, porque el rol se repite entre comunas. Las fuentes de SII, Bienes Nacionales y PRC también llevan el código de comuna. Los roles "NO REGISTRADO" quedan fuera y los duplicados de Bienes Nacionales se unen.
+15. Cada paso de la ruta de trámites lleva `requirement`, la frase verificable que el agente revisa contra la evidencia.
+16. La caché de Croma de Contraloría y del Poder Judicial queda fuera del repo porque trae nombres reales. Al repo, a las fichas y a los registros del agente llegan solo extractos con cada nombre reemplazado por su rol.
 
 ## Relaciones
 

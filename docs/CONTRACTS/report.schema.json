@@ -122,6 +122,7 @@
             "required": [
               "order",
               "title",
+              "requirement",
               "responsible",
               "legal_basis_source_ids",
               "status",
@@ -133,6 +134,11 @@
               },
               "title": {
                 "type": "string"
+              },
+              "requirement": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Qué exige el paso, en una frase verificable. El agente revisa este texto contra la evidencia para fijar status"
               },
               "responsible": {
                 "type": "string"
