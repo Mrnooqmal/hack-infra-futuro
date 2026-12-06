@@ -2,7 +2,49 @@
 
 ## Última actualización
 
-2026-12-06 (T29, documentos del caso; T23, actas de decisión)
+2026-12-06 (D1, checklists de documentos; T29, documentos del caso; T23, actas de decisión)
+
+## D2, documentos ficticios de cumplimiento (Benja P, rama feat/data-compliance-fixtures)
+
+### Qué hice
+
+- En `backend/test/case-documents/fixtures/`: `dominio-vigente-ficticio`, `bienes-nacionales-ficticio` (rol 2223-21, Fisco de Chile) y `cip-otro-rol-ficticio` (rol 2184-21, que no es el del caso). Contenido en el `.json` y PDF generado. Marca de ficticio, firmas como cargo y PDF sin autor en los metadatos.
+- `backend/scripts/generate-case-document-fixtures.mts` genera los cuatro documentos; con nombres como argumento genera solo esos. Los nuevos son solo PDF y solo necesitan LibreOffice; el CIP sigue con PDF, DOCX y escaneado.
+- Prueba `backend/test/case-documents/compliance-fixtures.test.ts`: extrae los tres PDF, los identifica y cruza el rol.
+- Verificado con el código del PR #131 (B1): CIP, dominio y Bienes Nacionales dan `meets_with_observations`; el CIP ajeno da `does_not_meet`.
+
+### Qué falta
+
+- Para la demo en el sitio (O2) los documentos se suben a mano desde la interfaz. No los agregué a `config/case-documents.json`, que cambiaría las fichas pregeneradas.
+- `meets` exige todos los puntos ok, y los puntos sin cruce por código quedan `not_checked`, así que ningún documento real llega a `meets` sin el agente.
+
+### Cómo probarlo
+
+- `npx vitest run test/case-documents/compliance-fixtures.test.ts` en `backend`.
+- Regenerar: `npx tsx scripts/generate-case-document-fixtures.mts dominio-vigente-ficticio bienes-nacionales-ficticio cip-otro-rol-ficticio` en `backend` (requiere `soffice`).
+
+## D1, checklists de documentos (Benja P, rama feat/data-document-checklists)
+
+### Qué hice
+
+- `config/document-checklists.json`: `bienes_nacionales`, `dominio_vigente`, `factibilidad_sanitaria` y `permiso_edificacion`, con el formato del CIP. Los puntos sin norma cargada llevan `note` en vez de `source_id` (todo el dominio vigente).
+- `backend/src/config/document-checklists.ts`: `source_id` opcional en puntos y `validity`, con `note` obligatorio si falta.
+- Fuente nueva `uploaded_document:oguc-art1.4.17` (caducidad del permiso), con `npm run procedure-sources`.
+- `document-review.ts`: la identificación elige la checklist cuyo término aparece primero en el texto. Antes, un permiso que cita su CIP salía como CIP.
+- Decisión en `knowledge/decisions/document-checklists.md`.
+- `backend/prompts/case-file-agent/system.md`: dos líneas de la revisión con checklist; puntos sin `source_id` y vigencia por tipo de documento.
+- Sin desplegar: el worker en dev sigue con las checklists anteriores hasta B2, y `uploaded_document:oguc-art1.4.17` necesita publicar `data/` (`scripts/publish-data.sh`) para que el agente la conozca.
+
+### Qué falta
+
+- B1 (Benja S): el código solo compara `land.rol` y `land.prc_zone.code` y da `land.risks` como referencia. Las checklists nuevas también cruzan `land.commune`, `land.area_m2`, `land.prc_zone.residential_allowed`, `land.prc_zone.max_density_hab_ha` y `land.estimated_capacity_households`; hoy quedan para el agente.
+- B1: las checklists no dicen qué paso de la ruta respaldan (`step_ids` del veredicto). Si se quiere en la configuración, hay que acordar un campo nuevo con el orquestador.
+- D2: los documentos ficticios deben usar los términos de `identify_by` en su título ("Certificado de dominio vigente", "Ficha del inmueble fiscal") y el rol en formato "Rol: 2223-21".
+
+### Cómo probarlo
+
+- `npx vitest run test/document-checklists.test.ts` en `backend/pipeline` (21 pruebas, las cinco checklists).
+- `npx vitest run --dir test` en `backend`. Si fallan los archivos de `case-documents` por `mammoth` o `@aws-sdk/s3-request-presigner`, falta `npm install` en la raíz.
 
 ## Publicación del frontend (rama chore/publish-frontend-script)
 
@@ -314,3 +356,10 @@ Despliegue:
 - Claves nuevas para `.env` y `backend/.env.example` (no pude tocarlas): `EXTRACTOR_ENABLED` (por ejemplo `true`). `DOCUMENT_EXTRACTOR_TIMEOUT_SECONDS` y `DOCUMENT_EXTRACTION_MAX_RECEIVES` solo cuentan para `infraSource=local`, con valores por defecto.
 - Antes de aplicar: `terraform plan` debe mostrar solo recursos nuevos (colas, política, notificación del bucket, rol, política del rol, log group y parámetros SSM) y ningún cambio en la notificación existente, porque no había otra.
 - Probar: `npm test` en `backend/` (pruebas sin red) y `serverless package --param=infraSource=local`.
+
+## B1: veredicto del documento al terminar la extracción (rama feat/document-verdict)
+
+- Hecho: `build-document-review.ts` traduce `reviewCaseDocuments` a `document_review`; la Lambda de extracción lo guarda como `review` en la misma actualización que pasa a `ready`. El terreno sale de `case-file-demo.json` y los datos publicados. Concepto: [decisions/document-verdict](../../knowledge/decisions/document-verdict.md).
+- Falta: `terraform apply` (nueva sentencia `ReadPublishedDataForReview` en el rol del extractor) y `serverless deploy` (el extractor recibe `PUBLISHED_DATA_BUCKET_NAME` y `PUBLISHED_DATA_PREFIX`); no se ejecutaron.
+- Pendiente de decisión: `step_ids` queda vacío porque la config no vincula tipo de documento con pasos. Con la checklist actual un CIP real da `meets_with_observations`, porque varios puntos no tienen revisión automática.
+- Probar: `npm test` en `backend/` (`test/case-documents/document-verdict.test.ts`, sin red).

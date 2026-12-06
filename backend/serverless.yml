@@ -193,6 +193,8 @@ functions:
       ANTHROPIC_API_KEY_PARAMETER_NAME: ${self:custom.infra.anthropicKeyParameterName}
       ANTHROPIC_MODEL_EXTRACT: ${self:custom.infra.anthropicModelExtract}
       ANTHROPIC_BASE_URL: ${self:custom.infra.anthropicBaseUrl}
+      PUBLISHED_DATA_BUCKET_NAME: ${self:custom.infra.publishedDataBucketName}
+      PUBLISHED_DATA_PREFIX: ${self:custom.infra.publishedDataPrefix}
     events:
       - sqs:
           arn: ${self:custom.infra.caseDocumentQueueArn}

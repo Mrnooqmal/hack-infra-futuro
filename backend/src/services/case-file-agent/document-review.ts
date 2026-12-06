@@ -86,12 +86,19 @@ const zoneKey = (value: string): string =>
     .replace(/[^a-z0-9]/g, '')
     .toUpperCase() ?? '';
 
+const firstMention = (folded: string, terms: string[]): number =>
+  Math.min(
+    ...terms.map((term) => folded.indexOf(fold(term))).filter((index) => index >= 0),
+    Number.POSITIVE_INFINITY,
+  );
+
 const identifyChecklist = (text: string, checklists: DocumentChecklists): string | null => {
   const folded = fold(text);
-  const found = Object.entries(checklists).find(([, checklist]) =>
-    checklist.identify_by.some((term) => folded.includes(fold(term))),
-  );
-  return found ? found[0] : null;
+  const [earliest] = Object.entries(checklists)
+    .map(([id, checklist]) => ({ id, position: firstMention(folded, checklist.identify_by) }))
+    .filter(({ position }) => Number.isFinite(position))
+    .sort((left, right) => left.position - right.position);
+  return earliest?.id ?? null;
 };
 
 interface CompareInput {

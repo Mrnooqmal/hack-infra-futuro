@@ -1,0 +1,44 @@
+{
+  "watermark": "DOCUMENTO FICTICIO PARA DEMOSTRACIÓN",
+  "title": "CERTIFICADO DE DOMINIO VIGENTE (FICTICIO)",
+  "basis_sources": {
+    "structure": "Formato habitual de los certificados de los Conservadores de Bienes Raíces; sin norma cargada en data/documents (ver config/document-checklists.json, dominio_vigente)",
+    "land": "Terreno 05109-2223-21 en data/processed/lands.geojson (rol, comuna, dirección y superficie)"
+  },
+  "sections": [
+    {
+      "heading": null,
+      "lines": [
+        "Conservador de Bienes Raíces de Viña del Mar",
+        "Registro de Propiedad",
+        "Fecha de emisión: 6 de diciembre de 2026",
+        "Certificado N° 0000/2026"
+      ]
+    },
+    {
+      "heading": "Certificación",
+      "lines": [
+        "El Conservador que suscribe certifica que la inscripción de dominio de fojas 0000 número 0000 del Registro de Propiedad del año 2000, de este Conservador, se encuentra vigente a la fecha de emisión de este certificado.",
+        "Titular del dominio: Fisco de Chile."
+      ]
+    },
+    {
+      "heading": "Individualización del inmueble",
+      "lines": [
+        "Rol de avalúo: 2223-21.",
+        "Comuna: Viña del Mar.",
+        "Dirección: Los Ranúnculos s/n, Lomas Latorre.",
+        "Superficie: 1.567 m2.",
+        "Deslindes: según plano archivado al final del Registro de Propiedad bajo el número 0000, no reproducidos en este documento ficticio."
+      ]
+    },
+    {
+      "heading": "Anotaciones marginales",
+      "lines": ["La inscripción no registra anotaciones marginales que afecten el dominio."]
+    },
+    {
+      "heading": null,
+      "lines": ["[Conservador de Bienes Raíces]", "Conservador de Bienes Raíces de Viña del Mar"]
+    }
+  ]
+}

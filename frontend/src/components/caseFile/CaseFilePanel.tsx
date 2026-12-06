@@ -41,7 +41,7 @@ const jobStatusOf = (state: CaseFileState): JobStatus | null =>
   state.status === 'job' ? state.job.status : null;
 
 export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
-  const [tab, setTab] = useState<CaseTab>('agent');
+  const [chosenTab, setTab] = useState<CaseTab | null>(null);
   const focusSourceRef = useRef<string | null>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const caseFile = useCaseFile(view.id);
@@ -50,6 +50,7 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
   const report = reportOf(caseFile.state);
   const jobStatus = jobStatusOf(caseFile.state);
   const busy = jobStatus === 'pending' || jobStatus === 'running';
+  const tab: CaseTab = chosenTab ?? (report ? 'route' : 'agent');
 
   const sources = useMemo<SourceLookup>(() => {
     const index = buildSourceIndex(report?.sources ?? []);
@@ -134,9 +135,9 @@ export const CaseFilePanel = ({ view, onClose }: CaseFilePanelProps) => {
           value={tab}
           onChange={setTab}
           options={[
+            { id: 'route', label: TEXTS.caseFile.tabs.route },
             { id: 'agent', label: TEXTS.caseFile.tabs.agent },
             { id: 'report', label: TEXTS.caseFile.tabs.report },
-            { id: 'route', label: TEXTS.caseFile.tabs.route },
             {
               id: 'documents',
               label: TEXTS.caseFile.tabs.documents,

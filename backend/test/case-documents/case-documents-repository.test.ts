@@ -120,6 +120,36 @@ describe('case documents status updates', () => {
     });
   });
 
+  it('saves the review in the same update that marks the document ready', async () => {
+    const { repository, sent } = recordingRepository();
+    const review = {
+      checklist_id: null,
+      step_ids: [],
+      verdict: 'unidentified' as const,
+      items: [],
+      reviewed_at: 'ahora',
+    };
+    await repository.complete('campamento', 'doc', {
+      extraction: 'text',
+      pages: null,
+      review,
+      updatedAt: 'ahora',
+    });
+    const input = sent[0]?.input;
+    expect(input?.UpdateExpression).toContain('review = :review');
+    expect(input?.ExpressionAttributeValues).toMatchObject({ ':review': review });
+  });
+
+  it('does not touch the review when there is none', async () => {
+    const { repository, sent } = recordingRepository();
+    await repository.complete('campamento', 'doc', {
+      extraction: 'text',
+      pages: null,
+      updatedAt: 'ahora',
+    });
+    expect(sent[0]?.input?.UpdateExpression).not.toContain('review');
+  });
+
   it('fails only a document that has not finished', async () => {
     const { repository, sent } = recordingRepository();
     const error = { code: 'codigo', message: 'mensaje', trace_id: 'traza' };

@@ -34,16 +34,16 @@ Objetivo: al abrir el expediente se ven primero los trámites y el agente explic
 | ID | Tarea | Resp. | Estado | Issue | Depende de |
 |---|---|---|---|---|---|
 | O1 | Contrato del veredicto del documento (`checklist_id`, `step_ids`, `verdict`, `items` en `case_document`) | Alonso | terminado | #115 | — |
-| F1 | Expediente con los trámites primero y la explicación del agente arriba | Alonso | pendiente | #116 | G1 |
+| F1 | Expediente con los trámites primero y la explicación del agente arriba | Alonso | en revisión | #116 | G1 |
 | F2 | Subida por paso y repositorio de documentos con veredicto | Alonso | pendiente | #117 | O1, B1 |
 | O2 | Orquestación y prueba de punta a punta en el sitio publicado | Alonso | en curso | #118 | todas |
-| B1 | Veredicto inmediato al terminar la extracción | Benja S | pendiente | #119 | O1 |
+| B1 | Veredicto inmediato al terminar la extracción | Benja S | en revisión | #119 | O1 |
 | B2 | Conectar el veredicto con la actualización del agente y desplegar | Benja S | pendiente | #120 | B1, G2 |
 | G1 | Explicación amigable del agente al abrir el expediente | Adrean | pendiente | #121 | — |
 | G2 | Actualización del paso con el veredicto del documento | Adrean | pendiente | #122 | B1 |
 | G3 | Pitch con el nuevo flujo y nombre del producto (V07) | Adrean | pendiente | #123 | F1, F2, G2 |
-| D1 | Checklists de Bienes Nacionales, dominio vigente, factibilidad y permiso | Benja P | pendiente | #124 | — |
-| D2 | Documentos ficticios para la demo de cumplimiento | Benja P | pendiente | #125 | D1 |
+| D1 | Checklists de Bienes Nacionales, dominio vigente, factibilidad y permiso | Benja P | en revisión: cinco checklists; la prueba del pipeline pasa para las cinco | #124 | — |
+| D2 | Documentos ficticios para la demo de cumplimiento | Benja P | en revisión: dominio vigente y Bienes Nacionales del rol 2223-21 cumplen (meets_with_observations); CIP del rol 2184-21 no cumple (does_not_meet) | #125 | D1 |
 | D3 | Video de respaldo del flujo | Benja P | pendiente | #126 | F2, G2 |
 
 Orden: primero O1, D1 y G1 en paralelo (F1 puede partir); con O1, B1 y F2; con B1, G2 y B2; al final O2, D3 y G3.

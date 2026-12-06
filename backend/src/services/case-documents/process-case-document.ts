@@ -1,4 +1,5 @@
-import type { ApiError, CaseDocument } from '@hif/contracts';
+import type { ApiError, CaseDocument, DocumentReview } from '@hif/contracts';
+import type { DocumentChecklists } from '../../config/document-checklists';
 import { EXTRACTION_ERROR_CODES } from '../../constants/case-documents';
 import {
   EXTRACTION_ERROR_MESSAGES,
@@ -13,12 +14,17 @@ import {
 } from '../../repositories/case-document-keys';
 import type { CaseDocumentsRepository } from '../../repositories/case-documents-repository';
 import type { DocumentObjectStore } from '../../repositories/document-object-store';
+import { documentSlug, documentTitle } from '../document-uploads/document-identity';
+import { buildDocumentReview } from './build-document-review';
+import type { CaseLandLoader } from './case-land';
 import { DocumentExtractionError, extractDocument } from './extract-document';
 
 export interface ProcessDocumentDeps {
   documents: CaseDocumentsRepository;
   objects: DocumentObjectStore;
   readScannedPdf: (bytes: Uint8Array) => Promise<string>;
+  checklists: DocumentChecklists;
+  loadLand: CaseLandLoader;
   documentsPrefix: string;
   maxBytes: number;
   maxReceives: number;
@@ -34,6 +40,36 @@ export interface ProcessDocumentContext {
 export type ProcessDocumentOutcome = 'ready' | 'failed' | 'skipped' | 'missing';
 
 const FINISHED_STATUSES: string[] = [DOCUMENT_STATUS.ready, DOCUMENT_STATUS.failed];
+
+const reviewOrSkip = async (
+  document: CaseDocument,
+  text: string,
+  deps: ProcessDocumentDeps,
+): Promise<DocumentReview | undefined> => {
+  const location = { settlementId: document.settlement_id, documentId: document.document_id };
+  const reviewedAt = deps.now().toISOString();
+  try {
+    return buildDocumentReview({
+      document: {
+        slug: documentSlug(location),
+        source_id: document.source_id,
+        title: documentTitle(document),
+        text,
+        retrieved_at: reviewedAt,
+      },
+      checklists: deps.checklists,
+      land: await deps.loadLand(document.settlement_id),
+      reviewedAt,
+    });
+  } catch (error) {
+    deps.logger.error('document_review_failed', {
+      settlement_id: document.settlement_id,
+      document_id: document.document_id,
+      error: error instanceof Error ? error.name : 'unknown',
+    });
+    return undefined;
+  }
+};
 
 const extractAndStore = async (
   document: CaseDocument,
@@ -57,9 +93,11 @@ const extractAndStore = async (
     cleanTextObjectKey(deps.documentsPrefix, settlementId, documentId),
     result.text,
   );
+  const review = await reviewOrSkip(document, result.text, deps);
   const completed = await deps.documents.complete(settlementId, documentId, {
     extraction: result.extraction,
     pages: result.pages,
+    review,
     updatedAt: deps.now().toISOString(),
   });
   deps.logger.info('document_extracted', {
@@ -68,6 +106,7 @@ const extractAndStore = async (
     extraction: result.extraction,
     pages: result.pages,
     size_bytes: size,
+    verdict: review?.verdict ?? null,
     state_updated: completed,
   });
 };

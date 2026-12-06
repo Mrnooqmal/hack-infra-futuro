@@ -64,7 +64,7 @@ describe('document checklists for the case file agent', () => {
 
   it('identifies the CIP by identify_by and flags it as fictional', () => {
     const result = review();
-    expect(Object.keys(result?.checklists ?? {})).toEqual(['cip']);
+    expect(result?.checklists).toBe(CHECKLISTS);
     expect(result?.documents[0]).toMatchObject({ checklist_id: 'cip', marked_fictional: true });
   });
 
@@ -178,6 +178,30 @@ describe('document checklists for the case file agent', () => {
     expect(source?.excerpt).toContain('DOCUMENTO FICTICIO PARA DEMOSTRACIÓN');
     expect(source?.excerpt).toContain('Fecha de emisión: 6 de diciembre de 2026');
     expect(source?.excerpt).toContain('N° 0000/2026');
+  });
+
+  it.each([
+    ['bienes_nacionales', 'Ficha del inmueble fiscal\nRol: 2223-21. Fisco de Chile.'],
+    ['dominio_vigente', 'Certificado de dominio vigente\nRol 2223-21. Fisco de Chile.'],
+    [
+      'factibilidad_sanitaria',
+      'Certificado de factibilidad de dación de servicios de agua potable y alcantarillado',
+    ],
+    [
+      'permiso_edificacion',
+      'Permiso de edificación N° 0001/2026\nCertificado de informaciones previas N° 0000/2026',
+    ],
+  ])('identifies a %s by the first checklist term in the text', (checklistId, text) => {
+    expect(review(LAND, cipDocument(text))?.documents[0]?.checklist_id).toBe(checklistId);
+  });
+
+  it('crosses the declared rol of any identified document with the land', () => {
+    const deed = cipDocument('Certificado de dominio vigente\nRol 2184-21. Fisco de Chile.');
+    expect(crossCheck(LAND, 'rol', deed)).toMatchObject({
+      result: 'mismatch',
+      declared: '2184-21',
+      case_value: '2223-21',
+    });
   });
 
   it('does not identify a document that matches no checklist', () => {
